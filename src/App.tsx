@@ -3,26 +3,18 @@ import { BuildCreatePage, BuildDetailPage, BuildListPage, PairAggregatePage } fr
 import { CardDetailPage, CardListPage } from './pages/CardPages'
 import { HomePage } from './pages/HomePage'
 import {
-  BbsPage,
   GuidePage,
-  MetaPage,
-  NewsPage,
   NotFoundPage,
   QaListPage,
+  NewsPage,
   SeasonPage,
   StaticPage,
   UserProfilePage,
   VsMatrixPage,
 } from './pages/InfoPages'
-import { MegamiDetailPage, MegamiListPage } from './pages/MegamiPages'
+import { FormatPage, MegamiDetailPage, MegamiListPage, SetListPage } from './pages/MegamiPages'
 import { QuickRefPage } from './pages/QuickRefPage'
-import {
-  AttackCheckPage,
-  RandomMegamiPage,
-  SimulatorPage,
-  ToolsIndexPage,
-  TriSelectPage,
-} from './pages/ToolsPages'
+import { SimulatorPage } from './pages/ToolsPages'
 import { useRouter } from './router'
 
 function RouteView() {
@@ -36,6 +28,13 @@ function RouteView() {
     return <MegamiDetailPage slug={decodeURIComponent(normalized.slice('/megami/'.length))} />
   }
 
+  if (normalized === '/format') return <FormatPage />
+  if (normalized.startsWith('/format/')) {
+    return <FormatPage formatSlug={decodeURIComponent(normalized.slice('/format/'.length))} />
+  }
+
+  if (normalized === '/set') return <SetListPage />
+
   if (normalized === '/card') return <CardListPage />
   if (normalized.startsWith('/card/')) {
     return <CardDetailPage slug={decodeURIComponent(normalized.slice('/card/'.length))} />
@@ -43,11 +42,7 @@ function RouteView() {
 
   if (normalized === '/quick') return <QuickRefPage />
 
-  if (normalized === '/tool') return <ToolsIndexPage />
   if (normalized === '/tool/simulator') return <SimulatorPage />
-  if (normalized === '/tool/tri') return <TriSelectPage />
-  if (normalized === '/tool/attack-check') return <AttackCheckPage />
-  if (normalized === '/tool/random') return <RandomMegamiPage />
 
   if (normalized === '/build') return <BuildListPage />
   if (normalized === '/build/new') return <BuildCreatePage />
@@ -59,7 +54,6 @@ function RouteView() {
     return <PairAggregatePage pairSlug={decodeURIComponent(normalized.slice('/pair/'.length))} />
   }
 
-  if (normalized === '/meta') return <MetaPage />
   if (normalized === '/vs') return <VsMatrixPage />
   if (normalized.startsWith('/vs/')) {
     return <VsMatrixPage focusSlug={decodeURIComponent(normalized.slice('/vs/'.length))} />
@@ -72,7 +66,6 @@ function RouteView() {
 
   if (normalized === '/guide') return <GuidePage />
   if (normalized === '/qa') return <QaListPage />
-  if (normalized === '/bbs') return <BbsPage />
   if (normalized === '/news') return <NewsPage />
 
   if (normalized.startsWith('/user/')) {

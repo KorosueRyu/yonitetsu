@@ -5,6 +5,7 @@ import { Layout } from '../components/Layout'
 import { RangeMapBar } from '../components/RangeMapBar'
 import { useApp } from '../context/AppContext'
 import {
+  cardKindLabel,
   cardTypeLabel,
   formatConditionTags,
   formatDamage,
@@ -14,7 +15,6 @@ import {
   generateReactionNegations,
   getResolvedCards,
   isVariantAvailable,
-  resolveCardVersion,
   searchCards,
   subtypeLabel,
 } from '../engine/counterEngine'
@@ -155,7 +155,7 @@ export function CardListPage() {
   const activeChips: { label: string; onClear: () => void }[] = []
   if (query.trim()) activeChips.push({ label: `語句: ${query}`, onClear: () => setQuery('') })
   if (variantSlug) activeChips.push({ label: `メガミ: ${variantSlug}`, onClear: () => setVariantSlug('') })
-  if (kind) activeChips.push({ label: kind === 'trump' ? '切札' : '通常札', onClear: () => setKind('') })
+  if (kind) activeChips.push({ label: cardKindLabel(kind), onClear: () => setKind('') })
   if (cardType) activeChips.push({ label: cardTypeLabel(cardType), onClear: () => setCardType('') })
   if (subtype) activeChips.push({ label: subtypeLabel(subtype), onClear: () => setSubtype('') })
   if (rangeMinStr !== '') {
@@ -242,16 +242,17 @@ export function CardListPage() {
               </label>
 
               <label>
-                通常 / 切札
+                分類
                 <select value={kind} onChange={(e) => setKind(e.target.value as CardKind | '')}>
                   <option value="">すべて</option>
                   <option value="normal">通常札</option>
                   <option value="trump">切札</option>
+                  <option value="other">その他</option>
                 </select>
               </label>
 
               <label>
-                カード種別
+                カードタイプ
                 <select
                   value={cardType}
                   onChange={(e) => setCardType(e.target.value as CardType | '')}
@@ -260,6 +261,8 @@ export function CardListPage() {
                   <option value="attack">攻撃</option>
                   <option value="action">行動</option>
                   <option value="grant">付与</option>
+                  <option value="variable">不定</option>
+                  <option value="other">その他</option>
                 </select>
               </label>
 
@@ -269,8 +272,7 @@ export function CardListPage() {
                   <option value="">すべて</option>
                   <option value="reaction">対応</option>
                   <option value="full_power">全力</option>
-                  <option value="setup">設置</option>
-                  <option value="unblockable">対応不可</option>
+                  <option value="variable">不定</option>
                 </select>
               </label>
 
@@ -391,9 +393,11 @@ export function CardListPage() {
               <tr>
                 <th>カード名</th>
                 <th>メガミ</th>
-                <th>枠・種別</th>
+                <th>分類</th>
+                <th>カードタイプ</th>
+                <th>サブタイプ</th>
                 <th>適正間合</th>
-                <th>ダメ / 消費</th>
+                <th>ダメージ・納</th>
                 <th>効果要約</th>
               </tr>
             </thead>
@@ -414,24 +418,34 @@ export function CardListPage() {
                   </td>
                   <td>
                     <span className={`kind-badge ${item.card.kind}`}>
-                      {item.card.kind === 'trump' ? '切札' : '通常'}
-                    </span>{' '}
-                    <small>{cardTypeLabel(item.version.cardType)}</small>
-                    {item.version.subtypes.map((s) => (
-                      <span key={s} className="mini-tag">
-                        {subtypeLabel(s)}
-                      </span>
-                    ))}
+                      {cardKindLabel(item.card.kind)}
+                    </span>
+                    {item.card.kind === 'trump' && (
+                      <small className="mono">
+                        {' '}
+                        (消費{item.version.flareCost !== null ? item.version.flareCost : '-'})
+                      </small>
+                    )}
+                  </td>
+                  <td>{cardTypeLabel(item.version.cardType)}</td>
+                  <td>
+                    {item.version.subtypes.length === 0 ? (
+                      <span className="muted">-</span>
+                    ) : (
+                      item.version.subtypes.map((s) => (
+                        <span key={s} className="mini-tag">
+                          {subtypeLabel(s)}
+                        </span>
+                      ))
+                    )}
                   </td>
                   <td className="mono">{formatRange(item.version)}</td>
                   <td className="mono">
                     {item.version.cardType === 'attack'
                       ? formatDamage(item.version)
-                      : item.version.flareCost !== null
-                        ? `フレア${item.version.flareCost}`
-                        : item.version.chargeCost !== null
-                          ? `納${item.version.chargeCost}`
-                          : '-'}
+                      : item.version.chargeCost !== null
+                        ? `納${item.version.chargeCost}`
+                        : '-'}
                   </td>
                   <td>{item.version.effectText}</td>
                 </tr>
@@ -522,16 +536,6 @@ export function CardDetailPage({ slug }: { slug: string }) {
   const siblingCards = catalog.cards.filter(
     (c) => c.variantSlug === variant.slug && c.slug !== card.slug
   )
-  const cardRulings = catalog.rulings.filter((r) => r.cardSlug === card.slug)
-  const cardUpdates = catalog.cardUpdates.filter((u) => u.cardSlug === card.slug)
-
-  // 他シーズンとの比較
-  const allVersionsForCard = catalog.seasons
-    .map((s) => ({
-      season: s,
-      ver: resolveCardVersion(catalog, card, format, s.code),
-    }))
-    .filter((x): x is { season: typeof x.season; ver: NonNullable<typeof x.ver> } => Boolean(x.ver))
 
   return (
     <Layout
@@ -561,24 +565,25 @@ export function CardDetailPage({ slug }: { slug: string }) {
               {card.reading && <span className="reading">（{card.reading}）</span>}
             </h1>
             <p className="muted">
-              所属：<AppLink to={`/megami/${variant.slug}`}>{megami.name}{variant.variantType !== 'origin' ? `（${variant.title}）` : ''}</AppLink>
+              所属：
+              <AppLink to={`/megami/${variant.slug}`}>
+                {megami.name}
+                {variant.variantType !== 'origin' ? `（${variant.title}）` : ''}
+              </AppLink>
               {' ／ '}
-              <span className={`kind-badge ${card.kind}`}>
-                {card.kind === 'trump' ? '切札' : '通常札'}
-              </span>
+              <AppLink to={`/card/?kind=${card.kind}`} className={`kind-badge ${card.kind}`}>
+                {cardKindLabel(card.kind)}
+              </AppLink>
               {' ／ '}
-              {cardTypeLabel(resolved.version.cardType)}
+              <AppLink to={`/card/?type=${resolved.version.cardType}`}>
+                {cardTypeLabel(resolved.version.cardType)}
+              </AppLink>
               {resolved.version.subtypes.map((s) => (
-                <span key={s} className="mini-tag">
+                <AppLink key={s} to={`/card/?sub=${s}`} className="mini-tag">
                   {subtypeLabel(s)}
-                </span>
+                </AppLink>
               ))}
             </p>
-          </div>
-          <div className="inline-actions">
-            <AppLink to={`/tool/attack-check/?c=${card.slug}`} className="btn btn-sm">
-              通り判定ツールで確認
-            </AppLink>
           </div>
         </div>
 
@@ -598,60 +603,97 @@ export function CardDetailPage({ slug }: { slug: string }) {
           </div>
         </div>
 
-        <div className="table-wrap mt-md">
-          <table className="kv-table">
-            <tbody>
-              <tr>
-                <th>カード種別</th>
-                <td>
-                  {cardTypeLabel(resolved.version.cardType)}
-                  {resolved.version.subtypes.length > 0 &&
-                    `（${resolved.version.subtypes.map(subtypeLabel).join('・')}）`}
-                </td>
-                <th>スロット</th>
-                <td className="mono">{card.slot}</td>
-              </tr>
-              <tr>
-                <th>適正間合</th>
-                <td className="mono">{formatRange(resolved.version)}</td>
-                <th>オーラ / ライフダメ</th>
-                <td className="mono">{formatDamage(resolved.version)}</td>
-              </tr>
-              <tr>
-                <th>消費フレア</th>
-                <td className="mono">
-                  {resolved.version.flareCost !== null ? resolved.version.flareCost : '-'}
-                </td>
-                <th>納 / 再起条件</th>
-                <td>
-                  {resolved.version.chargeCost !== null ? `納${resolved.version.chargeCost}` : '-'}
-                  {resolved.version.rechargeCondition ? ` / ${resolved.version.rechargeCondition}` : ''}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div className={editorial ? 'entity-hero-grid mt-md' : 'mt-md'}>
+          <div>
+            <div className="table-wrap">
+              <table className="kv-table">
+                <tbody>
+                  <tr>
+                    <th>カードタイプ</th>
+                    <td>
+                      <AppLink to={`/card/?type=${resolved.version.cardType}`}>
+                        {cardTypeLabel(resolved.version.cardType)}
+                      </AppLink>
+                    </td>
+                    <th>サブタイプ</th>
+                    <td>
+                      {resolved.version.subtypes.length === 0 ? (
+                        '-'
+                      ) : (
+                        resolved.version.subtypes.map((s) => (
+                          <AppLink key={s} to={`/card/?sub=${s}`} className="mini-tag">
+                            {subtypeLabel(s)}
+                          </AppLink>
+                        ))
+                      )}
+                    </td>
+                  </tr>
+                  {resolved.version.cardType === 'attack' && (
+                    <tr>
+                      <th>適正間合</th>
+                      <td className="mono">{formatRange(resolved.version)}</td>
+                      <th>オーラ / ライフダメ</th>
+                      <td className="mono">{formatDamage(resolved.version)}</td>
+                    </tr>
+                  )}
+                  {card.kind === 'trump' && (
+                    <tr>
+                      <th>消費フレア</th>
+                      <td className="mono">
+                        {resolved.version.flareCost !== null ? resolved.version.flareCost : '-'}
+                      </td>
+                      <th>再起条件</th>
+                      <td>{resolved.version.rechargeCondition ?? '-'}</td>
+                    </tr>
+                  )}
+                  {resolved.version.cardType === 'grant' && (
+                    <tr>
+                      <th>納</th>
+                      <td colSpan={3} className="mono">
+                        {resolved.version.chargeCost !== null ? resolved.version.chargeCost : '-'}
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="conclusion-box mt-md">
+              <strong>効果：</strong> {resolved.version.effectText}
+            </div>
+          </div>
+
+          {editorial && (
+            <aside className="entity-media-slot" aria-label="カード画像">
+              {resolved.version.imagePath ? (
+                <figure className="entity-media-frame">
+                  <img
+                    src={resolved.version.imagePath}
+                    alt={`${card.name} カード画像`}
+                    className="card-img"
+                  />
+                  <figcaption className="media-caption">{card.name}</figcaption>
+                </figure>
+              ) : (
+                <div className="entity-media-placeholder">
+                  <strong>カード画像枠（未登録）</strong>
+                  <span>
+                    <code>public/images/cards/</code> に配置し CSV の <code>image_path</code> を指定してください
+                  </span>
+                </div>
+              )}
+            </aside>
+          )}
         </div>
 
-        <blockquote className="effect-quote mt-md">
-          <p>{resolved.version.effectText}</p>
-          <footer>
-            出典：『桜降る代に決闘を』公式サイト（
-            <a
-              href={resolved.version.sourceRef ?? 'https://furuyoni.sekiseiro.com/'}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {resolved.version.sourceRef ?? 'https://furuyoni.sekiseiro.com/'}
-            </a>
-            ）からの引用（※開発用暫定データを含む）
-          </footer>
-        </blockquote>
-
-        {/* 2. 何が起きるか（最上部結論 / 空欄時は準備中＋画像なし） */}
-        <div className="conclusion-box mt-md">
-          <strong>何が起きるか：</strong>{' '}
-          {editorial?.summary ?? '対策・解説は現在準備中です（数値・自動生成対策表のみ先行表示。コモンズ規約に配慮し解説未作成時はカード画像を表示しません）。'}
-        </div>
+        {resolved.version.cardType === 'attack' && (
+          <div className="mt-md">
+            <RangeMapBar
+              rangeMin={resolved.version.rangeMin}
+              rangeMax={resolved.version.rangeMax}
+            />
+          </div>
+        )}
       </section>
 
       {/* 3. 対策（表が主、文章は補足） */}
@@ -696,13 +738,6 @@ export function CardDetailPage({ slug }: { slug: string }) {
               </select>
             </div>
             <AttackCounterTable result={attackCounters} />
-
-            <div className="mt-md">
-              <RangeMapBar
-                rangeMin={resolved.version.rangeMin}
-                rangeMax={resolved.version.rangeMax}
-              />
-            </div>
           </div>
         )}
 
@@ -745,89 +780,24 @@ export function CardDetailPage({ slug }: { slug: string }) {
         )}
       </section>
 
-      {/* 5. 自動欄（採用投稿・関連カード・更新履歴） */}
-      <section className="grid-2">
-        <div className="panel">
-          <div className="panel-header">
-            <h2>採用している投稿</h2>
-            <span className="auto-label">自動集計</span>
-          </div>
-          {adoptingPosts.length === 0 ? (
-            <p className="muted">このカードを採用している投稿はまだありません。</p>
-          ) : (
-            <ul className="compact-list">
-              {adoptingPosts.map((p) => (
-                <li key={p.id}>
-                  <span className="mini-tag">{p.postType}</span>{' '}
-                  <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
-                </li>
-              ))}
-            </ul>
-          )}
+      {/* 5. 自動欄（採用投稿） */}
+      <section className="panel">
+        <div className="panel-header">
+          <h2>採用している投稿</h2>
+          <span className="auto-label">自動集計</span>
         </div>
-
-        <div className="panel">
-          <div className="panel-header">
-            <h2>裁定Q&A・シーズン更新履歴</h2>
-            <span className="auto-label">比較表示</span>
-          </div>
-          {cardRulings.length > 0 && (
-            <div className="ruling-list">
-              {cardRulings.map((r) => (
-                <div key={r.id} className="ruling-item">
-                  <p>
-                    <strong>Q.</strong> {r.question}
-                  </p>
-                  <p>
-                    <strong>A.</strong> {r.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {allVersionsForCard.length > 1 && (
-            <div className="table-wrap mt-sm">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>シーズン</th>
-                    <th>間合</th>
-                    <th>ダメ / 消費</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {allVersionsForCard.map(({ season, ver }) => (
-                    <tr key={ver.id}>
-                      <td>{season.name}</td>
-                      <td className="mono">{formatRange(ver)}</td>
-                      <td className="mono">
-                        {ver.cardType === 'attack'
-                          ? formatDamage(ver)
-                          : ver.flareCost !== null
-                            ? `フレア${ver.flareCost}`
-                            : '-'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          {cardUpdates.length > 0 && (
-            <ul className="compact-list mt-sm">
-              {cardUpdates.map((u) => (
-                <li key={u.id}>
-                  <strong>{u.seasonCode}</strong>: {u.note}
-                </li>
-              ))}
-            </ul>
-          )}
-          {cardRulings.length === 0 && cardUpdates.length === 0 && allVersionsForCard.length <= 1 && (
-            <p className="muted">登録された裁定・更新履歴はありません。</p>
-          )}
-        </div>
+        {adoptingPosts.length === 0 ? (
+          <p className="muted">このカードを採用している投稿はまだありません。</p>
+        ) : (
+          <ul className="compact-list">
+            {adoptingPosts.map((p) => (
+              <li key={p.id}>
+                <span className="mini-tag">{p.postType === 'combo' ? 'コンボレシピ' : 'デッキレシピ'}</span>{' '}
+                <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="panel">

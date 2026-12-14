@@ -734,16 +734,25 @@ export function formatDamage(v: CardVersion): string {
   return `${a}/${l}`
 }
 
+export function cardKindLabel(kind: Card['kind']): string {
+  if (kind === 'normal') return '通常札'
+  if (kind === 'trump') return '切札'
+  return 'その他'
+}
+
 export function cardTypeLabel(type: CardVersion['cardType']): string {
   if (type === 'attack') return '攻撃'
   if (type === 'action') return '行動'
-  return '付与'
+  if (type === 'grant') return '付与'
+  if (type === 'variable') return '不定'
+  return 'その他'
 }
 
 export function subtypeLabel(sub: string): string {
   const map: Record<string, string> = {
     reaction: '対応',
     full_power: '全力',
+    variable: '不定',
     setup: '設置',
     unblockable: '対応不可',
     terminal: '終端',

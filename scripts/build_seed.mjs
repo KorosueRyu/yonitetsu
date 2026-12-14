@@ -136,6 +136,8 @@ const variants = readCsv('megami_variants.csv').map((r) => {
     releasedSeasonCode,
     acquisitionNote: r.acquisition_note.trim() || null,
     loreIntro: r.lore_intro.trim() || null,
+    tarotImagePath: (r.tarot_image_path || '').trim() || null,
+    sdImagePath: (r.sd_image_path || '').trim() || null,
   }
 })
 const variantSet = new Set(variants.map((v) => v.slug))

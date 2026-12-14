@@ -52,6 +52,8 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 | `released_season_code` | - | string (FK) | 登場シーズン `seasons.code` |
 | `acquisition_note` | - | string | 入手方法メモ |
 | `lore_intro` | - | string | 設定・紹介（引用時は出典明記） |
+| `tarot_image_path` | - | string | メガミタロット画像パス（例: `/images/megami/tarot/tarot_01_yurina.png`） |
+| `sd_image_path` | - | string | ちびキャラ画像パス（例: `/images/megami/sd/sd_yurina.png`） |
 
 ## 4. `variant_availability.csv`
 
@@ -75,7 +77,7 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 | `slot` | ○ | `N1`〜`N7` / `S1`〜`S4` | 通常札枠 / 切札枠 |
 | `name` | ○ | string | カード名。例: `月影落` |
 | `reading` | - | string | よみがな。例: `つきかげおとし` |
-| `kind` | ○ | `normal` / `trump` | 通常札=`normal`, 切札=`trump` |
+| `kind` | ○ | `normal` / `trump` / `other` | 通常札=`normal`, 切札=`trump`, その他=`other` |
 
 ## 6. `card_versions.csv`
 
@@ -86,8 +88,8 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 | `card_slug` | ○ | string (FK) | `cards.csv` の `slug` |
 | `season_code` | ○ | string (FK) | `seasons.csv` の `code` |
 | `pool_series` | ○ | `re` / `shinmaku` | カードプール |
-| `card_type` | ○ | `attack` / `action` / `grant` | 攻撃 / 行動 / 付与 |
-| `subtypes` | - | pipe区切り | `reaction`（対応）, `full_power`（全力）, `setup`（設置）, `unblockable`（対応不可）, `terminal`（終端）等 |
+| `card_type` | ○ | `attack` / `action` / `grant` / `variable` / `other` | 攻撃 / 行動 / 付与 / 不定 / その他 |
+| `subtypes` | - | pipe区切り | `reaction`（対応）, `full_power`（全力）, `variable`（不定）, `setup`（設置）, `unblockable`（対応不可）, `terminal`（終端）等 |
 | `range_min` | - | integer | 適正間合の最小値（数値がないカードは空欄） |
 | `range_max` | - | integer | 適正間合の最大値 |
 | `aura_damage` | - | integer | オーラダメージ（`-` は空欄） |

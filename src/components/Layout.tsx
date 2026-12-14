@@ -146,10 +146,10 @@ export function Layout({
                 眼前構築シミュレータ
               </AppLink>
               <AppLink to="/build/" className={pathname.startsWith('/build') ? 'active' : ''}>
-                投稿・構築
+                投稿・レシピ
               </AppLink>
-              <AppLink to="/meta/" className={pathname.startsWith('/meta') ? 'active' : ''}>
-                環境
+              <AppLink to="/vs/" className={pathname.startsWith('/vs') ? 'active' : ''}>
+                相性投票
               </AppLink>
               <AppLink to="/guide/" className={pathname.startsWith('/guide') || pathname.startsWith('/qa') ? 'active' : ''}>
                 初心者・Q&A
@@ -280,6 +280,24 @@ export function Layout({
           </section>
 
           <section className="side-box">
+            <h2 className="side-title">フォーマット別一覧</h2>
+            <ul className="side-list">
+              <li>
+                <AppLink to="/format/kigen">起源戦</AppLink>
+              </li>
+              <li>
+                <AppLink to="/format/kanzen">完全戦</AppLink>
+              </li>
+              <li>
+                <AppLink to="/format/koten">古典戦</AppLink>
+              </li>
+              <li>
+                <AppLink to="/set/">収録セット一覧</AppLink>
+              </li>
+            </ul>
+          </section>
+
+          <section className="side-box">
             <h2 className="side-title">対戦・構築ツール</h2>
             <ul className="side-list">
               <li>
@@ -288,27 +306,12 @@ export function Layout({
               <li>
                 <AppLink to="/tool/simulator/">眼前構築シミュレータ</AppLink>
               </li>
-              <li>
-                <AppLink to="/tool/tri/">三柱選出シミュレータ</AppLink>
-              </li>
-              <li>
-                <AppLink to="/tool/attack-check/">攻撃の通り判定</AppLink>
-              </li>
-              <li>
-                <AppLink to="/tool/random/">ランダムメガミ抽選</AppLink>
-              </li>
-              <li>
-                <AppLink to="/tool/">ツール一覧</AppLink>
-              </li>
             </ul>
           </section>
 
           <section className="side-box">
-            <h2 className="side-title">データ・コミュニティ</h2>
+            <h2 className="side-title">データ・Q&A</h2>
             <ul className="side-list">
-              <li>
-                <AppLink to="/meta/">環境・使用率ランキング</AppLink>
-              </li>
               <li>
                 <AppLink to="/vs/">相性投票マトリクス</AppLink>
               </li>
@@ -320,9 +323,6 @@ export function Layout({
               </li>
               <li>
                 <AppLink to="/qa/">裁定Q&A</AppLink>
-              </li>
-              <li>
-                <AppLink to="/bbs/">知恵袋・対戦募集BBS</AppLink>
               </li>
               <li>
                 <AppLink to="/news/">更新情報</AppLink>

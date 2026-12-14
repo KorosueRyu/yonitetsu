@@ -118,9 +118,9 @@ try {
 
     // 3. megami_variants
     $stmt = $pdo->prepare(
-        'INSERT INTO megami_variants (megami_id, slug, variant_type, title, role_label, best_range, difficulty, set_name, pool_series, released_season_id, acquisition_note, lore_intro)
-         VALUES (:megami_id, :slug, :variant_type, :title, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :acquisition_note, :lore_intro)
-         ON DUPLICATE KEY UPDATE megami_id = VALUES(megami_id), variant_type = VALUES(variant_type), title = VALUES(title), role_label = VALUES(role_label), best_range = VALUES(best_range), difficulty = VALUES(difficulty), set_name = VALUES(set_name), pool_series = VALUES(pool_series), released_season_id = VALUES(released_season_id), acquisition_note = VALUES(acquisition_note), lore_intro = VALUES(lore_intro)'
+        'INSERT INTO megami_variants (megami_id, slug, variant_type, title, role_label, best_range, difficulty, set_name, pool_series, released_season_id, acquisition_note, lore_intro, tarot_image_path, sd_image_path)
+         VALUES (:megami_id, :slug, :variant_type, :title, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :acquisition_note, :lore_intro, :tarot_image_path, :sd_image_path)
+         ON DUPLICATE KEY UPDATE megami_id = VALUES(megami_id), variant_type = VALUES(variant_type), title = VALUES(title), role_label = VALUES(role_label), best_range = VALUES(best_range), difficulty = VALUES(difficulty), set_name = VALUES(set_name), pool_series = VALUES(pool_series), released_season_id = VALUES(released_season_id), acquisition_note = VALUES(acquisition_note), lore_intro = VALUES(lore_intro), tarot_image_path = VALUES(tarot_image_path), sd_image_path = VALUES(sd_image_path)'
     );
     foreach (read_csv_assoc("{$csvDir}/megami_variants.csv") as $r) {
         $relCode = null_str($r['released_season_code'] ?? '');
@@ -137,6 +137,8 @@ try {
             ':released_season_id' => $relCode !== null ? $seasonIds[$relCode] : null,
             ':acquisition_note' => null_str($r['acquisition_note'] ?? ''),
             ':lore_intro' => null_str($r['lore_intro'] ?? ''),
+            ':tarot_image_path' => null_str($r['tarot_image_path'] ?? ''),
+            ':sd_image_path' => null_str($r['sd_image_path'] ?? ''),
         ]);
     }
     $variantIds = $pdo->query('SELECT slug, id FROM megami_variants')->fetchAll(PDO::FETCH_KEY_PAIR);
