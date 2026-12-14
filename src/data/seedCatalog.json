@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:16:22.950Z",
+  "generatedAt": "2026-12-14T16:14:59.449Z",
   "seasons": [
     {
       "code": "re-s1",
@@ -100,8 +100,8 @@
       "releasedSeasonCode": "re-s2",
       "acquisitionNote": "拡張セット収録（※暫定データ）",
       "loreIntro": "ユリナのアナザー版（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_01_yurina_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_yurina_a1.png"
     },
     {
       "megamiSlug": "saine",
@@ -116,8 +116,8 @@
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "八相を軸に正確な間合管理を行う薙刀のメガミ（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_02_saine.png",
+      "sdImagePath": "/images/megami/sd/sd_saine.png"
     },
     {
       "megamiSlug": "himika",
@@ -132,8 +132,8 @@
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "遠間合からの連射と後退で主導権を握る銃のメガミ（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_03_himika.png",
+      "sdImagePath": "/images/megami/sd/sd_himika.png"
     },
     {
       "megamiSlug": "tokoyo",
@@ -148,8 +148,8 @@
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "境地と豊富な対応札で試合を制する扇のメガミ（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_04_tokoyo.png",
+      "sdImagePath": "/images/megami/sd/sd_tokoyo.png"
     },
     {
       "megamiSlug": "oboro",
@@ -164,8 +164,8 @@
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "設置とリソース操作で相手を翻弄する忍のメガミ（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_05_oboro.png",
+      "sdImagePath": "/images/megami/sd/sd_oboro.png"
     },
     {
       "megamiSlug": "hagane",
@@ -180,8 +180,8 @@
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "拡張セット収録（※暫定データ）",
       "loreIntro": "間合の移動を力に変える鎚のメガミ（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_08_hagane.png",
+      "sdImagePath": "/images/megami/sd/sd_hagane.png"
     },
     {
       "megamiSlug": "utsuro",
@@ -196,8 +196,8 @@
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "拡張セット収録（※暫定データ）",
       "loreIntro": "ダストとフレアを操り持久戦を制する鎌のメガミ（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_13_utsuro.png",
+      "sdImagePath": "/images/megami/sd/sd_utsuro.png"
     },
     {
       "megamiSlug": "kururu",
@@ -212,8 +212,8 @@
       "releasedSeasonCode": "re-s2",
       "acquisitionNote": "拡張セット収録（※暫定データ）",
       "loreIntro": "機巧の条件を満たして多様な効果を発揮するメガミ（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_10_kururu.png",
+      "sdImagePath": "/images/megami/sd/sd_kururu.png"
     },
     {
       "megamiSlug": "korunu",
@@ -228,8 +228,8 @@
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "新幕シリーズ収録（※暫定データ）",
       "loreIntro": "凍結で基本動作を縛る古典戦プール枠メガミ（※暫定紹介文）。",
-      "tarotImagePath": null,
-      "sdImagePath": null
+      "tarotImagePath": "/images/megami/tarot/tarot_15_korunu.png",
+      "sdImagePath": "/images/megami/sd/sd_korunu.png"
     }
   ],
   "variantAvailability": [
@@ -1457,7 +1457,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、3/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_1.png"
     },
     {
       "id": "zan::re-s2::re",
@@ -1475,7 +1475,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、3/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_1.png"
     },
     {
       "id": "issen::re-s2::re",
@@ -1493,7 +1493,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2、2/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_2.png"
     },
     {
       "id": "tsukauchi::re-s2::re",
@@ -1511,7 +1511,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合1-2、2/1。攻撃後、間合を1つ移動する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_3.png"
     },
     {
       "id": "iai::re-s2::re",
@@ -1531,7 +1531,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【全力】適正間合2-4、4/3（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_4.png"
     },
     {
       "id": "kihaku::re-s2::re",
@@ -1549,7 +1549,7 @@
       "chargeCost": null,
       "effectText": "【行動】ダストからオーラへ1移動する等のリソース調整（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_5.png"
     },
     {
       "id": "akki::re-s2::re",
@@ -1567,7 +1567,7 @@
       "chargeCost": 2,
       "effectText": "【付与】納2。近距離攻撃を支援する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_6.png"
     },
     {
       "id": "taisabaki::re-s2::re",
@@ -1585,7 +1585,7 @@
       "chargeCost": null,
       "effectText": "【行動】このターンの次の攻撃の適正間合を遠距離側に+1拡大する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_7.png"
     },
     {
       "id": "tsukikage-otoshi::re-s1::re",
@@ -1603,7 +1603,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、4/3（シーズン1暫定値：ライフ3点）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_s_1.png"
     },
     {
       "id": "tsukikage-otoshi::re-s2::re",
@@ -1641,7 +1641,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】消費フレア4。ダメージ軽減・回復系対応（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_s_2.png"
     },
     {
       "id": "ukifuneyado::re-s2::re",
@@ -1659,7 +1659,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア3。オーラ回復系切札（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_s_3.png"
     },
     {
       "id": "amane-yuraha::re-s2::re",
@@ -1677,7 +1677,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合1-2、5/3、消費フレア6（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_s_4.png"
     },
     {
       "id": "yurina-a1-zan::re-s2::re",
@@ -1695,7 +1695,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、3/1（アナザー枠暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_a1_n_1.png"
     },
     {
       "id": "yurina-a1-randa::re-s2::re",
@@ -1713,7 +1713,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-3、2/1。連続攻撃（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_2.png"
     },
     {
       "id": "yurina-a1-tsukauchi::re-s2::re",
@@ -1731,7 +1731,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合1-2、2/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_3.png"
     },
     {
       "id": "yurina-a1-iai::re-s2::re",
@@ -1751,7 +1751,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【全力】適正間合2-4、4/3（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_4.png"
     },
     {
       "id": "yurina-a1-kihaku::re-s2::re",
@@ -1769,7 +1769,7 @@
       "chargeCost": null,
       "effectText": "【行動】基本リソース調整（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_5.png"
     },
     {
       "id": "yurina-a1-mondo::re-s2::re",
@@ -1787,7 +1787,7 @@
       "chargeCost": null,
       "effectText": "【行動】間合に応じた追加効果を得る（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_a1_n_6.png"
     },
     {
       "id": "yurina-a1-taisabaki::re-s2::re",
@@ -1805,7 +1805,7 @@
       "chargeCost": null,
       "effectText": "【行動】次の攻撃の適正間合を拡大する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_n_7.png"
     },
     {
       "id": "yurina-a1-tsukikage::re-s2::re",
@@ -1823,7 +1823,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、4/4、消費フレア7（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_s_1.png"
     },
     {
       "id": "yurina-a1-fukanzen::re-s2::re",
@@ -1843,7 +1843,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】消費フレア3。軽減対応（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_a1_s_2.png"
     },
     {
       "id": "yurina-a1-ukifune::re-s2::re",
@@ -1861,7 +1861,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア3。オーラ回復（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_s_3.png"
     },
     {
       "id": "yurina-a1-sokojikara::re-s2::re",
@@ -1879,7 +1879,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア5。間合移動を伴う大型切札（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_s_4.png"
     },
     {
       "id": "happofuri::re-s2::re",
@@ -1897,7 +1897,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-5、2/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_n_1.png"
     },
     {
       "id": "nagigiri::re-s2::re",
@@ -1915,7 +1915,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合4-5、3/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_n_2.png"
     },
     {
       "id": "ishizuki::re-s2::re",
@@ -1933,7 +1933,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、2/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_n_3.png"
     },
     {
       "id": "mikiri::re-s1::re",
@@ -1953,7 +1953,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】八相（オーラ1以下）ならこの攻撃を打ち消す（※シーズン1暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_n_4.png"
     },
     {
       "id": "mikiri::re-s2::re",
@@ -1973,7 +1973,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】《八相》（オーラ1以下）のとき、この攻撃を打ち消す（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_n_4.png"
     },
     {
       "id": "keniki::re-s2::re",
@@ -1991,7 +1991,7 @@
       "chargeCost": null,
       "effectText": "【行動】間合を1つ遠ざける等（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_n_5.png"
     },
     {
       "id": "shouonshou::re-s2::re",
@@ -2011,7 +2011,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】オーラダメージを1軽減する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_n_6.png"
     },
     {
       "id": "muonheki::re-s2::re",
@@ -2029,7 +2029,7 @@
       "chargeCost": 3,
       "effectText": "【付与】納3。八相時に防御効果を発揮（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_n_7.png"
     },
     {
       "id": "ritsudou-kogeki::re-s2::re",
@@ -2047,7 +2047,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-5、3/2、消費フレア4（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_s_1.png"
     },
     {
       "id": "kyoumei-kyoushin::re-s2::re",
@@ -2065,7 +2065,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア3。ダストから間合等へ結晶を移す（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_s_2.png"
     },
     {
       "id": "otonashi-saihyou::re-s2::re",
@@ -2085,7 +2085,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【対応】適正間合4-5、2/2、消費フレア4。対応で攻撃を打ち消す（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_s_3.png"
     },
     {
       "id": "hisame-saine::re-s2::re",
@@ -2103,7 +2103,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-5、4/3、消費フレア6（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/02_saine_o_s_4.png"
     },
     {
       "id": "shoot::re-s2::re",
@@ -2121,7 +2121,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合5-8、2/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_n_1.png"
     },
     {
       "id": "rapid-fire::re-s2::re",
@@ -2139,7 +2139,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合4-6、2/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_n_2.png"
     },
     {
       "id": "magnum-cannon::re-s2::re",
@@ -2157,7 +2157,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合5-7、3/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_n_3.png"
     },
     {
       "id": "full-burst::re-s2::re",
@@ -2177,7 +2177,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【全力】適正間合4-8、4/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_n_4.png"
     },
     {
       "id": "backstep::re-s2::re",
@@ -2197,7 +2197,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】間合を1つ遠ざける（ステップ対応）（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_n_5.png"
     },
     {
       "id": "backdraft::re-s2::re",
@@ -2215,7 +2215,7 @@
       "chargeCost": null,
       "effectText": "【行動】次の攻撃のダメージを強化する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_n_6.png"
     },
     {
       "id": "smoke::re-s2::re",
@@ -2233,7 +2233,7 @@
       "chargeCost": 2,
       "effectText": "【付与】納2。遠距離を維持する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_n_7.png"
     },
     {
       "id": "red-bullet::re-s2::re",
@@ -2251,7 +2251,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合5-8、3/2、消費フレア4（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_s_1.png"
     },
     {
       "id": "crimson-zero::re-s2::re",
@@ -2269,7 +2269,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合1-3、3/3、消費フレア5（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_s_2.png"
     },
     {
       "id": "scarlet-imagine::re-s2::re",
@@ -2287,7 +2287,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア3。手札・ドローを加速する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_s_3.png"
     },
     {
       "id": "vermilion-field::re-s2::re",
@@ -2305,7 +2305,7 @@
       "chargeCost": 3,
       "effectText": "【付与】消費フレア3、納3。間合を遠ざける支援（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/03_himika_o_s_4.png"
     },
     {
       "id": "kushinagashi::re-s2::re",
@@ -2323,7 +2323,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合4-6、2/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_n_1.png"
     },
     {
       "id": "miyabiuchi::re-s2::re",
@@ -2343,7 +2343,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【対応】適正間合3-4、2/1。《境地》ならこの攻撃を打ち消す（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_n_2.png"
     },
     {
       "id": "haneusagi::re-s2::re",
@@ -2363,7 +2363,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】間合を1つ遠ざける（条件付きステップ対応）（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_n_3.png"
     },
     {
       "id": "utamai::re-s2::re",
@@ -2383,7 +2383,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】間合を1つ移動する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_n_4.png"
     },
     {
       "id": "kanamegaeshi::re-s2::re",
@@ -2401,7 +2401,7 @@
       "chargeCost": null,
       "effectText": "【行動】捨て札からカードを戻す（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_n_5.png"
     },
     {
       "id": "kazabutai::re-s2::re",
@@ -2419,7 +2419,7 @@
       "chargeCost": 2,
       "effectText": "【付与】納2。間合・オーラを支援（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_n_6.png"
     },
     {
       "id": "harebutai::re-s2::re",
@@ -2437,7 +2437,7 @@
       "chargeCost": 3,
       "effectText": "【付与】納3。オーラ防御を支援（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_n_7.png"
     },
     {
       "id": "kuon-no-hana::re-s1::re",
@@ -2457,7 +2457,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【対応】適正間合0-10、1/1、消費フレア5。この攻撃を打ち消す（※シーズン1暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_s_1.png"
     },
     {
       "id": "kuon-no-hana::re-s2::re",
@@ -2477,7 +2477,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【対応】適正間合0-10、1/1、消費フレア5。対応で相手の攻撃を打ち消す（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_s_1.png"
     },
     {
       "id": "chitose-no-tori::re-s2::re",
@@ -2495,7 +2495,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-5、3/2、消費フレア4（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_s_2.png"
     },
     {
       "id": "mukyu-no-kaze::re-s2::re",
@@ -2513,7 +2513,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア1。相手の手札に干渉する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_s_3.png"
     },
     {
       "id": "tokoyo-no-tsuki::re-s2::re",
@@ -2531,7 +2531,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア2。相手の集中力を減らす（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/04_tokoyo_o_s_4.png"
     },
     {
       "id": "haganeito::re-s2::re",
@@ -2549,7 +2549,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、2/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_n_1.png"
     },
     {
       "id": "kagebishi::re-s2::re",
@@ -2567,7 +2567,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合1-2、3/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_n_2.png"
     },
     {
       "id": "zangeki-ranbu::re-s2::re",
@@ -2587,7 +2587,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【全力】適正間合2-3、3/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_n_3.png"
     },
     {
       "id": "shinobiashi::re-s2::re",
@@ -2605,7 +2605,7 @@
       "chargeCost": null,
       "effectText": "【行動】間合を1つ近づける（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_n_4.png"
     },
     {
       "id": "yudou::re-s2::re",
@@ -2623,7 +2623,7 @@
       "chargeCost": null,
       "effectText": "【行動】間合から相手オーラへ、または相手オーラから相手フレアへ桜花結晶を移動する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_n_5.png"
     },
     {
       "id": "bunshin-no-jutsu::re-s2::re",
@@ -2643,7 +2643,7 @@
       "chargeCost": 2,
       "effectText": "【付与】【設置】納2。次の攻撃を補助する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_n_6.png"
     },
     {
       "id": "seibutsu-kassei::re-s2::re",
@@ -2663,7 +2663,7 @@
       "chargeCost": null,
       "effectText": "【行動】【設置】山札・手札を整える（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_n_7.png"
     },
     {
       "id": "mizukazura::re-s2::re",
@@ -2681,7 +2681,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア4。設置を再利用する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_s_1.png"
     },
     {
       "id": "tobikage::re-s2::re",
@@ -2701,7 +2701,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】消費フレア2。間合を最大2つ移動して回避する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_s_2.png"
     },
     {
       "id": "uroo::re-s2::re",
@@ -2719,7 +2719,7 @@
       "chargeCost": 3,
       "effectText": "【付与】消費フレア3、納3。忍の攻撃を支援する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_s_3.png"
     },
     {
       "id": "jindaishi::re-s2::re",
@@ -2737,7 +2737,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア5。強力な設置展開（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/05_oboro_o_s_4.png"
     },
     {
       "id": "enshin-gaki::re-s2::re",
@@ -2755,7 +2755,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-3、3/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_n_1.png"
     },
     {
       "id": "sunakake::re-s2::re",
@@ -2773,7 +2773,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-4、2/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_n_2.png"
     },
     {
       "id": "daichikudaki::re-s2::re",
@@ -2793,7 +2793,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【全力】適正間合1-2、4/3（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_n_3.png"
     },
     {
       "id": "chouhanpatsu::re-s2::re",
@@ -2813,7 +2813,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】間合を1つ移動する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_n_4.png"
     },
     {
       "id": "marusukumi::re-s2::re",
@@ -2831,7 +2831,7 @@
       "chargeCost": null,
       "effectText": "【行動】間合を調整して遠心条件を満たす（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_n_5.png"
     },
     {
       "id": "kanenarashi::re-s2::re",
@@ -2849,7 +2849,7 @@
       "chargeCost": null,
       "effectText": "【行動】このターンの次の攻撃は《対応不可》になる（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_n_6.png"
     },
     {
       "id": "jiryoku-ba::re-s2::re",
@@ -2867,7 +2867,7 @@
       "chargeCost": 2,
       "effectText": "【付与】納2。間合移動を阻害する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_n_7.png"
     },
     {
       "id": "daisharin::re-s2::re",
@@ -2887,7 +2887,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】【対応不可】適正間合1-2、5/4、消費フレア6。対応札で打ち消せない（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_s_1.png"
     },
     {
       "id": "daichouwa::re-s2::re",
@@ -2905,7 +2905,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-3、4/3、消費フレア5（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_s_2.png"
     },
     {
       "id": "daikazan::re-s2::re",
@@ -2923,7 +2923,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア4。攻撃支援（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_s_3.png"
     },
     {
       "id": "shinzui-ichigeki::re-s2::re",
@@ -2941,7 +2941,7 @@
       "chargeCost": 3,
       "effectText": "【付与】消費フレア4、納3。間合を引き寄せる（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/08_hagane_o_s_4.png"
     },
     {
       "id": "enburen::re-s2::re",
@@ -2959,7 +2959,7 @@
       "chargeCost": null,
       "effectText": "【行動】相手のフレアを1つ自分のオーラへ移動する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_n_1.png"
     },
     {
       "id": "karitori::re-s2::re",
@@ -2977,7 +2977,7 @@
       "chargeCost": null,
       "effectText": "【行動】相手のフレアを1つダストへ移動する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_n_2.png"
     },
     {
       "id": "kuroki-tsubasa::re-s2::re",
@@ -2995,7 +2995,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-5、2/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_n_3.png"
     },
     {
       "id": "shigemi-kage::re-s2::re",
@@ -3013,7 +3013,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-3、3/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_n_4.png"
     },
     {
       "id": "ikusa-gami::re-s2::re",
@@ -3031,7 +3031,7 @@
       "chargeCost": 2,
       "effectText": "【付与】納2。ダメージ軽減効果（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_n_5.png"
     },
     {
       "id": "shinku-no-kaze::re-s2::re",
@@ -3049,7 +3049,7 @@
       "chargeCost": null,
       "effectText": "【行動】ダストを増やし相手リソースを削る（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_n_6.png"
     },
     {
       "id": "kage-no-ya::re-s2::re",
@@ -3067,7 +3067,7 @@
       "chargeCost": null,
       "effectText": "【行動】オーラ・フレアをダストへ送る（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_n_7.png"
     },
     {
       "id": "hai-ni-kaere::re-s2::re",
@@ -3085,7 +3085,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア6。大ダメージのライフ干渉（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_s_1.png"
     },
     {
       "id": "kyoumu-to-shi::re-s2::re",
@@ -3105,7 +3105,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】消費フレア3。条件付き打ち消し対応（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_s_2.png"
     },
     {
       "id": "shuen-no-kage::re-s2::re",
@@ -3123,7 +3123,7 @@
       "chargeCost": 4,
       "effectText": "【付与】消費フレア4、納4。継続的なダスト干渉（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_s_3.png"
     },
     {
       "id": "kuroki-hoshi::re-s2::re",
@@ -3141,7 +3141,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-4、3/3、消費フレア5（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/13_utsuro_o_s_4.png"
     },
     {
       "id": "erekitetsu::re-s2::re",
@@ -3159,7 +3159,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、2/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_n_1.png"
     },
     {
       "id": "akuseraa::re-s2::re",
@@ -3177,7 +3177,7 @@
       "chargeCost": null,
       "effectText": "【行動】機巧条件で間合・行動を支援（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_n_2.png"
     },
     {
       "id": "kururu-beam::re-s2::re",
@@ -3195,7 +3195,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-5、2/2（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_n_3.png"
     },
     {
       "id": "tornado::re-s2::re",
@@ -3213,7 +3213,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-4、3/1（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_n_4.png"
     },
     {
       "id": "rigiga::re-s2::re",
@@ -3231,7 +3231,7 @@
       "chargeCost": null,
       "effectText": "【行動】捨て札から機巧を再利用する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_n_5.png"
     },
     {
       "id": "mojyura::re-s2::re",
@@ -3249,7 +3249,7 @@
       "chargeCost": 2,
       "effectText": "【付与】納2。機巧パーツを供給する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_n_6.png"
     },
     {
       "id": "rikuroa::re-s2::re",
@@ -3269,7 +3269,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】ダメージ軽減・反射（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_n_7.png"
     },
     {
       "id": "chouhandou::re-s2::re",
@@ -3287,7 +3287,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア2。相手のフレアを間合へ移動する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_s_1.png"
     },
     {
       "id": "dorian::re-s2::re",
@@ -3305,7 +3305,7 @@
       "chargeCost": 3,
       "effectText": "【付与】消費フレア3、納3。継続攻撃（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_s_2.png"
     },
     {
       "id": "big-golem::re-s2::re",
@@ -3323,7 +3323,7 @@
       "chargeCost": 4,
       "effectText": "【付与】消費フレア5、納4。大型攻撃を生成（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_s_3.png"
     },
     {
       "id": "inndasutoria::re-s2::re",
@@ -3341,7 +3341,7 @@
       "chargeCost": null,
       "effectText": "【行動】消費フレア4。機巧を複製する（※暫定テストデータ）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/10_kururu_o_s_4.png"
     },
     {
       "id": "yuki-no-kiba::re-s2::shinmaku",
@@ -3359,7 +3359,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-4、2/1（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_n_1.png"
     },
     {
       "id": "senpu-kyaku::re-s2::shinmaku",
@@ -3377,7 +3377,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-5、2/2（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_n_2.png"
     },
     {
       "id": "kogoeru-kaze::re-s2::shinmaku",
@@ -3395,7 +3395,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-3、3/1（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_n_3.png"
     },
     {
       "id": "hyoushou::re-s2::shinmaku",
@@ -3415,7 +3415,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】間合を1つ遠ざける（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_n_4.png"
     },
     {
       "id": "touketsu-step::re-s2::shinmaku",
@@ -3433,7 +3433,7 @@
       "chargeCost": null,
       "effectText": "【行動】凍結トークンを付与する（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_n_5.png"
     },
     {
       "id": "shimo-no-kabe::re-s2::shinmaku",
@@ -3451,7 +3451,7 @@
       "chargeCost": 2,
       "effectText": "【付与】納2。防御支援（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_n_6.png"
     },
     {
       "id": "koori-no-ne::re-s2::shinmaku",
@@ -3469,7 +3469,7 @@
       "chargeCost": null,
       "effectText": "【行動】凍結状態を維持する（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_n_7.png"
     },
     {
       "id": "concel-ruro::re-s2::shinmaku",
@@ -3487,7 +3487,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合2-4、3/3、消費フレア5（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_s_1.png"
     },
     {
       "id": "upasutumu::re-s2::shinmaku",
@@ -3505,7 +3505,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-6、2/2、消費フレア3（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_s_2.png"
     },
     {
       "id": "poru-shari::re-s2::shinmaku",
@@ -3525,7 +3525,7 @@
       "chargeCost": null,
       "effectText": "【行動】【対応】消費フレア3。攻撃を打ち消す（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_s_3.png"
     },
     {
       "id": "retopu::re-s2::shinmaku",
@@ -3543,7 +3543,7 @@
       "chargeCost": 3,
       "effectText": "【付与】消費フレア4、納3。継続凍結（新幕・古典戦プール暫定）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/15_korunu_o_s_4.png"
     }
   ],
   "cardBans": [

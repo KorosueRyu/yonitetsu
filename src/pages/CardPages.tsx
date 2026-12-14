@@ -603,7 +603,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
           </div>
         </div>
 
-        <div className={editorial ? 'entity-hero-grid mt-md' : 'mt-md'}>
+        <div className="entity-hero-grid mt-md">
           <div>
             <div className="table-wrap">
               <table className="kv-table">
@@ -663,27 +663,25 @@ export function CardDetailPage({ slug }: { slug: string }) {
             </div>
           </div>
 
-          {editorial && (
-            <aside className="entity-media-slot" aria-label="カード画像">
-              {resolved.version.imagePath ? (
-                <figure className="entity-media-frame">
-                  <img
-                    src={resolved.version.imagePath}
-                    alt={`${card.name} カード画像`}
-                    className="card-img"
-                  />
-                  <figcaption className="media-caption">{card.name}</figcaption>
-                </figure>
-              ) : (
-                <div className="entity-media-placeholder">
-                  <strong>カード画像枠（未登録）</strong>
-                  <span>
-                    <code>public/images/cards/</code> に配置し CSV の <code>image_path</code> を指定してください
-                  </span>
-                </div>
-              )}
-            </aside>
-          )}
+          <aside className="entity-media-slot" aria-label="カード画像">
+            {resolved.version.imagePath ? (
+              <figure className="entity-media-frame">
+                <img
+                  src={resolved.version.imagePath}
+                  alt={`${card.name} カード画像`}
+                  className="card-img"
+                />
+                <figcaption className="media-caption">{card.name}</figcaption>
+              </figure>
+            ) : (
+              <div className="entity-media-placeholder">
+                <strong>カード画像枠（未登録）</strong>
+                <span>
+                  <code>public/images/cards/</code> に配置し CSV の <code>image_path</code> を指定してください
+                </span>
+              </div>
+            )}
+          </aside>
         </div>
 
         {resolved.version.cardType === 'attack' && (
