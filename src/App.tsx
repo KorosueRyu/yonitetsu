@@ -1,72 +1,97 @@
-import { useEffect, useState } from 'react'
+import { AppProvider } from './context/AppContext'
+import { BuildCreatePage, BuildDetailPage, BuildListPage, PairAggregatePage } from './pages/BuildPages'
+import { CardDetailPage, CardListPage } from './pages/CardPages'
+import { HomePage } from './pages/HomePage'
+import {
+  BbsPage,
+  GuidePage,
+  MetaPage,
+  NewsPage,
+  NotFoundPage,
+  QaListPage,
+  SeasonPage,
+  StaticPage,
+  UserProfilePage,
+  VsMatrixPage,
+} from './pages/InfoPages'
+import { MegamiDetailPage, MegamiListPage } from './pages/MegamiPages'
+import { QuickRefPage } from './pages/QuickRefPage'
+import {
+  AttackCheckPage,
+  RandomMegamiPage,
+  SimulatorPage,
+  ToolsIndexPage,
+  TriSelectPage,
+} from './pages/ToolsPages'
+import { useRouter } from './router'
 
-interface HealthResponse {
-  ok: boolean
-  php_version: string
-  db_configured: boolean
-  db_connected: boolean
+function RouteView() {
+  const { pathname } = useRouter()
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+
+  if (normalized === '/') return <HomePage />
+
+  if (normalized === '/megami') return <MegamiListPage />
+  if (normalized.startsWith('/megami/')) {
+    return <MegamiDetailPage slug={decodeURIComponent(normalized.slice('/megami/'.length))} />
+  }
+
+  if (normalized === '/card') return <CardListPage />
+  if (normalized.startsWith('/card/')) {
+    return <CardDetailPage slug={decodeURIComponent(normalized.slice('/card/'.length))} />
+  }
+
+  if (normalized === '/quick') return <QuickRefPage />
+
+  if (normalized === '/tool') return <ToolsIndexPage />
+  if (normalized === '/tool/simulator') return <SimulatorPage />
+  if (normalized === '/tool/tri') return <TriSelectPage />
+  if (normalized === '/tool/attack-check') return <AttackCheckPage />
+  if (normalized === '/tool/random') return <RandomMegamiPage />
+
+  if (normalized === '/build') return <BuildListPage />
+  if (normalized === '/build/new') return <BuildCreatePage />
+  if (normalized.startsWith('/build/')) {
+    return <BuildDetailPage id={decodeURIComponent(normalized.slice('/build/'.length))} />
+  }
+
+  if (normalized.startsWith('/pair/')) {
+    return <PairAggregatePage pairSlug={decodeURIComponent(normalized.slice('/pair/'.length))} />
+  }
+
+  if (normalized === '/meta') return <MetaPage />
+  if (normalized === '/vs') return <VsMatrixPage />
+  if (normalized.startsWith('/vs/')) {
+    return <VsMatrixPage focusSlug={decodeURIComponent(normalized.slice('/vs/'.length))} />
+  }
+
+  if (normalized === '/season') return <SeasonPage />
+  if (normalized.startsWith('/season/')) {
+    return <SeasonPage seasonId={decodeURIComponent(normalized.slice('/season/'.length))} />
+  }
+
+  if (normalized === '/guide') return <GuidePage />
+  if (normalized === '/qa') return <QaListPage />
+  if (normalized === '/bbs') return <BbsPage />
+  if (normalized === '/news') return <NewsPage />
+
+  if (normalized.startsWith('/user/')) {
+    return <UserProfilePage userId={decodeURIComponent(normalized.slice('/user/'.length))} />
+  }
+
+  if (normalized === '/about') return <StaticPage page="about" />
+  if (normalized === '/terms') return <StaticPage page="terms" />
+  if (normalized === '/privacy') return <StaticPage page="privacy" />
+  if (normalized === '/credits') return <StaticPage page="credits" />
+  if (normalized === '/contact') return <StaticPage page="contact" />
+
+  return <NotFoundPage />
 }
 
 export default function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/health.php')
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return (await res.json()) as HealthResponse
-      })
-      .then((data) => {
-        if (!cancelled) setHealth(data)
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Unknown error')
-        }
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
   return (
-    <main className="card">
-      <h1>yonitetsu.skr.jp</h1>
-      <p className="subtitle">Vite + React + PHP API デプロイ確認ページ</p>
-
-      <section className="status-box" aria-label="サーバー疎通状態">
-        <div className="status-row">
-          <span>フロントエンド (React / Vite)</span>
-          <span className="badge ok">OK</span>
-        </div>
-
-        <div className="status-row">
-          <span>PHP API (/api/health.php)</span>
-          {health ? (
-            <span className="badge ok">PHP {health.php_version}</span>
-          ) : error ? (
-            <span className="badge err">{error}</span>
-          ) : (
-            <span className="badge warn">Checking...</span>
-          )}
-        </div>
-
-        <div className="status-row">
-          <span>MySQL 接続</span>
-          {!health ? (
-            <span className="badge warn">-</span>
-          ) : health.db_connected ? (
-            <span className="badge ok">Connected</span>
-          ) : health.db_configured ? (
-            <span className="badge err">Connection Failed</span>
-          ) : (
-            <span className="badge warn">未設定 (.env)</span>
-          )}
-        </div>
-      </section>
-    </main>
+    <AppProvider>
+      <RouteView />
+    </AppProvider>
   )
 }
