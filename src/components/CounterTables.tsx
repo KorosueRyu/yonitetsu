@@ -1,0 +1,142 @@
+import { AppLink } from '../router'
+import { cardTypeLabel } from '../engine/counterEngine'
+import type { AttackCountersResult } from '../engine/counterEngine'
+import type { ReactionNegationRow, TimingKind } from '../types/domain'
+
+const TIMING_ORDER: { key: TimingKind; title: string; desc: string }[] = [
+  { key: 'before_attack', title: '攻撃前', desc: '先に仕込む・リソースを奪う' },
+  { key: 'on_attack', title: '攻撃時付随', desc: '攻撃側の性質として対応をすり抜ける' },
+  { key: 'state', title: '状態操作', desc: '八相・境地などの有効条件そのものを外す' },
+]
+
+export function AttackCounterTable({ result }: { result: AttackCountersResult }) {
+  if (result.unblockable) {
+    return (
+      <div className="notice-box warn-box">
+        <strong>《対応不可》攻撃：</strong> この攻撃に対しては相手も自分も《対応》札を使用できません（打ち消し・回避表の対象外）。
+      </div>
+    )
+  }
+
+  return (
+    <div className="table-wrap">
+      {result.attackNotes.length > 0 && (
+        <div className="notice-box info-box">
+          {result.attackNotes.map((n, i) => (
+            <p key={i}>{n.note}</p>
+          ))}
+        </div>
+      )}
+      {result.rows.length === 0 ? (
+        <p className="muted">条件に合致する対応札が見つかりませんでした。</p>
+      ) : (
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>カード名</th>
+              <th>メガミ</th>
+              <th>種別</th>
+              <th>有効条件</th>
+              <th>結果</th>
+            </tr>
+          </thead>
+          <tbody>
+            {result.rows.map((row) => (
+              <tr key={row.reaction.version.id}>
+                <td>
+                  <AppLink to={`/card/${row.reaction.card.slug}`} className="strong-link">
+                    {row.reaction.card.name}
+                  </AppLink>
+                  {row.isOverride && <span className="mini-tag override-tag">注記</span>}
+                </td>
+                <td>
+                  <AppLink to={`/megami/${row.reaction.variant.slug}`}>
+                    {row.reaction.megami.name}
+                    {row.reaction.variant.variantType !== 'origin' && (
+                      <small> ({row.reaction.variant.title})</small>
+                    )}
+                  </AppLink>
+                </td>
+                <td>
+                  <span className={`kind-badge ${row.reaction.card.kind}`}>
+                    {row.reaction.card.kind === 'trump' ? '切札' : '通常'}
+                  </span>{' '}
+                  <small>{cardTypeLabel(row.reaction.version.cardType)}</small>
+                </td>
+                <td>{row.conditionsText}</td>
+                <td>
+                  <span className={`outcome-badge outcome-${row.outcomeType}`}>
+                    {row.resultText}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  )
+}
+
+export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] }) {
+  if (rows.length === 0) {
+    return (
+      <p className="muted">
+        タグ突き合わせで直接該当する無効化手段はありません（汎用的な《対応不可》付与カード等がある場合は以下に表示されます）。
+      </p>
+    )
+  }
+
+  return (
+    <div className="timing-groups">
+      {TIMING_ORDER.map((group) => {
+        const groupRows = rows.filter((r) => r.timing === group.key)
+        if (groupRows.length === 0) return null
+        return (
+          <div key={group.key} className="timing-group">
+            <h4 className="timing-heading">
+              <span className={`timing-badge timing-${group.key}`}>{group.title}</span>
+              <span className="muted"> — {group.desc}</span>
+            </h4>
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>カード名</th>
+                    <th>メガミ</th>
+                    <th>種別</th>
+                    <th>対象条件</th>
+                    <th>無効化の仕組み</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {groupRows.map((row, idx) => (
+                    <tr key={`${row.card.version.id}-${idx}`}>
+                      <td>
+                        <AppLink to={`/card/${row.card.card.slug}`} className="strong-link">
+                          {row.card.card.name}
+                        </AppLink>
+                      </td>
+                      <td>
+                        <AppLink to={`/megami/${row.card.variant.slug}`}>
+                          {row.card.megami.name}
+                        </AppLink>
+                      </td>
+                      <td>
+                        <span className={`kind-badge ${row.card.card.kind}`}>
+                          {row.card.card.kind === 'trump' ? '切札' : '通常'}
+                        </span>
+                      </td>
+                      <td>{row.matchedCondition}</td>
+                      <td>{row.reason}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}

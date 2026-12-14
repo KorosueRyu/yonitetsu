@@ -1,0 +1,481 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
+import rawSeedCatalog from '../data/seedCatalog.json'
+import {
+  INITIAL_BBS,
+  INITIAL_COMMENTS,
+  INITIAL_POSTS,
+  INITIAL_VS_VOTES,
+} from '../data/communitySeed'
+import { getCurrentSeasonCode, getResolvedCards } from '../engine/counterEngine'
+import type {
+  BbsTopic,
+  BuildPost,
+  CatalogData,
+  DeckSelection,
+  FormatCode,
+  MatchupVariation,
+  PostComment,
+  ResolvedCard,
+  UserProfile,
+  VsVoteEntry,
+} from '../types/domain'
+
+const fallbackCatalog = rawSeedCatalog as unknown as CatalogData
+
+const COOKIE_FMT = 'yonitetsu_fmt'
+const LS_THEME = 'yonitetsu_theme'
+const LS_USER = 'yonitetsu_user'
+const LS_POSTS = 'yonitetsu_posts_v1'
+const LS_COMMENTS = 'yonitetsu_comments_v1'
+const LS_BOOKMARKS = 'yonitetsu_bookmarks_v1'
+const LS_RATINGS = 'yonitetsu_ratings_v1'
+const LS_VS = 'yonitetsu_vs_v1'
+const LS_BBS = 'yonitetsu_bbs_v1'
+const LS_QUICK_RECENT = 'yonitetsu_quick_recent_v1'
+
+function isFormatCode(v: string | null): v is FormatCode {
+  return v === 'kigen' || v === 'kanzen' || v === 'koten'
+}
+
+function readCookie(name: string): string | null {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const match = document.cookie.match(new RegExp(`(?:^|; )${escaped}=([^;]*)`))
+  return match ? decodeURIComponent(match[1]) : null
+}
+
+function writeCookie(name: string, value: string, days = 180) {
+  const expires = new Date(Date.now() + days * 86400 * 1000).toUTCString()
+  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`
+}
+
+function loadJsonStorage<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key)
+    if (!raw) return fallback
+    return JSON.parse(raw) as T
+  } catch {
+    return fallback
+  }
+}
+
+export interface SimulatorHandoff {
+  format: FormatCode
+  seasonCode: string
+  selfVariants: string[]
+  opponentVariants: string[]
+  deck: DeckSelection
+  variations: MatchupVariation[]
+}
+
+interface AppContextValue {
+  catalog: CatalogData
+  format: FormatCode
+  setFormat: (fmt: FormatCode) => void
+  seasonCode: string
+  setSeasonCode: (code: string) => void
+  resolvedCards: ResolvedCard[]
+  theme: 'light' | 'dark'
+  toggleTheme: () => void
+  setTheme: (t: 'light' | 'dark') => void
+  user: UserProfile | null
+  loginAs: (provider: UserProfile['provider'], name?: string) => void
+  logout: () => void
+  posts: BuildPost[]
+  addPost: (post: Omit<BuildPost, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>) => BuildPost | null
+  comments: PostComment[]
+  addComment: (postId: string, body: string) => boolean
+  bookmarks: string[]
+  toggleBookmark: (postId: string) => boolean
+  ratedPostIds: string[]
+  toggleRating: (postId: string) => boolean
+  vsVotes: VsVoteEntry[]
+  castVsVote: (variantA: string, variantB: string, side: 'a' | 'even' | 'b') => boolean
+  bbsTopics: BbsTopic[]
+  addBbsTopic: (category: BbsTopic['category'], title: string, body: string) => boolean
+  addBbsReply: (topicId: string, body: string) => boolean
+  recentQuickPairs: { v1: string; v2: string }[]
+  recordQuickPair: (v1: string, v2: string) => void
+  simulatorHandoff: SimulatorHandoff | null
+  setSimulatorHandoff: (data: SimulatorHandoff | null) => void
+  getCardAdoptionRate: (cardSlug: string, variantSlug: string) => { count: number; total: number; pct: number | null }
+}
+
+const AppContext = createContext<AppContextValue | null>(null)
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [catalog, setCatalog] = useState<CatalogData>(fallbackCatalog)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/catalog.php')
+      .then(async (res) => {
+        if (!res.ok) return null
+        return (await res.json()) as { ok?: boolean; source?: string; catalog?: CatalogData | null }
+      })
+      .then((data) => {
+        if (!cancelled && data?.ok && data.source === 'mysql' && data.catalog) {
+          setCatalog(data.catalog)
+        }
+      })
+      .catch(() => {
+        // DB未設定またはローカル開発時はバンドル済みシードデータをそのまま使用
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const [format, setFormatState] = useState<FormatCode>(() => {
+    const params = new URLSearchParams(window.location.search)
+    const urlFmt = params.get('fmt')
+    if (isFormatCode(urlFmt)) {
+      writeCookie(COOKIE_FMT, urlFmt)
+      return urlFmt
+    }
+    const cookieFmt = readCookie(COOKIE_FMT)
+    if (isFormatCode(cookieFmt)) return cookieFmt
+    return 'kanzen'
+  })
+
+  const [seasonCode, setSeasonCodeState] = useState<string>(() => {
+    const params = new URLSearchParams(window.location.search)
+    const urlSeason = params.get('season')
+    if (urlSeason && fallbackCatalog.seasons.some((s) => s.code === urlSeason)) {
+      return urlSeason
+    }
+    return getCurrentSeasonCode(fallbackCatalog)
+  })
+
+  const [theme, setThemeState] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem(LS_THEME)
+    return saved === 'dark' ? 'dark' : 'light'
+  })
+
+  const [user, setUser] = useState<UserProfile | null>(() => loadJsonStorage<UserProfile | null>(LS_USER, null))
+  const [posts, setPosts] = useState<BuildPost[]>(() => loadJsonStorage<BuildPost[]>(LS_POSTS, INITIAL_POSTS))
+  const [comments, setComments] = useState<PostComment[]>(() =>
+    loadJsonStorage<PostComment[]>(LS_COMMENTS, INITIAL_COMMENTS)
+  )
+  const [bookmarks, setBookmarks] = useState<string[]>(() => loadJsonStorage<string[]>(LS_BOOKMARKS, []))
+  const [ratedPostIds, setRatedPostIds] = useState<string[]>(() => loadJsonStorage<string[]>(LS_RATINGS, []))
+  const [vsVotes, setVsVotes] = useState<VsVoteEntry[]>(() => loadJsonStorage<VsVoteEntry[]>(LS_VS, INITIAL_VS_VOTES))
+  const [bbsTopics, setBbsTopics] = useState<BbsTopic[]>(() => loadJsonStorage<BbsTopic[]>(LS_BBS, INITIAL_BBS))
+  const [recentQuickPairs, setRecentQuickPairs] = useState<{ v1: string; v2: string }[]>(() =>
+    loadJsonStorage<{ v1: string; v2: string }[]>(LS_QUICK_RECENT, [])
+  )
+  const [simulatorHandoff, setSimulatorHandoff] = useState<SimulatorHandoff | null>(null)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem(LS_THEME, theme)
+  }, [theme])
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search)
+      const urlFmt = params.get('fmt')
+      if (isFormatCode(urlFmt)) {
+        setFormatState(urlFmt)
+        writeCookie(COOKIE_FMT, urlFmt)
+      }
+      const urlSeason = params.get('season')
+      if (urlSeason && catalog.seasons.some((s) => s.code === urlSeason)) {
+        setSeasonCodeState(urlSeason)
+      }
+    }
+    window.addEventListener('popstate', syncFromUrl)
+    return () => window.removeEventListener('popstate', syncFromUrl)
+  }, [])
+
+  const setFormat = useCallback((fmt: FormatCode) => {
+    setFormatState(fmt)
+    writeCookie(COOKIE_FMT, fmt)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('fmt')) {
+      url.searchParams.set('fmt', fmt)
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash)
+    }
+  }, [])
+
+  const setSeasonCode = useCallback((code: string) => {
+    setSeasonCodeState(code)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('season')) {
+      url.searchParams.set('season', code)
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash)
+    }
+  }, [])
+
+  const setTheme = useCallback((t: 'light' | 'dark') => setThemeState(t), [])
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'))
+  }, [])
+
+  const loginAs = useCallback((provider: UserProfile['provider'], name?: string) => {
+    const labelMap: Record<UserProfile['provider'], string> = {
+      google: 'Google連携ミコト',
+      x: 'X連携ミコト',
+      discord: 'Discord連携ミコト',
+      demo: 'デモ投稿者',
+    }
+    const next: UserProfile = {
+      id: `user-${provider}`,
+      name: name?.trim() || labelMap[provider],
+      provider,
+    }
+    setUser(next)
+    localStorage.setItem(LS_USER, JSON.stringify(next))
+  }, [])
+
+  const logout = useCallback(() => {
+    setUser(null)
+    localStorage.removeItem(LS_USER)
+  }, [])
+
+  const addPost = useCallback(
+    (input: Omit<BuildPost, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>) => {
+      if (!user) return null
+      const created: BuildPost = {
+        ...input,
+        id: `post-${Date.now()}`,
+        userId: user.id,
+        authorName: user.name,
+        createdAt: new Date().toISOString().slice(0, 10),
+        ratingCount: 0,
+      }
+      setPosts((prev) => {
+        const next = [created, ...prev]
+        localStorage.setItem(LS_POSTS, JSON.stringify(next))
+        return next
+      })
+      return created
+    },
+    [user]
+  )
+
+  const addComment = useCallback(
+    (postId: string, body: string) => {
+      if (!user || !body.trim()) return false
+      const nextComment: PostComment = {
+        id: `c-${Date.now()}`,
+        postId,
+        userId: user.id,
+        authorName: user.name,
+        body: body.trim(),
+        createdAt: new Date().toISOString().slice(0, 10),
+      }
+      setComments((prev) => {
+        const next = [...prev, nextComment]
+        localStorage.setItem(LS_COMMENTS, JSON.stringify(next))
+        return next
+      })
+      return true
+    },
+    [user]
+  )
+
+  const toggleBookmark = useCallback(
+    (postId: string) => {
+      if (!user) return false
+      setBookmarks((prev) => {
+        const next = prev.includes(postId) ? prev.filter((id) => id !== postId) : [...prev, postId]
+        localStorage.setItem(LS_BOOKMARKS, JSON.stringify(next))
+        return next
+      })
+      return true
+    },
+    [user]
+  )
+
+  const toggleRating = useCallback(
+    (postId: string) => {
+      if (!user) return false
+      const already = ratedPostIds.includes(postId)
+      const nextRated = already ? ratedPostIds.filter((id) => id !== postId) : [...ratedPostIds, postId]
+      setRatedPostIds(nextRated)
+      localStorage.setItem(LS_RATINGS, JSON.stringify(nextRated))
+
+      setPosts((prev) => {
+        const next = prev.map((p) =>
+          p.id === postId ? { ...p, ratingCount: Math.max(0, p.ratingCount + (already ? -1 : 1)) } : p
+        )
+        localStorage.setItem(LS_POSTS, JSON.stringify(next))
+        return next
+      })
+      return true
+    },
+    [user, ratedPostIds]
+  )
+
+  const castVsVote = useCallback(
+    (variantA: string, variantB: string, side: 'a' | 'even' | 'b') => {
+      if (!user) return false
+      setVsVotes((prev) => {
+        const idx = prev.findIndex(
+          (v) =>
+            (v.variantA === variantA && v.variantB === variantB) ||
+            (v.variantA === variantB && v.variantB === variantA)
+        )
+        let next: VsVoteEntry[]
+        if (idx === -1) {
+          next = [
+            ...prev,
+            {
+              variantA,
+              variantB,
+              aWins: side === 'a' ? 1 : 0,
+              even: side === 'even' ? 1 : 0,
+              bWins: side === 'b' ? 1 : 0,
+            },
+          ]
+        } else {
+          next = prev.map((entry, i) => {
+            if (i !== idx) return entry
+            const flipped = entry.variantA !== variantA
+            const mappedSide = !flipped ? side : side === 'a' ? 'b' : side === 'b' ? 'a' : 'even'
+            return {
+              ...entry,
+              aWins: entry.aWins + (mappedSide === 'a' ? 1 : 0),
+              even: entry.even + (mappedSide === 'even' ? 1 : 0),
+              bWins: entry.bWins + (mappedSide === 'b' ? 1 : 0),
+            }
+          })
+        }
+        localStorage.setItem(LS_VS, JSON.stringify(next))
+        return next
+      })
+      return true
+    },
+    [user]
+  )
+
+  const addBbsTopic = useCallback(
+    (category: BbsTopic['category'], title: string, body: string) => {
+      if (!user || !title.trim() || !body.trim()) return false
+      const created: BbsTopic = {
+        id: `bbs-${Date.now()}`,
+        category,
+        title: title.trim(),
+        authorName: user.name,
+        body: body.trim(),
+        createdAt: new Date().toISOString().slice(0, 10),
+        replies: [],
+      }
+      setBbsTopics((prev) => {
+        const next = [created, ...prev]
+        localStorage.setItem(LS_BBS, JSON.stringify(next))
+        return next
+      })
+      return true
+    },
+    [user]
+  )
+
+  const addBbsReply = useCallback(
+    (topicId: string, body: string) => {
+      if (!user || !body.trim()) return false
+      setBbsTopics((prev) => {
+        const next = prev.map((t) =>
+          t.id === topicId
+            ? {
+                ...t,
+                replies: [
+                  ...t.replies,
+                  {
+                    id: `r-${Date.now()}`,
+                    authorName: user.name,
+                    body: body.trim(),
+                    createdAt: new Date().toISOString().slice(0, 10),
+                  },
+                ],
+              }
+            : t
+        )
+        localStorage.setItem(LS_BBS, JSON.stringify(next))
+        return next
+      })
+      return true
+    },
+    [user]
+  )
+
+  const recordQuickPair = useCallback((v1: string, v2: string) => {
+    if (!v1 || !v2 || v1 === v2) return
+    const pair = [v1, v2].sort()
+    setRecentQuickPairs((prev) => {
+      const filtered = prev.filter((p) => !(p.v1 === pair[0] && p.v2 === pair[1]))
+      const next = [{ v1: pair[0], v2: pair[1] }, ...filtered].slice(0, 6)
+      localStorage.setItem(LS_QUICK_RECENT, JSON.stringify(next))
+      return next
+    })
+  }, [])
+
+  const resolvedCards = useMemo(
+    () => getResolvedCards(catalog, format, seasonCode),
+    [catalog, format, seasonCode]
+  )
+
+  const getCardAdoptionRate = useCallback(
+    (cardSlug: string, variantSlug: string) => {
+      const relevantPosts = posts.filter(
+        (p) => p.format === format && p.deck && p.selfVariants.includes(variantSlug)
+      )
+      const total = relevantPosts.length
+      if (total === 0) return { count: 0, total: 0, pct: null }
+      const count = relevantPosts.filter(
+        (p) => p.deck?.normals.includes(cardSlug) || p.deck?.trumps.includes(cardSlug)
+      ).length
+      return { count, total, pct: Math.round((count / total) * 100) }
+    },
+    [posts, format]
+  )
+
+  const value: AppContextValue = {
+    catalog,
+    format,
+    setFormat,
+    seasonCode,
+    setSeasonCode,
+    resolvedCards,
+    theme,
+    toggleTheme,
+    setTheme,
+    user,
+    loginAs,
+    logout,
+    posts,
+    addPost,
+    comments,
+    addComment,
+    bookmarks,
+    toggleBookmark,
+    ratedPostIds,
+    toggleRating,
+    vsVotes,
+    castVsVote,
+    bbsTopics,
+    addBbsTopic,
+    addBbsReply,
+    recentQuickPairs,
+    recordQuickPair,
+    simulatorHandoff,
+    setSimulatorHandoff,
+    getCardAdoptionRate,
+  }
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>
+}
+
+export function useApp() {
+  const ctx = useContext(AppContext)
+  if (!ctx) throw new Error('useApp must be used inside AppProvider')
+  return ctx
+}

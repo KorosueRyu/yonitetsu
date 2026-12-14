@@ -1,0 +1,4250 @@
+{
+  "generatedAt": "2026-12-14T14:36:28.961Z",
+  "seasons": [
+    {
+      "code": "re-s1",
+      "name": "再演シーズン1（アーカイブ）",
+      "startsOn": "2025-04-01",
+      "isCurrent": false
+    },
+    {
+      "code": "re-s2",
+      "name": "再演シーズン2（暫定現行）",
+      "startsOn": "2026-04-01",
+      "isCurrent": true
+    }
+  ],
+  "megami": [
+    {
+      "slug": "yurina",
+      "name": "ユリナ",
+      "weapon": "刀",
+      "sortOrder": 1
+    },
+    {
+      "slug": "saine",
+      "name": "サイネ",
+      "weapon": "薙刀",
+      "sortOrder": 2
+    },
+    {
+      "slug": "himika",
+      "name": "ヒミカ",
+      "weapon": "銃",
+      "sortOrder": 3
+    },
+    {
+      "slug": "tokoyo",
+      "name": "トコヨ",
+      "weapon": "扇",
+      "sortOrder": 4
+    },
+    {
+      "slug": "oboro",
+      "name": "オボロ",
+      "weapon": "忍",
+      "sortOrder": 5
+    },
+    {
+      "slug": "hagane",
+      "name": "ハガネ",
+      "weapon": "鎚",
+      "sortOrder": 6
+    },
+    {
+      "slug": "utsuro",
+      "name": "ウツロ",
+      "weapon": "鎌",
+      "sortOrder": 7
+    },
+    {
+      "slug": "kururu",
+      "name": "クルル",
+      "weapon": "からくり",
+      "sortOrder": 8
+    },
+    {
+      "slug": "korunu",
+      "name": "コルヌ",
+      "weapon": "橇",
+      "sortOrder": 9
+    }
+  ],
+  "variants": [
+    {
+      "megamiSlug": "yurina",
+      "slug": "yurina",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "近距離高火力・決闘者",
+      "bestRange": "2〜4",
+      "difficulty": "初心者向け",
+      "setName": "基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1",
+      "acquisitionNote": "基本セット収録（※暫定データ）",
+      "loreIntro": "桜降る代の中心に立つ刀のメガミ（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "yurina",
+      "slug": "yurina-a1",
+      "variantType": "another1",
+      "title": "絆の刀（暫定）",
+      "roleLabel": "中近距離・柔軟打点",
+      "bestRange": "2〜5",
+      "difficulty": "標準",
+      "setName": "達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s2",
+      "acquisitionNote": "拡張セット収録（※暫定データ）",
+      "loreIntro": "ユリナのアナザー版（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "saine",
+      "slug": "saine",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "中距離コントロール・八相",
+      "bestRange": "3〜5",
+      "difficulty": "標準",
+      "setName": "基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1",
+      "acquisitionNote": "基本セット収録（※暫定データ）",
+      "loreIntro": "八相を軸に正確な間合管理を行う薙刀のメガミ（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "himika",
+      "slug": "himika",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "遠距離速攻・連射",
+      "bestRange": "5〜8",
+      "difficulty": "初心者向け",
+      "setName": "基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1",
+      "acquisitionNote": "基本セット収録（※暫定データ）",
+      "loreIntro": "遠間合からの連射と後退で主導権を握る銃のメガミ（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "tokoyo",
+      "slug": "tokoyo",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "境地・対応と制御",
+      "bestRange": "3〜6",
+      "difficulty": "標準",
+      "setName": "基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1",
+      "acquisitionNote": "基本セット収録（※暫定紹介文）",
+      "loreIntro": "境地と豊富な対応札で試合を制する扇のメガミ（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "oboro",
+      "slug": "oboro",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "設置・リソース干渉",
+      "bestRange": "1〜4",
+      "difficulty": "上級者向け",
+      "setName": "基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1",
+      "acquisitionNote": "基本セット収録（※暫定データ）",
+      "loreIntro": "設置とリソース操作で相手を翻弄する忍のメガミ（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "hagane",
+      "slug": "hagane",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "遠心・一撃重量級",
+      "bestRange": "1〜3",
+      "difficulty": "上級者向け",
+      "setName": "達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1",
+      "acquisitionNote": "拡張セット収録（※暫定データ）",
+      "loreIntro": "間合の移動を力に変える鎚のメガミ（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "utsuro",
+      "slug": "utsuro",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "ダスト操作・リソース削り",
+      "bestRange": "2〜4",
+      "difficulty": "上級者向け",
+      "setName": "第弐拡張",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1",
+      "acquisitionNote": "拡張セット収録（※暫定データ）",
+      "loreIntro": "ダストとフレアを操り持久戦を制する鎌のメガミ（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "kururu",
+      "slug": "kururu",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "機構・機巧連携",
+      "bestRange": "3〜5",
+      "difficulty": "上級者向け",
+      "setName": "第参拡張",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s2",
+      "acquisitionNote": "拡張セット収録（※暫定データ）",
+      "loreIntro": "機巧の条件を満たして多様な効果を発揮するメガミ（※暫定紹介文）。"
+    },
+    {
+      "megamiSlug": "korunu",
+      "slug": "korunu",
+      "variantType": "origin",
+      "title": "オリジン",
+      "roleLabel": "凍結・連撃（新幕枠）",
+      "bestRange": "2〜4",
+      "difficulty": "標準",
+      "setName": "新幕拡張（古典戦）",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1",
+      "acquisitionNote": "新幕シリーズ収録（※暫定データ）",
+      "loreIntro": "凍結で基本動作を縛る古典戦プール枠メガミ（※暫定紹介文）。"
+    }
+  ],
+  "variantAvailability": [
+    {
+      "variantSlug": "yurina",
+      "seasonCode": "re-s1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina",
+      "seasonCode": "re-s1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina",
+      "seasonCode": "re-s1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina-a1",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "yurina-a1",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina-a1",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "saine",
+      "seasonCode": "re-s1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "saine",
+      "seasonCode": "re-s1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "saine",
+      "seasonCode": "re-s1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "saine",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "saine",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "saine",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "himika",
+      "seasonCode": "re-s1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "himika",
+      "seasonCode": "re-s1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "himika",
+      "seasonCode": "re-s1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "himika",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "himika",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "himika",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo",
+      "seasonCode": "re-s1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo",
+      "seasonCode": "re-s1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo",
+      "seasonCode": "re-s1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "oboro",
+      "seasonCode": "re-s1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "oboro",
+      "seasonCode": "re-s1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "oboro",
+      "seasonCode": "re-s1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "oboro",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "oboro",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "oboro",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "hagane",
+      "seasonCode": "re-s1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "hagane",
+      "seasonCode": "re-s1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "hagane",
+      "seasonCode": "re-s1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "hagane",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "hagane",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "hagane",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "kururu",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "kururu",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "kururu",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "korunu",
+      "seasonCode": "re-s1",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "korunu",
+      "seasonCode": "re-s1",
+      "format": "kanzen",
+      "available": false
+    },
+    {
+      "variantSlug": "korunu",
+      "seasonCode": "re-s1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "korunu",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "korunu",
+      "seasonCode": "re-s2",
+      "format": "kanzen",
+      "available": false
+    },
+    {
+      "variantSlug": "korunu",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "available": true
+    }
+  ],
+  "cards": [
+    {
+      "slug": "zan",
+      "variantSlug": "yurina",
+      "slot": "N1",
+      "name": "斬",
+      "reading": "ざん",
+      "kind": "normal"
+    },
+    {
+      "slug": "issen",
+      "variantSlug": "yurina",
+      "slot": "N2",
+      "name": "一閃",
+      "reading": "いっせん",
+      "kind": "normal"
+    },
+    {
+      "slug": "tsukauchi",
+      "variantSlug": "yurina",
+      "slot": "N3",
+      "name": "柄打ち",
+      "reading": "つかうち",
+      "kind": "normal"
+    },
+    {
+      "slug": "iai",
+      "variantSlug": "yurina",
+      "slot": "N4",
+      "name": "居合",
+      "reading": "いあい",
+      "kind": "normal"
+    },
+    {
+      "slug": "kihaku",
+      "variantSlug": "yurina",
+      "slot": "N5",
+      "name": "気魄",
+      "reading": "きはく",
+      "kind": "normal"
+    },
+    {
+      "slug": "akki",
+      "variantSlug": "yurina",
+      "slot": "N6",
+      "name": "圧気",
+      "reading": "あっき",
+      "kind": "normal"
+    },
+    {
+      "slug": "taisabaki",
+      "variantSlug": "yurina",
+      "slot": "N7",
+      "name": "体捌き",
+      "reading": "たいさばき",
+      "kind": "normal"
+    },
+    {
+      "slug": "tsukikage-otoshi",
+      "variantSlug": "yurina",
+      "slot": "S1",
+      "name": "月影落",
+      "reading": "つきかげおとし",
+      "kind": "trump"
+    },
+    {
+      "slug": "uranami-arashi",
+      "variantSlug": "yurina",
+      "slot": "S2",
+      "name": "浦波嵐",
+      "reading": "うらなみあらし",
+      "kind": "trump"
+    },
+    {
+      "slug": "ukifuneyado",
+      "variantSlug": "yurina",
+      "slot": "S3",
+      "name": "浮舟宿",
+      "reading": "うきふねやど",
+      "kind": "trump"
+    },
+    {
+      "slug": "amane-yuraha",
+      "variantSlug": "yurina",
+      "slot": "S4",
+      "name": "天音揺波の底力",
+      "reading": "あまねゆらはのそこぢから",
+      "kind": "trump"
+    },
+    {
+      "slug": "yurina-a1-zan",
+      "variantSlug": "yurina-a1",
+      "slot": "N1",
+      "name": "斬（絆）",
+      "reading": "ざん",
+      "kind": "normal"
+    },
+    {
+      "slug": "yurina-a1-randa",
+      "variantSlug": "yurina-a1",
+      "slot": "N2",
+      "name": "乱打",
+      "reading": "らんだ",
+      "kind": "normal"
+    },
+    {
+      "slug": "yurina-a1-tsukauchi",
+      "variantSlug": "yurina-a1",
+      "slot": "N3",
+      "name": "柄打ち（絆）",
+      "reading": "つかうち",
+      "kind": "normal"
+    },
+    {
+      "slug": "yurina-a1-iai",
+      "variantSlug": "yurina-a1",
+      "slot": "N4",
+      "name": "居合（絆）",
+      "reading": "いあい",
+      "kind": "normal"
+    },
+    {
+      "slug": "yurina-a1-kihaku",
+      "variantSlug": "yurina-a1",
+      "slot": "N5",
+      "name": "気魄（絆）",
+      "reading": "きはく",
+      "kind": "normal"
+    },
+    {
+      "slug": "yurina-a1-mondo",
+      "variantSlug": "yurina-a1",
+      "slot": "N6",
+      "name": "問答",
+      "reading": "もんどう",
+      "kind": "normal"
+    },
+    {
+      "slug": "yurina-a1-taisabaki",
+      "variantSlug": "yurina-a1",
+      "slot": "N7",
+      "name": "体捌き（絆）",
+      "reading": "たいさばき",
+      "kind": "normal"
+    },
+    {
+      "slug": "yurina-a1-tsukikage",
+      "variantSlug": "yurina-a1",
+      "slot": "S1",
+      "name": "月影落（絆）",
+      "reading": "つきかげおとし",
+      "kind": "trump"
+    },
+    {
+      "slug": "yurina-a1-fukanzen",
+      "variantSlug": "yurina-a1",
+      "slot": "S2",
+      "name": "不完全浦波嵐",
+      "reading": "ふかんぜんうらなみあらし",
+      "kind": "trump"
+    },
+    {
+      "slug": "yurina-a1-ukifune",
+      "variantSlug": "yurina-a1",
+      "slot": "S3",
+      "name": "浮舟宿（絆）",
+      "reading": "うきふねやど",
+      "kind": "trump"
+    },
+    {
+      "slug": "yurina-a1-sokojikara",
+      "variantSlug": "yurina-a1",
+      "slot": "S4",
+      "name": "神座渡",
+      "reading": "かむくらわたり",
+      "kind": "trump"
+    },
+    {
+      "slug": "happofuri",
+      "variantSlug": "saine",
+      "slot": "N1",
+      "name": "八方振り",
+      "reading": "はっぽうふり",
+      "kind": "normal"
+    },
+    {
+      "slug": "nagigiri",
+      "variantSlug": "saine",
+      "slot": "N2",
+      "name": "薙斬り",
+      "reading": "なぎぎり",
+      "kind": "normal"
+    },
+    {
+      "slug": "ishizuki",
+      "variantSlug": "saine",
+      "slot": "N3",
+      "name": "石突",
+      "reading": "いしづき",
+      "kind": "normal"
+    },
+    {
+      "slug": "mikiri",
+      "variantSlug": "saine",
+      "slot": "N4",
+      "name": "見切り",
+      "reading": "みきり",
+      "kind": "normal"
+    },
+    {
+      "slug": "keniki",
+      "variantSlug": "saine",
+      "slot": "N5",
+      "name": "圏域",
+      "reading": "けんいき",
+      "kind": "normal"
+    },
+    {
+      "slug": "shouonshou",
+      "variantSlug": "saine",
+      "slot": "N6",
+      "name": "衝音晶",
+      "reading": "しょうおんしょう",
+      "kind": "normal"
+    },
+    {
+      "slug": "muonheki",
+      "variantSlug": "saine",
+      "slot": "N7",
+      "name": "無音壁",
+      "reading": "むおんへき",
+      "kind": "normal"
+    },
+    {
+      "slug": "ritsudou-kogeki",
+      "variantSlug": "saine",
+      "slot": "S1",
+      "name": "律動弧戟",
+      "reading": "りつどうこげき",
+      "kind": "trump"
+    },
+    {
+      "slug": "kyoumei-kyoushin",
+      "variantSlug": "saine",
+      "slot": "S2",
+      "name": "響鳴共振",
+      "reading": "きょうめいきょうしん",
+      "kind": "trump"
+    },
+    {
+      "slug": "otonashi-saihyou",
+      "variantSlug": "saine",
+      "slot": "S3",
+      "name": "音無砕氷",
+      "reading": "おとなしさいひょう",
+      "kind": "trump"
+    },
+    {
+      "slug": "hisame-saine",
+      "variantSlug": "saine",
+      "slot": "S4",
+      "name": "氷雨細音の果ての果て",
+      "reading": "ひさめさいねのはてのはて",
+      "kind": "trump"
+    },
+    {
+      "slug": "shoot",
+      "variantSlug": "himika",
+      "slot": "N1",
+      "name": "シュート",
+      "reading": "しゅーと",
+      "kind": "normal"
+    },
+    {
+      "slug": "rapid-fire",
+      "variantSlug": "himika",
+      "slot": "N2",
+      "name": "ラピッドファイア",
+      "reading": "らぴっどふぁいあ",
+      "kind": "normal"
+    },
+    {
+      "slug": "magnum-cannon",
+      "variantSlug": "himika",
+      "slot": "N3",
+      "name": "マグナムカノン",
+      "reading": "まぐなむかのん",
+      "kind": "normal"
+    },
+    {
+      "slug": "full-burst",
+      "variantSlug": "himika",
+      "slot": "N4",
+      "name": "フルバースト",
+      "reading": "ふるばーすと",
+      "kind": "normal"
+    },
+    {
+      "slug": "backstep",
+      "variantSlug": "himika",
+      "slot": "N5",
+      "name": "バックステップ",
+      "reading": "ばっくすてっぷ",
+      "kind": "normal"
+    },
+    {
+      "slug": "backdraft",
+      "variantSlug": "himika",
+      "slot": "N6",
+      "name": "バックドラフト",
+      "reading": "ばっくどらふと",
+      "kind": "normal"
+    },
+    {
+      "slug": "smoke",
+      "variantSlug": "himika",
+      "slot": "N7",
+      "name": "スモーク",
+      "reading": "すもーく",
+      "kind": "normal"
+    },
+    {
+      "slug": "red-bullet",
+      "variantSlug": "himika",
+      "slot": "S1",
+      "name": "レッドバレット",
+      "reading": "れっどばれっと",
+      "kind": "trump"
+    },
+    {
+      "slug": "crimson-zero",
+      "variantSlug": "himika",
+      "slot": "S2",
+      "name": "クリムゾンゼロ",
+      "reading": "くりむぞんぜろ",
+      "kind": "trump"
+    },
+    {
+      "slug": "scarlet-imagine",
+      "variantSlug": "himika",
+      "slot": "S3",
+      "name": "スカーレットイマジン",
+      "reading": "すかーれっといまじん",
+      "kind": "trump"
+    },
+    {
+      "slug": "vermilion-field",
+      "variantSlug": "himika",
+      "slot": "S4",
+      "name": "ヴァーミリオンフィールド",
+      "reading": "ゔぁーみりおんふぃーるど",
+      "kind": "trump"
+    },
+    {
+      "slug": "kushinagashi",
+      "variantSlug": "tokoyo",
+      "slot": "N1",
+      "name": "梳流し",
+      "reading": "くしながし",
+      "kind": "normal"
+    },
+    {
+      "slug": "miyabiuchi",
+      "variantSlug": "tokoyo",
+      "slot": "N2",
+      "name": "雅打ち",
+      "reading": "みやびうち",
+      "kind": "normal"
+    },
+    {
+      "slug": "haneusagi",
+      "variantSlug": "tokoyo",
+      "slot": "N3",
+      "name": "跳ね兎",
+      "reading": "はねうさぎ",
+      "kind": "normal"
+    },
+    {
+      "slug": "utamai",
+      "variantSlug": "tokoyo",
+      "slot": "N4",
+      "name": "詩舞",
+      "reading": "うたまい",
+      "kind": "normal"
+    },
+    {
+      "slug": "kanamegaeshi",
+      "variantSlug": "tokoyo",
+      "slot": "N5",
+      "name": "要返し",
+      "reading": "かなめがえし",
+      "kind": "normal"
+    },
+    {
+      "slug": "kazabutai",
+      "variantSlug": "tokoyo",
+      "slot": "N6",
+      "name": "風舞台",
+      "reading": "かざぶたい",
+      "kind": "normal"
+    },
+    {
+      "slug": "harebutai",
+      "variantSlug": "tokoyo",
+      "slot": "N7",
+      "name": "晴舞台",
+      "reading": "はれぶたい",
+      "kind": "normal"
+    },
+    {
+      "slug": "kuon-no-hana",
+      "variantSlug": "tokoyo",
+      "slot": "S1",
+      "name": "久遠ノ花",
+      "reading": "くおんのはな",
+      "kind": "trump"
+    },
+    {
+      "slug": "chitose-no-tori",
+      "variantSlug": "tokoyo",
+      "slot": "S2",
+      "name": "千歳ノ鳥",
+      "reading": "ちとせのとり",
+      "kind": "trump"
+    },
+    {
+      "slug": "mukyu-no-kaze",
+      "variantSlug": "tokoyo",
+      "slot": "S3",
+      "name": "無窮ノ風",
+      "reading": "むきゅうのかぜ",
+      "kind": "trump"
+    },
+    {
+      "slug": "tokoyo-no-tsuki",
+      "variantSlug": "tokoyo",
+      "slot": "S4",
+      "name": "常世ノ月",
+      "reading": "とこよのつき",
+      "kind": "trump"
+    },
+    {
+      "slug": "haganeito",
+      "variantSlug": "oboro",
+      "slot": "N1",
+      "name": "鋼糸",
+      "reading": "はがねいと",
+      "kind": "normal"
+    },
+    {
+      "slug": "kagebishi",
+      "variantSlug": "oboro",
+      "slot": "N2",
+      "name": "影菱",
+      "reading": "かげびし",
+      "kind": "normal"
+    },
+    {
+      "slug": "zangeki-ranbu",
+      "variantSlug": "oboro",
+      "slot": "N3",
+      "name": "斬撃乱舞",
+      "reading": "ざんげきらんぶ",
+      "kind": "normal"
+    },
+    {
+      "slug": "shinobiashi",
+      "variantSlug": "oboro",
+      "slot": "N4",
+      "name": "忍歩",
+      "reading": "しのびあし",
+      "kind": "normal"
+    },
+    {
+      "slug": "yudou",
+      "variantSlug": "oboro",
+      "slot": "N5",
+      "name": "誘導",
+      "reading": "ゆうどう",
+      "kind": "normal"
+    },
+    {
+      "slug": "bunshin-no-jutsu",
+      "variantSlug": "oboro",
+      "slot": "N6",
+      "name": "分身の術",
+      "reading": "ぶんしんのじゅつ",
+      "kind": "normal"
+    },
+    {
+      "slug": "seibutsu-kassei",
+      "variantSlug": "oboro",
+      "slot": "N7",
+      "name": "生物活性",
+      "reading": "せいぶつかっせい",
+      "kind": "normal"
+    },
+    {
+      "slug": "mizukazura",
+      "variantSlug": "oboro",
+      "slot": "S1",
+      "name": "壬蔓",
+      "reading": "みづかづら",
+      "kind": "trump"
+    },
+    {
+      "slug": "tobikage",
+      "variantSlug": "oboro",
+      "slot": "S2",
+      "name": "鳶影",
+      "reading": "とびかげ",
+      "kind": "trump"
+    },
+    {
+      "slug": "uroo",
+      "variantSlug": "oboro",
+      "slot": "S3",
+      "name": "虚魚",
+      "reading": "うろお",
+      "kind": "trump"
+    },
+    {
+      "slug": "jindaishi",
+      "variantSlug": "oboro",
+      "slot": "S4",
+      "name": "神代枝",
+      "reading": "じんだいし",
+      "kind": "trump"
+    },
+    {
+      "slug": "enshin-gaki",
+      "variantSlug": "hagane",
+      "slot": "N1",
+      "name": "遠心撃",
+      "reading": "えんしんげき",
+      "kind": "normal"
+    },
+    {
+      "slug": "sunakake",
+      "variantSlug": "hagane",
+      "slot": "N2",
+      "name": "砂風塵",
+      "reading": "すなかぜじん",
+      "kind": "normal"
+    },
+    {
+      "slug": "daichikudaki",
+      "variantSlug": "hagane",
+      "slot": "N3",
+      "name": "大地砕き",
+      "reading": "だいちくだき",
+      "kind": "normal"
+    },
+    {
+      "slug": "chouhanpatsu",
+      "variantSlug": "hagane",
+      "slot": "N4",
+      "name": "超反発",
+      "reading": "ちょうはんぱつ",
+      "kind": "normal"
+    },
+    {
+      "slug": "marusukumi",
+      "variantSlug": "hagane",
+      "slot": "N5",
+      "name": "円月輪",
+      "reading": "えんげつりん",
+      "kind": "normal"
+    },
+    {
+      "slug": "kanenarashi",
+      "variantSlug": "hagane",
+      "slot": "N6",
+      "name": "鐘鳴らし",
+      "reading": "かねならし",
+      "kind": "normal"
+    },
+    {
+      "slug": "jiryoku-ba",
+      "variantSlug": "hagane",
+      "slot": "N7",
+      "name": "引力場",
+      "reading": "いんりょくば",
+      "kind": "normal"
+    },
+    {
+      "slug": "daisharin",
+      "variantSlug": "hagane",
+      "slot": "S1",
+      "name": "大破鐘",
+      "reading": "だいはしょう",
+      "kind": "trump"
+    },
+    {
+      "slug": "daichouwa",
+      "variantSlug": "hagane",
+      "slot": "S2",
+      "name": "大天空クラッシュ",
+      "reading": "だいてんくうくらっしゅ",
+      "kind": "trump"
+    },
+    {
+      "slug": "daikazan",
+      "variantSlug": "hagane",
+      "slot": "S3",
+      "name": "大山脈リスペクト",
+      "reading": "だいさんみゃくりすぺくと",
+      "kind": "trump"
+    },
+    {
+      "slug": "shinzui-ichigeki",
+      "variantSlug": "hagane",
+      "slot": "S4",
+      "name": "大重力アトラクト",
+      "reading": "だいじゅうりょくあとらくと",
+      "kind": "trump"
+    },
+    {
+      "slug": "enburen",
+      "variantSlug": "utsuro",
+      "slot": "N1",
+      "name": "円舞錬",
+      "reading": "えんぶれん",
+      "kind": "normal"
+    },
+    {
+      "slug": "karitori",
+      "variantSlug": "utsuro",
+      "slot": "N2",
+      "name": "刈取り",
+      "reading": "かりとり",
+      "kind": "normal"
+    },
+    {
+      "slug": "kuroki-tsubasa",
+      "variantSlug": "utsuro",
+      "slot": "N3",
+      "name": "黒き波動",
+      "reading": "くろきはどう",
+      "kind": "normal"
+    },
+    {
+      "slug": "shigemi-kage",
+      "variantSlug": "utsuro",
+      "slot": "N4",
+      "name": "重圧",
+      "reading": "じゅうあつ",
+      "kind": "normal"
+    },
+    {
+      "slug": "ikusa-gami",
+      "variantSlug": "utsuro",
+      "slot": "N5",
+      "name": "影の壁",
+      "reading": "かげのかべ",
+      "kind": "normal"
+    },
+    {
+      "slug": "shinku-no-kaze",
+      "variantSlug": "utsuro",
+      "slot": "N6",
+      "name": "遺灰呪",
+      "reading": "いはいじゅ",
+      "kind": "normal"
+    },
+    {
+      "slug": "kage-no-ya",
+      "variantSlug": "utsuro",
+      "slot": "N7",
+      "name": "魔食",
+      "reading": "ましょく",
+      "kind": "normal"
+    },
+    {
+      "slug": "hai-ni-kaere",
+      "variantSlug": "utsuro",
+      "slot": "S1",
+      "name": "灰滅",
+      "reading": "はいめつ",
+      "kind": "trump"
+    },
+    {
+      "slug": "kyoumu-to-shi",
+      "variantSlug": "utsuro",
+      "slot": "S2",
+      "name": "虚偽",
+      "reading": "きょぎ",
+      "kind": "trump"
+    },
+    {
+      "slug": "shuen-no-kage",
+      "variantSlug": "utsuro",
+      "slot": "S3",
+      "name": "終末",
+      "reading": "しゅうまつ",
+      "kind": "trump"
+    },
+    {
+      "slug": "kuroki-hoshi",
+      "variantSlug": "utsuro",
+      "slot": "S4",
+      "name": "魔天の星",
+      "reading": "まてんのほし",
+      "kind": "trump"
+    },
+    {
+      "slug": "erekitetsu",
+      "variantSlug": "kururu",
+      "slot": "N1",
+      "name": "エレキテル",
+      "reading": "えれきてる",
+      "kind": "normal"
+    },
+    {
+      "slug": "akuseraa",
+      "variantSlug": "kururu",
+      "slot": "N2",
+      "name": "アクセラレーション",
+      "reading": "あくせられーしょん",
+      "kind": "normal"
+    },
+    {
+      "slug": "kururu-beam",
+      "variantSlug": "kururu",
+      "slot": "N3",
+      "name": "くるるーん",
+      "reading": "くるるーん",
+      "kind": "normal"
+    },
+    {
+      "slug": "tornado",
+      "variantSlug": "kururu",
+      "slot": "N4",
+      "name": "トルネード",
+      "reading": "とるねーど",
+      "kind": "normal"
+    },
+    {
+      "slug": "rigiga",
+      "variantSlug": "kururu",
+      "slot": "N5",
+      "name": "りげいなー",
+      "reading": "りげいなー",
+      "kind": "normal"
+    },
+    {
+      "slug": "mojyura",
+      "variantSlug": "kururu",
+      "slot": "N6",
+      "name": "もじゅるー",
+      "reading": "もじゅるー",
+      "kind": "normal"
+    },
+    {
+      "slug": "rikuroa",
+      "variantSlug": "kururu",
+      "slot": "N7",
+      "name": "りふれくた",
+      "reading": "りふれくた",
+      "kind": "normal"
+    },
+    {
+      "slug": "chouhandou",
+      "variantSlug": "kururu",
+      "slot": "S1",
+      "name": "超反動",
+      "reading": "ちょうはんどう",
+      "kind": "trump"
+    },
+    {
+      "slug": "dorian",
+      "variantSlug": "kururu",
+      "slot": "S2",
+      "name": "どれーんでびる",
+      "reading": "どれーんでびる",
+      "kind": "trump"
+    },
+    {
+      "slug": "big-golem",
+      "variantSlug": "kururu",
+      "slot": "S3",
+      "name": "びっぐごーれむ",
+      "reading": "びっぐごーれむ",
+      "kind": "trump"
+    },
+    {
+      "slug": "inndasutoria",
+      "variantSlug": "kururu",
+      "slot": "S4",
+      "name": "いんだすとりあ",
+      "reading": "いんだすとりあ",
+      "kind": "trump"
+    },
+    {
+      "slug": "yuki-no-kiba",
+      "variantSlug": "korunu",
+      "slot": "N1",
+      "name": "雪刃",
+      "reading": "ゆきば",
+      "kind": "normal"
+    },
+    {
+      "slug": "senpu-kyaku",
+      "variantSlug": "korunu",
+      "slot": "N2",
+      "name": "旋回刃",
+      "reading": "せんかいじん",
+      "kind": "normal"
+    },
+    {
+      "slug": "kogoeru-kaze",
+      "variantSlug": "korunu",
+      "slot": "N3",
+      "name": "剣の舞",
+      "reading": "つるぎのまい",
+      "kind": "normal"
+    },
+    {
+      "slug": "hyoushou",
+      "variantSlug": "korunu",
+      "slot": "N4",
+      "name": "雪渡り",
+      "reading": "ゆきわたり",
+      "kind": "normal"
+    },
+    {
+      "slug": "touketsu-step",
+      "variantSlug": "korunu",
+      "slot": "N5",
+      "name": "絶対零度",
+      "reading": "ぜったいれいど",
+      "kind": "normal"
+    },
+    {
+      "slug": "shimo-no-kabe",
+      "variantSlug": "korunu",
+      "slot": "N6",
+      "name": "霜の茨",
+      "reading": "しものいばら",
+      "kind": "normal"
+    },
+    {
+      "slug": "koori-no-ne",
+      "variantSlug": "korunu",
+      "slot": "N7",
+      "name": "凍てつく根",
+      "reading": "いてつくね",
+      "kind": "normal"
+    },
+    {
+      "slug": "concel-ruro",
+      "variantSlug": "korunu",
+      "slot": "S1",
+      "name": "コンルルヤンペ",
+      "reading": "こんるるやんぺ",
+      "kind": "trump"
+    },
+    {
+      "slug": "upasutumu",
+      "variantSlug": "korunu",
+      "slot": "S2",
+      "name": "ウパシトゥム",
+      "reading": "うぱしとぅむ",
+      "kind": "trump"
+    },
+    {
+      "slug": "poru-shari",
+      "variantSlug": "korunu",
+      "slot": "S3",
+      "name": "ポルチャルトー",
+      "reading": "ぽるちゃるとー",
+      "kind": "trump"
+    },
+    {
+      "slug": "retopu",
+      "variantSlug": "korunu",
+      "slot": "S4",
+      "name": "レタルレラ",
+      "reading": "れたるれら",
+      "kind": "trump"
+    }
+  ],
+  "cardVersions": [
+    {
+      "id": "zan::re-s1::re",
+      "cardSlug": "zan",
+      "seasonCode": "re-s1",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、3/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "zan::re-s2::re",
+      "cardSlug": "zan",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、3/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "issen::re-s2::re",
+      "cardSlug": "issen",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 2,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2、2/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "tsukauchi::re-s2::re",
+      "cardSlug": "tsukauchi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合1-2、2/1。攻撃後、間合を1つ移動する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "iai::re-s2::re",
+      "cardSlug": "iai",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "full_power"
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 4,
+      "lifeDamage": 3,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【全力】適正間合2-4、4/3（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kihaku::re-s2::re",
+      "cardSlug": "kihaku",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】ダストからオーラへ1移動する等のリソース調整（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "akki::re-s2::re",
+      "cardSlug": "akki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 2,
+      "effectText": "【付与】納2。近距離攻撃を支援する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "taisabaki::re-s2::re",
+      "cardSlug": "taisabaki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】このターンの次の攻撃の適正間合を遠距離側に+1拡大する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "tsukikage-otoshi::re-s1::re",
+      "cardSlug": "tsukikage-otoshi",
+      "seasonCode": "re-s1",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 4,
+      "lifeDamage": 3,
+      "flareCost": 7,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、4/3（シーズン1暫定値：ライフ3点）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "tsukikage-otoshi::re-s2::re",
+      "cardSlug": "tsukikage-otoshi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 4,
+      "lifeDamage": 4,
+      "flareCost": 7,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、4/4、消費フレア7（※暫定テストデータ。実数値は公式カードリストで要確認）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "uranami-arashi::re-s2::re",
+      "cardSlug": "uranami-arashi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】消費フレア4。ダメージ軽減・回復系対応（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "ukifuneyado::re-s2::re",
+      "cardSlug": "ukifuneyado",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア3。オーラ回復系切札（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "amane-yuraha::re-s2::re",
+      "cardSlug": "amane-yuraha",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "auraDamage": 5,
+      "lifeDamage": 3,
+      "flareCost": 6,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合1-2、5/3、消費フレア6（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-zan::re-s2::re",
+      "cardSlug": "yurina-a1-zan",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、3/1（アナザー枠暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-randa::re-s2::re",
+      "cardSlug": "yurina-a1-randa",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-3、2/1。連続攻撃（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-tsukauchi::re-s2::re",
+      "cardSlug": "yurina-a1-tsukauchi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合1-2、2/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-iai::re-s2::re",
+      "cardSlug": "yurina-a1-iai",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "full_power"
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 4,
+      "lifeDamage": 3,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【全力】適正間合2-4、4/3（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-kihaku::re-s2::re",
+      "cardSlug": "yurina-a1-kihaku",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】基本リソース調整（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-mondo::re-s2::re",
+      "cardSlug": "yurina-a1-mondo",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】間合に応じた追加効果を得る（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-taisabaki::re-s2::re",
+      "cardSlug": "yurina-a1-taisabaki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】次の攻撃の適正間合を拡大する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-tsukikage::re-s2::re",
+      "cardSlug": "yurina-a1-tsukikage",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 4,
+      "lifeDamage": 4,
+      "flareCost": 7,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、4/4、消費フレア7（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-fukanzen::re-s2::re",
+      "cardSlug": "yurina-a1-fukanzen",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】消費フレア3。軽減対応（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-ukifune::re-s2::re",
+      "cardSlug": "yurina-a1-ukifune",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア3。オーラ回復（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yurina-a1-sokojikara::re-s2::re",
+      "cardSlug": "yurina-a1-sokojikara",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア5。間合移動を伴う大型切札（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "happofuri::re-s2::re",
+      "cardSlug": "happofuri",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-5、2/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "nagigiri::re-s2::re",
+      "cardSlug": "nagigiri",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 4,
+      "rangeMax": 5,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合4-5、3/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "ishizuki::re-s2::re",
+      "cardSlug": "ishizuki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、2/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "mikiri::re-s1::re",
+      "cardSlug": "mikiri",
+      "seasonCode": "re-s1",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】八相（オーラ1以下）ならこの攻撃を打ち消す（※シーズン1暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "mikiri::re-s2::re",
+      "cardSlug": "mikiri",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】《八相》（オーラ1以下）のとき、この攻撃を打ち消す（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "keniki::re-s2::re",
+      "cardSlug": "keniki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】間合を1つ遠ざける等（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "shouonshou::re-s2::re",
+      "cardSlug": "shouonshou",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】オーラダメージを1軽減する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "muonheki::re-s2::re",
+      "cardSlug": "muonheki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 3,
+      "effectText": "【付与】納3。八相時に防御効果を発揮（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "ritsudou-kogeki::re-s2::re",
+      "cardSlug": "ritsudou-kogeki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-5、3/2、消費フレア4（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kyoumei-kyoushin::re-s2::re",
+      "cardSlug": "kyoumei-kyoushin",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア3。ダストから間合等へ結晶を移す（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "otonashi-saihyou::re-s2::re",
+      "cardSlug": "otonashi-saihyou",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【対応】適正間合4-5、2/2、消費フレア4。対応で攻撃を打ち消す（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "hisame-saine::re-s2::re",
+      "cardSlug": "hisame-saine",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 4,
+      "lifeDamage": 3,
+      "flareCost": 6,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-5、4/3、消費フレア6（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "shoot::re-s2::re",
+      "cardSlug": "shoot",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 5,
+      "rangeMax": 8,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合5-8、2/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "rapid-fire::re-s2::re",
+      "cardSlug": "rapid-fire",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 4,
+      "rangeMax": 6,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合4-6、2/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "magnum-cannon::re-s2::re",
+      "cardSlug": "magnum-cannon",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 5,
+      "rangeMax": 7,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合5-7、3/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "full-burst::re-s2::re",
+      "cardSlug": "full-burst",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "full_power"
+      ],
+      "rangeMin": 4,
+      "rangeMax": 8,
+      "auraDamage": 4,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【全力】適正間合4-8、4/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "backstep::re-s2::re",
+      "cardSlug": "backstep",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】間合を1つ遠ざける（ステップ対応）（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "backdraft::re-s2::re",
+      "cardSlug": "backdraft",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】次の攻撃のダメージを強化する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "smoke::re-s2::re",
+      "cardSlug": "smoke",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 2,
+      "effectText": "【付与】納2。遠距離を維持する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "red-bullet::re-s2::re",
+      "cardSlug": "red-bullet",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 5,
+      "rangeMax": 8,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合5-8、3/2、消費フレア4（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "crimson-zero::re-s2::re",
+      "cardSlug": "crimson-zero",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "auraDamage": 3,
+      "lifeDamage": 3,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合1-3、3/3、消費フレア5（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "scarlet-imagine::re-s2::re",
+      "cardSlug": "scarlet-imagine",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア3。手札・ドローを加速する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "vermilion-field::re-s2::re",
+      "cardSlug": "vermilion-field",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": 3,
+      "effectText": "【付与】消費フレア3、納3。間合を遠ざける支援（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kushinagashi::re-s2::re",
+      "cardSlug": "kushinagashi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 4,
+      "rangeMax": 6,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合4-6、2/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "miyabiuchi::re-s2::re",
+      "cardSlug": "miyabiuchi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【対応】適正間合3-4、2/1。《境地》ならこの攻撃を打ち消す（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "haneusagi::re-s2::re",
+      "cardSlug": "haneusagi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】間合を1つ遠ざける（条件付きステップ対応）（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "utamai::re-s2::re",
+      "cardSlug": "utamai",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】間合を1つ移動する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kanamegaeshi::re-s2::re",
+      "cardSlug": "kanamegaeshi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】捨て札からカードを戻す（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kazabutai::re-s2::re",
+      "cardSlug": "kazabutai",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 2,
+      "effectText": "【付与】納2。間合・オーラを支援（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "harebutai::re-s2::re",
+      "cardSlug": "harebutai",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 3,
+      "effectText": "【付与】納3。オーラ防御を支援（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kuon-no-hana::re-s1::re",
+      "cardSlug": "kuon-no-hana",
+      "seasonCode": "re-s1",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【対応】適正間合0-10、1/1、消費フレア5。この攻撃を打ち消す（※シーズン1暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kuon-no-hana::re-s2::re",
+      "cardSlug": "kuon-no-hana",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【対応】適正間合0-10、1/1、消費フレア5。対応で相手の攻撃を打ち消す（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "chitose-no-tori::re-s2::re",
+      "cardSlug": "chitose-no-tori",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-5、3/2、消費フレア4（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "mukyu-no-kaze::re-s2::re",
+      "cardSlug": "mukyu-no-kaze",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 1,
+      "rechargeCondition": "ターン終了時再起",
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア1。相手の手札に干渉する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "tokoyo-no-tsuki::re-s2::re",
+      "cardSlug": "tokoyo-no-tsuki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 2,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア2。相手の集中力を減らす（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "haganeito::re-s2::re",
+      "cardSlug": "haganeito",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、2/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kagebishi::re-s2::re",
+      "cardSlug": "kagebishi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合1-2、3/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "zangeki-ranbu::re-s2::re",
+      "cardSlug": "zangeki-ranbu",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "full_power"
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【全力】適正間合2-3、3/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "shinobiashi::re-s2::re",
+      "cardSlug": "shinobiashi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】間合を1つ近づける（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yudou::re-s2::re",
+      "cardSlug": "yudou",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】間合から相手オーラへ、または相手オーラから相手フレアへ桜花結晶を移動する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "bunshin-no-jutsu::re-s2::re",
+      "cardSlug": "bunshin-no-jutsu",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [
+        "setup"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 2,
+      "effectText": "【付与】【設置】納2。次の攻撃を補助する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "seibutsu-kassei::re-s2::re",
+      "cardSlug": "seibutsu-kassei",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "setup"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【設置】山札・手札を整える（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "mizukazura::re-s2::re",
+      "cardSlug": "mizukazura",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア4。設置を再利用する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "tobikage::re-s2::re",
+      "cardSlug": "tobikage",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 2,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】消費フレア2。間合を最大2つ移動して回避する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "uroo::re-s2::re",
+      "cardSlug": "uroo",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": 3,
+      "effectText": "【付与】消費フレア3、納3。忍の攻撃を支援する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "jindaishi::re-s2::re",
+      "cardSlug": "jindaishi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア5。強力な設置展開（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "enshin-gaki::re-s2::re",
+      "cardSlug": "enshin-gaki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-3、3/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "sunakake::re-s2::re",
+      "cardSlug": "sunakake",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-4、2/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "daichikudaki::re-s2::re",
+      "cardSlug": "daichikudaki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "full_power"
+      ],
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "auraDamage": 4,
+      "lifeDamage": 3,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【全力】適正間合1-2、4/3（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "chouhanpatsu::re-s2::re",
+      "cardSlug": "chouhanpatsu",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】間合を1つ移動する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "marusukumi::re-s2::re",
+      "cardSlug": "marusukumi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】間合を調整して遠心条件を満たす（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kanenarashi::re-s2::re",
+      "cardSlug": "kanenarashi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】このターンの次の攻撃は《対応不可》になる（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "jiryoku-ba::re-s2::re",
+      "cardSlug": "jiryoku-ba",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 2,
+      "effectText": "【付与】納2。間合移動を阻害する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "daisharin::re-s2::re",
+      "cardSlug": "daisharin",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [
+        "unblockable"
+      ],
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "auraDamage": 5,
+      "lifeDamage": 4,
+      "flareCost": 6,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】【対応不可】適正間合1-2、5/4、消費フレア6。対応札で打ち消せない（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "daichouwa::re-s2::re",
+      "cardSlug": "daichouwa",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "auraDamage": 4,
+      "lifeDamage": 3,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-3、4/3、消費フレア5（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "daikazan::re-s2::re",
+      "cardSlug": "daikazan",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア4。攻撃支援（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "shinzui-ichigeki::re-s2::re",
+      "cardSlug": "shinzui-ichigeki",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": 3,
+      "effectText": "【付与】消費フレア4、納3。間合を引き寄せる（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "enburen::re-s2::re",
+      "cardSlug": "enburen",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】相手のフレアを1つ自分のオーラへ移動する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "karitori::re-s2::re",
+      "cardSlug": "karitori",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】相手のフレアを1つダストへ移動する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kuroki-tsubasa::re-s2::re",
+      "cardSlug": "kuroki-tsubasa",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-5、2/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "shigemi-kage::re-s2::re",
+      "cardSlug": "shigemi-kage",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-3、3/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "ikusa-gami::re-s2::re",
+      "cardSlug": "ikusa-gami",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 2,
+      "effectText": "【付与】納2。ダメージ軽減効果（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "shinku-no-kaze::re-s2::re",
+      "cardSlug": "shinku-no-kaze",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】ダストを増やし相手リソースを削る（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kage-no-ya::re-s2::re",
+      "cardSlug": "kage-no-ya",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】オーラ・フレアをダストへ送る（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "hai-ni-kaere::re-s2::re",
+      "cardSlug": "hai-ni-kaere",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 6,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア6。大ダメージのライフ干渉（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kyoumu-to-shi::re-s2::re",
+      "cardSlug": "kyoumu-to-shi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】消費フレア3。条件付き打ち消し対応（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "shuen-no-kage::re-s2::re",
+      "cardSlug": "shuen-no-kage",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": 4,
+      "effectText": "【付与】消費フレア4、納4。継続的なダスト干渉（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kuroki-hoshi::re-s2::re",
+      "cardSlug": "kuroki-hoshi",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 3,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-4、3/3、消費フレア5（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "erekitetsu::re-s2::re",
+      "cardSlug": "erekitetsu",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-4、2/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "akuseraa::re-s2::re",
+      "cardSlug": "akuseraa",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】機巧条件で間合・行動を支援（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kururu-beam::re-s2::re",
+      "cardSlug": "kururu-beam",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-5、2/2（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "tornado::re-s2::re",
+      "cardSlug": "tornado",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-4、3/1（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "rigiga::re-s2::re",
+      "cardSlug": "rigiga",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】捨て札から機巧を再利用する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "mojyura::re-s2::re",
+      "cardSlug": "mojyura",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 2,
+      "effectText": "【付与】納2。機巧パーツを供給する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "rikuroa::re-s2::re",
+      "cardSlug": "rikuroa",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】ダメージ軽減・反射（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "chouhandou::re-s2::re",
+      "cardSlug": "chouhandou",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 2,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア2。相手のフレアを間合へ移動する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "dorian::re-s2::re",
+      "cardSlug": "dorian",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": 3,
+      "effectText": "【付与】消費フレア3、納3。継続攻撃（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "big-golem::re-s2::re",
+      "cardSlug": "big-golem",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": 4,
+      "effectText": "【付与】消費フレア5、納4。大型攻撃を生成（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "inndasutoria::re-s2::re",
+      "cardSlug": "inndasutoria",
+      "seasonCode": "re-s2",
+      "poolSeries": "re",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】消費フレア4。機巧を複製する（※暫定テストデータ）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "yuki-no-kiba::re-s2::shinmaku",
+      "cardSlug": "yuki-no-kiba",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-4、2/1（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "senpu-kyaku::re-s2::shinmaku",
+      "cardSlug": "senpu-kyaku",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-5、2/2（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "kogoeru-kaze::re-s2::shinmaku",
+      "cardSlug": "kogoeru-kaze",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-3、3/1（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "hyoushou::re-s2::shinmaku",
+      "cardSlug": "hyoushou",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】間合を1つ遠ざける（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "touketsu-step::re-s2::shinmaku",
+      "cardSlug": "touketsu-step",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】凍結トークンを付与する（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "shimo-no-kabe::re-s2::shinmaku",
+      "cardSlug": "shimo-no-kabe",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": 2,
+      "effectText": "【付与】納2。防御支援（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "koori-no-ne::re-s2::shinmaku",
+      "cardSlug": "koori-no-ne",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "action",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】凍結状態を維持する（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "concel-ruro::re-s2::shinmaku",
+      "cardSlug": "concel-ruro",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 3,
+      "flareCost": 5,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合2-4、3/3、消費フレア5（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "upasutumu::re-s2::shinmaku",
+      "cardSlug": "upasutumu",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "attack",
+      "subtypes": [],
+      "rangeMin": 3,
+      "rangeMax": 6,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃】適正間合3-6、2/2、消費フレア3（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "poru-shari::re-s2::shinmaku",
+      "cardSlug": "poru-shari",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "action",
+      "subtypes": [
+        "reaction"
+      ],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 3,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【行動】【対応】消費フレア3。攻撃を打ち消す（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    },
+    {
+      "id": "retopu::re-s2::shinmaku",
+      "cardSlug": "retopu",
+      "seasonCode": "re-s2",
+      "poolSeries": "shinmaku",
+      "cardType": "grant",
+      "subtypes": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": 4,
+      "rechargeCondition": null,
+      "chargeCost": 3,
+      "effectText": "【付与】消費フレア4、納3。継続凍結（新幕・古典戦プール暫定）。",
+      "sourceRef": "https://furuyoni.sekiseiro.com/",
+      "imagePath": null
+    }
+  ],
+  "cardBans": [
+    {
+      "cardSlug": "mukyu-no-kaze",
+      "seasonCode": "re-s2",
+      "format": "kigen",
+      "reason": "起源戦暫定禁止カード（テスト用プレースホルダ）"
+    },
+    {
+      "cardSlug": "karitori",
+      "seasonCode": "re-s2",
+      "format": "koten",
+      "reason": "古典戦暫定禁止カード（テスト用プレースホルダ）"
+    }
+  ],
+  "tags": [
+    {
+      "category": "reaction_ability",
+      "code": "negate_attack",
+      "name": "攻撃打ち消し",
+      "description": "攻撃を打ち消して無効化する対応能力"
+    },
+    {
+      "category": "reaction_ability",
+      "code": "shift_range",
+      "name": "間合移動（ステップ対応）",
+      "description": "間合を離れる・近づくことで適正間合外への回避を狙う対応能力"
+    },
+    {
+      "category": "reaction_ability",
+      "code": "reduce_damage",
+      "name": "ダメージ軽減",
+      "description": "オーラまたはライフへのダメージを軽減する対応能力"
+    },
+    {
+      "category": "reaction_ability",
+      "code": "recover",
+      "name": "受けてから回復",
+      "description": "攻撃解決後にオーラまたはライフを回復する対応能力"
+    },
+    {
+      "category": "condition",
+      "code": "requires_flare_min",
+      "name": "フレア最小条件",
+      "description": "使用または打ち消し効果に一定以上のフレアが必要"
+    },
+    {
+      "category": "condition",
+      "code": "requires_aura_max",
+      "name": "オーラ上限条件（八相等）",
+      "description": "オーラが一定以下（八相など）のときのみ有効"
+    },
+    {
+      "category": "condition",
+      "code": "requires_life_max",
+      "name": "ライフ上限条件",
+      "description": "ライフが一定以下のときのみ有効"
+    },
+    {
+      "category": "condition",
+      "code": "requires_range_in",
+      "name": "間合条件",
+      "description": "特定間合でのみ使用・有効となる条件"
+    },
+    {
+      "category": "condition",
+      "code": "requires_state",
+      "name": "名前付き状態条件",
+      "description": "境地・遠心など固有状態が条件"
+    },
+    {
+      "category": "condition",
+      "code": "requires_concentration",
+      "name": "集中力条件",
+      "description": "一定以上の集中力が必要"
+    },
+    {
+      "category": "condition",
+      "code": "requires_hand",
+      "name": "手札条件",
+      "description": "特定枚数または種類の手札が必要"
+    },
+    {
+      "category": "effect",
+      "code": "move_resource",
+      "name": "リソース移動",
+      "description": "オーラ・フレア・間合・ダスト・ライフ間で桜花結晶を移動させる"
+    },
+    {
+      "category": "effect",
+      "code": "grant_to_next_attack",
+      "name": "次攻撃強化付与",
+      "description": "次の攻撃に対応不可・距離拡大・ダメージ修正を付与する"
+    },
+    {
+      "category": "effect",
+      "code": "modify_concentration",
+      "name": "集中力増減",
+      "description": "自分または相手の集中力を増減させる"
+    },
+    {
+      "category": "effect",
+      "code": "hand_interference",
+      "name": "手札干渉",
+      "description": "相手の手札を捨て札・伏せ札にする等"
+    },
+    {
+      "category": "after_attack",
+      "code": "after_move",
+      "name": "攻撃後移動",
+      "description": "攻撃後に間合を移動する効果"
+    },
+    {
+      "category": "after_attack",
+      "code": "after_resource",
+      "name": "攻撃後リソース移動",
+      "description": "攻撃後に桜花結晶を移動する効果"
+    },
+    {
+      "category": "property",
+      "code": "unblockable",
+      "name": "対応不可",
+      "description": "対応札を使用できない攻撃"
+    },
+    {
+      "category": "property",
+      "code": "full_power",
+      "name": "全力カード",
+      "description": "全力フェイズにのみ使用可能"
+    },
+    {
+      "category": "property",
+      "code": "setup",
+      "name": "設置カード",
+      "description": "伏せ札から設置として発動可能"
+    }
+  ],
+  "cardVersionTags": [
+    {
+      "cardVersionId": "kuon-no-hana::re-s1::re",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kuon-no-hana::re-s1::re",
+      "tagCode": "requires_flare_min",
+      "params": {
+        "min": 5,
+        "label": "フレア5"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "kuon-no-hana::re-s2::re",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kuon-no-hana::re-s2::re",
+      "tagCode": "requires_flare_min",
+      "params": {
+        "min": 5,
+        "label": "フレア5"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "mikiri::re-s1::re",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "mikiri::re-s1::re",
+      "tagCode": "requires_aura_max",
+      "params": {
+        "max": 1,
+        "label": "八相（オーラ1以下）"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "mikiri::re-s2::re",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "mikiri::re-s2::re",
+      "tagCode": "requires_aura_max",
+      "params": {
+        "max": 1,
+        "label": "八相（オーラ1以下）"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "uranami-arashi::re-s2::re",
+      "tagCode": "reduce_damage",
+      "params": {
+        "target": "both",
+        "amount": 2
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "yurina-a1-fukanzen::re-s2::re",
+      "tagCode": "reduce_damage",
+      "params": {
+        "target": "aura",
+        "amount": 2
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "shouonshou::re-s2::re",
+      "tagCode": "reduce_damage",
+      "params": {
+        "target": "aura",
+        "amount": 1
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "otonashi-saihyou::re-s2::re",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "backstep::re-s2::re",
+      "tagCode": "shift_range",
+      "params": {
+        "direction": "away",
+        "width": 1
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "miyabiuchi::re-s2::re",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "miyabiuchi::re-s2::re",
+      "tagCode": "requires_state",
+      "params": {
+        "state": "境地",
+        "requirement": "集中力2以上"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "haneusagi::re-s2::re",
+      "tagCode": "shift_range",
+      "params": {
+        "direction": "away",
+        "width": 1
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "haneusagi::re-s2::re",
+      "tagCode": "requires_range_in",
+      "params": {
+        "min": 3,
+        "max": 5,
+        "label": "間合3〜5"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "utamai::re-s2::re",
+      "tagCode": "shift_range",
+      "params": {
+        "direction": "both",
+        "width": 1
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "tobikage::re-s2::re",
+      "tagCode": "shift_range",
+      "params": {
+        "direction": "away",
+        "width": 2
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "chouhanpatsu::re-s2::re",
+      "tagCode": "shift_range",
+      "params": {
+        "direction": "away",
+        "width": 1
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "rikuroa::re-s2::re",
+      "tagCode": "reduce_damage",
+      "params": {
+        "target": "life",
+        "amount": 1
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "kyoumu-to-shi::re-s2::re",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kyoumu-to-shi::re-s2::re",
+      "tagCode": "requires_concentration",
+      "params": {
+        "min": 1,
+        "label": "集中力1以上"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "hyoushou::re-s2::shinmaku",
+      "tagCode": "shift_range",
+      "params": {
+        "direction": "away",
+        "width": 1
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "poru-shari::re-s2::shinmaku",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "poru-shari::re-s2::shinmaku",
+      "tagCode": "requires_flare_min",
+      "params": {
+        "min": 3,
+        "label": "フレア3"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "chouhandou::re-s2::re",
+      "tagCode": "move_resource",
+      "params": {
+        "from": "opp_flare",
+        "to": "range",
+        "amount": 2,
+        "summary": "相手フレアを間合へ移動"
+      },
+      "timing": "before_attack"
+    },
+    {
+      "cardVersionId": "enburen::re-s2::re",
+      "tagCode": "move_resource",
+      "params": {
+        "from": "opp_flare",
+        "to": "self_aura",
+        "amount": 1,
+        "summary": "相手フレアを自オーラへ移動"
+      },
+      "timing": "before_attack"
+    },
+    {
+      "cardVersionId": "karitori::re-s2::re",
+      "tagCode": "move_resource",
+      "params": {
+        "from": "opp_flare",
+        "to": "dust",
+        "amount": 1,
+        "summary": "相手フレアをダストへ移動"
+      },
+      "timing": "before_attack"
+    },
+    {
+      "cardVersionId": "taisabaki::re-s2::re",
+      "tagCode": "grant_to_next_attack",
+      "params": {
+        "grant": "range_expand",
+        "direction": "far",
+        "width": 1,
+        "summary": "距離拡大（遠+1）"
+      },
+      "timing": "on_attack"
+    },
+    {
+      "cardVersionId": "yurina-a1-taisabaki::re-s2::re",
+      "tagCode": "grant_to_next_attack",
+      "params": {
+        "grant": "range_expand",
+        "direction": "far",
+        "width": 1,
+        "summary": "距離拡大（遠+1）"
+      },
+      "timing": "on_attack"
+    },
+    {
+      "cardVersionId": "yudou::re-s2::re",
+      "tagCode": "move_resource",
+      "params": {
+        "from": "range",
+        "to": "opp_aura",
+        "amount": 1,
+        "summary": "間合→相手オーラ（八相を外す）"
+      },
+      "timing": "state"
+    },
+    {
+      "cardVersionId": "yudou::re-s2::re",
+      "tagCode": "move_resource",
+      "params": {
+        "from": "opp_aura",
+        "to": "opp_flare",
+        "amount": 1,
+        "summary": "相手オーラ→相手フレア"
+      },
+      "timing": "state"
+    },
+    {
+      "cardVersionId": "kanenarashi::re-s2::re",
+      "tagCode": "grant_to_next_attack",
+      "params": {
+        "grant": "unblockable",
+        "summary": "対応不可付与"
+      },
+      "timing": "before_attack"
+    },
+    {
+      "cardVersionId": "mukyu-no-kaze::re-s2::re",
+      "tagCode": "hand_interference",
+      "params": {
+        "kind": "discard",
+        "amount": 1,
+        "summary": "手札を1枚捨てさせる"
+      },
+      "timing": "before_attack"
+    },
+    {
+      "cardVersionId": "tokoyo-no-tsuki::re-s2::re",
+      "tagCode": "modify_concentration",
+      "params": {
+        "target": "opp",
+        "delta": -2,
+        "summary": "相手の集中力を減らす（境地・集中条件を崩す）"
+      },
+      "timing": "state"
+    },
+    {
+      "cardVersionId": "tsukauchi::re-s2::re",
+      "tagCode": "after_move",
+      "params": {
+        "direction": "toward",
+        "width": 1,
+        "summary": "攻撃後、間合-1"
+      },
+      "timing": null
+    },
+    {
+      "cardVersionId": "daisharin::re-s2::re",
+      "tagCode": "unblockable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "iai::re-s2::re",
+      "tagCode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zangeki-ranbu::re-s2::re",
+      "tagCode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "full-burst::re-s2::re",
+      "tagCode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "daichikudaki::re-s2::re",
+      "tagCode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "bunshin-no-jutsu::re-s2::re",
+      "tagCode": "setup",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "seibutsu-kassei::re-s2::re",
+      "tagCode": "setup",
+      "params": {},
+      "timing": null
+    }
+  ],
+  "counterOverrides": [
+    {
+      "attackVersionId": "tsukikage-otoshi::re-s2::re",
+      "reactionVersionId": "uranami-arashi::re-s2::re",
+      "outcome": "reduce",
+      "note": "月影落(4/4)に対して浦波嵐を切るとオーラまたはライフの軽減によりリーサル回避しやすい（実ダメージ計算は盤面依存※暫定注記）"
+    }
+  ],
+  "megamiEditorials": [
+    {
+      "variantSlug": "yurina",
+      "seasonCode": "re-s2",
+      "summary": "近距離の圧倒的打点と大型切札《月影落》でライフを刈り取る決闘者（※暫定解説）。",
+      "counterText": "警戒すべきは間合3〜4での《月影落》(4/4)と間合1〜2の《天音揺波の底力》。フレア7近くが見えたらオーラを厚く保つか、ステップ対応・打消し対応を構えて間合3〜4での安易なオーラ受けを避けます。",
+      "usageText": "序盤は《斬》《一閃》でオーラを削りつつ前進し、間合3〜4を維持。相手が対応を構えている場合は《体捌き》による距離拡大や、あえて《居合》等で対応を吐かせてから《月影落》を通します。",
+      "winCondition": "間合3〜4を維持しながら基本攻撃と《月影落》でライフを4点以上一気に奪い切る。",
+      "avoidActions": [
+        "相手のフレア6〜7付近でオーラ1〜2のまま間合3〜4に居座る",
+        "ステップ対応1枚だけ構えて間合3〜4の《月影落》を安全と過信する（間合3で撃たれると遠方向ステップ以外は不発にならない場合あり）"
+      ],
+      "deckCheck": [
+        "対応札（打ち消し・ステップ・ダメージ軽減のいずれか）",
+        "相手のオーラ削りに合わせて宿しや纏いでライフを守る手段"
+      ],
+      "cardNotes": {
+        "zan": "主力3/1攻撃",
+        "issen": "間合2の2/2",
+        "tsukauchi": "間合1-2移動",
+        "iai": "全力大火力",
+        "kihaku": "リソース調整",
+        "akki": "近接支援",
+        "taisabaki": "距離拡大でステップ対策",
+        "tsukikage-otoshi": "代表リーサル切札",
+        "uranami-arashi": "防御の要",
+        "ukifuneyado": "オーラ回復",
+        "amane-yuraha": "超近接決着"
+      },
+      "status": "published"
+    },
+    {
+      "variantSlug": "saine",
+      "seasonCode": "re-s2",
+      "summary": "《八相》と豊富な対応札で相手の攻撃を捌きながら中距離から確実にライフを取る（※暫定解説）。",
+      "counterText": "《見切り》はオーラ1以下（八相）が条件のため、自分のターンに《誘導》等で相手のオーラを増やして八相を外すか、《体捌き》の距離拡大・《鐘鳴らし》の対応不可ですり抜けるのが有効です。",
+      "usageText": "あえてオーラを1以下に保ち《八相》を達成して《見切り》や《無音壁》を構え、相手の攻めを空振りさせてから《律動弧戟》や《氷雨細音の果ての果て》で反撃します。",
+      "winCondition": "八相＋対応札で相手の決定打を無効化し、中距離（間合3〜5）の継続打点で押し切る。",
+      "avoidActions": [
+        "相手の八相状態を確認せずに大型切札をそのまま撃つ",
+        "対応札の有無を考えず単発の大攻撃に全てを賭ける"
+      ],
+      "deckCheck": [
+        "オーラを増やせるカード（八相外し）または対応不可・距離拡大手段",
+        "ステップ対応より打消し耐性のある複数回の攻撃手段"
+      ],
+      "cardNotes": {
+        "happofuri": "広い間合の牽制",
+        "nagigiri": "間合4-5の3/1",
+        "ishizuki": "バランス良い2/2",
+        "mikiri": "八相時・攻撃打ち消し",
+        "keniki": "距離調整",
+        "shouonshou": "軽減対応",
+        "muonheki": "八相防御付与",
+        "ritsudou-kogeki": "主力連撃切札",
+        "kyoumei-kyoushin": "リソース操作",
+        "otonashi-saihyou": "攻撃兼打ち消し対応",
+        "hisame-saine": "決着大型切札"
+      },
+      "status": "published"
+    },
+    {
+      "variantSlug": "tokoyo",
+      "seasonCode": "re-s2",
+      "summary": "《境地》と最強クラスの対応切札《久遠ノ花》を軸に、防御と長期戦で優位に立つ（※暫定解説）。",
+      "counterText": "《久遠ノ花》は消費フレア5が必要なため、相手のフレアが4以下のタイミングを逃さず攻めるか、《超反動》《円舞錬》《刈取り》等のフレア奪取札で5フレア到達を阻害します。",
+      "usageText": "《晴舞台》《風舞台》で防御を固めながら集中力を温存して《境地》を維持し、相手の決定打を《雅打ち》《久遠ノ花》で完璧に捌いて勝利を目指します。",
+      "winCondition": "境地条件と久遠ノ花による鉄壁の防御を敷き、再起する《無窮ノ風》と中距離打点で削り切る。",
+      "avoidActions": [
+        "相手が5フレア以上ある状態で大技を単発で撃つ",
+        "集中力や境地の有無を確認せずに攻め込む"
+      ],
+      "deckCheck": [
+        "相手のフレアを減らせる札（あれば優先）",
+        "手数を増やして対応札を複数回構えさせない構築"
+      ],
+      "cardNotes": {
+        "kushinagashi": "遠めの2/1",
+        "miyabiuchi": "境地時・打ち消し",
+        "haneusagi": "後退ステップ",
+        "utamai": "間合調整ステップ",
+        "kanamegaeshi": "回収・循環",
+        "kazabutai": "間合維持付与",
+        "harebutai": "堅実なオーラ付与",
+        "kuon-no-hana": "代表打ち消し切札",
+        "chitose-no-tori": "中距離切札",
+        "mukyu-no-kaze": "再起ハンデス",
+        "tokoyo-no-tsuki": "集中力削り"
+      },
+      "status": "published"
+    },
+    {
+      "variantSlug": "oboro",
+      "seasonCode": "re-s2",
+      "summary": "《設置》による奇襲と《誘導》のリソース操作で相手の対応条件を崩す（※暫定解説）。",
+      "counterText": "《誘導》でオーラを増やされて八相を崩されたり、伏せ札からの設置攻撃を受けないよう、オーラと間合に余裕を持って立ち回ります。",
+      "usageText": "伏せ札を増やして《設置》の圧力をかけつつ、《誘導》で相手の有効条件（八相など）を崩しながら《鋼糸》《影菱》を通します。",
+      "winCondition": "設置による複数ターンにわたる圧力と《鳶影》による回避を絡めたリソース戦。",
+      "avoidActions": [
+        "伏せ札枚数を見ずに安易に間合1〜3へ踏み込む",
+        "八相などの条件を誘導1枚で外される前提を見落とす"
+      ],
+      "deckCheck": [
+        "近〜中距離で返せる基本攻撃",
+        "ダスト・オーラ管理を意識した纏い行動"
+      ],
+      "cardNotes": {
+        "yudou": "八相外し・リソース操作",
+        "tobikage": "2歩離脱ステップ"
+      },
+      "status": "published"
+    }
+  ],
+  "cardEditorials": [
+    {
+      "cardSlug": "tsukikage-otoshi",
+      "seasonCode": "re-s2",
+      "summary": "間合3〜4からオーラ4／ライフ4を叩き込むユリナの代表的な大型リーサル切札。消費フレア7と重いが、直撃すると試合が決まる（※暫定解説）。",
+      "counterText": "【受けの判断】オーラが4あればオーラ受けで耐えられるが、直前の《斬》等でオーラを削られているとライフに直撃する。【打たせない・遅らせる】フレア7に届く前にライフを削り切らない工夫や、オーラを厚く纏ってリーサル圏外へ逃げる。【ステップの注意点】適正間合が3〜4の2マスあるため、間合3で撃たれたときに『離脱1』ステップでは間合4に留まり回避できない（間合4で撃たれた場合のみ間合5へ逃げて不発）。",
+      "usageText": "相手オーラが2以下でこちらのフレアが7に達した瞬間が狙い目。相手のステップ対応が読める場合は《体捌き》で遠+1すると間合4からでも外れにくくなります。",
+      "status": "published"
+    },
+    {
+      "cardSlug": "kuon-no-hana",
+      "seasonCode": "re-s2",
+      "summary": "消費フレア5で相手の攻撃をほぼ無条件に打ち消し、さらに1/1の反撃を行うトコヨの象徴的な防御切札（※暫定解説）。",
+      "counterText": "最大の弱点は『消費フレア5』の重さ。相手フレアが4以下なら打てないため、フレアを貯めさせる前に攻め切るか、《超反動》《円舞錬》《刈取り》等の相手フレアを減らす札で5フレア未満に落とすのが有効です。",
+      "usageText": "相手のリーサル切札（月影落など）に合わせて構え、5フレア以上をキープする圧力そのものを防御力として使います。",
+      "status": "published"
+    },
+    {
+      "cardSlug": "mikiri",
+      "seasonCode": "re-s2",
+      "summary": "通常札でありながら《八相》（オーラ1以下）の条件を満たすと攻撃を完全打ち消しできるサイネの強力対応（※暫定解説）。",
+      "counterText": "八相条件（オーラ1以下）を逆手に取るのが最優先。攻撃前の自分のターンに《誘導》等で相手のオーラを2以上に増やせば打てなくなります。また、《鐘鳴らし》による対応不可付与や、《体捌き》のような距離拡大（間合条件のある他対応向け）も有効手段として整理されます。",
+      "usageText": "あえてオーラを1以下に保つことで、相手の大技に対する強い抑止力になります。ただし相手がオーラを増やす札を持っている場合は過信禁物です。,published\nkanenarashi,re-s2,次の攻撃に《対応不可》を付与し、相手の《見切り》や《久遠ノ花》といった強力な対応札を一切使わせずに攻撃を通す準備札（※暫定解説）。,対応不可が付与された攻撃は対応札で防げないため、事前にオーラを厚く纏っておくか、そもそもの適正間合に入られないように立ち回ります。,対応札の多い相手（トコヨ・サイネ等）に対して決定打を通す直前に使用します。",
+      "status": "published"
+    },
+    {
+      "cardSlug": "taisabaki",
+      "seasonCode": "re-s2",
+      "summary": "次の攻撃の適正間合を遠距離側に+1拡大し、相手の後退ステップ対応（間合+1）をすり抜けて攻撃を命中させる支援札（※暫定解説）。",
+      "counterText": "離脱1ステップで逃げられると思って構えていると、距離拡大により外れなくなります。距離拡大が見えている場合は2マス以上離れる対応（鳶影等）や打消し対応に切り替えます。",
+      "usageText": "《月影落》などの大型攻撃の前に使い、相手の《バックステップ》や《跳ね兎》を無力化します。,published\nyudou,re-s2,間合と相手オーラ・相手フレア間で桜花結晶を移動させる干渉札。相手のオーラを増やすことで《八相》条件（オーラ1以下）を崩せる（※暫定解説）。,オーラ1以下を条件とする《見切り》などを構えているときは、相手の《誘導》1枚で条件が外れることを想定して別プランも用意しておきます。,相手が八相を構えてきた返しに使い、オーラを2以上にしてから本命の攻撃を通します。",
+      "status": "published"
+    },
+    {
+      "cardSlug": "chouhandou",
+      "seasonCode": "re-s2",
+      "summary": "相手のフレアを奪って間合へ移動させる切札。相手フレアを5未満に落とすことで《久遠ノ花》などの高コスト防御切札を封じる（※暫定解説）。",
+      "counterText": "フレアをギリギリ（5ちょうど）で構えていると《超反動》で一気に撃てなくなるため、余裕を持ったフレア確保が必要です。",
+      "usageText": "相手が《久遠ノ花》や《月影落》を構えているタイミングで先制して撃ち、プランを崩します。,published\nenburen,re-s2,相手のフレアを1つ自分のオーラへ移す通常札。攻防一体のリソース干渉で、相手の切札発動を遅らせる（※暫定解説）。,切札に必要なフレアちょうどでターンを返すと《円舞錬》で発動条件を割り込むことがあります。,《久遠ノ花》等の対策として、相手フレアが4〜5の場面で積極的に使用します。",
+      "status": "published"
+    },
+    {
+      "cardSlug": "karitori",
+      "seasonCode": "re-s2",
+      "summary": "相手のフレアをダストへ送るリソース削り札。相手の大型切札や《久遠ノ花》の起動を遅らせる（※暫定解説）。",
+      "counterText": "ダストへ落ちたフレアは回収が難しいため、必要なフレア数+1を意識して戦います。",
+      "usageText": "相手の切札コストが5前後の組み合わせで特に有効です。,published",
+      "status": ""
+    }
+  ],
+  "rulings": [
+    {
+      "id": 1,
+      "cardSlug": "tsukikage-otoshi",
+      "question": "間合3で《月影落》（適正間合3-4）が打たれたとき、間合を1つ遠ざける《バックステップ》や《跳ね兎》で回避できますか？",
+      "answer": "間合3から1つ遠ざかると間合4になりますが、適正間合3-4に含まれているため不発にならず命中します。間合4で打たれた場合のみ、間合5へ逃げて不発にできます（※暫定サンプル裁定）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/"
+    },
+    {
+      "id": 2,
+      "cardSlug": "mikiri",
+      "question": "攻撃前に相手が《誘導》で自分のオーラを2にした場合、《見切り》は対応として使用できますか？",
+      "answer": "《見切り》は《八相》（オーラ1以下）が条件のため、オーラが2以上になっている場合は条件を満たさず、その攻撃に対して《見切り》を使用できません（※暫定サンプル裁定）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/"
+    },
+    {
+      "id": 3,
+      "cardSlug": "kuon-no-hana",
+      "question": "《久遠ノ花》を構えていましたが、相手が《鐘鳴らし》で対応不可を付与した攻撃をしてきました。打てますか？",
+      "answer": "《対応不可》を持つ攻撃に対しては対応タイミング自体が発生しないため、フレアが5以上あっても《久遠ノ花》を使用できません（※暫定サンプル裁定）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/"
+    }
+  ],
+  "cardUpdates": [
+    {
+      "id": 1,
+      "cardSlug": "tsukikage-otoshi",
+      "seasonCode": "re-s2",
+      "note": "（暫定テスト用更新履歴）シーズン2にてライフダメージ表記を 3 → 4 のテストデータへ更新。"
+    },
+    {
+      "id": 2,
+      "cardSlug": "kuon-no-hana",
+      "seasonCode": "re-s2",
+      "note": "（暫定テスト用更新履歴）テキスト表現を現行基準に合わせて整理。"
+    },
+    {
+      "id": 3,
+      "cardSlug": "mikiri",
+      "seasonCode": "re-s2",
+      "note": "（暫定テスト用更新履歴）八相条件の注記表記を統一。"
+    }
+  ]
+}

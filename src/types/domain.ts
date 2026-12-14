@@ -1,0 +1,297 @@
+export type FormatCode = 'kigen' | 'kanzen' | 'koten'
+export type PoolSeries = 're' | 'shinmaku'
+export type VariantType = 'origin' | 'another1' | 'another2' | 'another3'
+export type CardKind = 'normal' | 'trump'
+export type CardType = 'attack' | 'action' | 'grant'
+export type TagCategory = 'reaction_ability' | 'condition' | 'effect' | 'after_attack' | 'property'
+export type TimingKind = 'before_attack' | 'on_attack' | 'state'
+export type PostType = 'build' | 'pair' | 'counter' | 'recipe'
+
+export interface Season {
+  code: string
+  name: string
+  startsOn: string
+  isCurrent: boolean
+}
+
+export interface Megami {
+  slug: string
+  name: string
+  weapon: string
+  sortOrder: number
+}
+
+export interface MegamiVariant {
+  megamiSlug: string
+  slug: string
+  variantType: VariantType
+  title: string | null
+  roleLabel: string | null
+  bestRange: string | null
+  difficulty: string | null
+  setName: string | null
+  poolSeries: PoolSeries
+  releasedSeasonCode: string | null
+  acquisitionNote: string | null
+  loreIntro: string | null
+}
+
+export interface VariantAvailability {
+  variantSlug: string
+  seasonCode: string
+  format: FormatCode
+  available: boolean
+}
+
+export interface Card {
+  slug: string
+  variantSlug: string
+  slot: string
+  name: string
+  reading: string | null
+  kind: CardKind
+}
+
+export interface CardVersion {
+  id: string
+  cardSlug: string
+  seasonCode: string
+  poolSeries: PoolSeries
+  cardType: CardType
+  subtypes: string[]
+  rangeMin: number | null
+  rangeMax: number | null
+  auraDamage: number | null
+  lifeDamage: number | null
+  flareCost: number | null
+  rechargeCondition: string | null
+  chargeCost: number | null
+  effectText: string
+  sourceRef: string | null
+  imagePath: string | null
+}
+
+export interface CardBan {
+  cardSlug: string
+  seasonCode: string
+  format: FormatCode
+  reason: string | null
+}
+
+export interface TagDef {
+  category: TagCategory
+  code: string
+  name: string
+  description: string | null
+}
+
+export interface CardVersionTag {
+  cardVersionId: string
+  tagCode: string
+  params: Record<string, unknown>
+  timing: TimingKind | null
+}
+
+export interface CounterOverride {
+  attackVersionId: string
+  reactionVersionId: string | null
+  outcome: 'negate' | 'evade' | 'reduce' | 'ineffective' | 'note'
+  note: string
+}
+
+export interface MegamiEditorial {
+  variantSlug: string
+  seasonCode: string
+  summary: string | null
+  counterText: string | null
+  usageText: string | null
+  winCondition: string | null
+  avoidActions: string[]
+  deckCheck: string[]
+  cardNotes: Record<string, string>
+  status: 'draft' | 'published'
+}
+
+export interface CardEditorial {
+  cardSlug: string
+  seasonCode: string
+  summary: string | null
+  counterText: string | null
+  usageText: string | null
+  status: 'draft' | 'published'
+}
+
+export interface Ruling {
+  id: number
+  cardSlug: string | null
+  question: string
+  answer: string
+  sourceUrl: string | null
+}
+
+export interface CardUpdate {
+  id: number
+  cardSlug: string
+  seasonCode: string
+  note: string
+}
+
+export interface CatalogData {
+  generatedAt: string
+  seasons: Season[]
+  megami: Megami[]
+  variants: MegamiVariant[]
+  variantAvailability: VariantAvailability[]
+  cards: Card[]
+  cardVersions: CardVersion[]
+  cardBans: CardBan[]
+  tags: TagDef[]
+  cardVersionTags: CardVersionTag[]
+  counterOverrides: CounterOverride[]
+  megamiEditorials: MegamiEditorial[]
+  cardEditorials: CardEditorial[]
+  rulings: Ruling[]
+  cardUpdates: CardUpdate[]
+}
+
+export interface ResolvedCard {
+  card: Card
+  variant: MegamiVariant
+  megami: Megami
+  version: CardVersion
+  tags: CardVersionTag[]
+  isBanned: boolean
+  banReason: string | null
+}
+
+export interface CounterTableRow {
+  reaction: ResolvedCard
+  outcomeType: 'negate' | 'evade' | 'reduce' | 'override'
+  conditionsText: string
+  resultText: string
+  isOverride: boolean
+  overrideNote?: string
+}
+
+export interface ReactionNegationRow {
+  card: ResolvedCard
+  timing: TimingKind
+  timingLabel: string
+  reason: string
+  matchedCondition: string
+}
+
+export interface RangeMapCell {
+  range: number
+  inBaseRange: boolean
+  inExpandedRange: boolean
+  evadableByAway1: boolean
+  evadableByToward1: boolean
+  status: 'out' | 'evadable' | 'locked' | 'expanded_only'
+  symbol: string
+  label: string
+}
+
+export interface BoardState {
+  currentRange: number
+  opponentAura: number
+  opponentLife: number
+  opponentFlare: number
+  opponentConcentration: number
+  opponentHandCount: number
+  dust: number
+}
+
+export interface BoardPlayability {
+  playable: boolean
+  reasons: string[]
+}
+
+export type RangeMatchMode = 'contains' | 'overlaps' | 'exact'
+
+export interface CardSearchFilter {
+  query?: string
+  variantSlug?: string
+  kind?: CardKind | ''
+  cardType?: CardType | ''
+  subtype?: string
+  rangeMode?: RangeMatchMode
+  rangeMin?: number | null
+  rangeMax?: number | null
+  minAuraDamage?: number | null
+  minLifeDamage?: number | null
+  maxFlareCost?: number | null
+  tagCodes?: string[]
+  sortBy?: 'name' | 'rangeMin' | 'auraDamage' | 'lifeDamage' | 'flareCost'
+}
+
+export interface UserProfile {
+  id: string
+  name: string
+  provider: 'google' | 'x' | 'discord' | 'demo'
+}
+
+export interface DeckSelection {
+  normals: string[]
+  trumps: string[]
+}
+
+export interface MatchupVariation {
+  id: string
+  label: string
+  deck: DeckSelection
+}
+
+export interface BuildPost {
+  id: string
+  userId: string
+  authorName: string
+  postType: PostType
+  format: FormatCode
+  seasonCode: string
+  title: string
+  body: string
+  selfVariants: string[]
+  opponentVariants: string[]
+  deck: DeckSelection | null
+  variations: MatchupVariation[]
+  createdAt: string
+  ratingCount: number
+  forkedFromId?: string
+}
+
+export interface PostComment {
+  id: string
+  postId: string
+  userId: string
+  authorName: string
+  body: string
+  createdAt: string
+}
+
+export interface VsVoteEntry {
+  variantA: string
+  variantB: string
+  aWins: number
+  even: number
+  bWins: number
+}
+
+export interface BbsTopic {
+  id: string
+  category: 'qa' | 'match' | 'discussion'
+  title: string
+  authorName: string
+  body: string
+  createdAt: string
+  replies: { id: string; authorName: string; body: string; createdAt: string }[]
+}
+
+export interface NewsItem {
+  id: string
+  date: string
+  category: 'update' | 'ban' | 'site'
+  title: string
+  summary: string
+  link?: string
+}
