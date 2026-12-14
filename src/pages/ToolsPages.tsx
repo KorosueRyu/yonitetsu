@@ -356,8 +356,19 @@ export function SimulatorPage() {
             </select>
           </label>
           <label>
-            相手メガミ（任意）
+            相手メガミ 1柱目（任意）
             <select value={opp1} onChange={(e) => setOpp1(e.target.value)}>
+              <option value="">指定なし</option>
+              {availableVariants.map((v) => (
+                <option key={v.slug} value={v.slug}>
+                  {labelFor(v.slug)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            相手メガミ 2柱目（任意）
+            <select value={opp2} onChange={(e) => setOpp2(e.target.value)}>
               <option value="">指定なし</option>
               {availableVariants.map((v) => (
                 <option key={v.slug} value={v.slug}>

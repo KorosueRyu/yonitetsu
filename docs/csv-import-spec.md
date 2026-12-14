@@ -11,7 +11,7 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 - **真偽値**: `1`（true）/ `0`（false）
 - **複数値（パイプ区切り）**: `subtypes` など `|` 区切り列は `reaction|full_power` のように記述（空欄可）
 - **JSON 列**: `params_json` や `card_notes_json` は有効な JSON 文字列（空欄なら `NULL`）
-- **ファイル配置場所**: `data/csv/` 配下に下記ファイル名で配置
+- **ファイル配置場所**: `data/csv/` 配下に下記ファイル名で配置（空のヘッダーのみテンプレートは `data/csv_templates/` に配置）
 - **投入順序**: 外部キー整合性のため以下の 1 → 14 の順でインポートする（`scripts/import_csv.php` が自動順に処理）
 
 ---
