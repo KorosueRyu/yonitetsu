@@ -134,14 +134,11 @@ export function MegamiListPage() {
               {filtered.map((v) => {
                 const m = megamiMap.get(v.megamiSlug)!
                 const kigenOk = isVariantAvailable(catalog, v.slug, 'kigen', seasonCode)
-                const hasEditorial = catalog.megamiEditorials.some(
-                  (e) => e.variantSlug === v.slug && e.seasonCode === seasonCode && e.status === 'published'
-                )
                 return (
                   <tr key={v.slug}>
                     <td>
                       <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
-                        {hasEditorial && v.sdImagePath && (
+                        {v.sdImagePath && (
                           <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                         )}
                         <span>
@@ -283,17 +280,11 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
               {availableVariants.map((v) => {
                 const m = megamiMap.get(v.megamiSlug)
                 if (!m) return null
-                const hasEditorial = catalog.megamiEditorials.some(
-                  (e) =>
-                    e.variantSlug === v.slug &&
-                    e.seasonCode === latestSeasonCode &&
-                    e.status === 'published'
-                )
                 return (
                   <tr key={v.slug}>
                     <td>
                       <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
-                        {hasEditorial && v.sdImagePath && (
+                        {v.sdImagePath && (
                           <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                         )}
                         <span>
@@ -459,7 +450,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
       <section className="panel">
         <div className="entity-header">
           <div className="entity-title-with-sd">
-            {editorial && variant.sdImagePath && (
+            {variant.sdImagePath && (
               <img
                 src={variant.sdImagePath}
                 alt={`${megami.name} ちびキャラ`}
@@ -506,7 +497,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
           </div>
         )}
 
-        <div className={editorial ? 'entity-hero-grid mt-md' : 'mt-md'}>
+        <div className="entity-hero-grid mt-md">
           <div className="table-wrap">
             <table className="kv-table">
               <tbody>
@@ -550,27 +541,25 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
             </table>
           </div>
 
-          {editorial && (
-            <aside className="entity-media-slot" aria-label="メガミタロット画像">
-              {variant.tarotImagePath ? (
-                <figure className="entity-media-frame">
-                  <img
-                    src={variant.tarotImagePath}
-                    alt={`${megami.name}${variant.variantType !== 'origin' ? `（${variant.title}）` : ''} メガミタロット`}
-                    className="tarot-img"
-                  />
-                  <figcaption className="media-caption">メガミタロット</figcaption>
-                </figure>
-              ) : (
-                <div className="entity-media-placeholder">
-                  <strong>タロット画像枠（未登録）</strong>
-                  <span>
-                    <code>public/images/megami/tarot/</code> に配置し CSV の <code>tarot_image_path</code> を指定してください
-                  </span>
-                </div>
-              )}
-            </aside>
-          )}
+          <aside className="entity-media-slot" aria-label="メガミタロット画像">
+            {variant.tarotImagePath ? (
+              <figure className="entity-media-frame">
+                <img
+                  src={variant.tarotImagePath}
+                  alt={`${megami.name}${variant.variantType !== 'origin' ? `（${variant.title}）` : ''} メガミタロット`}
+                  className="tarot-img"
+                />
+                <figcaption className="media-caption">メガミタロット</figcaption>
+              </figure>
+            ) : (
+              <div className="entity-media-placeholder">
+                <strong>タロット画像枠（未登録）</strong>
+                <span>
+                  <code>public/images/megami/tarot/</code> に配置し CSV の <code>tarot_image_path</code> を指定してください
+                </span>
+              </div>
+            )}
+          </aside>
         </div>
       </section>
 
@@ -897,12 +886,6 @@ export function SetListPage() {
                 {variants.map((v) => {
                   const m = megamiMap.get(v.megamiSlug)
                   if (!m) return null
-                  const hasEditorial = catalog.megamiEditorials.some(
-                    (e) =>
-                      e.variantSlug === v.slug &&
-                      e.seasonCode === latestSeasonCode &&
-                      e.status === 'published'
-                  )
                   const kigenOk = isVariantAvailable(catalog, v.slug, 'kigen', latestSeasonCode)
                   const kanzenOk = isVariantAvailable(catalog, v.slug, 'kanzen', latestSeasonCode)
                   const kotenOk = isVariantAvailable(catalog, v.slug, 'koten', latestSeasonCode)
@@ -910,7 +893,7 @@ export function SetListPage() {
                     <tr key={v.slug}>
                       <td>
                         <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
-                          {hasEditorial && v.sdImagePath && (
+                          {v.sdImagePath && (
                             <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                           )}
                           <span>
