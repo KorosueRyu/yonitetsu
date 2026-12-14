@@ -6,10 +6,8 @@ import { AppLink, navigate, useRouter } from '../router'
 import type { PostType } from '../types/domain'
 
 const POST_TYPE_LABELS: Record<PostType, string> = {
-  build: '構築型',
-  pair: 'ペア解説型',
-  counter: '対策型',
-  recipe: 'レシピ型',
+  deck: 'デッキレシピ',
+  combo: 'コンボレシピ',
 }
 
 export function BuildListPage() {
@@ -78,10 +76,8 @@ export function BuildListPage() {
             投稿種別
             <select value={postType} onChange={(e) => setPostType(e.target.value as PostType | '')}>
               <option value="">すべて</option>
-              <option value="build">構築型</option>
-              <option value="pair">ペア解説型</option>
-              <option value="counter">対策型</option>
-              <option value="recipe">レシピ型</option>
+              <option value="deck">デッキレシピ</option>
+              <option value="combo">コンボレシピ</option>
             </select>
           </label>
           <label>
@@ -410,7 +406,7 @@ export function BuildCreatePage() {
     return v && m ? (v.variantType === 'origin' ? m.name : `${m.name}（${v.title}）`) : slug
   }
 
-  const [postType, setPostType] = useState<PostType>(forkSource?.postType ?? 'build')
+  const [postType, setPostType] = useState<PostType>(forkSource?.postType ?? 'deck')
   const [title, setTitle] = useState(forkSource ? `${forkSource.title}（改変）` : '')
   const [self1, setSelf1] = useState(
     simulatorHandoff?.selfVariants[0] ?? forkSource?.selfVariants[0] ?? availableVariants[0]?.slug ?? 'yurina'
@@ -486,10 +482,8 @@ export function BuildCreatePage() {
               <label>
                 種別
                 <select value={postType} onChange={(e) => setPostType(e.target.value as PostType)}>
-                  <option value="build">構築型</option>
-                  <option value="pair">ペア解説型</option>
-                  <option value="counter">対策型</option>
-                  <option value="recipe">レシピ型</option>
+                  <option value="deck">デッキレシピ</option>
+                  <option value="combo">コンボレシピ</option>
                 </select>
               </label>
               <label>

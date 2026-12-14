@@ -8,7 +8,7 @@ kihaku,re-s2,re,action,,0,10,,,,,,【行動】ダストからオーラへ1移動
 akki,re-s2,re,grant,,,,,,,,2,【付与】納2。近距離攻撃を支援する（※暫定テストデータ）。,https://furuyoni.sekiseiro.com/,
 taisabaki,re-s2,re,action,,,,,,,,,【行動】このターンの次の攻撃の適正間合を遠距離側に+1拡大する（※暫定テストデータ）。,https://furuyoni.sekiseiro.com/,
 tsukikage-otoshi,re-s1,re,attack,,3,4,4,3,7,,,【攻撃】適正間合3-4、4/3（シーズン1暫定値：ライフ3点）。,https://furuyoni.sekiseiro.com/,
-tsukikage-otoshi,re-s2,re,attack,,3,4,4,4,7,,,【攻撃】適正間合3-4、4/4、消費フレア7（※暫定テストデータ。実数値は公式カードリストで要確認）。,https://furuyoni.sekiseiro.com/,
+tsukikage-otoshi,re-s2,re,attack,,3,4,4,4,7,,,【攻撃】適正間合3-4、4/4、消費フレア7（※暫定テストデータ。実数値は公式カードリストで要確認）。,https://furuyoni.sekiseiro.com/,/images/cards/01_yurina_o_s_1.png
 uranami-arashi,re-s2,re,action,reaction,,,,,4,,,【行動】【対応】消費フレア4。ダメージ軽減・回復系対応（※暫定テストデータ）。,https://furuyoni.sekiseiro.com/,
 ukifuneyado,re-s2,re,action,,,,,,3,,,【行動】消費フレア3。オーラ回復系切札（※暫定テストデータ）。,https://furuyoni.sekiseiro.com/,
 amane-yuraha,re-s2,re,attack,,1,2,5,3,6,,,【攻撃】適正間合1-2、5/3、消費フレア6（※暫定テストデータ）。,https://furuyoni.sekiseiro.com/,

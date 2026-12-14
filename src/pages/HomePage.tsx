@@ -302,7 +302,7 @@ export function HomePage() {
             <ul className="compact-list">
               {featuredPosts.map((p) => (
                 <li key={p.id}>
-                  <span className="mini-tag">{p.postType}</span>{' '}
+                  <span className="mini-tag">{p.postType === 'combo' ? 'コンボレシピ' : 'デッキレシピ'}</span>{' '}
                   <AppLink to={`/build/${p.id}`} className="strong-link">
                     {p.title}
                   </AppLink>

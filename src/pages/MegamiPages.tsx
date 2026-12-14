@@ -7,10 +7,12 @@ import {
   formatDamage,
   formatLabel,
   formatRange,
+  getCurrentSeasonCode,
   isVariantAvailable,
   resolveCardVersion,
 } from '../engine/counterEngine'
 import { AppLink, useRouter } from '../router'
+import type { FormatCode } from '../types/domain'
 
 export function MegamiListPage() {
   const { catalog, format, seasonCode } = useApp()
@@ -132,12 +134,20 @@ export function MegamiListPage() {
               {filtered.map((v) => {
                 const m = megamiMap.get(v.megamiSlug)!
                 const kigenOk = isVariantAvailable(catalog, v.slug, 'kigen', seasonCode)
+                const hasEditorial = catalog.megamiEditorials.some(
+                  (e) => e.variantSlug === v.slug && e.seasonCode === seasonCode && e.status === 'published'
+                )
                 return (
                   <tr key={v.slug}>
                     <td>
-                      <AppLink to={`/megami/${v.slug}`} className="strong-link">
-                        {m.name}
-                        {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                      <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
+                        {hasEditorial && v.sdImagePath && (
+                          <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                        )}
+                        <span>
+                          {m.name}
+                          {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                        </span>
                       </AppLink>
                     </td>
                     <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
@@ -145,7 +155,15 @@ export function MegamiListPage() {
                     <td className="mono">{v.bestRange ?? '-'}</td>
                     <td>{v.roleLabel ?? '-'}</td>
                     <td>{v.difficulty ?? '-'}</td>
-                    <td>{v.setName ?? '-'}</td>
+                    <td>
+                      {v.setName ? (
+                        <AppLink to={`/set/#${encodeURIComponent(v.setName)}`}>
+                          {v.setName}
+                        </AppLink>
+                      ) : (
+                        '-'
+                      )}
+                    </td>
                     <td>{kigenOk ? '○' : '×'}</td>
                   </tr>
                 )
@@ -158,19 +176,184 @@ export function MegamiListPage() {
   )
 }
 
+const FORMAT_META: Record<FormatCode, { name: string; summary: string; rule: string }> = {
+  kigen: {
+    name: '起源戦',
+    summary: '『再演』に登場するメガミのオリジン版のみを使用できる入門・基本フォーマット。',
+    rule: '再演登場メガミのオリジンのみ使用可（アナザー・再演未登場メガミは使用不可）',
+  },
+  kanzen: {
+    name: '完全戦',
+    summary: '『再演』に登場する全メガミ（オリジン＋アナザー）を使用できる標準フォーマット。',
+    rule: '再演登場メガミのオリジンおよびアナザーが使用可',
+  },
+  koten: {
+    name: '古典戦',
+    summary: '『再演』登場メガミに加え、再演未登場メガミを『新幕』カードプールで使用できるフォーマット。',
+    rule: '完全戦のプール＋再演未登場メガミの新幕オリジン／アナザーが使用可',
+  },
+}
+
+function isFormatCode(v: string | undefined): v is FormatCode {
+  return v === 'kigen' || v === 'kanzen' || v === 'koten'
+}
+
+export function FormatPage({ formatSlug }: { formatSlug?: string }) {
+  const { catalog, format } = useApp()
+  const targetFormat: FormatCode = isFormatCode(formatSlug) ? formatSlug : format
+  const latestSeasonCode = getCurrentSeasonCode(catalog)
+  const meta = FORMAT_META[targetFormat]
+
+  useEffect(() => {
+    document.title = `${meta.name} 使用可能メガミ一覧｜ふるよに徹底攻略（よに徹）`
+  }, [meta.name])
+
+  const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
+
+  const availableVariants = useMemo(
+    () =>
+      catalog.variants.filter((v) =>
+        isVariantAvailable(catalog, v.slug, targetFormat, latestSeasonCode)
+      ),
+    [catalog, targetFormat, latestSeasonCode]
+  )
+
+  const bannedCards = useMemo(
+    () =>
+      catalog.cardBans.filter(
+        (b) => b.format === targetFormat && b.seasonCode === latestSeasonCode
+      ),
+    [catalog.cardBans, targetFormat, latestSeasonCode]
+  )
+
+  const cardBySlug = useMemo(
+    () => new Map(catalog.cards.map((c) => [c.slug, c])),
+    [catalog.cards]
+  )
+
+  return (
+    <Layout
+      breadcrumbs={[
+        { label: 'フォーマット', to: '/format/' },
+        { label: meta.name },
+      ]}
+    >
+      <section className="panel">
+        <div className="panel-header">
+          <div>
+            <h1>{meta.name}（使用可能メガミ一覧）</h1>
+            <p className="muted">{meta.summary}</p>
+          </div>
+          <span className="auto-label">{availableVariants.length}柱使用可</span>
+        </div>
+
+        <div className="subtab-bar">
+          <div className="tab-group">
+            <span className="tab-label">フォーマット：</span>
+            {(['kigen', 'kanzen', 'koten'] as FormatCode[]).map((f) => (
+              <AppLink
+                key={f}
+                to={`/format/${f}`}
+                className={`tab-btn ${targetFormat === f ? 'active' : ''}`}
+              >
+                {FORMAT_META[f].name}
+              </AppLink>
+            ))}
+          </div>
+        </div>
+
+        <div className="notice-box info-box mt-md">
+          <strong>対象ルール：</strong> {meta.rule}
+        </div>
+
+        <div className="table-wrap mt-md">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>メガミ</th>
+                <th>区分</th>
+                <th>象徴武器</th>
+                <th>得意間合</th>
+                <th>戦術タイプ</th>
+                <th>収録セット</th>
+                <th>カードプール</th>
+              </tr>
+            </thead>
+            <tbody>
+              {availableVariants.map((v) => {
+                const m = megamiMap.get(v.megamiSlug)
+                if (!m) return null
+                const hasEditorial = catalog.megamiEditorials.some(
+                  (e) =>
+                    e.variantSlug === v.slug &&
+                    e.seasonCode === latestSeasonCode &&
+                    e.status === 'published'
+                )
+                return (
+                  <tr key={v.slug}>
+                    <td>
+                      <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
+                        {hasEditorial && v.sdImagePath && (
+                          <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                        )}
+                        <span>
+                          {m.name}
+                          {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                        </span>
+                      </AppLink>
+                    </td>
+                    <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
+                    <td>{m.weapon}</td>
+                    <td className="mono">{v.bestRange ?? '-'}</td>
+                    <td>{v.roleLabel ?? '-'}</td>
+                    <td>{v.setName ?? '-'}</td>
+                    <td>{v.poolSeries === 'shinmaku' ? '新幕' : '再演'}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        {bannedCards.length > 0 && (
+          <div className="mt-md">
+            <h2>{meta.name}の禁止カード</h2>
+            <ul className="compact-list">
+              {bannedCards.map((b) => {
+                const card = cardBySlug.get(b.cardSlug)
+                return (
+                  <li key={`${b.cardSlug}-${b.format}`}>
+                    <AppLink to={`/card/${b.cardSlug}`}>{card?.name ?? b.cardSlug}</AppLink>
+                    {b.reason && <span className="muted"> — {b.reason}</span>}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )}
+      </section>
+    </Layout>
+  )
+}
+
 export function MegamiDetailPage({ slug }: { slug: string }) {
   const {
     catalog,
     format,
-    seasonCode,
-    setSeasonCode,
     posts,
     vsVotes,
     getCardAdoptionRate,
   } = useApp()
 
+  const latestSeasonCode = getCurrentSeasonCode(catalog)
+  const [cardSeasonCode, setCardSeasonCode] = useState(latestSeasonCode)
+
   const variant = catalog.variants.find((v) => v.slug === slug)
   const megami = variant ? catalog.megami.find((m) => m.slug === variant.megamiSlug) : undefined
+
+  useEffect(() => {
+    setCardSeasonCode(latestSeasonCode)
+  }, [slug, latestSeasonCode])
 
   useEffect(() => {
     if (megami && variant) {
@@ -194,21 +377,38 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
     )
   }
 
-  const available = isVariantAvailable(catalog, variant.slug, format, seasonCode)
-  const kigenAvailable = isVariantAvailable(catalog, variant.slug, 'kigen', seasonCode)
+  const available = isVariantAvailable(catalog, variant.slug, format, latestSeasonCode)
+  const kigenAvailable = isVariantAvailable(catalog, variant.slug, 'kigen', latestSeasonCode)
+  const kanzenAvailable = isVariantAvailable(catalog, variant.slug, 'kanzen', latestSeasonCode)
+  const kotenAvailable = isVariantAvailable(catalog, variant.slug, 'koten', latestSeasonCode)
   const siblingVariants = catalog.variants.filter((v) => v.megamiSlug === megami.slug)
 
+  // 対策・解説・警戒カードは最新シーズンのものを表示
   const editorial = catalog.megamiEditorials.find(
-    (e) => e.variantSlug === variant.slug && e.seasonCode === seasonCode && e.status === 'published'
+    (e) => e.variantSlug === variant.slug && e.seasonCode === latestSeasonCode && e.status === 'published'
   )
 
-  const cards = catalog.cards
+  const latestCards = catalog.cards
     .filter((c) => c.variantSlug === variant.slug)
     .map((c) => ({
       card: c,
-      version: resolveCardVersion(catalog, c, format, seasonCode),
+      version: resolveCardVersion(catalog, c, format, latestSeasonCode),
       ban: catalog.cardBans.find(
-        (b) => b.cardSlug === c.slug && b.seasonCode === seasonCode && b.format === format
+        (b) => b.cardSlug === c.slug && b.seasonCode === latestSeasonCode && b.format === format
+      ),
+    }))
+    .filter((x): x is { card: typeof x.card; version: NonNullable<typeof x.version>; ban: typeof x.ban } =>
+      Boolean(x.version)
+    )
+
+  // カードリストのみ選択中シーズンで切り替え
+  const cardListItems = catalog.cards
+    .filter((c) => c.variantSlug === variant.slug)
+    .map((c) => ({
+      card: c,
+      version: resolveCardVersion(catalog, c, format, cardSeasonCode),
+      ban: catalog.cardBans.find(
+        (b) => b.cardSlug === c.slug && b.seasonCode === cardSeasonCode && b.format === format
       ),
     }))
     .filter((x): x is { card: typeof x.card; version: NonNullable<typeof x.version>; ban: typeof x.ban } =>
@@ -220,7 +420,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
   )
 
   const relatedUpdates = catalog.cardUpdates.filter((u) =>
-    cards.some((c) => c.card.slug === u.cardSlug)
+    latestCards.some((c) => c.card.slug === u.cardSlug)
   )
 
   const relatedVs = vsVotes.filter(
@@ -228,16 +428,16 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
   )
 
   const availablePool = catalog.variants.filter((v) =>
-    isVariantAvailable(catalog, v.slug, format, seasonCode)
+    isVariantAvailable(catalog, v.slug, format, latestSeasonCode)
   )
   const currentIdx = availablePool.findIndex((v) => v.slug === variant.slug)
   const prevVariant = currentIdx > 0 ? availablePool[currentIdx - 1] : null
   const nextVariant =
     currentIdx >= 0 && currentIdx < availablePool.length - 1 ? availablePool[currentIdx + 1] : null
   const megamiMap = new Map(catalog.megami.map((m) => [m.slug, m]))
-  const cardMap = new Map(cards.map((c) => [c.card.slug, c]))
+  const cardMap = new Map(latestCards.map((c) => [c.card.slug, c]))
 
-  const watchCards = cards.filter(
+  const watchCards = latestCards.filter(
     (c) => c.card.kind === 'trump' || c.version.subtypes.includes('reaction')
   )
 
@@ -258,17 +458,25 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
       {/* 1. ヘッダー */}
       <section className="panel">
         <div className="entity-header">
-          <div>
-            <h1>
-              {megami.name}
-              {variant.variantType !== 'origin' && (
-                <span className="variant-sub">（アナザー：{variant.title}）</span>
-              )}
-            </h1>
-            <p className="muted">
-              象徴武器：{megami.weapon} ／ プール系列：
-              {variant.poolSeries === 'shinmaku' ? '新幕（古典戦枠）' : '再演'}
-            </p>
+          <div className="entity-title-with-sd">
+            {editorial && variant.sdImagePath && (
+              <img
+                src={variant.sdImagePath}
+                alt={`${megami.name} ちびキャラ`}
+                className="sd-avatar"
+              />
+            )}
+            <div>
+              <h1>
+                {megami.name}
+                {variant.variantType !== 'origin' && (
+                  <span className="variant-sub">（アナザー：{variant.title}）</span>
+                )}
+              </h1>
+              <p className="muted">
+                象徴武器：{megami.weapon}
+              </p>
+            </div>
           </div>
           <div className="inline-actions">
             <AppLink to={`/quick/?o1=${variant.slug}`} className="btn btn-sm btn-primary">
@@ -280,9 +488,9 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
           </div>
         </div>
 
-        {/* バリアントタブ & シーズンタブ（URL不変） */}
-        <div className="subtab-bar">
-          {siblingVariants.length > 1 && (
+        {/* バリアントタブ（URL不変） */}
+        {siblingVariants.length > 1 && (
+          <div className="subtab-bar">
             <div className="tab-group">
               <span className="tab-label">版：</span>
               {siblingVariants.map((sv) => (
@@ -295,62 +503,181 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                 </AppLink>
               ))}
             </div>
-          )}
-          <div className="tab-group">
-            <span className="tab-label">シーズン：</span>
-            {catalog.seasons.map((s) => (
-              <button
-                key={s.code}
-                type="button"
-                className={`tab-btn ${seasonCode === s.code ? 'active' : ''}`}
-                onClick={() => setSeasonCode(s.code)}
-              >
-                {s.name}
-              </button>
-            ))}
           </div>
-        </div>
+        )}
 
-        <div className="table-wrap mt-md">
-          <table className="kv-table">
-            <tbody>
-              <tr>
-                <th>得意間合</th>
-                <td className="mono">{variant.bestRange ?? '-'}</td>
-                <th>戦術タイプ</th>
-                <td>{variant.roleLabel ?? '-'}</td>
-              </tr>
-              <tr>
-                <th>難易度</th>
-                <td>{variant.difficulty ?? '-'}</td>
-                <th>収録セット</th>
-                <td>{variant.setName ?? '-'}</td>
-              </tr>
-              <tr>
-                <th>起源戦使用可否</th>
-                <td>{kigenAvailable ? '使用可能' : '使用不可'}</td>
-                <th>フォーマット状態</th>
-                <td>
-                  {available ? `${formatLabel(format)}で使用可` : `${formatLabel(format)}では使用不可`}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div className={editorial ? 'entity-hero-grid mt-md' : 'mt-md'}>
+          <div className="table-wrap">
+            <table className="kv-table">
+              <tbody>
+                <tr>
+                  <th>得意間合</th>
+                  <td className="mono">{variant.bestRange ?? '-'}</td>
+                  <th>戦術タイプ</th>
+                  <td>{variant.roleLabel ?? '-'}</td>
+                </tr>
+                <tr>
+                  <th>難易度</th>
+                  <td>{variant.difficulty ?? '-'}</td>
+                  <th>収録セット</th>
+                  <td>
+                    {variant.setName ? (
+                      <AppLink to={`/set/#${encodeURIComponent(variant.setName)}`}>
+                        {variant.setName}
+                      </AppLink>
+                    ) : (
+                      '-'
+                    )}
+                  </td>
+                </tr>
+                <tr>
+                  <th>使用可能フォーマット</th>
+                  <td colSpan={3}>
+                    <div className="format-avail-list">
+                      <AppLink to="/format/kigen" className={`format-avail-chip ${kigenAvailable ? 'ok' : 'ng'}`}>
+                        起源戦：{kigenAvailable ? '〇' : '✕'}
+                      </AppLink>
+                      <AppLink to="/format/kanzen" className={`format-avail-chip ${kanzenAvailable ? 'ok' : 'ng'}`}>
+                        完全戦：{kanzenAvailable ? '〇' : '✕'}
+                      </AppLink>
+                      <AppLink to="/format/koten" className={`format-avail-chip ${kotenAvailable ? 'ok' : 'ng'}`}>
+                        古典戦：{kotenAvailable ? '〇' : '✕'}
+                      </AppLink>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-        {/* 2. 一言でいうと（結論最上部） */}
-        <div className="conclusion-box mt-md">
-          <strong>一言でいうと：</strong>{' '}
-          {editorial?.summary ?? '対策・解説は現在準備中です（※数値データとカード一覧のみ表示）。'}
+          {editorial && (
+            <aside className="entity-media-slot" aria-label="メガミタロット画像">
+              {variant.tarotImagePath ? (
+                <figure className="entity-media-frame">
+                  <img
+                    src={variant.tarotImagePath}
+                    alt={`${megami.name}${variant.variantType !== 'origin' ? `（${variant.title}）` : ''} メガミタロット`}
+                    className="tarot-img"
+                  />
+                  <figcaption className="media-caption">メガミタロット</figcaption>
+                </figure>
+              ) : (
+                <div className="entity-media-placeholder">
+                  <strong>タロット画像枠（未登録）</strong>
+                  <span>
+                    <code>public/images/megami/tarot/</code> に配置し CSV の <code>tarot_image_path</code> を指定してください
+                  </span>
+                </div>
+              )}
+            </aside>
+          )}
         </div>
       </section>
 
-      {/* 3. 相手にしたときの対策 */}
+      {/* 2. 自分で使うとき */}
+      <section className="panel">
+        <h2>自分で使うとき</h2>
+        {editorial ? (
+          <>
+            {editorial.winCondition && (
+              <p>
+                <strong>主な勝ち筋：</strong> {editorial.winCondition}
+              </p>
+            )}
+            {editorial.usageText && <p>{editorial.usageText}</p>}
+            <p className="muted">
+              具体的な2柱ペアの構築・対面別の細かな解説は{' '}
+              <AppLink to={`/build/?v=${variant.slug}`}>このメガミを含む投稿一覧</AppLink> をご覧ください。
+            </p>
+          </>
+        ) : (
+          <p className="muted">使い方ガイドは準備中です。</p>
+        )}
+      </section>
+
+      {/* 3. カード11枚一覧（自動＋一言評価 / シーズン選択はカードリストのみ反映） */}
+      <section className="panel">
+        <div className="panel-header">
+          <div>
+            <h2>カード一覧（通常7・切札4）</h2>
+            <span className="auto-label">採用率は投稿から自動集計</span>
+          </div>
+          <label className="inline-season-select">
+            <span>表示シーズン：</span>
+            <select
+              value={cardSeasonCode}
+              onChange={(e) => setCardSeasonCode(e.target.value)}
+              aria-label="カード一覧の表示シーズン"
+              className="select-compact"
+            >
+              {catalog.seasons.map((s) => (
+                <option key={s.code} value={s.code}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>枠</th>
+                <th>カード名</th>
+                <th>種別</th>
+                <th>間合</th>
+                <th>ダメ / 消費</th>
+                <th>採用率</th>
+                <th>一言評価</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cardListItems.map(({ card, version, ban }) => {
+                const adopt = getCardAdoptionRate(card.slug, variant.slug)
+                const note = editorial?.cardNotes?.[card.slug]
+                return (
+                  <tr key={card.slug}>
+                    <td className="mono">{card.slot}</td>
+                    <td>
+                      <AppLink to={`/card/${card.slug}`} className="strong-link">
+                        {card.name}
+                      </AppLink>
+                      {ban && <span className="mini-tag ban-tag">禁止</span>}
+                    </td>
+                    <td>
+                      <span className={`kind-badge ${card.kind}`}>
+                        {card.kind === 'trump' ? '切札' : '通常'}
+                      </span>{' '}
+                      <small>{cardTypeLabel(version.cardType)}</small>
+                    </td>
+                    <td className="mono">{formatRange(version)}</td>
+                    <td className="mono">
+                      {version.cardType === 'attack'
+                        ? formatDamage(version)
+                        : version.flareCost !== null
+                          ? `フレア${version.flareCost}`
+                          : version.chargeCost !== null
+                            ? `納${version.chargeCost}`
+                            : '-'}
+                    </td>
+                    <td className="mono">
+                      {adopt.pct !== null ? `${adopt.pct}% (${adopt.count}/${adopt.total})` : '-'}
+                    </td>
+                    <td>{note ?? <span className="muted">-</span>}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 4. 相手にしたときの対策 */}
       <section className="panel">
         <h2>相手にしたときの対策</h2>
         {!editorial ? (
           <div className="notice-box info-box">
-            <strong>対策は準備中：</strong> このメガミ（または選択中シーズン）の編集対策欄は未作成です。下の「警戒カード・カード一覧」から各カードの自動生成対策表を確認できます。
+            <strong>対策は準備中：</strong> このメガミの編集対策欄は未作成です。下の「警戒カード」および各カードページから自動生成対策表を確認できます。
           </div>
         ) : (
           <>
@@ -419,87 +746,6 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* 4. 自分で使うとき */}
-      <section className="panel">
-        <h2>自分で使うとき</h2>
-        {editorial ? (
-          <>
-            {editorial.winCondition && (
-              <p>
-                <strong>主な勝ち筋：</strong> {editorial.winCondition}
-              </p>
-            )}
-            {editorial.usageText && <p>{editorial.usageText}</p>}
-            <p className="muted">
-              具体的な2柱ペアの構築・対面別の細かな解説は{' '}
-              <AppLink to={`/build/?v=${variant.slug}`}>このメガミを含む投稿一覧</AppLink> をご覧ください。
-            </p>
-          </>
-        ) : (
-          <p className="muted">使い方ガイドは準備中です。</p>
-        )}
-      </section>
-
-      {/* 5. カード11枚一覧（自動＋一言評価） */}
-      <section className="panel">
-        <div className="panel-header">
-          <h2>カード一覧（通常7・切札4）</h2>
-          <span className="auto-label">採用率は投稿から自動集計</span>
-        </div>
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>枠</th>
-                <th>カード名</th>
-                <th>種別</th>
-                <th>間合</th>
-                <th>ダメ / 消費</th>
-                <th>採用率</th>
-                <th>一言評価</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cards.map(({ card, version, ban }) => {
-                const adopt = getCardAdoptionRate(card.slug, variant.slug)
-                const note = editorial?.cardNotes?.[card.slug]
-                return (
-                  <tr key={card.slug}>
-                    <td className="mono">{card.slot}</td>
-                    <td>
-                      <AppLink to={`/card/${card.slug}`} className="strong-link">
-                        {card.name}
-                      </AppLink>
-                      {ban && <span className="mini-tag ban-tag">禁止</span>}
-                    </td>
-                    <td>
-                      <span className={`kind-badge ${card.kind}`}>
-                        {card.kind === 'trump' ? '切札' : '通常'}
-                      </span>{' '}
-                      <small>{cardTypeLabel(version.cardType)}</small>
-                    </td>
-                    <td className="mono">{formatRange(version)}</td>
-                    <td className="mono">
-                      {version.cardType === 'attack'
-                        ? formatDamage(version)
-                        : version.flareCost !== null
-                          ? `フレア${version.flareCost}`
-                          : version.chargeCost !== null
-                            ? `納${version.chargeCost}`
-                            : '-'}
-                    </td>
-                    <td className="mono">
-                      {adopt.pct !== null ? `${adopt.pct}% (${adopt.count}/${adopt.total})` : '-'}
-                    </td>
-                    <td>{note ?? <span className="muted">-</span>}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       {/* 6. 自動欄（関連投稿・相性投票・更新履歴） */}
       <section className="grid-2">
         <div className="panel">
@@ -513,7 +759,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
             <ul className="compact-list">
               {relatedPosts.map((p) => (
                 <li key={p.id}>
-                  <span className="mini-tag">{p.postType}</span>{' '}
+                  <span className="mini-tag">{p.postType === 'combo' ? 'コンボレシピ' : 'デッキレシピ'}</span>{' '}
                   <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
                 </li>
               ))}
@@ -560,15 +806,10 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* 7. 下部：入手・設定・前後リンク */}
+      {/* 6. 下部：紹介・前後リンク */}
       <section className="panel">
-        <h2>入手方法・紹介</h2>
-        <p>
-          <strong>入手方法：</strong> {variant.acquisitionNote ?? '-'}
-        </p>
-        <p>
-          <strong>紹介：</strong> {variant.loreIntro ?? '-'}
-        </p>
+        <h2>紹介</h2>
+        <p>{variant.loreIntro ?? '-'}</p>
         <div className="prev-next-nav mt-md">
           <div>
             {prevVariant && (
@@ -586,6 +827,123 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+    </Layout>
+  )
+}
+
+export function SetListPage() {
+  const { catalog } = useApp()
+  const latestSeasonCode = getCurrentSeasonCode(catalog)
+
+  useEffect(() => {
+    document.title = '収録セット一覧｜ふるよに徹底攻略（よに徹）'
+  }, [])
+
+  const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
+
+  const groupedSets = useMemo(() => {
+    const map = new Map<string, typeof catalog.variants>()
+    for (const v of catalog.variants) {
+      const key = v.setName ?? 'その他・未分類'
+      const list = map.get(key) ?? []
+      list.push(v)
+      map.set(key, list)
+    }
+    return [...map.entries()]
+  }, [catalog.variants])
+
+  return (
+    <Layout breadcrumbs={[{ label: 'メガミ図鑑', to: '/megami/' }, { label: '収録セット一覧' }]}>
+      <section className="panel">
+        <div className="panel-header">
+          <div>
+            <h1>収録セット一覧</h1>
+            <p className="muted">各セットに収録されているメガミ（オリジン・アナザー）の一覧です。</p>
+          </div>
+          <span className="auto-label">{groupedSets.length}セット</span>
+        </div>
+
+        <div className="subtab-bar">
+          <div className="tab-group">
+            <span className="tab-label">目次：</span>
+            {groupedSets.map(([setName]) => (
+              <a key={setName} href={`#${encodeURIComponent(setName)}`} className="tab-btn">
+                {setName}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {groupedSets.map(([setName, variants]) => (
+        <section key={setName} id={encodeURIComponent(setName)} className="panel">
+          <div className="panel-header">
+            <h2>{setName}</h2>
+            <span className="auto-label">{variants.length}柱収録</span>
+          </div>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>メガミ</th>
+                  <th>区分</th>
+                  <th>象徴武器</th>
+                  <th>得意間合</th>
+                  <th>戦術タイプ</th>
+                  <th>使用可能フォーマット</th>
+                </tr>
+              </thead>
+              <tbody>
+                {variants.map((v) => {
+                  const m = megamiMap.get(v.megamiSlug)
+                  if (!m) return null
+                  const hasEditorial = catalog.megamiEditorials.some(
+                    (e) =>
+                      e.variantSlug === v.slug &&
+                      e.seasonCode === latestSeasonCode &&
+                      e.status === 'published'
+                  )
+                  const kigenOk = isVariantAvailable(catalog, v.slug, 'kigen', latestSeasonCode)
+                  const kanzenOk = isVariantAvailable(catalog, v.slug, 'kanzen', latestSeasonCode)
+                  const kotenOk = isVariantAvailable(catalog, v.slug, 'koten', latestSeasonCode)
+                  return (
+                    <tr key={v.slug}>
+                      <td>
+                        <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
+                          {hasEditorial && v.sdImagePath && (
+                            <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                          )}
+                          <span>
+                            {m.name}
+                            {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                          </span>
+                        </AppLink>
+                      </td>
+                      <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
+                      <td>{m.weapon}</td>
+                      <td className="mono">{v.bestRange ?? '-'}</td>
+                      <td>{v.roleLabel ?? '-'}</td>
+                      <td>
+                        <div className="format-avail-list">
+                          <AppLink to="/format/kigen" className={`format-avail-chip ${kigenOk ? 'ok' : 'ng'}`}>
+                            起源：{kigenOk ? '〇' : '✕'}
+                          </AppLink>
+                          <AppLink to="/format/kanzen" className={`format-avail-chip ${kanzenOk ? 'ok' : 'ng'}`}>
+                            完全：{kanzenOk ? '〇' : '✕'}
+                          </AppLink>
+                          <AppLink to="/format/koten" className={`format-avail-chip ${kotenOk ? 'ok' : 'ng'}`}>
+                            古典：{kotenOk ? '〇' : '✕'}
+                          </AppLink>
+                        </div>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
     </Layout>
   )
 }

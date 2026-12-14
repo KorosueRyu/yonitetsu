@@ -42,7 +42,8 @@ try {
     $variants = $pdo->query(
         'SELECT m.slug AS megamiSlug, v.slug, v.variant_type AS variantType, v.title, v.role_label AS roleLabel,
                 v.best_range AS bestRange, v.difficulty, v.set_name AS setName, v.pool_series AS poolSeries,
-                s.code AS releasedSeasonCode, v.acquisition_note AS acquisitionNote, v.lore_intro AS loreIntro
+                s.code AS releasedSeasonCode, v.acquisition_note AS acquisitionNote, v.lore_intro AS loreIntro,
+                v.tarot_image_path AS tarotImagePath, v.sd_image_path AS sdImagePath
          FROM megami_variants v
          JOIN megami m ON m.id = v.megami_id
          LEFT JOIN seasons s ON s.id = v.released_season_id

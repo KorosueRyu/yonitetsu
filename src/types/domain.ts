@@ -1,11 +1,11 @@
 export type FormatCode = 'kigen' | 'kanzen' | 'koten'
 export type PoolSeries = 're' | 'shinmaku'
 export type VariantType = 'origin' | 'another1' | 'another2' | 'another3'
-export type CardKind = 'normal' | 'trump'
-export type CardType = 'attack' | 'action' | 'grant'
+export type CardKind = 'normal' | 'trump' | 'other'
+export type CardType = 'attack' | 'action' | 'grant' | 'variable' | 'other'
 export type TagCategory = 'reaction_ability' | 'condition' | 'effect' | 'after_attack' | 'property'
 export type TimingKind = 'before_attack' | 'on_attack' | 'state'
-export type PostType = 'build' | 'pair' | 'counter' | 'recipe'
+export type PostType = 'deck' | 'combo'
 
 export interface Season {
   code: string
@@ -34,6 +34,8 @@ export interface MegamiVariant {
   releasedSeasonCode: string | null
   acquisitionNote: string | null
   loreIntro: string | null
+  tarotImagePath: string | null
+  sdImagePath: string | null
 }
 
 export interface VariantAvailability {

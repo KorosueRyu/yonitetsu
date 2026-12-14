@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T15:02:13.728Z",
+  "generatedAt": "2026-12-14T15:16:22.950Z",
   "seasons": [
     {
       "code": "re-s1",
@@ -83,7 +83,9 @@
       "poolSeries": "re",
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "桜降る代の中心に立つ刀のメガミ（※暫定紹介文）。"
+      "loreIntro": "桜降る代の中心に立つ刀のメガミ（※暫定紹介文）。",
+      "tarotImagePath": "/images/megami/tarot/tarot_01_yurina.png",
+      "sdImagePath": "/images/megami/sd/sd_yurina.png"
     },
     {
       "megamiSlug": "yurina",
@@ -97,7 +99,9 @@
       "poolSeries": "re",
       "releasedSeasonCode": "re-s2",
       "acquisitionNote": "拡張セット収録（※暫定データ）",
-      "loreIntro": "ユリナのアナザー版（※暫定紹介文）。"
+      "loreIntro": "ユリナのアナザー版（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     },
     {
       "megamiSlug": "saine",
@@ -111,7 +115,9 @@
       "poolSeries": "re",
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "八相を軸に正確な間合管理を行う薙刀のメガミ（※暫定紹介文）。"
+      "loreIntro": "八相を軸に正確な間合管理を行う薙刀のメガミ（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     },
     {
       "megamiSlug": "himika",
@@ -125,7 +131,9 @@
       "poolSeries": "re",
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "遠間合からの連射と後退で主導権を握る銃のメガミ（※暫定紹介文）。"
+      "loreIntro": "遠間合からの連射と後退で主導権を握る銃のメガミ（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     },
     {
       "megamiSlug": "tokoyo",
@@ -138,8 +146,10 @@
       "setName": "基本セット",
       "poolSeries": "re",
       "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "基本セット収録（※暫定紹介文）",
-      "loreIntro": "境地と豊富な対応札で試合を制する扇のメガミ（※暫定紹介文）。"
+      "acquisitionNote": "基本セット収録（※暫定データ）",
+      "loreIntro": "境地と豊富な対応札で試合を制する扇のメガミ（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     },
     {
       "megamiSlug": "oboro",
@@ -153,7 +163,9 @@
       "poolSeries": "re",
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "設置とリソース操作で相手を翻弄する忍のメガミ（※暫定紹介文）。"
+      "loreIntro": "設置とリソース操作で相手を翻弄する忍のメガミ（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     },
     {
       "megamiSlug": "hagane",
@@ -167,7 +179,9 @@
       "poolSeries": "re",
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "拡張セット収録（※暫定データ）",
-      "loreIntro": "間合の移動を力に変える鎚のメガミ（※暫定紹介文）。"
+      "loreIntro": "間合の移動を力に変える鎚のメガミ（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     },
     {
       "megamiSlug": "utsuro",
@@ -181,7 +195,9 @@
       "poolSeries": "re",
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "拡張セット収録（※暫定データ）",
-      "loreIntro": "ダストとフレアを操り持久戦を制する鎌のメガミ（※暫定紹介文）。"
+      "loreIntro": "ダストとフレアを操り持久戦を制する鎌のメガミ（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     },
     {
       "megamiSlug": "kururu",
@@ -195,7 +211,9 @@
       "poolSeries": "re",
       "releasedSeasonCode": "re-s2",
       "acquisitionNote": "拡張セット収録（※暫定データ）",
-      "loreIntro": "機巧の条件を満たして多様な効果を発揮するメガミ（※暫定紹介文）。"
+      "loreIntro": "機巧の条件を満たして多様な効果を発揮するメガミ（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     },
     {
       "megamiSlug": "korunu",
@@ -209,7 +227,9 @@
       "poolSeries": "shinmaku",
       "releasedSeasonCode": "re-s1",
       "acquisitionNote": "新幕シリーズ収録（※暫定データ）",
-      "loreIntro": "凍結で基本動作を縛る古典戦プール枠メガミ（※暫定紹介文）。"
+      "loreIntro": "凍結で基本動作を縛る古典戦プール枠メガミ（※暫定紹介文）。",
+      "tarotImagePath": null,
+      "sdImagePath": null
     }
   ],
   "variantAvailability": [
@@ -1601,7 +1621,7 @@
       "chargeCost": null,
       "effectText": "【攻撃】適正間合3-4、4/4、消費フレア7（※暫定テストデータ。実数値は公式カードリストで要確認）。",
       "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": null
+      "imagePath": "/images/cards/01_yurina_o_s_1.png"
     },
     {
       "id": "uranami-arashi::re-s2::re",
