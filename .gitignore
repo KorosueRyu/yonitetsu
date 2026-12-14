@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Local & server secrets
+.env
+.env.*
+!.env.example
+api/.env
+api/config.php
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
