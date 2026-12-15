@@ -1,73 +1,202 @@
 {
-  "generatedAt": "2026-12-15T02:45:45.084Z",
+  "generatedAt": "2026-12-15T18:23:16.659Z",
   "seasons": [
     {
-      "code": "re-s1",
-      "name": "再演シーズン1（アーカイブ）",
+      "code": "re-s1-1",
+      "name": "再演シーズン1-1（アーカイブ）",
       "startsOn": "2025-04-01",
-      "isCurrent": false
+      "isCurrent": false,
+      "isUnreleased": false
     },
     {
-      "code": "re-s2",
-      "name": "再演シーズン2（暫定現行）",
+      "code": "re-s1-2",
+      "name": "再演シーズン1-2",
       "startsOn": "2026-04-01",
-      "isCurrent": true
+      "isCurrent": true,
+      "isUnreleased": false
+    },
+    {
+      "code": "re-s2-1",
+      "name": "再演シーズン2-1（プレリリース）",
+      "startsOn": "2026-10-01",
+      "isCurrent": false,
+      "isUnreleased": true
     }
   ],
   "megami": [
     {
       "slug": "yurina",
       "name": "ユリナ",
-      "weapon": "刀",
-      "sortOrder": 1
+      "sortOrder": 1,
+      "keywordAbility": "決死"
     },
     {
       "slug": "saine",
       "name": "サイネ",
-      "weapon": "薙刀",
-      "sortOrder": 2
+      "sortOrder": 2,
+      "keywordAbility": "八相"
     },
     {
       "slug": "himika",
       "name": "ヒミカ",
-      "weapon": "銃",
-      "sortOrder": 3
+      "sortOrder": 3,
+      "keywordAbility": "連火"
     },
     {
       "slug": "tokoyo",
       "name": "トコヨ",
-      "weapon": "扇",
-      "sortOrder": 4
+      "sortOrder": 4,
+      "keywordAbility": "境地"
     },
     {
       "slug": "oboro",
       "name": "オボロ",
-      "weapon": "忍",
-      "sortOrder": 5
+      "sortOrder": 5,
+      "keywordAbility": "設置"
+    },
+    {
+      "slug": "yukihi",
+      "name": "ユキヒ",
+      "sortOrder": 6,
+      "keywordAbility": "変貌"
+    },
+    {
+      "slug": "sinra",
+      "name": "シンラ",
+      "sortOrder": 7,
+      "keywordAbility": "計略"
     },
     {
       "slug": "hagane",
       "name": "ハガネ",
-      "weapon": "鎚",
-      "sortOrder": 6
+      "sortOrder": 8,
+      "keywordAbility": "遠心"
     },
     {
-      "slug": "utsuro",
-      "name": "ウツロ",
-      "weapon": "鎌",
-      "sortOrder": 7
+      "slug": "chikage",
+      "name": "チカゲ",
+      "sortOrder": 9,
+      "keywordAbility": "毒袋"
     },
     {
       "slug": "kururu",
       "name": "クルル",
-      "weapon": "からくり",
-      "sortOrder": 8
+      "sortOrder": 10,
+      "keywordAbility": "機巧"
+    },
+    {
+      "slug": "thallya",
+      "name": "サリヤ",
+      "sortOrder": 11,
+      "keywordAbility": "造花"
+    },
+    {
+      "slug": "raira",
+      "name": "ライラ",
+      "sortOrder": 12,
+      "keywordAbility": "風雷"
+    },
+    {
+      "slug": "utsuro",
+      "name": "ウツロ",
+      "sortOrder": 13,
+      "keywordAbility": "灰塵"
+    },
+    {
+      "slug": "honoka",
+      "name": "ホノカ",
+      "sortOrder": 14,
+      "keywordAbility": "開花"
     },
     {
       "slug": "korunu",
       "name": "コルヌ",
-      "weapon": "橇",
-      "sortOrder": 9
+      "sortOrder": 15,
+      "keywordAbility": "凍結"
+    },
+    {
+      "slug": "yatsuha",
+      "name": "ヤツハ",
+      "sortOrder": 16,
+      "keywordAbility": "鏡映"
+    },
+    {
+      "slug": "hatsumi",
+      "name": "ハツミ",
+      "sortOrder": 17,
+      "keywordAbility": "航海"
+    },
+    {
+      "slug": "mizuki",
+      "name": "ミズキ",
+      "sortOrder": 18,
+      "keywordAbility": "統率"
+    },
+    {
+      "slug": "kodama",
+      "name": "コダマ",
+      "sortOrder": 90,
+      "keywordAbility": "不動"
+    },
+    {
+      "slug": "megumi",
+      "name": "メグミ",
+      "sortOrder": 19,
+      "keywordAbility": "異桜"
+    },
+    {
+      "slug": "kanawe",
+      "name": "カナヱ",
+      "sortOrder": 20,
+      "keywordAbility": "神語"
+    },
+    {
+      "slug": "kamuwi",
+      "name": "カムヰ",
+      "sortOrder": 21,
+      "keywordAbility": "禁忌"
+    },
+    {
+      "slug": "renri",
+      "name": "レンリ",
+      "sortOrder": 22,
+      "keywordAbility": "偽証"
+    },
+    {
+      "slug": "kiriko",
+      "name": "キリコ",
+      "sortOrder": 91,
+      "keywordAbility": "剣舞"
+    },
+    {
+      "slug": "akina",
+      "name": "アキナ",
+      "sortOrder": 23,
+      "keywordAbility": "相場"
+    },
+    {
+      "slug": "sisui",
+      "name": "シスイ",
+      "sortOrder": 24,
+      "keywordAbility": "裂傷"
+    },
+    {
+      "slug": "misora",
+      "name": "ミソラ",
+      "sortOrder": 25,
+      "keywordAbility": "照準"
+    },
+    {
+      "slug": "innealra",
+      "name": "イヌル",
+      "sortOrder": 26,
+      "keywordAbility": "共鳴"
+    },
+    {
+      "slug": "kiseki",
+      "name": "キセキ",
+      "sortOrder": 27,
+      "keywordAbility": "-"
     }
   ],
   "variants": [
@@ -76,494 +205,1924 @@
       "slug": "yurina",
       "variantType": "origin",
       "title": "オリジン",
+      "weapon": "刀",
       "roleLabel": "近距離高火力・決闘者",
       "bestRange": "2〜4",
       "difficulty": "初心者向け",
-      "setName": "基本セット",
+      "setName": "再演：基本セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "桜降る代の中心に立つ刀のメガミ（※暫定紹介文）。",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "桜降る代の中心に立つ刀のメガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_01_yurina.png",
       "sdImagePath": "/images/megami/sd/sd_yurina.png",
-      "keywordAbility": "決闘"
+      "status": "active"
     },
     {
       "megamiSlug": "yurina",
       "slug": "yurina-a1",
       "variantType": "another1",
-      "title": "絆の刀（暫定）",
+      "title": "第一章",
+      "weapon": "古刀",
       "roleLabel": "中近距離・柔軟打点",
-      "bestRange": "2〜5",
+      "bestRange": "2〜3",
       "difficulty": "標準",
-      "setName": "達人セット",
+      "setName": "再演：基本セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s2",
-      "acquisitionNote": "拡張セット収録（※暫定データ）",
-      "loreIntro": "ユリナのアナザー版（※暫定紹介文）。",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ユリナのアナザー版。",
       "tarotImagePath": "/images/megami/tarot/tarot_01_yurina_a1.png",
       "sdImagePath": "/images/megami/sd/sd_yurina_a1.png",
-      "keywordAbility": "決闘"
+      "status": "active"
+    },
+    {
+      "megamiSlug": "yurina",
+      "slug": "yurina-a2",
+      "variantType": "another2",
+      "title": "調停者",
+      "weapon": "心",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜5",
+      "difficulty": "標準",
+      "setName": "再演：基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ユリナのアナザー2版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_01_yurina_a2.png",
+      "sdImagePath": null,
+      "status": "active"
     },
     {
       "megamiSlug": "saine",
       "slug": "saine",
       "variantType": "origin",
       "title": "オリジン",
+      "weapon": "薙刀",
       "roleLabel": "中距離コントロール・八相",
       "bestRange": "3〜5",
-      "difficulty": "標準",
-      "setName": "基本セット",
+      "difficulty": "初心者向け",
+      "setName": "再演：基本セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "八相を軸に正確な間合管理を行う薙刀のメガミ（※暫定紹介文）。",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "八相を軸に正確な間合管理を行う薙刀のメガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_02_saine.png",
       "sdImagePath": "/images/megami/sd/sd_saine.png",
-      "keywordAbility": "八相"
+      "status": "active"
+    },
+    {
+      "megamiSlug": "saine",
+      "slug": "saine-a1",
+      "variantType": "another1",
+      "title": "第二章",
+      "weapon": "琵琶",
+      "roleLabel": "中距離・八相（※暫定）",
+      "bestRange": "3〜5",
+      "difficulty": "標準",
+      "setName": "再演：基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "サイネのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_02_saine_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_saine_a1.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "saine",
+      "slug": "saine-a2",
+      "variantType": "another2",
+      "title": "徒神",
+      "weapon": "拒絶",
+      "roleLabel": "中距離・八相（※暫定）",
+      "bestRange": "3〜5",
+      "difficulty": "標準",
+      "setName": "再演：基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "サイネのアナザー2版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_02_saine_a2.png",
+      "sdImagePath": "/images/megami/sd/sd_saine_a2.png",
+      "status": "active"
     },
     {
       "megamiSlug": "himika",
       "slug": "himika",
       "variantType": "origin",
       "title": "オリジン",
+      "weapon": "銃",
       "roleLabel": "遠距離速攻・連射",
       "bestRange": "5〜8",
       "difficulty": "初心者向け",
-      "setName": "基本セット",
+      "setName": "再演：基本セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "遠間合からの連射と後退で主導権を握る銃のメガミ（※暫定紹介文）。",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "遠間合からの連射と後退で主導権を握る銃のメガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_03_himika.png",
       "sdImagePath": "/images/megami/sd/sd_himika.png",
-      "keywordAbility": "連火"
+      "status": "active"
+    },
+    {
+      "megamiSlug": "himika",
+      "slug": "himika-a1",
+      "variantType": "another1",
+      "title": "原初",
+      "weapon": "炎",
+      "roleLabel": "遠距離・連火（※暫定）",
+      "bestRange": "1〜8",
+      "difficulty": "標準",
+      "setName": "再演：基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ヒミカのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_03_himika_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_himika_a1.png",
+      "status": "active"
     },
     {
       "megamiSlug": "tokoyo",
       "slug": "tokoyo",
       "variantType": "origin",
       "title": "オリジン",
+      "weapon": "扇",
       "roleLabel": "境地・対応と制御",
-      "bestRange": "3〜6",
+      "bestRange": "2〜4",
       "difficulty": "標準",
-      "setName": "基本セット",
+      "setName": "再演：基本セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "境地と豊富な対応札で試合を制する扇のメガミ（※暫定紹介文）。",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "境地と豊富な対応札で試合を制する扇のメガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_04_tokoyo.png",
       "sdImagePath": "/images/megami/sd/sd_tokoyo.png",
-      "keywordAbility": "境地"
+      "status": "active"
+    },
+    {
+      "megamiSlug": "tokoyo",
+      "slug": "tokoyo-a1",
+      "variantType": "another1",
+      "title": "旅芸人",
+      "weapon": "笛",
+      "roleLabel": "境地（※暫定）",
+      "bestRange": "2〜5",
+      "difficulty": "標準",
+      "setName": "再演：基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "トコヨのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_04_tokoyo_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_tokoyo_a1.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "tokoyo",
+      "slug": "tokoyo-a2",
+      "variantType": "another2",
+      "title": "徒神",
+      "weapon": "恐怖",
+      "roleLabel": "境地（※暫定）",
+      "bestRange": "2〜4",
+      "difficulty": "標準",
+      "setName": "再演：基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "トコヨのアナザー2版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_04_tokoyo_a2.png",
+      "sdImagePath": null,
+      "status": "active"
     },
     {
       "megamiSlug": "oboro",
       "slug": "oboro",
       "variantType": "origin",
       "title": "オリジン",
+      "weapon": "忍",
       "roleLabel": "設置・リソース干渉",
-      "bestRange": "1〜4",
-      "difficulty": "上級者向け",
-      "setName": "基本セット",
+      "bestRange": "2〜5",
+      "difficulty": "初心者向け",
+      "setName": "再演：基本セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "基本セット収録（※暫定データ）",
-      "loreIntro": "設置とリソース操作で相手を翻弄する忍のメガミ（※暫定紹介文）。",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "設置とリソース操作で相手を翻弄する忍のメガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_05_oboro.png",
       "sdImagePath": "/images/megami/sd/sd_oboro.png",
-      "keywordAbility": "設置"
+      "status": "active"
+    },
+    {
+      "megamiSlug": "oboro",
+      "slug": "oboro-a1",
+      "variantType": "another1",
+      "title": "第三章",
+      "weapon": "戦略",
+      "roleLabel": "設置（※暫定）",
+      "bestRange": "3〜5",
+      "difficulty": "初心者向け",
+      "setName": "再演：基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "オボロのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_05_oboro_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_oboro_a1.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "oboro",
+      "slug": "oboro-a2",
+      "variantType": "another2",
+      "title": "消失",
+      "weapon": "電子",
+      "roleLabel": "設置（※暫定）",
+      "bestRange": "1〜5",
+      "difficulty": "標準",
+      "setName": "再演：基本セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "オボロのアナザー2版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_05_oboro_a2.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "yukihi",
+      "slug": "yukihi",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "傘/簪",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "0〜6",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ユキヒのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_06_yukihi.png",
+      "sdImagePath": "/images/megami/sd/sd_yukihi_a.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "yukihi",
+      "slug": "yukihi-a1",
+      "variantType": "another1",
+      "title": "社交界",
+      "weapon": "社交",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "0〜6",
+      "difficulty": "上級者向け",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ユキヒのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_06_yukihi_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "sinra",
+      "slug": "sinra",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "書",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜8",
+      "difficulty": "上級者向け",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "シンラのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_07_shinra.png",
+      "sdImagePath": "/images/megami/sd/sd_shinra.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "sinra",
+      "slug": "sinra-a1",
+      "variantType": "another1",
+      "title": "教主",
+      "weapon": "経典",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜6",
+      "difficulty": "上級者向け",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "シンラのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_07_shinra_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_shinra_a1.png",
+      "status": "active"
     },
     {
       "megamiSlug": "hagane",
       "slug": "hagane",
       "variantType": "origin",
       "title": "オリジン",
+      "weapon": "鎚",
       "roleLabel": "遠心・一撃重量級",
-      "bestRange": "1〜3",
+      "bestRange": "0〜6",
       "difficulty": "上級者向け",
-      "setName": "達人セット",
+      "setName": "再演：達人セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "拡張セット収録（※暫定データ）",
-      "loreIntro": "間合の移動を力に変える鎚のメガミ（※暫定紹介文）。",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "間合の移動を力に変える鎚のメガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_08_hagane.png",
       "sdImagePath": "/images/megami/sd/sd_hagane.png",
-      "keywordAbility": "遠心"
+      "status": "active"
     },
     {
-      "megamiSlug": "utsuro",
-      "slug": "utsuro",
+      "megamiSlug": "hagane",
+      "slug": "hagane-a1",
+      "variantType": "another1",
+      "title": "鍛冶師",
+      "weapon": "金床",
+      "roleLabel": "遠心（※暫定）",
+      "bestRange": "0〜6",
+      "difficulty": "上級者向け",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ハガネのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_08_hagane_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "chikage",
+      "slug": "chikage",
       "variantType": "origin",
       "title": "オリジン",
-      "roleLabel": "ダスト操作・リソース削り",
-      "bestRange": "2〜4",
-      "difficulty": "上級者向け",
-      "setName": "第弐拡張",
+      "weapon": "毒",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜5",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "拡張セット収録（※暫定データ）",
-      "loreIntro": "ダストとフレアを操り持久戦を制する鎌のメガミ（※暫定紹介文）。",
-      "tarotImagePath": "/images/megami/tarot/tarot_13_utsuro.png",
-      "sdImagePath": "/images/megami/sd/sd_utsuro.png",
-      "keywordAbility": "灰塵"
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "チカゲのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_09_chikage.png",
+      "sdImagePath": "/images/megami/sd/sd_chikage.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "chikage",
+      "slug": "chikage-a1",
+      "variantType": "another1",
+      "title": "第四章",
+      "weapon": "絆",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "0〜5",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "チカゲのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_09_chikage_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_chikage_a1.png",
+      "status": "active"
     },
     {
       "megamiSlug": "kururu",
       "slug": "kururu",
       "variantType": "origin",
       "title": "オリジン",
+      "weapon": "絡繰",
       "roleLabel": "機構・機巧連携",
-      "bestRange": "3〜5",
+      "bestRange": "0〜10",
       "difficulty": "上級者向け",
-      "setName": "第参拡張",
+      "setName": "再演：達人セット",
       "poolSeries": "re",
-      "releasedSeasonCode": "re-s2",
-      "acquisitionNote": "拡張セット収録（※暫定データ）",
-      "loreIntro": "機巧の条件を満たして多様な効果を発揮するメガミ（※暫定紹介文）。",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "機巧の条件を満たして多様な効果を発揮するメガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_10_kururu.png",
       "sdImagePath": "/images/megami/sd/sd_kururu.png",
-      "keywordAbility": "機巧"
+      "status": "active"
+    },
+    {
+      "megamiSlug": "kururu",
+      "slug": "kururu-a1",
+      "variantType": "another1",
+      "title": "探索者",
+      "weapon": "機器",
+      "roleLabel": "機巧（※暫定）",
+      "bestRange": "0〜10",
+      "difficulty": "上級者向け",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "クルルのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_10_kururu_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_kururu_a1.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "kururu",
+      "slug": "kururu-a2",
+      "variantType": "another2",
+      "title": "徒神",
+      "weapon": "友情",
+      "roleLabel": "機巧（※暫定）",
+      "bestRange": "0〜10",
+      "difficulty": "上級者向け",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "クルルのアナザー2版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_10_kururu_a2.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "thallya",
+      "slug": "thallya",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "乗騎",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜7",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "サリヤのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_11_thallya.png",
+      "sdImagePath": "/images/megami/sd/sd_thallya.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "thallya",
+      "slug": "thallya-a1",
+      "variantType": "another1",
+      "title": "帰還",
+      "weapon": "新型",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜7",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "サリヤのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_11_thallya_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "raira",
+      "slug": "raira",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "爪",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜2",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ライラのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_12_raira.png",
+      "sdImagePath": "/images/megami/sd/sd_raira.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "raira",
+      "slug": "raira-a1",
+      "variantType": "another1",
+      "title": "祈祷師",
+      "weapon": "嵐",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜3",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ライラのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_12_raira_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "utsuro",
+      "slug": "utsuro",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "鎌",
+      "roleLabel": "ダスト操作・リソース削り",
+      "bestRange": "4〜7",
+      "difficulty": "上級者向け",
+      "setName": "再演：第壱拡張",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-2",
+      "loreIntro": "ダストとフレアを操り持久戦を制する鎌のメガミ。",
+      "tarotImagePath": "/images/megami/tarot/tarot_13_utsuro.png",
+      "sdImagePath": "/images/megami/sd/sd_utsuro.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "utsuro",
+      "slug": "utsuro-a1",
+      "variantType": "another1",
+      "title": "終章",
+      "weapon": "塵",
+      "roleLabel": "灰塵（※暫定）",
+      "bestRange": "4〜7",
+      "difficulty": "上級者向け",
+      "setName": "再演：第壱拡張",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-2",
+      "loreIntro": "ウツロのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_13_utsuro_a1.png",
+      "sdImagePath": "/images/megami/sd/sd_utsuro_a1.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "honoka",
+      "slug": "honoka",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "旗",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜5",
+      "difficulty": "標準",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ホノカのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_14.png",
+      "sdImagePath": "/images/megami/sd/sd_honoka.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "honoka",
+      "slug": "honoka-a1",
+      "variantType": "another1",
+      "title": "桜花拝",
+      "weapon": "勾玉",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜5",
+      "difficulty": "標準",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ホノカのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_14_a1.png",
+      "sdImagePath": null,
+      "status": "active"
     },
     {
       "megamiSlug": "korunu",
       "slug": "korunu",
       "variantType": "origin",
       "title": "オリジン",
+      "weapon": "橇",
       "roleLabel": "凍結・連撃（新幕枠）",
-      "bestRange": "2〜4",
+      "bestRange": "2〜5",
       "difficulty": "標準",
-      "setName": "新幕拡張（古典戦）",
-      "poolSeries": "shinmaku",
-      "releasedSeasonCode": "re-s1",
-      "acquisitionNote": "新幕シリーズ収録（※暫定データ）",
-      "loreIntro": "凍結で基本動作を縛る古典戦プール枠メガミ（※暫定紹介文）。",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "凍結で基本動作を縛る古典戦プール枠メガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_15_korunu.png",
       "sdImagePath": "/images/megami/sd/sd_korunu.png",
-      "keywordAbility": "凍結"
+      "status": "active"
+    },
+    {
+      "megamiSlug": "korunu",
+      "slug": "korunu-a1",
+      "variantType": "another1",
+      "title": "徒神",
+      "weapon": "試練",
+      "roleLabel": "凍結（※暫定）",
+      "bestRange": "2〜5",
+      "difficulty": "上級者向け",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "コルヌのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_15_korunu_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "yatsuha",
+      "slug": "yatsuha",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "鏡",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "3〜4",
+      "difficulty": "標準",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ヤツハのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_16.png",
+      "sdImagePath": "/images/megami/sd/sd_yatsuha.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "yatsuha",
+      "slug": "yatsuha-a1",
+      "variantType": "another1",
+      "title": "完全体",
+      "weapon": "華",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "3〜5",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ヤツハのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_16_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "yatsuha",
+      "slug": "yatsuha-aa1",
+      "variantType": "another2",
+      "title": "自我",
+      "weapon": "魂",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "3〜4",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ヤツハのアナザー2版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_16_aa1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "hatsumi",
+      "slug": "hatsumi",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "櫂",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "3〜6",
+      "difficulty": "標準",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ハツミのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_17.png",
+      "sdImagePath": "/images/megami/sd/sd_hatsumi.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "hatsumi",
+      "slug": "hatsumi-a1",
+      "variantType": "another1",
+      "title": "徒神",
+      "weapon": "信頼",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "3〜6",
+      "difficulty": "標準",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ハツミのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_17_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "mizuki",
+      "slug": "mizuki",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "兜",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜2",
+      "difficulty": "標準",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ミズキのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_18.png",
+      "sdImagePath": "/images/megami/sd/sd_mizuki.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "megumi",
+      "slug": "megumi",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "唐棹",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "3〜8",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "メグミのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_19_megumi.png",
+      "sdImagePath": "/images/megami/sd/sd_megumi.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "megumi",
+      "slug": "megumi-a1",
+      "variantType": "another1",
+      "title": "仮想樹",
+      "weapon": "端末",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "5〜8",
+      "difficulty": "標準",
+      "setName": "再演：達人セット",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "メグミのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_19_megumi_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "kanawe",
+      "slug": "kanawe",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "仮面",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜10",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "カナヱのオリジン版。",
+      "tarotImagePath": null,
+      "sdImagePath": "/images/megami/sd/kanawe.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "kamuwi",
+      "slug": "kamuwi",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "剣",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜4",
+      "difficulty": "初心者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "カムヰのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_21.png",
+      "sdImagePath": "/images/megami/sd/kamuwi.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "renri",
+      "slug": "renri",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "衣",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜5",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "レンリのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_22.png",
+      "sdImagePath": "/images/megami/sd/renri.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "renri",
+      "slug": "renri-a1",
+      "variantType": "another1",
+      "title": "歴史家",
+      "weapon": "遺物",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜5",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "レンリのアナザー1版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_22_a1.png",
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "akina",
+      "slug": "akina",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "算盤",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜4",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "アキナのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_23.png",
+      "sdImagePath": "/images/megami/sd/akina.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "sisui",
+      "slug": "sisui",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "鋸",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜4",
+      "difficulty": "初心者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "シスイのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_24.png",
+      "sdImagePath": "/images/megami/sd/shisui.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "misora",
+      "slug": "misora",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "弓",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "2〜7",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "ミソラのオリジン版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_25.png",
+      "sdImagePath": "/images/megami/sd/misora.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "innealra",
+      "slug": "innealra",
+      "variantType": "origin",
+      "title": "イヌル",
+      "weapon": "槍",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "3〜8",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "イヌル（オリジン1）版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_26_o1.png",
+      "sdImagePath": "/images/megami/sd/innealra_inuru.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "innealra",
+      "slug": "innealra-o2",
+      "variantType": "another1",
+      "title": "マヒル",
+      "weapon": "槍",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "4〜6",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "マヒル（オリジン2）版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_26_o2.png",
+      "sdImagePath": "/images/megami/sd/innealra_mahiru.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "innealra",
+      "slug": "innealra-o3",
+      "variantType": "another2",
+      "title": "アクル",
+      "weapon": "槍",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "0〜3",
+      "difficulty": "上級者向け",
+      "setName": "新幕",
+      "poolSeries": "shinmaku",
+      "releasedSeasonCode": "re-s1-1",
+      "loreIntro": "アクル（オリジン3）版。",
+      "tarotImagePath": "/images/megami/tarot/tarot_26_o3.png",
+      "sdImagePath": "/images/megami/sd/innealra_akuru.png",
+      "status": "active"
+    },
+    {
+      "megamiSlug": "kiseki",
+      "slug": "kiseki",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "鉄道",
+      "roleLabel": "未設定（※暫定）",
+      "bestRange": "1〜9",
+      "difficulty": "標準",
+      "setName": "再演：第壱拡張",
+      "poolSeries": "re",
+      "releasedSeasonCode": "re-s2-1",
+      "loreIntro": "キセキのオリジン版。",
+      "tarotImagePath": null,
+      "sdImagePath": null,
+      "status": "active"
+    },
+    {
+      "megamiSlug": "kodama",
+      "slug": "kodama",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "鉄拳",
+      "roleLabel": "設定公開のみ（未実装）",
+      "bestRange": null,
+      "difficulty": null,
+      "setName": null,
+      "poolSeries": "re",
+      "releasedSeasonCode": null,
+      "loreIntro": "設定およびキーワード能力のみ公開されているメガミ（カード未実装）。",
+      "tarotImagePath": null,
+      "sdImagePath": null,
+      "status": "lore_only"
+    },
+    {
+      "megamiSlug": "kiriko",
+      "slug": "kiriko",
+      "variantType": "origin",
+      "title": "オリジン",
+      "weapon": "長巻",
+      "roleLabel": "設定公開のみ（未実装）",
+      "bestRange": null,
+      "difficulty": null,
+      "setName": null,
+      "poolSeries": "re",
+      "releasedSeasonCode": null,
+      "loreIntro": "設定およびキーワード能力のみ公開されているメガミ（カード未実装）。",
+      "tarotImagePath": null,
+      "sdImagePath": null,
+      "status": "lore_only"
     }
   ],
   "variantAvailability": [
     {
       "variantSlug": "yurina",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kigen",
       "available": true
     },
     {
       "variantSlug": "yurina",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kanzen",
       "available": true
     },
     {
       "variantSlug": "yurina",
-      "seasonCode": "re-s1",
-      "format": "koten",
-      "available": true
-    },
-    {
-      "variantSlug": "yurina",
-      "seasonCode": "re-s2",
-      "format": "kigen",
-      "available": true
-    },
-    {
-      "variantSlug": "yurina",
-      "seasonCode": "re-s2",
-      "format": "kanzen",
-      "available": true
-    },
-    {
-      "variantSlug": "yurina",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-1",
       "format": "koten",
       "available": true
     },
     {
       "variantSlug": "yurina-a1",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
       "available": false
     },
     {
       "variantSlug": "yurina-a1",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "format": "kanzen",
       "available": true
     },
     {
       "variantSlug": "yurina-a1",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "yurina-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yurina-a2",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "available": true
     },
     {
       "variantSlug": "saine",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kigen",
       "available": true
     },
     {
       "variantSlug": "saine",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kanzen",
       "available": true
     },
     {
       "variantSlug": "saine",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "koten",
       "available": true
     },
     {
-      "variantSlug": "saine",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine-a1",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
-      "available": true
+      "available": false
     },
     {
-      "variantSlug": "saine",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine-a1",
+      "seasonCode": "re-s1-2",
       "format": "kanzen",
       "available": true
     },
     {
-      "variantSlug": "saine",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "saine-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "saine-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "saine-a2",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "available": true
     },
     {
       "variantSlug": "himika",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kigen",
       "available": true
     },
     {
       "variantSlug": "himika",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kanzen",
       "available": true
     },
     {
       "variantSlug": "himika",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "koten",
       "available": true
     },
     {
-      "variantSlug": "himika",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika-a1",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
-      "available": true
+      "available": false
     },
     {
-      "variantSlug": "himika",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika-a1",
+      "seasonCode": "re-s1-2",
       "format": "kanzen",
       "available": true
     },
     {
-      "variantSlug": "himika",
-      "seasonCode": "re-s2",
-      "format": "koten",
-      "available": true
-    },
-    {
-      "variantSlug": "tokoyo",
-      "seasonCode": "re-s1",
-      "format": "kigen",
-      "available": true
-    },
-    {
-      "variantSlug": "tokoyo",
-      "seasonCode": "re-s1",
-      "format": "kanzen",
-      "available": true
-    },
-    {
-      "variantSlug": "tokoyo",
-      "seasonCode": "re-s1",
+      "variantSlug": "himika-a1",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "available": true
     },
     {
       "variantSlug": "tokoyo",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-1",
       "format": "kigen",
       "available": true
     },
     {
       "variantSlug": "tokoyo",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-1",
       "format": "kanzen",
       "available": true
     },
     {
       "variantSlug": "tokoyo",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "tokoyo-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "tokoyo-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "tokoyo-a2",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "available": true
     },
     {
       "variantSlug": "oboro",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kigen",
       "available": true
     },
     {
       "variantSlug": "oboro",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kanzen",
       "available": true
     },
     {
       "variantSlug": "oboro",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "koten",
       "available": true
     },
     {
-      "variantSlug": "oboro",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro-a1",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
-      "available": true
+      "available": false
     },
     {
-      "variantSlug": "oboro",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro-a1",
+      "seasonCode": "re-s1-2",
       "format": "kanzen",
       "available": true
     },
     {
-      "variantSlug": "oboro",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "oboro-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "oboro-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "oboro-a2",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "yukihi",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "yukihi",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yukihi",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "yukihi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "yukihi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yukihi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "sinra",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "sinra",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "sinra",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "sinra-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "sinra-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "sinra-a1",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "available": true
     },
     {
       "variantSlug": "hagane",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kigen",
       "available": true
     },
     {
       "variantSlug": "hagane",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kanzen",
       "available": true
     },
     {
       "variantSlug": "hagane",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "koten",
       "available": true
     },
     {
-      "variantSlug": "hagane",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane-a1",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
-      "available": true
+      "available": false
     },
     {
-      "variantSlug": "hagane",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane-a1",
+      "seasonCode": "re-s1-2",
       "format": "kanzen",
       "available": true
     },
     {
-      "variantSlug": "hagane",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane-a1",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "available": true
     },
     {
-      "variantSlug": "utsuro",
-      "seasonCode": "re-s1",
+      "variantSlug": "chikage",
+      "seasonCode": "re-s1-1",
       "format": "kigen",
       "available": true
     },
     {
-      "variantSlug": "utsuro",
-      "seasonCode": "re-s1",
+      "variantSlug": "chikage",
+      "seasonCode": "re-s1-1",
       "format": "kanzen",
       "available": true
     },
     {
-      "variantSlug": "utsuro",
-      "seasonCode": "re-s1",
+      "variantSlug": "chikage",
+      "seasonCode": "re-s1-1",
       "format": "koten",
       "available": true
     },
     {
-      "variantSlug": "utsuro",
-      "seasonCode": "re-s2",
+      "variantSlug": "chikage-a1",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
-      "available": true
+      "available": false
     },
     {
-      "variantSlug": "utsuro",
-      "seasonCode": "re-s2",
+      "variantSlug": "chikage-a1",
+      "seasonCode": "re-s1-2",
       "format": "kanzen",
       "available": true
     },
     {
-      "variantSlug": "utsuro",
-      "seasonCode": "re-s2",
+      "variantSlug": "chikage-a1",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "available": true
     },
     {
       "variantSlug": "kururu",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
-      "available": false
+      "available": true
     },
     {
       "variantSlug": "kururu",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "format": "kanzen",
       "available": true
     },
     {
       "variantSlug": "kururu",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "kururu-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "kururu-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "kururu-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "kururu-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "kururu-a2",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "kururu-a2",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "thallya",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "thallya",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "thallya",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "thallya-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "thallya-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "thallya-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "raira",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "raira",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "raira",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "raira-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "raira-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "raira-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "utsuro-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "utsuro-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "honoka",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "honoka",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "honoka",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "honoka-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "honoka-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "honoka-a1",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "available": true
     },
     {
       "variantSlug": "korunu",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kigen",
       "available": false
     },
     {
       "variantSlug": "korunu",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "kanzen",
       "available": false
     },
     {
       "variantSlug": "korunu",
-      "seasonCode": "re-s1",
+      "seasonCode": "re-s1-1",
       "format": "koten",
       "available": true
     },
     {
-      "variantSlug": "korunu",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu-a1",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
       "available": false
     },
     {
-      "variantSlug": "korunu",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu-a1",
+      "seasonCode": "re-s1-2",
       "format": "kanzen",
       "available": false
     },
     {
-      "variantSlug": "korunu",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "yatsuha",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "yatsuha",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yatsuha",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "yatsuha-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "yatsuha-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yatsuha-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "yatsuha-aa1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "yatsuha-aa1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "yatsuha-aa1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "hatsumi",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "hatsumi",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "hatsumi",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "hatsumi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "hatsumi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "hatsumi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "mizuki",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "mizuki",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "mizuki",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "megumi",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "megumi",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "megumi",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "megumi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "megumi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "megumi-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "kanawe",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "kanawe",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "kanawe",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "kamuwi",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "kamuwi",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "kamuwi",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "renri",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "renri",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "renri",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "renri-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "renri-a1",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "renri-a1",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "akina",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "akina",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "akina",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "sisui",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "sisui",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "sisui",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "misora",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "misora",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "misora",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "innealra",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "innealra",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "innealra",
+      "seasonCode": "re-s1-1",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "innealra-o2",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "innealra-o2",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "innealra-o2",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "innealra-o3",
+      "seasonCode": "re-s1-2",
+      "format": "kigen",
+      "available": false
+    },
+    {
+      "variantSlug": "innealra-o3",
+      "seasonCode": "re-s1-2",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "innealra-o3",
+      "seasonCode": "re-s1-2",
+      "format": "koten",
+      "available": true
+    },
+    {
+      "variantSlug": "kiseki",
+      "seasonCode": "re-s1-1",
+      "format": "kigen",
+      "available": true
+    },
+    {
+      "variantSlug": "kiseki",
+      "seasonCode": "re-s1-1",
+      "format": "kanzen",
+      "available": true
+    },
+    {
+      "variantSlug": "kiseki",
+      "seasonCode": "re-s1-1",
       "format": "koten",
       "available": true
     }
@@ -1672,10 +3231,17 @@
   ],
   "cardVersions": [
     {
-      "id": "zan::re-s1::re",
+      "id": "zan::re-s1-1::re",
       "cardSlug": "zan",
-      "seasonCode": "re-s1",
+      "variantSlug": "yurina",
+      "slot": "N1",
+      "seasonCode": "re-s1-1",
       "poolSeries": "re",
+      "name": "斬",
+      "reading": "ざん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -1690,28 +3256,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_1.png"
     },
     {
-      "id": "zan::re-s2::re",
-      "cardSlug": "zan",
-      "seasonCode": "re-s2",
-      "poolSeries": "re",
-      "cardType": "attack",
-      "subtypes": [],
-      "rangeMin": 3,
-      "rangeMax": 4,
-      "auraDamage": 3,
-      "lifeDamage": 1,
-      "flareCost": null,
-      "rechargeCondition": null,
-      "chargeCost": null,
-      "effectText": "【攻撃】適正間合3-4、3/1（※暫定テストデータ）。",
-      "sourceRef": "https://furuyoni.sekiseiro.com/",
-      "imagePath": "/images/cards/01_yurina_o_n_1.png"
-    },
-    {
-      "id": "issen::re-s2::re",
+      "id": "issen::re-s1-2::re",
       "cardSlug": "issen",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "一閃",
+      "reading": "いっせん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -1726,10 +3281,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_2.png"
     },
     {
-      "id": "tsukauchi::re-s2::re",
+      "id": "tsukauchi::re-s1-2::re",
       "cardSlug": "tsukauchi",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "柄打ち",
+      "reading": "つかうち",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 1,
@@ -1744,10 +3306,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_3.png"
     },
     {
-      "id": "iai::re-s2::re",
+      "id": "iai::re-s1-2::re",
       "cardSlug": "iai",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "居合",
+      "reading": "いあい",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "full_power"
@@ -1764,10 +3333,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_4.png"
     },
     {
-      "id": "kihaku::re-s2::re",
+      "id": "kihaku::re-s1-2::re",
       "cardSlug": "kihaku",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "気魄",
+      "reading": "きはく",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": 0,
@@ -1782,10 +3358,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_5.png"
     },
     {
-      "id": "akki::re-s2::re",
+      "id": "akki::re-s1-2::re",
       "cardSlug": "akki",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "圧気",
+      "reading": "あっき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -1800,10 +3383,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_6.png"
     },
     {
-      "id": "taisabaki::re-s2::re",
+      "id": "taisabaki::re-s1-2::re",
       "cardSlug": "taisabaki",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "体捌き",
+      "reading": "たいさばき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -1818,10 +3408,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_7.png"
     },
     {
-      "id": "tsukikage-otoshi::re-s1::re",
+      "id": "tsukikage-otoshi::re-s1-1::re",
       "cardSlug": "tsukikage-otoshi",
-      "seasonCode": "re-s1",
+      "variantSlug": "yurina",
+      "slot": "S1",
+      "seasonCode": "re-s1-1",
       "poolSeries": "re",
+      "name": "月影落",
+      "reading": "つきかげおとし",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -1836,10 +3433,17 @@
       "imagePath": "/images/cards/01_yurina_o_s_1.png"
     },
     {
-      "id": "tsukikage-otoshi::re-s2::re",
+      "id": "tsukikage-otoshi::re-s1-2::re",
       "cardSlug": "tsukikage-otoshi",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "月影落",
+      "reading": "つきかげおとし",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -1854,10 +3458,17 @@
       "imagePath": "/images/cards/01_yurina_o_s_1.png"
     },
     {
-      "id": "uranami-arashi::re-s2::re",
+      "id": "uranami-arashi::re-s1-2::re",
       "cardSlug": "uranami-arashi",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "浦波嵐",
+      "reading": "うらなみあらし",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -1874,10 +3485,17 @@
       "imagePath": "/images/cards/01_yurina_o_s_2.png"
     },
     {
-      "id": "ukifuneyado::re-s2::re",
+      "id": "ukifuneyado::re-s1-2::re",
       "cardSlug": "ukifuneyado",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "浮舟宿",
+      "reading": "うきふねやど",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -1892,10 +3510,17 @@
       "imagePath": "/images/cards/01_yurina_o_s_3.png"
     },
     {
-      "id": "amane-yuraha::re-s2::re",
+      "id": "amane-yuraha::re-s1-2::re",
       "cardSlug": "amane-yuraha",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "天音揺波の底力",
+      "reading": "あまねゆらはのそこぢから",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 1,
@@ -1910,10 +3535,17 @@
       "imagePath": "/images/cards/01_yurina_o_s_4.png"
     },
     {
-      "id": "yurina-a1-zan::re-s2::re",
+      "id": "yurina-a1-zan::re-s1-2::re",
       "cardSlug": "yurina-a1-zan",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "斬（絆）",
+      "reading": "ざん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -1928,10 +3560,17 @@
       "imagePath": "/images/cards/01_yurina_a1_n_1.png"
     },
     {
-      "id": "yurina-a1-randa::re-s2::re",
+      "id": "yurina-a1-randa::re-s1-2::re",
       "cardSlug": "yurina-a1-randa",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "乱打",
+      "reading": "らんだ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -1946,10 +3585,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_2.png"
     },
     {
-      "id": "yurina-a1-tsukauchi::re-s2::re",
+      "id": "yurina-a1-tsukauchi::re-s1-2::re",
       "cardSlug": "yurina-a1-tsukauchi",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "柄打ち（絆）",
+      "reading": "つかうち",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 1,
@@ -1964,10 +3610,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_3.png"
     },
     {
-      "id": "yurina-a1-iai::re-s2::re",
+      "id": "yurina-a1-iai::re-s1-2::re",
       "cardSlug": "yurina-a1-iai",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "居合（絆）",
+      "reading": "いあい",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "full_power"
@@ -1984,10 +3637,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_4.png"
     },
     {
-      "id": "yurina-a1-kihaku::re-s2::re",
+      "id": "yurina-a1-kihaku::re-s1-2::re",
       "cardSlug": "yurina-a1-kihaku",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "気魄（絆）",
+      "reading": "きはく",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2002,10 +3662,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_5.png"
     },
     {
-      "id": "yurina-a1-mondo::re-s2::re",
+      "id": "yurina-a1-mondo::re-s1-2::re",
       "cardSlug": "yurina-a1-mondo",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "問答",
+      "reading": "もんどう",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2020,10 +3687,17 @@
       "imagePath": "/images/cards/01_yurina_a1_n_6.png"
     },
     {
-      "id": "yurina-a1-taisabaki::re-s2::re",
+      "id": "yurina-a1-taisabaki::re-s1-2::re",
       "cardSlug": "yurina-a1-taisabaki",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "体捌き（絆）",
+      "reading": "たいさばき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2038,10 +3712,17 @@
       "imagePath": "/images/cards/01_yurina_o_n_7.png"
     },
     {
-      "id": "yurina-a1-tsukikage::re-s2::re",
+      "id": "yurina-a1-tsukikage::re-s1-2::re",
       "cardSlug": "yurina-a1-tsukikage",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "月影落（絆）",
+      "reading": "つきかげおとし",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -2056,10 +3737,17 @@
       "imagePath": "/images/cards/01_yurina_o_s_1.png"
     },
     {
-      "id": "yurina-a1-fukanzen::re-s2::re",
+      "id": "yurina-a1-fukanzen::re-s1-2::re",
       "cardSlug": "yurina-a1-fukanzen",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "不完全浦波嵐",
+      "reading": "ふかんぜんうらなみあらし",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -2076,10 +3764,17 @@
       "imagePath": "/images/cards/01_yurina_a1_s_2.png"
     },
     {
-      "id": "yurina-a1-ukifune::re-s2::re",
+      "id": "yurina-a1-ukifune::re-s1-2::re",
       "cardSlug": "yurina-a1-ukifune",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "浮舟宿（絆）",
+      "reading": "うきふねやど",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2094,10 +3789,17 @@
       "imagePath": "/images/cards/01_yurina_o_s_3.png"
     },
     {
-      "id": "yurina-a1-sokojikara::re-s2::re",
+      "id": "yurina-a1-sokojikara::re-s1-2::re",
       "cardSlug": "yurina-a1-sokojikara",
-      "seasonCode": "re-s2",
+      "variantSlug": "yurina-a1",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "神座渡",
+      "reading": "かむくらわたり",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2112,10 +3814,17 @@
       "imagePath": "/images/cards/01_yurina_o_s_4.png"
     },
     {
-      "id": "happofuri::re-s2::re",
+      "id": "happofuri::re-s1-2::re",
       "cardSlug": "happofuri",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "八方振り",
+      "reading": "はっぽうふり",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -2130,10 +3839,17 @@
       "imagePath": "/images/cards/02_saine_o_n_1.png"
     },
     {
-      "id": "nagigiri::re-s2::re",
+      "id": "nagigiri::re-s1-2::re",
       "cardSlug": "nagigiri",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "薙斬り",
+      "reading": "なぎぎり",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 4,
@@ -2148,10 +3864,17 @@
       "imagePath": "/images/cards/02_saine_o_n_2.png"
     },
     {
-      "id": "ishizuki::re-s2::re",
+      "id": "ishizuki::re-s1-2::re",
       "cardSlug": "ishizuki",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "石突",
+      "reading": "いしづき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -2166,10 +3889,17 @@
       "imagePath": "/images/cards/02_saine_o_n_3.png"
     },
     {
-      "id": "mikiri::re-s1::re",
+      "id": "mikiri::re-s1-1::re",
       "cardSlug": "mikiri",
-      "seasonCode": "re-s1",
+      "variantSlug": "saine",
+      "slot": "N4",
+      "seasonCode": "re-s1-1",
       "poolSeries": "re",
+      "name": "見切り",
+      "reading": "みきり",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -2186,10 +3916,17 @@
       "imagePath": "/images/cards/02_saine_o_n_4.png"
     },
     {
-      "id": "mikiri::re-s2::re",
+      "id": "mikiri::re-s1-2::re",
       "cardSlug": "mikiri",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "見切り",
+      "reading": "みきり",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -2206,10 +3943,17 @@
       "imagePath": "/images/cards/02_saine_o_n_4.png"
     },
     {
-      "id": "keniki::re-s2::re",
+      "id": "keniki::re-s1-2::re",
       "cardSlug": "keniki",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "圏域",
+      "reading": "けんいき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2224,10 +3968,17 @@
       "imagePath": "/images/cards/02_saine_o_n_5.png"
     },
     {
-      "id": "shouonshou::re-s2::re",
+      "id": "shouonshou::re-s1-2::re",
       "cardSlug": "shouonshou",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "衝音晶",
+      "reading": "しょうおんしょう",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -2244,10 +3995,17 @@
       "imagePath": "/images/cards/02_saine_o_n_6.png"
     },
     {
-      "id": "muonheki::re-s2::re",
+      "id": "muonheki::re-s1-2::re",
       "cardSlug": "muonheki",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "無音壁",
+      "reading": "むおんへき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -2262,10 +4020,17 @@
       "imagePath": "/images/cards/02_saine_o_n_7.png"
     },
     {
-      "id": "ritsudou-kogeki::re-s2::re",
+      "id": "ritsudou-kogeki::re-s1-2::re",
       "cardSlug": "ritsudou-kogeki",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "律動弧戟",
+      "reading": "りつどうこげき",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -2280,10 +4045,17 @@
       "imagePath": "/images/cards/02_saine_o_s_1.png"
     },
     {
-      "id": "kyoumei-kyoushin::re-s2::re",
+      "id": "kyoumei-kyoushin::re-s1-2::re",
       "cardSlug": "kyoumei-kyoushin",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "響鳴共振",
+      "reading": "きょうめいきょうしん",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2298,10 +4070,17 @@
       "imagePath": "/images/cards/02_saine_o_s_2.png"
     },
     {
-      "id": "otonashi-saihyou::re-s2::re",
+      "id": "otonashi-saihyou::re-s1-2::re",
       "cardSlug": "otonashi-saihyou",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "音無砕氷",
+      "reading": "おとなしさいひょう",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "reaction"
@@ -2318,10 +4097,17 @@
       "imagePath": "/images/cards/02_saine_o_s_3.png"
     },
     {
-      "id": "hisame-saine::re-s2::re",
+      "id": "hisame-saine::re-s1-2::re",
       "cardSlug": "hisame-saine",
-      "seasonCode": "re-s2",
+      "variantSlug": "saine",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "氷雨細音の果ての果て",
+      "reading": "ひさめさいねのはてのはて",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -2336,10 +4122,17 @@
       "imagePath": "/images/cards/02_saine_o_s_4.png"
     },
     {
-      "id": "shoot::re-s2::re",
+      "id": "shoot::re-s1-2::re",
       "cardSlug": "shoot",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "シュート",
+      "reading": "しゅーと",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 5,
@@ -2354,10 +4147,17 @@
       "imagePath": "/images/cards/03_himika_o_n_1.png"
     },
     {
-      "id": "rapid-fire::re-s2::re",
+      "id": "rapid-fire::re-s1-2::re",
       "cardSlug": "rapid-fire",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "ラピッドファイア",
+      "reading": "らぴっどふぁいあ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 4,
@@ -2372,10 +4172,17 @@
       "imagePath": "/images/cards/03_himika_o_n_2.png"
     },
     {
-      "id": "magnum-cannon::re-s2::re",
+      "id": "magnum-cannon::re-s1-2::re",
       "cardSlug": "magnum-cannon",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "マグナムカノン",
+      "reading": "まぐなむかのん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 5,
@@ -2390,10 +4197,17 @@
       "imagePath": "/images/cards/03_himika_o_n_3.png"
     },
     {
-      "id": "full-burst::re-s2::re",
+      "id": "full-burst::re-s1-2::re",
       "cardSlug": "full-burst",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "フルバースト",
+      "reading": "ふるばーすと",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "full_power"
@@ -2410,10 +4224,17 @@
       "imagePath": "/images/cards/03_himika_o_n_4.png"
     },
     {
-      "id": "backstep::re-s2::re",
+      "id": "backstep::re-s1-2::re",
       "cardSlug": "backstep",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "バックステップ",
+      "reading": "ばっくすてっぷ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -2430,10 +4251,17 @@
       "imagePath": "/images/cards/03_himika_o_n_5.png"
     },
     {
-      "id": "backdraft::re-s2::re",
+      "id": "backdraft::re-s1-2::re",
       "cardSlug": "backdraft",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "バックドラフト",
+      "reading": "ばっくどらふと",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2448,10 +4276,17 @@
       "imagePath": "/images/cards/03_himika_o_n_6.png"
     },
     {
-      "id": "smoke::re-s2::re",
+      "id": "smoke::re-s1-2::re",
       "cardSlug": "smoke",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "スモーク",
+      "reading": "すもーく",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -2466,10 +4301,17 @@
       "imagePath": "/images/cards/03_himika_o_n_7.png"
     },
     {
-      "id": "red-bullet::re-s2::re",
+      "id": "red-bullet::re-s1-2::re",
       "cardSlug": "red-bullet",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "レッドバレット",
+      "reading": "れっどばれっと",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 5,
@@ -2484,10 +4326,17 @@
       "imagePath": "/images/cards/03_himika_o_s_1.png"
     },
     {
-      "id": "crimson-zero::re-s2::re",
+      "id": "crimson-zero::re-s1-2::re",
       "cardSlug": "crimson-zero",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "クリムゾンゼロ",
+      "reading": "くりむぞんぜろ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 1,
@@ -2502,10 +4351,17 @@
       "imagePath": "/images/cards/03_himika_o_s_2.png"
     },
     {
-      "id": "scarlet-imagine::re-s2::re",
+      "id": "scarlet-imagine::re-s1-2::re",
       "cardSlug": "scarlet-imagine",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "スカーレットイマジン",
+      "reading": "すかーれっといまじん",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2520,10 +4376,17 @@
       "imagePath": "/images/cards/03_himika_o_s_3.png"
     },
     {
-      "id": "vermilion-field::re-s2::re",
+      "id": "vermilion-field::re-s1-2::re",
       "cardSlug": "vermilion-field",
-      "seasonCode": "re-s2",
+      "variantSlug": "himika",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "ヴァーミリオンフィールド",
+      "reading": "ゔぁーみりおんふぃーるど",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -2538,10 +4401,17 @@
       "imagePath": "/images/cards/03_himika_o_s_4.png"
     },
     {
-      "id": "kushinagashi::re-s2::re",
+      "id": "kushinagashi::re-s1-2::re",
       "cardSlug": "kushinagashi",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "梳流し",
+      "reading": "くしながし",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 4,
@@ -2556,10 +4426,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_n_1.png"
     },
     {
-      "id": "miyabiuchi::re-s2::re",
+      "id": "miyabiuchi::re-s1-2::re",
       "cardSlug": "miyabiuchi",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "雅打ち",
+      "reading": "みやびうち",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "reaction"
@@ -2576,10 +4453,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_n_2.png"
     },
     {
-      "id": "haneusagi::re-s2::re",
+      "id": "haneusagi::re-s1-2::re",
       "cardSlug": "haneusagi",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "跳ね兎",
+      "reading": "はねうさぎ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -2596,10 +4480,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_n_3.png"
     },
     {
-      "id": "utamai::re-s2::re",
+      "id": "utamai::re-s1-2::re",
       "cardSlug": "utamai",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "詩舞",
+      "reading": "うたまい",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -2616,10 +4507,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_n_4.png"
     },
     {
-      "id": "kanamegaeshi::re-s2::re",
+      "id": "kanamegaeshi::re-s1-2::re",
       "cardSlug": "kanamegaeshi",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "要返し",
+      "reading": "かなめがえし",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2634,10 +4532,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_n_5.png"
     },
     {
-      "id": "kazabutai::re-s2::re",
+      "id": "kazabutai::re-s1-2::re",
       "cardSlug": "kazabutai",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "風舞台",
+      "reading": "かざぶたい",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -2652,10 +4557,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_n_6.png"
     },
     {
-      "id": "harebutai::re-s2::re",
+      "id": "harebutai::re-s1-2::re",
       "cardSlug": "harebutai",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "晴舞台",
+      "reading": "はれぶたい",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -2670,10 +4582,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_n_7.png"
     },
     {
-      "id": "kuon-no-hana::re-s1::re",
+      "id": "kuon-no-hana::re-s1-1::re",
       "cardSlug": "kuon-no-hana",
-      "seasonCode": "re-s1",
+      "variantSlug": "tokoyo",
+      "slot": "S1",
+      "seasonCode": "re-s1-1",
       "poolSeries": "re",
+      "name": "久遠ノ花",
+      "reading": "くおんのはな",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "reaction"
@@ -2690,10 +4609,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_s_1.png"
     },
     {
-      "id": "kuon-no-hana::re-s2::re",
+      "id": "kuon-no-hana::re-s1-2::re",
       "cardSlug": "kuon-no-hana",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "久遠ノ花",
+      "reading": "くおんのはな",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "reaction"
@@ -2710,10 +4636,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_s_1.png"
     },
     {
-      "id": "chitose-no-tori::re-s2::re",
+      "id": "chitose-no-tori::re-s1-2::re",
       "cardSlug": "chitose-no-tori",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "千歳ノ鳥",
+      "reading": "ちとせのとり",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -2728,10 +4661,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_s_2.png"
     },
     {
-      "id": "mukyu-no-kaze::re-s2::re",
+      "id": "mukyu-no-kaze::re-s1-2::re",
       "cardSlug": "mukyu-no-kaze",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "無窮ノ風",
+      "reading": "むきゅうのかぜ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2746,10 +4686,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_s_3.png"
     },
     {
-      "id": "tokoyo-no-tsuki::re-s2::re",
+      "id": "tokoyo-no-tsuki::re-s1-2::re",
       "cardSlug": "tokoyo-no-tsuki",
-      "seasonCode": "re-s2",
+      "variantSlug": "tokoyo",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "常世ノ月",
+      "reading": "とこよのつき",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2764,10 +4711,17 @@
       "imagePath": "/images/cards/04_tokoyo_o_s_4.png"
     },
     {
-      "id": "haganeito::re-s2::re",
+      "id": "haganeito::re-s1-2::re",
       "cardSlug": "haganeito",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "鋼糸",
+      "reading": "はがねいと",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -2782,10 +4736,17 @@
       "imagePath": "/images/cards/05_oboro_o_n_1.png"
     },
     {
-      "id": "kagebishi::re-s2::re",
+      "id": "kagebishi::re-s1-2::re",
       "cardSlug": "kagebishi",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "影菱",
+      "reading": "かげびし",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 1,
@@ -2800,10 +4761,17 @@
       "imagePath": "/images/cards/05_oboro_o_n_2.png"
     },
     {
-      "id": "zangeki-ranbu::re-s2::re",
+      "id": "zangeki-ranbu::re-s1-2::re",
       "cardSlug": "zangeki-ranbu",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "斬撃乱舞",
+      "reading": "ざんげきらんぶ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "full_power"
@@ -2820,10 +4788,17 @@
       "imagePath": "/images/cards/05_oboro_o_n_3.png"
     },
     {
-      "id": "shinobiashi::re-s2::re",
+      "id": "shinobiashi::re-s1-2::re",
       "cardSlug": "shinobiashi",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "忍歩",
+      "reading": "しのびあし",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2838,10 +4813,17 @@
       "imagePath": "/images/cards/05_oboro_o_n_4.png"
     },
     {
-      "id": "yudou::re-s2::re",
+      "id": "yudou::re-s1-2::re",
       "cardSlug": "yudou",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "誘導",
+      "reading": "ゆうどう",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2856,10 +4838,17 @@
       "imagePath": "/images/cards/05_oboro_o_n_5.png"
     },
     {
-      "id": "bunshin-no-jutsu::re-s2::re",
+      "id": "bunshin-no-jutsu::re-s1-2::re",
       "cardSlug": "bunshin-no-jutsu",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "分身の術",
+      "reading": "ぶんしんのじゅつ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [
         "setup"
@@ -2876,10 +4865,17 @@
       "imagePath": "/images/cards/05_oboro_o_n_6.png"
     },
     {
-      "id": "seibutsu-kassei::re-s2::re",
+      "id": "seibutsu-kassei::re-s1-2::re",
       "cardSlug": "seibutsu-kassei",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "生物活性",
+      "reading": "せいぶつかっせい",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "setup"
@@ -2896,10 +4892,17 @@
       "imagePath": "/images/cards/05_oboro_o_n_7.png"
     },
     {
-      "id": "mizukazura::re-s2::re",
+      "id": "mizukazura::re-s1-2::re",
       "cardSlug": "mizukazura",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "壬蔓",
+      "reading": "みづかづら",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2914,10 +4917,17 @@
       "imagePath": "/images/cards/05_oboro_o_s_1.png"
     },
     {
-      "id": "tobikage::re-s2::re",
+      "id": "tobikage::re-s1-2::re",
       "cardSlug": "tobikage",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "鳶影",
+      "reading": "とびかげ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -2934,10 +4944,17 @@
       "imagePath": "/images/cards/05_oboro_o_s_2.png"
     },
     {
-      "id": "uroo::re-s2::re",
+      "id": "uroo::re-s1-2::re",
       "cardSlug": "uroo",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "虚魚",
+      "reading": "うろお",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -2952,10 +4969,17 @@
       "imagePath": "/images/cards/05_oboro_o_s_3.png"
     },
     {
-      "id": "jindaishi::re-s2::re",
+      "id": "jindaishi::re-s1-2::re",
       "cardSlug": "jindaishi",
-      "seasonCode": "re-s2",
+      "variantSlug": "oboro",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "神代枝",
+      "reading": "じんだいし",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -2970,10 +4994,17 @@
       "imagePath": "/images/cards/05_oboro_o_s_4.png"
     },
     {
-      "id": "enshin-gaki::re-s2::re",
+      "id": "enshin-gaki::re-s1-2::re",
       "cardSlug": "enshin-gaki",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "遠心撃",
+      "reading": "えんしんげき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -2988,10 +5019,17 @@
       "imagePath": "/images/cards/08_hagane_o_n_1.png"
     },
     {
-      "id": "sunakake::re-s2::re",
+      "id": "sunakake::re-s1-2::re",
       "cardSlug": "sunakake",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "砂風塵",
+      "reading": "すなかぜじん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -3006,10 +5044,17 @@
       "imagePath": "/images/cards/08_hagane_o_n_2.png"
     },
     {
-      "id": "daichikudaki::re-s2::re",
+      "id": "daichikudaki::re-s1-2::re",
       "cardSlug": "daichikudaki",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "大地砕き",
+      "reading": "だいちくだき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "full_power"
@@ -3026,10 +5071,17 @@
       "imagePath": "/images/cards/08_hagane_o_n_3.png"
     },
     {
-      "id": "chouhanpatsu::re-s2::re",
+      "id": "chouhanpatsu::re-s1-2::re",
       "cardSlug": "chouhanpatsu",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "超反発",
+      "reading": "ちょうはんぱつ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -3046,10 +5098,17 @@
       "imagePath": "/images/cards/08_hagane_o_n_4.png"
     },
     {
-      "id": "marusukumi::re-s2::re",
+      "id": "marusukumi::re-s1-2::re",
       "cardSlug": "marusukumi",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "円月輪",
+      "reading": "えんげつりん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3064,10 +5123,17 @@
       "imagePath": "/images/cards/08_hagane_o_n_5.png"
     },
     {
-      "id": "kanenarashi::re-s2::re",
+      "id": "kanenarashi::re-s1-2::re",
       "cardSlug": "kanenarashi",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "鐘鳴らし",
+      "reading": "かねならし",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3082,10 +5148,17 @@
       "imagePath": "/images/cards/08_hagane_o_n_6.png"
     },
     {
-      "id": "jiryoku-ba::re-s2::re",
+      "id": "jiryoku-ba::re-s1-2::re",
       "cardSlug": "jiryoku-ba",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "引力場",
+      "reading": "いんりょくば",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3100,10 +5173,17 @@
       "imagePath": "/images/cards/08_hagane_o_n_7.png"
     },
     {
-      "id": "daisharin::re-s2::re",
+      "id": "daisharin::re-s1-2::re",
       "cardSlug": "daisharin",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "大破鐘",
+      "reading": "だいはしょう",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [
         "unblockable"
@@ -3120,10 +5200,17 @@
       "imagePath": "/images/cards/08_hagane_o_s_1.png"
     },
     {
-      "id": "daichouwa::re-s2::re",
+      "id": "daichouwa::re-s1-2::re",
       "cardSlug": "daichouwa",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "大天空クラッシュ",
+      "reading": "だいてんくうくらっしゅ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -3138,10 +5225,17 @@
       "imagePath": "/images/cards/08_hagane_o_s_2.png"
     },
     {
-      "id": "daikazan::re-s2::re",
+      "id": "daikazan::re-s1-2::re",
       "cardSlug": "daikazan",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "大山脈リスペクト",
+      "reading": "だいさんみゃくりすぺくと",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3156,10 +5250,17 @@
       "imagePath": "/images/cards/08_hagane_o_s_3.png"
     },
     {
-      "id": "shinzui-ichigeki::re-s2::re",
+      "id": "shinzui-ichigeki::re-s1-2::re",
       "cardSlug": "shinzui-ichigeki",
-      "seasonCode": "re-s2",
+      "variantSlug": "hagane",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "大重力アトラクト",
+      "reading": "だいじゅうりょくあとらくと",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3174,10 +5275,17 @@
       "imagePath": "/images/cards/08_hagane_o_s_4.png"
     },
     {
-      "id": "enburen::re-s2::re",
+      "id": "enburen::re-s1-2::re",
       "cardSlug": "enburen",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "円舞錬",
+      "reading": "えんぶれん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3192,10 +5300,17 @@
       "imagePath": "/images/cards/13_utsuro_o_n_1.png"
     },
     {
-      "id": "karitori::re-s2::re",
+      "id": "karitori::re-s1-2::re",
       "cardSlug": "karitori",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "刈取り",
+      "reading": "かりとり",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3210,10 +5325,17 @@
       "imagePath": "/images/cards/13_utsuro_o_n_2.png"
     },
     {
-      "id": "kuroki-tsubasa::re-s2::re",
+      "id": "kuroki-tsubasa::re-s1-2::re",
       "cardSlug": "kuroki-tsubasa",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "黒き波動",
+      "reading": "くろきはどう",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -3228,10 +5350,17 @@
       "imagePath": "/images/cards/13_utsuro_o_n_3.png"
     },
     {
-      "id": "shigemi-kage::re-s2::re",
+      "id": "shigemi-kage::re-s1-2::re",
       "cardSlug": "shigemi-kage",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "重圧",
+      "reading": "じゅうあつ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -3246,10 +5375,17 @@
       "imagePath": "/images/cards/13_utsuro_o_n_4.png"
     },
     {
-      "id": "ikusa-gami::re-s2::re",
+      "id": "ikusa-gami::re-s1-2::re",
       "cardSlug": "ikusa-gami",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "影の壁",
+      "reading": "かげのかべ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3264,10 +5400,17 @@
       "imagePath": "/images/cards/13_utsuro_o_n_5.png"
     },
     {
-      "id": "shinku-no-kaze::re-s2::re",
+      "id": "shinku-no-kaze::re-s1-2::re",
       "cardSlug": "shinku-no-kaze",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "遺灰呪",
+      "reading": "いはいじゅ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3282,10 +5425,17 @@
       "imagePath": "/images/cards/13_utsuro_o_n_6.png"
     },
     {
-      "id": "kage-no-ya::re-s2::re",
+      "id": "kage-no-ya::re-s1-2::re",
       "cardSlug": "kage-no-ya",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "魔食",
+      "reading": "ましょく",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3300,10 +5450,17 @@
       "imagePath": "/images/cards/13_utsuro_o_n_7.png"
     },
     {
-      "id": "hai-ni-kaere::re-s2::re",
+      "id": "hai-ni-kaere::re-s1-2::re",
       "cardSlug": "hai-ni-kaere",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "灰滅",
+      "reading": "はいめつ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3318,10 +5475,17 @@
       "imagePath": "/images/cards/13_utsuro_o_s_1.png"
     },
     {
-      "id": "kyoumu-to-shi::re-s2::re",
+      "id": "kyoumu-to-shi::re-s1-2::re",
       "cardSlug": "kyoumu-to-shi",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "虚偽",
+      "reading": "きょぎ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -3338,10 +5502,17 @@
       "imagePath": "/images/cards/13_utsuro_o_s_2.png"
     },
     {
-      "id": "shuen-no-kage::re-s2::re",
+      "id": "shuen-no-kage::re-s1-2::re",
       "cardSlug": "shuen-no-kage",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "終末",
+      "reading": "しゅうまつ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3356,10 +5527,17 @@
       "imagePath": "/images/cards/13_utsuro_o_s_3.png"
     },
     {
-      "id": "kuroki-hoshi::re-s2::re",
+      "id": "kuroki-hoshi::re-s1-2::re",
       "cardSlug": "kuroki-hoshi",
-      "seasonCode": "re-s2",
+      "variantSlug": "utsuro",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "魔天の星",
+      "reading": "まてんのほし",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -3374,10 +5552,17 @@
       "imagePath": "/images/cards/13_utsuro_o_s_4.png"
     },
     {
-      "id": "erekitetsu::re-s2::re",
+      "id": "erekitetsu::re-s1-2::re",
       "cardSlug": "erekitetsu",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "エレキテル",
+      "reading": "えれきてる",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -3392,10 +5577,17 @@
       "imagePath": "/images/cards/10_kururu_o_n_1.png"
     },
     {
-      "id": "akuseraa::re-s2::re",
+      "id": "akuseraa::re-s1-2::re",
       "cardSlug": "akuseraa",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "アクセラレーション",
+      "reading": "あくせられーしょん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3410,10 +5602,17 @@
       "imagePath": "/images/cards/10_kururu_o_n_2.png"
     },
     {
-      "id": "kururu-beam::re-s2::re",
+      "id": "kururu-beam::re-s1-2::re",
       "cardSlug": "kururu-beam",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "くるるーん",
+      "reading": "くるるーん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -3428,10 +5627,17 @@
       "imagePath": "/images/cards/10_kururu_o_n_3.png"
     },
     {
-      "id": "tornado::re-s2::re",
+      "id": "tornado::re-s1-2::re",
       "cardSlug": "tornado",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "トルネード",
+      "reading": "とるねーど",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -3446,10 +5652,17 @@
       "imagePath": "/images/cards/10_kururu_o_n_4.png"
     },
     {
-      "id": "rigiga::re-s2::re",
+      "id": "rigiga::re-s1-2::re",
       "cardSlug": "rigiga",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "りげいなー",
+      "reading": "りげいなー",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3464,10 +5677,17 @@
       "imagePath": "/images/cards/10_kururu_o_n_5.png"
     },
     {
-      "id": "mojyura::re-s2::re",
+      "id": "mojyura::re-s1-2::re",
       "cardSlug": "mojyura",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "もじゅるー",
+      "reading": "もじゅるー",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3482,10 +5702,17 @@
       "imagePath": "/images/cards/10_kururu_o_n_6.png"
     },
     {
-      "id": "rikuroa::re-s2::re",
+      "id": "rikuroa::re-s1-2::re",
       "cardSlug": "rikuroa",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "りふれくた",
+      "reading": "りふれくた",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -3502,10 +5729,17 @@
       "imagePath": "/images/cards/10_kururu_o_n_7.png"
     },
     {
-      "id": "chouhandou::re-s2::re",
+      "id": "chouhandou::re-s1-2::re",
       "cardSlug": "chouhandou",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "超反動",
+      "reading": "ちょうはんどう",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3520,10 +5754,17 @@
       "imagePath": "/images/cards/10_kururu_o_s_1.png"
     },
     {
-      "id": "dorian::re-s2::re",
+      "id": "dorian::re-s1-2::re",
       "cardSlug": "dorian",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "どれーんでびる",
+      "reading": "どれーんでびる",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3538,10 +5779,17 @@
       "imagePath": "/images/cards/10_kururu_o_s_2.png"
     },
     {
-      "id": "big-golem::re-s2::re",
+      "id": "big-golem::re-s1-2::re",
       "cardSlug": "big-golem",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "びっぐごーれむ",
+      "reading": "びっぐごーれむ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3556,10 +5804,17 @@
       "imagePath": "/images/cards/10_kururu_o_s_3.png"
     },
     {
-      "id": "inndasutoria::re-s2::re",
+      "id": "inndasutoria::re-s1-2::re",
       "cardSlug": "inndasutoria",
-      "seasonCode": "re-s2",
+      "variantSlug": "kururu",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
+      "name": "いんだすとりあ",
+      "reading": "いんだすとりあ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3574,10 +5829,17 @@
       "imagePath": "/images/cards/10_kururu_o_s_4.png"
     },
     {
-      "id": "yuki-no-kiba::re-s2::shinmaku",
+      "id": "yuki-no-kiba::re-s1-2::shinmaku",
       "cardSlug": "yuki-no-kiba",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "N1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "雪刃",
+      "reading": "ゆきば",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -3592,10 +5854,17 @@
       "imagePath": "/images/cards/15_korunu_o_n_1.png"
     },
     {
-      "id": "senpu-kyaku::re-s2::shinmaku",
+      "id": "senpu-kyaku::re-s1-2::shinmaku",
       "cardSlug": "senpu-kyaku",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "N2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "旋回刃",
+      "reading": "せんかいじん",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -3610,10 +5879,17 @@
       "imagePath": "/images/cards/15_korunu_o_n_2.png"
     },
     {
-      "id": "kogoeru-kaze::re-s2::shinmaku",
+      "id": "kogoeru-kaze::re-s1-2::shinmaku",
       "cardSlug": "kogoeru-kaze",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "N3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "剣の舞",
+      "reading": "つるぎのまい",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -3628,10 +5904,17 @@
       "imagePath": "/images/cards/15_korunu_o_n_3.png"
     },
     {
-      "id": "hyoushou::re-s2::shinmaku",
+      "id": "hyoushou::re-s1-2::shinmaku",
       "cardSlug": "hyoushou",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "N4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "雪渡り",
+      "reading": "ゆきわたり",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -3648,10 +5931,17 @@
       "imagePath": "/images/cards/15_korunu_o_n_4.png"
     },
     {
-      "id": "touketsu-step::re-s2::shinmaku",
+      "id": "touketsu-step::re-s1-2::shinmaku",
       "cardSlug": "touketsu-step",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "N5",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "絶対零度",
+      "reading": "ぜったいれいど",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3666,10 +5956,17 @@
       "imagePath": "/images/cards/15_korunu_o_n_5.png"
     },
     {
-      "id": "shimo-no-kabe::re-s2::shinmaku",
+      "id": "shimo-no-kabe::re-s1-2::shinmaku",
       "cardSlug": "shimo-no-kabe",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "N6",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "霜の茨",
+      "reading": "しものいばら",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3684,10 +5981,17 @@
       "imagePath": "/images/cards/15_korunu_o_n_6.png"
     },
     {
-      "id": "koori-no-ne::re-s2::shinmaku",
+      "id": "koori-no-ne::re-s1-2::shinmaku",
       "cardSlug": "koori-no-ne",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "N7",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "凍てつく根",
+      "reading": "いてつくね",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
       "rangeMin": null,
@@ -3702,10 +6006,17 @@
       "imagePath": "/images/cards/15_korunu_o_n_7.png"
     },
     {
-      "id": "concel-ruro::re-s2::shinmaku",
+      "id": "concel-ruro::re-s1-2::shinmaku",
       "cardSlug": "concel-ruro",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "S1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "コンルルヤンペ",
+      "reading": "こんるるやんぺ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 2,
@@ -3720,10 +6031,17 @@
       "imagePath": "/images/cards/15_korunu_o_s_1.png"
     },
     {
-      "id": "upasutumu::re-s2::shinmaku",
+      "id": "upasutumu::re-s1-2::shinmaku",
       "cardSlug": "upasutumu",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "S2",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "ウパシトゥム",
+      "reading": "うぱしとぅむ",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
       "rangeMin": 3,
@@ -3738,10 +6056,17 @@
       "imagePath": "/images/cards/15_korunu_o_s_2.png"
     },
     {
-      "id": "poru-shari::re-s2::shinmaku",
+      "id": "poru-shari::re-s1-2::shinmaku",
       "cardSlug": "poru-shari",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "S3",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "ポルチャルトー",
+      "reading": "ぽるちゃるとー",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "action",
       "subtypes": [
         "reaction"
@@ -3758,10 +6083,17 @@
       "imagePath": "/images/cards/15_korunu_o_s_3.png"
     },
     {
-      "id": "retopu::re-s2::shinmaku",
+      "id": "retopu::re-s1-2::shinmaku",
       "cardSlug": "retopu",
-      "seasonCode": "re-s2",
+      "variantSlug": "korunu",
+      "slot": "S4",
+      "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
+      "name": "レタルレラ",
+      "reading": "れたるれら",
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
       "rangeMin": null,
@@ -3779,13 +6111,13 @@
   "cardBans": [
     {
       "cardSlug": "mukyu-no-kaze",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "format": "kigen",
       "reason": "起源戦暫定禁止カード（テスト用プレースホルダ）"
     },
     {
       "cardSlug": "karitori",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "format": "koten",
       "reason": "古典戦暫定禁止カード（テスト用プレースホルダ）"
     }
@@ -3920,13 +6252,13 @@
   ],
   "cardVersionTags": [
     {
-      "cardVersionId": "kuon-no-hana::re-s1::re",
+      "cardVersionId": "kuon-no-hana::re-s1-1::re",
       "tagCode": "negate_attack",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "kuon-no-hana::re-s1::re",
+      "cardVersionId": "kuon-no-hana::re-s1-1::re",
       "tagCode": "requires_flare_min",
       "params": {
         "min": 5,
@@ -3935,13 +6267,13 @@
       "timing": null
     },
     {
-      "cardVersionId": "kuon-no-hana::re-s2::re",
+      "cardVersionId": "kuon-no-hana::re-s1-2::re",
       "tagCode": "negate_attack",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "kuon-no-hana::re-s2::re",
+      "cardVersionId": "kuon-no-hana::re-s1-2::re",
       "tagCode": "requires_flare_min",
       "params": {
         "min": 5,
@@ -3950,13 +6282,13 @@
       "timing": null
     },
     {
-      "cardVersionId": "mikiri::re-s1::re",
+      "cardVersionId": "mikiri::re-s1-1::re",
       "tagCode": "negate_attack",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "mikiri::re-s1::re",
+      "cardVersionId": "mikiri::re-s1-1::re",
       "tagCode": "requires_aura_max",
       "params": {
         "max": 1,
@@ -3965,13 +6297,13 @@
       "timing": null
     },
     {
-      "cardVersionId": "mikiri::re-s2::re",
+      "cardVersionId": "mikiri::re-s1-2::re",
       "tagCode": "negate_attack",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "mikiri::re-s2::re",
+      "cardVersionId": "mikiri::re-s1-2::re",
       "tagCode": "requires_aura_max",
       "params": {
         "max": 1,
@@ -3980,7 +6312,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "uranami-arashi::re-s2::re",
+      "cardVersionId": "uranami-arashi::re-s1-2::re",
       "tagCode": "reduce_damage",
       "params": {
         "target": "both",
@@ -3989,7 +6321,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "yurina-a1-fukanzen::re-s2::re",
+      "cardVersionId": "yurina-a1-fukanzen::re-s1-2::re",
       "tagCode": "reduce_damage",
       "params": {
         "target": "aura",
@@ -3998,7 +6330,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "shouonshou::re-s2::re",
+      "cardVersionId": "shouonshou::re-s1-2::re",
       "tagCode": "reduce_damage",
       "params": {
         "target": "aura",
@@ -4007,13 +6339,13 @@
       "timing": null
     },
     {
-      "cardVersionId": "otonashi-saihyou::re-s2::re",
+      "cardVersionId": "otonashi-saihyou::re-s1-2::re",
       "tagCode": "negate_attack",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "backstep::re-s2::re",
+      "cardVersionId": "backstep::re-s1-2::re",
       "tagCode": "shift_range",
       "params": {
         "direction": "away",
@@ -4022,13 +6354,13 @@
       "timing": null
     },
     {
-      "cardVersionId": "miyabiuchi::re-s2::re",
+      "cardVersionId": "miyabiuchi::re-s1-2::re",
       "tagCode": "negate_attack",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "miyabiuchi::re-s2::re",
+      "cardVersionId": "miyabiuchi::re-s1-2::re",
       "tagCode": "requires_state",
       "params": {
         "state": "境地",
@@ -4037,7 +6369,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "haneusagi::re-s2::re",
+      "cardVersionId": "haneusagi::re-s1-2::re",
       "tagCode": "shift_range",
       "params": {
         "direction": "away",
@@ -4046,7 +6378,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "haneusagi::re-s2::re",
+      "cardVersionId": "haneusagi::re-s1-2::re",
       "tagCode": "requires_range_in",
       "params": {
         "min": 3,
@@ -4056,7 +6388,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "utamai::re-s2::re",
+      "cardVersionId": "utamai::re-s1-2::re",
       "tagCode": "shift_range",
       "params": {
         "direction": "both",
@@ -4065,7 +6397,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "tobikage::re-s2::re",
+      "cardVersionId": "tobikage::re-s1-2::re",
       "tagCode": "shift_range",
       "params": {
         "direction": "away",
@@ -4074,7 +6406,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "chouhanpatsu::re-s2::re",
+      "cardVersionId": "chouhanpatsu::re-s1-2::re",
       "tagCode": "shift_range",
       "params": {
         "direction": "away",
@@ -4083,7 +6415,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "rikuroa::re-s2::re",
+      "cardVersionId": "rikuroa::re-s1-2::re",
       "tagCode": "reduce_damage",
       "params": {
         "target": "life",
@@ -4092,13 +6424,13 @@
       "timing": null
     },
     {
-      "cardVersionId": "kyoumu-to-shi::re-s2::re",
+      "cardVersionId": "kyoumu-to-shi::re-s1-2::re",
       "tagCode": "negate_attack",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "kyoumu-to-shi::re-s2::re",
+      "cardVersionId": "kyoumu-to-shi::re-s1-2::re",
       "tagCode": "requires_concentration",
       "params": {
         "min": 1,
@@ -4107,7 +6439,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "hyoushou::re-s2::shinmaku",
+      "cardVersionId": "hyoushou::re-s1-2::shinmaku",
       "tagCode": "shift_range",
       "params": {
         "direction": "away",
@@ -4116,13 +6448,13 @@
       "timing": null
     },
     {
-      "cardVersionId": "poru-shari::re-s2::shinmaku",
+      "cardVersionId": "poru-shari::re-s1-2::shinmaku",
       "tagCode": "negate_attack",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "poru-shari::re-s2::shinmaku",
+      "cardVersionId": "poru-shari::re-s1-2::shinmaku",
       "tagCode": "requires_flare_min",
       "params": {
         "min": 3,
@@ -4131,7 +6463,7 @@
       "timing": null
     },
     {
-      "cardVersionId": "chouhandou::re-s2::re",
+      "cardVersionId": "chouhandou::re-s1-2::re",
       "tagCode": "move_resource",
       "params": {
         "from": "opp_flare",
@@ -4142,7 +6474,7 @@
       "timing": "before_attack"
     },
     {
-      "cardVersionId": "enburen::re-s2::re",
+      "cardVersionId": "enburen::re-s1-2::re",
       "tagCode": "move_resource",
       "params": {
         "from": "opp_flare",
@@ -4153,7 +6485,7 @@
       "timing": "before_attack"
     },
     {
-      "cardVersionId": "karitori::re-s2::re",
+      "cardVersionId": "karitori::re-s1-2::re",
       "tagCode": "move_resource",
       "params": {
         "from": "opp_flare",
@@ -4164,7 +6496,7 @@
       "timing": "before_attack"
     },
     {
-      "cardVersionId": "taisabaki::re-s2::re",
+      "cardVersionId": "taisabaki::re-s1-2::re",
       "tagCode": "grant_to_next_attack",
       "params": {
         "grant": "range_expand",
@@ -4175,7 +6507,7 @@
       "timing": "on_attack"
     },
     {
-      "cardVersionId": "yurina-a1-taisabaki::re-s2::re",
+      "cardVersionId": "yurina-a1-taisabaki::re-s1-2::re",
       "tagCode": "grant_to_next_attack",
       "params": {
         "grant": "range_expand",
@@ -4186,7 +6518,7 @@
       "timing": "on_attack"
     },
     {
-      "cardVersionId": "yudou::re-s2::re",
+      "cardVersionId": "yudou::re-s1-2::re",
       "tagCode": "move_resource",
       "params": {
         "from": "range",
@@ -4197,7 +6529,7 @@
       "timing": "state"
     },
     {
-      "cardVersionId": "yudou::re-s2::re",
+      "cardVersionId": "yudou::re-s1-2::re",
       "tagCode": "move_resource",
       "params": {
         "from": "opp_aura",
@@ -4208,7 +6540,7 @@
       "timing": "state"
     },
     {
-      "cardVersionId": "kanenarashi::re-s2::re",
+      "cardVersionId": "kanenarashi::re-s1-2::re",
       "tagCode": "grant_to_next_attack",
       "params": {
         "grant": "unblockable",
@@ -4217,7 +6549,7 @@
       "timing": "before_attack"
     },
     {
-      "cardVersionId": "mukyu-no-kaze::re-s2::re",
+      "cardVersionId": "mukyu-no-kaze::re-s1-2::re",
       "tagCode": "hand_interference",
       "params": {
         "kind": "discard",
@@ -4227,7 +6559,7 @@
       "timing": "before_attack"
     },
     {
-      "cardVersionId": "tokoyo-no-tsuki::re-s2::re",
+      "cardVersionId": "tokoyo-no-tsuki::re-s1-2::re",
       "tagCode": "modify_concentration",
       "params": {
         "target": "opp",
@@ -4237,7 +6569,7 @@
       "timing": "state"
     },
     {
-      "cardVersionId": "tsukauchi::re-s2::re",
+      "cardVersionId": "tsukauchi::re-s1-2::re",
       "tagCode": "after_move",
       "params": {
         "direction": "toward",
@@ -4247,67 +6579,67 @@
       "timing": null
     },
     {
-      "cardVersionId": "daisharin::re-s2::re",
+      "cardVersionId": "daisharin::re-s1-2::re",
       "tagCode": "unblockable",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "iai::re-s2::re",
+      "cardVersionId": "iai::re-s1-2::re",
       "tagCode": "full_power",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "zangeki-ranbu::re-s2::re",
+      "cardVersionId": "zangeki-ranbu::re-s1-2::re",
       "tagCode": "full_power",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "full-burst::re-s2::re",
+      "cardVersionId": "full-burst::re-s1-2::re",
       "tagCode": "full_power",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "daichikudaki::re-s2::re",
+      "cardVersionId": "daichikudaki::re-s1-2::re",
       "tagCode": "full_power",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "bunshin-no-jutsu::re-s2::re",
+      "cardVersionId": "bunshin-no-jutsu::re-s1-2::re",
       "tagCode": "setup",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "seibutsu-kassei::re-s2::re",
+      "cardVersionId": "seibutsu-kassei::re-s1-2::re",
       "tagCode": "setup",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "tsukikage-otoshi::re-s2::re",
+      "cardVersionId": "tsukikage-otoshi::re-s1-2::re",
       "tagCode": "watch_card",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "amane-yuraha::re-s2::re",
+      "cardVersionId": "amane-yuraha::re-s1-2::re",
       "tagCode": "watch_card",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "kuon-no-hana::re-s2::re",
+      "cardVersionId": "kuon-no-hana::re-s1-2::re",
       "tagCode": "watch_card",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "hisame-saine::re-s2::re",
+      "cardVersionId": "hisame-saine::re-s1-2::re",
       "tagCode": "watch_card",
       "params": {},
       "timing": null
@@ -4315,8 +6647,8 @@
   ],
   "counterOverrides": [
     {
-      "attackVersionId": "tsukikage-otoshi::re-s2::re",
-      "reactionVersionId": "uranami-arashi::re-s2::re",
+      "attackVersionId": "tsukikage-otoshi::re-s1-2::re",
+      "reactionVersionId": "uranami-arashi::re-s1-2::re",
       "outcome": "reduce",
       "note": "月影落(4/4)に対して浦波嵐を切るとオーラまたはライフの軽減によりリーサル回避しやすい（実ダメージ計算は盤面依存※暫定注記）"
     }
@@ -4324,7 +6656,7 @@
   "megamiEditorials": [
     {
       "variantSlug": "yurina",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "近距離の圧倒的打点と大型切札《月影落》でライフを刈り取る決闘者（※暫定解説）。",
       "counterText": "警戒すべきは間合3〜4での《月影落》(4/4)と間合1〜2の《天音揺波の底力》。フレア7近くが見えたらオーラを厚く保つか、ステップ対応・打消し対応を構えて間合3〜4での安易なオーラ受けを避けます。",
       "usageText": "序盤は《斬》《一閃》でオーラを削りつつ前進し、間合3〜4を維持。相手が対応を構えている場合は《体捌き》による距離拡大や、あえて《居合》等で対応を吐かせてから《月影落》を通します。",
@@ -4354,7 +6686,7 @@
     },
     {
       "variantSlug": "saine",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "《八相》と豊富な対応札で相手の攻撃を捌きながら中距離から確実にライフを取る（※暫定解説）。",
       "counterText": "《見切り》はオーラ1以下（八相）が条件のため、自分のターンに《誘導》等で相手のオーラを増やして八相を外すか、《体捌き》の距離拡大・《鐘鳴らし》の対応不可ですり抜けるのが有効です。",
       "usageText": "あえてオーラを1以下に保ち《八相》を達成して《見切り》や《無音壁》を構え、相手の攻めを空振りさせてから《律動弧戟》や《氷雨細音の果ての果て》で反撃します。",
@@ -4384,7 +6716,7 @@
     },
     {
       "variantSlug": "tokoyo",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "《境地》と最強クラスの対応切札《久遠ノ花》を軸に、防御と長期戦で優位に立つ（※暫定解説）。",
       "counterText": "《久遠ノ花》は消費フレア5が必要なため、相手のフレアが4以下のタイミングを逃さず攻めるか、《超反動》《円舞錬》《刈取り》等のフレア奪取札で5フレア到達を阻害します。",
       "usageText": "《晴舞台》《風舞台》で防御を固めながら集中力を温存して《境地》を維持し、相手の決定打を《雅打ち》《久遠ノ花》で完璧に捌いて勝利を目指します。",
@@ -4414,7 +6746,7 @@
     },
     {
       "variantSlug": "oboro",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "《設置》による奇襲と《誘導》のリソース操作で相手の対応条件を崩す（※暫定解説）。",
       "counterText": "《誘導》でオーラを増やされて八相を崩されたり、伏せ札からの設置攻撃を受けないよう、オーラと間合に余裕を持って立ち回ります。",
       "usageText": "伏せ札を増やして《設置》の圧力をかけつつ、《誘導》で相手の有効条件（八相など）を崩しながら《鋼糸》《影菱》を通します。",
@@ -4437,7 +6769,7 @@
   "cardEditorials": [
     {
       "cardSlug": "tsukikage-otoshi",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "間合3〜4からオーラ4／ライフ4を叩き込むユリナの代表的な大型リーサル切札。消費フレア7と重いが、直撃すると試合が決まる（※暫定解説）。",
       "counterText": "【受けの判断】オーラが4あればオーラ受けで耐えられるが、直前の《斬》等でオーラを削られているとライフに直撃する。【打たせない・遅らせる】フレア7に届く前にライフを削り切らない工夫や、オーラを厚く纏ってリーサル圏外へ逃げる。【ステップの注意点】適正間合が3〜4の2マスあるため、間合3で撃たれたときに『離脱1』ステップでは間合4に留まり回避できない（間合4で撃たれた場合のみ間合5へ逃げて不発）。",
       "usageText": "相手オーラが2以下でこちらのフレアが7に達した瞬間が狙い目。相手のステップ対応が読める場合は《体捌き》で遠+1すると間合4からでも外れにくくなります。",
@@ -4445,7 +6777,7 @@
     },
     {
       "cardSlug": "kuon-no-hana",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "消費フレア5で相手の攻撃をほぼ無条件に打ち消し、さらに1/1の反撃を行うトコヨの象徴的な防御切札（※暫定解説）。",
       "counterText": "最大の弱点は『消費フレア5』の重さ。相手フレアが4以下なら打てないため、フレアを貯めさせる前に攻め切るか、《超反動》《円舞錬》《刈取り》等の相手フレアを減らす札で5フレア未満に落とすのが有効です。",
       "usageText": "相手のリーサル切札（月影落など）に合わせて構え、5フレア以上をキープする圧力そのものを防御力として使います。",
@@ -4453,31 +6785,31 @@
     },
     {
       "cardSlug": "mikiri",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "通常札でありながら《八相》（オーラ1以下）の条件を満たすと攻撃を完全打ち消しできるサイネの強力対応（※暫定解説）。",
       "counterText": "八相条件（オーラ1以下）を逆手に取るのが最優先。攻撃前の自分のターンに《誘導》等で相手のオーラを2以上に増やせば打てなくなります。また、《鐘鳴らし》による対応不可付与や、《体捌き》のような距離拡大（間合条件のある他対応向け）も有効手段として整理されます。",
-      "usageText": "あえてオーラを1以下に保つことで、相手の大技に対する強い抑止力になります。ただし相手がオーラを増やす札を持っている場合は過信禁物です。,published\nkanenarashi,re-s2,次の攻撃に《対応不可》を付与し、相手の《見切り》や《久遠ノ花》といった強力な対応札を一切使わせずに攻撃を通す準備札（※暫定解説）。,対応不可が付与された攻撃は対応札で防げないため、事前にオーラを厚く纏っておくか、そもそもの適正間合に入られないように立ち回ります。,対応札の多い相手（トコヨ・サイネ等）に対して決定打を通す直前に使用します。",
+      "usageText": "あえてオーラを1以下に保つことで、相手の大技に対する強い抑止力になります。ただし相手がオーラを増やす札を持っている場合は過信禁物です。,published\nkanenarashi,re-s1-2,次の攻撃に《対応不可》を付与し、相手の《見切り》や《久遠ノ花》といった強力な対応札を一切使わせずに攻撃を通す準備札（※暫定解説）。,対応不可が付与された攻撃は対応札で防げないため、事前にオーラを厚く纏っておくか、そもそもの適正間合に入られないように立ち回ります。,対応札の多い相手（トコヨ・サイネ等）に対して決定打を通す直前に使用します。",
       "status": "published"
     },
     {
       "cardSlug": "taisabaki",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "次の攻撃の適正間合を遠距離側に+1拡大し、相手の後退ステップ対応（間合+1）をすり抜けて攻撃を命中させる支援札（※暫定解説）。",
       "counterText": "離脱1ステップで逃げられると思って構えていると、距離拡大により外れなくなります。距離拡大が見えている場合は2マス以上離れる対応（鳶影等）や打消し対応に切り替えます。",
-      "usageText": "《月影落》などの大型攻撃の前に使い、相手の《バックステップ》や《跳ね兎》を無力化します。,published\nyudou,re-s2,間合と相手オーラ・相手フレア間で桜花結晶を移動させる干渉札。相手のオーラを増やすことで《八相》条件（オーラ1以下）を崩せる（※暫定解説）。,オーラ1以下を条件とする《見切り》などを構えているときは、相手の《誘導》1枚で条件が外れることを想定して別プランも用意しておきます。,相手が八相を構えてきた返しに使い、オーラを2以上にしてから本命の攻撃を通します。",
+      "usageText": "《月影落》などの大型攻撃の前に使い、相手の《バックステップ》や《跳ね兎》を無力化します。,published\nyudou,re-s1-2,間合と相手オーラ・相手フレア間で桜花結晶を移動させる干渉札。相手のオーラを増やすことで《八相》条件（オーラ1以下）を崩せる（※暫定解説）。,オーラ1以下を条件とする《見切り》などを構えているときは、相手の《誘導》1枚で条件が外れることを想定して別プランも用意しておきます。,相手が八相を構えてきた返しに使い、オーラを2以上にしてから本命の攻撃を通します。",
       "status": "published"
     },
     {
       "cardSlug": "chouhandou",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "相手のフレアを奪って間合へ移動させる切札。相手フレアを5未満に落とすことで《久遠ノ花》などの高コスト防御切札を封じる（※暫定解説）。",
       "counterText": "フレアをギリギリ（5ちょうど）で構えていると《超反動》で一気に撃てなくなるため、余裕を持ったフレア確保が必要です。",
-      "usageText": "相手が《久遠ノ花》や《月影落》を構えているタイミングで先制して撃ち、プランを崩します。,published\nenburen,re-s2,相手のフレアを1つ自分のオーラへ移す通常札。攻防一体のリソース干渉で、相手の切札発動を遅らせる（※暫定解説）。,切札に必要なフレアちょうどでターンを返すと《円舞錬》で発動条件を割り込むことがあります。,《久遠ノ花》等の対策として、相手フレアが4〜5の場面で積極的に使用します。",
+      "usageText": "相手が《久遠ノ花》や《月影落》を構えているタイミングで先制して撃ち、プランを崩します。,published\nenburen,re-s1-2,相手のフレアを1つ自分のオーラへ移す通常札。攻防一体のリソース干渉で、相手の切札発動を遅らせる（※暫定解説）。,切札に必要なフレアちょうどでターンを返すと《円舞錬》で発動条件を割り込むことがあります。,《久遠ノ花》等の対策として、相手フレアが4〜5の場面で積極的に使用します。",
       "status": "published"
     },
     {
       "cardSlug": "karitori",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "summary": "相手のフレアをダストへ送るリソース削り札。相手の大型切札や《久遠ノ花》の起動を遅らせる（※暫定解説）。",
       "counterText": "ダストへ落ちたフレアは回収が難しいため、必要なフレア数+1を意識して戦います。",
       "usageText": "相手の切札コストが5前後の組み合わせで特に有効です。,published",
@@ -4511,19 +6843,19 @@
     {
       "id": 1,
       "cardSlug": "tsukikage-otoshi",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "note": "（暫定テスト用更新履歴）シーズン2にてライフダメージ表記を 3 → 4 のテストデータへ更新。"
     },
     {
       "id": 2,
       "cardSlug": "kuon-no-hana",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "note": "（暫定テスト用更新履歴）テキスト表現を現行基準に合わせて整理。"
     },
     {
       "id": 3,
       "cardSlug": "mikiri",
-      "seasonCode": "re-s2",
+      "seasonCode": "re-s1-2",
       "note": "（暫定テスト用更新履歴）八相条件の注記表記を統一。"
     }
   ]

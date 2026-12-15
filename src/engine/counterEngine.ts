@@ -30,7 +30,26 @@ export function getSeasonOrderMap(catalog: CatalogData): Map<string, number> {
 }
 
 export function getCurrentSeasonCode(catalog: CatalogData): string {
-  return catalog.seasons.find((s) => s.isCurrent)?.code ?? catalog.seasons[catalog.seasons.length - 1]?.code ?? 're-s2'
+  return (
+    catalog.seasons.find((s) => s.isCurrent && !s.isUnreleased)?.code ??
+    catalog.seasons.find((s) => !s.isUnreleased)?.code ??
+    catalog.seasons[catalog.seasons.length - 1]?.code ??
+    're-s1-2'
+  )
+}
+
+export function getUnreleasedSeasonCodes(catalog: CatalogData): Set<string> {
+  return new Set(catalog.seasons.filter((s) => Boolean(s.isUnreleased)).map((s) => s.code))
+}
+
+export function hasPrereleaseContent(catalog: CatalogData): boolean {
+  const unreleased = getUnreleasedSeasonCodes(catalog)
+  if (unreleased.size === 0) return false
+  const hasVariant = catalog.variants.some(
+    (v) => v.releasedSeasonCode !== null && unreleased.has(v.releasedSeasonCode)
+  )
+  if (hasVariant) return true
+  return catalog.cardVersions.some((cv) => unreleased.has(cv.seasonCode))
 }
 
 export function isVariantAvailable(
@@ -39,6 +58,19 @@ export function isVariantAvailable(
   format: FormatCode,
   seasonCode: string
 ): boolean {
+  const variant = catalog.variants.find((v) => v.slug === variantSlug)
+  if (!variant) return false
+  if (variant.status === 'lore_only') return false
+
+  const unreleased = getUnreleasedSeasonCodes(catalog)
+  if (
+    !unreleased.has(seasonCode) &&
+    variant.releasedSeasonCode !== null &&
+    unreleased.has(variant.releasedSeasonCode)
+  ) {
+    return false
+  }
+
   const exact = catalog.variantAvailability.find(
     (a) => a.variantSlug === variantSlug && a.seasonCode === seasonCode && a.format === format
   )
@@ -57,8 +89,6 @@ export function isVariantAvailable(
 
   if (candidates.length > 0) return candidates[0].available
 
-  const variant = catalog.variants.find((v) => v.slug === variantSlug)
-  if (!variant) return false
   if (format === 'kigen') return variant.poolSeries === 're' && variant.variantType === 'origin'
   if (format === 'kanzen') return variant.poolSeries === 're'
   return true
@@ -128,8 +158,18 @@ export function getResolvedCards(
       (b) => b.cardSlug === card.slug && b.seasonCode === seasonCode && b.format === format
     )
 
+    const resolvedCard: Card = {
+      ...card,
+      slot: version.slot ?? card.slot,
+      name: version.name ?? card.name,
+      reading: version.reading !== undefined ? version.reading : card.reading,
+      kind: version.kind ?? card.kind,
+      isExtra: version.isExtra !== undefined ? version.isExtra : card.isExtra,
+      obtainFrom: version.obtainFrom !== undefined ? version.obtainFrom : card.obtainFrom,
+    }
+
     results.push({
-      card,
+      card: resolvedCard,
       variant,
       megami,
       version,

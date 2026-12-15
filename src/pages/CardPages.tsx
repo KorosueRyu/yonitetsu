@@ -789,10 +789,10 @@ export function CardDetailPage({ slug }: { slug: string }) {
               <strong>有効条件：</strong>{' '}
               {(() => {
                 const condStr = formatConditionTags(resolved.tags)
-                const hasTagCond = condStr !== '有効条件なし'
+                const hasTagCond = condStr !== 'なし' && condStr !== '有効条件なし'
                 const hasFlare = resolved.version.flareCost !== null
                 if (!hasTagCond && !hasFlare) {
-                  return <span className="cond-pill">有効条件なし</span>
+                  return <span className="cond-pill">なし</span>
                 }
                 return (
                   <>

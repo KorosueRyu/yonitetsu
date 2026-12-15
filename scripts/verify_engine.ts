@@ -16,15 +16,15 @@ const catalog = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'seedCatalog.json'), 'utf8')
 ) as CatalogData
 
-const kanzenCards = getResolvedCards(catalog, 'kanzen', 're-s2')
-const kigenCards = getResolvedCards(catalog, 'kigen', 're-s2')
-const kotenCards = getResolvedCards(catalog, 'koten', 're-s2')
+const kanzenCards = getResolvedCards(catalog, 'kanzen', 're-s1-2')
+const kigenCards = getResolvedCards(catalog, 'kigen', 're-s1-2')
+const kotenCards = getResolvedCards(catalog, 'koten', 're-s1-2')
 
 // フォーマット絞り込み確認
-assert.equal(isVariantAvailable(catalog, 'yurina-a1', 'kigen', 're-s2'), false)
-assert.equal(isVariantAvailable(catalog, 'yurina-a1', 'kanzen', 're-s2'), true)
-assert.equal(isVariantAvailable(catalog, 'korunu', 'kanzen', 're-s2'), false)
-assert.equal(isVariantAvailable(catalog, 'korunu', 'koten', 're-s2'), true)
+assert.equal(isVariantAvailable(catalog, 'yurina-a1', 'kigen', 're-s1-2'), false)
+assert.equal(isVariantAvailable(catalog, 'yurina-a1', 'kanzen', 're-s1-2'), true)
+assert.equal(isVariantAvailable(catalog, 'korunu', 'kanzen', 're-s1-2'), false)
+assert.equal(isVariantAvailable(catalog, 'korunu', 'koten', 're-s1-2'), true)
 assert.ok(kigenCards.length < kanzenCards.length)
 assert.ok(kanzenCards.length < kotenCards.length)
 

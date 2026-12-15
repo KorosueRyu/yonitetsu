@@ -24,6 +24,7 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 | `name` | ○ | string | 表示名。例: `再演シーズン9-2` |
 | `starts_on` | ○ | YYYY-MM-DD | 開始日。例: `2025-10-01` |
 | `is_current` | ○ | `1` / `0` | 現行シーズンなら `1`（全体で1件のみ `1`） |
+| `is_unreleased` | - | `1` / `0` | 未実装（プレリリース）シーズンなら `1`（空欄は `0`） |
 
 ## 2. `megami.csv`
 
@@ -31,8 +32,8 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 |---|---|---|---|
 | `slug` | ○ | string (unique) | URL 用識別子。例: `yurina` |
 | `name` | ○ | string | メガミ名。例: `ユリナ` |
-| `weapon` | ○ | string | 象徴武器。例: `刀` |
 | `sort_order` | ○ | integer | 一覧の表示順。例: `1` |
+| `keyword_ability` | - | string | キーワード能力（例: `決死`, `八相`, `境地`） |
 
 ## 3. `megami_variants.csv`
 
@@ -43,18 +44,18 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 | `megami_slug` | ○ | string (FK) | `megami.csv` の `slug` |
 | `slug` | ○ | string (unique) | バリアント識別子。例: `yurina`, `yurina-a1` |
 | `variant_type` | ○ | `origin` / `another1` / `another2` / `another3` | バリアント種別 |
-| `title` | - | string | 異名・冠称。例: `オリジン`, `絆の刀` |
+| `title` | - | string | 異名・冠称。例: `オリジン`, `第一章` |
+| `weapon` | ○ | string | 象徴武器。例: `刀`, `古刀`, `心` |
 | `role_label` | - | string | 戦術タイプ。例: `近距離高火力` |
 | `best_range` | - | string | 得意間合。例: `2〜4` |
 | `difficulty` | - | string | 難易度。例: `標準` |
-| `set_name` | - | string | 収録セット名。例: `基本セット` |
+| `set_name` | - | string | 収録セット名。例: `再演：基本セット` |
 | `pool_series` | ○ | `re` / `shinmaku` | カードプール系列（再演=`re` / 新幕=`shinmaku`） |
 | `released_season_code` | - | string (FK) | 登場シーズン `seasons.code` |
-| `acquisition_note` | - | string | 入手方法メモ |
 | `lore_intro` | - | string | 設定・紹介（引用時は出典明記） |
 | `tarot_image_path` | - | string | メガミタロット画像パス（例: `/images/megami/tarot/tarot_01_yurina.png`） |
 | `sd_image_path` | - | string | ちびキャラ画像パス（例: `/images/megami/sd/sd_yurina.png`） |
-| `keyword_ability` | - | string | キーワード能力（例: `八相`, `境地`, `設置`） |
+| `status` | - | `active` / `lore_only` | 表示状態（通常=`active`、設定のみ公開・一覧非表示=`lore_only`） |
 
 ## 4. `variant_availability.csv`
 
@@ -69,28 +70,20 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 
 ## 5. `cards.csv`
 
-カードの不変の同一性（URL 用 `slug`）を定義します。
+カードの基本情報およびシーズン・プール別の数値・効果を 1 行で定義します（`(slug, season_code, pool_series)` が複合キー）。変更のないカードは新シーズン行を追加しなくても、前シーズン以前で最新の版が自動的に引き継がれます。
 
 | 列名 | 必須 | 型 / 許容値 | 説明・例 |
 |---|---|---|---|
-| `slug` | ○ | string (unique) | URL 用識別子。例: `tsukikage-otoshi` |
+| `slug` | ○ | string | URL 用識別子。例: `tsukikage-otoshi` |
 | `variant_slug` | ○ | string (FK) | 所属メガミバリアントの `slug` |
 | `slot` | ○ | `N1`〜`N7` / `S1`〜`S4` | 通常札枠 / 切札枠 |
+| `season_code` | ○ | string (FK) | `seasons.csv` の `code` |
+| `pool_series` | ○ | `re` / `shinmaku` | カードプール |
 | `name` | ○ | string | カード名。例: `月影落` |
 | `reading` | - | string | よみがな。例: `つきかげおとし` |
 | `kind` | ○ | `normal` / `trump` / `other` | 通常札=`normal`, 切札=`trump`, その他=`other` |
 | `is_extra` | - | `1` / `0` | 追加札なら `1`（空欄は `0`） |
 | `obtain_from` | - | string | 追加札の取得元（例: カード名・効果名） |
-
-## 6. `card_versions.csv`
-
-シーズン・プール別のカード数値・効果を定義します。
-
-| 列名 | 必須 | 型 / 許容値 | 説明・例 |
-|---|---|---|---|
-| `card_slug` | ○ | string (FK) | `cards.csv` の `slug` |
-| `season_code` | ○ | string (FK) | `seasons.csv` の `code` |
-| `pool_series` | ○ | `re` / `shinmaku` | カードプール |
 | `card_type` | ○ | `attack` / `action` / `grant` / `variable` / `other` | 攻撃 / 行動 / 付与 / 不定 / その他 |
 | `subtypes` | - | pipe区切り | `reaction`（対応）, `full_power`（全力）, `variable`（不定）, `setup`（設置）, `unblockable`（対応不可）, `terminal`（終端）等 |
 | `range_min` | - | integer | 適正間合の最小値（数値がないカードは空欄） |
@@ -100,11 +93,11 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 | `flare_cost` | - | integer | 切札消費フレア |
 | `recharge_condition` | - | string | 切札の再起条件（該当なしは空欄） |
 | `charge_cost` | - | integer | 付与カードの納（該当なしは空欄） |
-| `effect_text` | ○ | string | 効果テキスト（引用として表示） |
+| `effect_text` | ○ | string | 効果テキスト |
 | `source_ref` | - | string | 出典表記・公式URL等 |
-| `image_path` | - | string | 画像パス（編集欄未記入時は表示しない） |
+| `image_path` | - | string | 画像パス（例: `/images/cards/01_yurina_o_s_1.png`） |
 
-## 7. `card_bans.csv`
+## 6. `card_bans.csv`
 
 | 列名 | 必須 | 型 / 許容値 | 説明・例 |
 |---|---|---|---|

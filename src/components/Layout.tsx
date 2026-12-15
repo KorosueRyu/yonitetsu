@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useApp } from '../context/AppContext'
-import { formatLabel, isVariantAvailable } from '../engine/counterEngine'
+import { formatLabel, hasPrereleaseContent, isVariantAvailable } from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
 import type { FormatCode } from '../types/domain'
 
@@ -31,18 +31,35 @@ export function Layout({
     theme,
     toggleTheme,
     user,
+    authMode,
+    authProviders,
+    authModalOpen,
+    openAuthModal,
+    closeAuthModal,
+    authError,
+    clearAuthError,
+    loginWithEmail,
+    registerWithEmail,
+    startOAuthLogin,
     loginAs,
     logout,
   } = useApp()
   const { pathname } = useRouter()
   const [headerQuery, setHeaderQuery] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [showAuthModal, setShowAuthModal] = useState(false)
+  const [authTab, setAuthTab] = useState<'login' | 'register'>('login')
+  const [authName, setAuthName] = useState('')
+  const [authEmail, setAuthEmail] = useState('')
+  const [authPassword, setAuthPassword] = useState('')
+  const [authSubmitting, setAuthSubmitting] = useState(false)
+  const [localAuthError, setLocalAuthError] = useState<string | null>(null)
 
   const availableVariants = catalog.variants.filter((v) =>
     isVariantAvailable(catalog, v.slug, format, seasonCode)
   )
   const megamiMap = new Map(catalog.megami.map((m) => [m.slug, m]))
+  const showPrerelease = hasPrereleaseContent(catalog)
+  const releasedSeasons = catalog.seasons.filter((s) => !s.isUnreleased)
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault()
@@ -87,7 +104,7 @@ export function Layout({
                 aria-label="シーズン"
                 className="select-compact"
               >
-                {catalog.seasons.map((s) => (
+                {releasedSeasons.map((s) => (
                   <option key={s.code} value={s.code}>
                     {s.name}
                   </option>
@@ -115,9 +132,9 @@ export function Layout({
               <button
                 type="button"
                 className="btn btn-sm btn-primary"
-                onClick={() => setShowAuthModal((v) => !v)}
+                onClick={() => (authModalOpen ? closeAuthModal() : openAuthModal())}
               >
-                ログイン / 投稿連携
+                ログイン / 新規登録
               </button>
             )}
           </div>
@@ -148,6 +165,11 @@ export function Layout({
               <AppLink to="/build/" className={pathname.startsWith('/build') ? 'active' : ''}>
                 投稿・レシピ
               </AppLink>
+              {showPrerelease && (
+                <AppLink to="/prerelease/" className={pathname.startsWith('/prerelease') ? 'active' : ''}>
+                  プレリリース
+                </AppLink>
+              )}
               <AppLink to="/vs/" className={pathname.startsWith('/vs') ? 'active' : ''}>
                 相性投票
               </AppLink>
@@ -173,49 +195,164 @@ export function Layout({
       </header>
 
       {/* アカウント連携モーダル（投稿・評価・コメント用） */}
-      {showAuthModal && !user && (
+      {authModalOpen && !user && (
         <div className="auth-banner container">
-          <div className="panel">
+          <div className="panel auth-modal-panel">
             <div className="panel-header">
-              <strong>アカウント連携ログイン（書き込み用）</strong>
-              <button type="button" className="btn btn-sm" onClick={() => setShowAuthModal(false)}>
+              <strong>アカウント連携（ログイン・新規登録）</strong>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => {
+                  clearAuthError()
+                  setLocalAuthError(null)
+                  closeAuthModal()
+                }}
+              >
                 閉じる
               </button>
             </div>
             <p className="muted">
-              閲覧はログイン不要で自由に行えます。投稿・評価・コメント・相性投票にはアカウント連携が必要です（現在はローカル検証用ログイン）。
+              閲覧はログイン不要で自由に行えます。投稿・評価・コメント・相性投票にはアカウント連携が必要です。
+              {authMode === 'demo' && '（※現在はPHP API未接続のためローカル検証モードで動作します）'}
             </p>
-            <div className="inline-actions">
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => {
-                  loginAs('google')
-                  setShowAuthModal(false)
-                }}
-              >
-                Googleで連携（デモ）
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => {
-                  loginAs('x')
-                  setShowAuthModal(false)
-                }}
-              >
-                Xで連携（デモ）
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => {
-                  loginAs('discord')
-                  setShowAuthModal(false)
-                }}
-              >
-                Discordで連携（デモ）
-              </button>
+
+            {(authError || localAuthError) && (
+              <div className="notice-box err-box mb-sm" role="alert">
+                {localAuthError ?? authError}
+              </div>
+            )}
+
+            {authMode === 'api' && (
+              <>
+                <div className="subtab-bar mb-sm">
+                  <div className="tab-group">
+                    <button
+                      type="button"
+                      className={`tab-btn ${authTab === 'login' ? 'active' : ''}`}
+                      onClick={() => {
+                        setAuthTab('login')
+                        setLocalAuthError(null)
+                      }}
+                    >
+                      ログイン
+                    </button>
+                    <button
+                      type="button"
+                      className={`tab-btn ${authTab === 'register' ? 'active' : ''}`}
+                      onClick={() => {
+                        setAuthTab('register')
+                        setLocalAuthError(null)
+                      }}
+                    >
+                      新規登録
+                    </button>
+                  </div>
+                </div>
+
+                <form
+                  className="auth-form"
+                  onSubmit={async (e) => {
+                    e.preventDefault()
+                    setLocalAuthError(null)
+                    clearAuthError()
+                    setAuthSubmitting(true)
+                    const res =
+                      authTab === 'login'
+                        ? await loginWithEmail(authEmail, authPassword)
+                        : await registerWithEmail(authName, authEmail, authPassword)
+                    setAuthSubmitting(false)
+                    if (!res.ok) {
+                      setLocalAuthError(res.error ?? '認証に失敗しました。')
+                    } else {
+                      setAuthPassword('')
+                    }
+                  }}
+                >
+                  <div className="filter-grid">
+                    {authTab === 'register' && (
+                      <label>
+                        表示名
+                        <input
+                          type="text"
+                          value={authName}
+                          onChange={(e) => setAuthName(e.target.value)}
+                          placeholder="例: ユリナ使い"
+                          maxLength={40}
+                          required
+                        />
+                      </label>
+                    )}
+                    <label>
+                      メールアドレス
+                      <input
+                        type="email"
+                        value={authEmail}
+                        onChange={(e) => setAuthEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        required
+                      />
+                    </label>
+                    <label>
+                      パスワード（8文字以上）
+                      <input
+                        type="password"
+                        value={authPassword}
+                        onChange={(e) => setAuthPassword(e.target.value)}
+                        minLength={8}
+                        required
+                      />
+                    </label>
+                  </div>
+                  <div className="inline-actions mt-sm">
+                    <button type="submit" className="btn btn-sm btn-primary" disabled={authSubmitting}>
+                      {authSubmitting
+                        ? '処理中...'
+                        : authTab === 'login'
+                          ? 'メールアドレスでログイン'
+                          : 'この内容で新規登録'}
+                    </button>
+                  </div>
+                </form>
+              </>
+            )}
+
+            <div className="subtab-bar mt-md">
+              <div className="inline-actions">
+                <span className="muted small-text">SNS連携：</span>
+                {(['google', 'x', 'discord'] as const).map((prov) => {
+                  const labels = { google: 'Google', x: 'X', discord: 'Discord' }
+                  if (authMode === 'api') {
+                    const enabled = authProviders[prov]
+                    return (
+                      <button
+                        key={prov}
+                        type="button"
+                        className="btn btn-sm"
+                        disabled={!enabled}
+                        title={
+                          enabled
+                            ? `${labels[prov]}でログイン`
+                            : `サーバー側 .env で ${labels[prov]} OAuth を設定すると利用できます`
+                        }
+                        onClick={() => startOAuthLogin(prov)}
+                      >
+                        {labels[prov]}で連携{!enabled ? '（未設定）' : ''}
+                      </button>
+                    )
+                  }
+                  return (
+                    <button
+                      key={prov}
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => loginAs(prov)}
+                    >
+                      {labels[prov]}で連携（ローカル検証）
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -271,7 +408,7 @@ export function Layout({
                     <AppLink to={`/megami/${v.slug}`}>
                       {m.name}
                       {v.variantType !== 'origin' ? `（${v.title}）` : ''}
-                      <span className="side-sub">{m.weapon}</span>
+                      <span className="side-sub">{v.weapon ?? '-'}</span>
                     </AppLink>
                   </li>
                 )
@@ -327,6 +464,11 @@ export function Layout({
               <li>
                 <AppLink to="/news/">更新情報</AppLink>
               </li>
+              {showPrerelease && (
+                <li>
+                  <AppLink to="/prerelease/">プレリリース（先行公開）</AppLink>
+                </li>
+              )}
             </ul>
           </section>
         </aside>

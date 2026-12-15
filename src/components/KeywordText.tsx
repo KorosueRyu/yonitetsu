@@ -1,27 +1,42 @@
-import { Fragment } from 'react'
+import { Fragment, useMemo } from 'react'
+import { useApp } from '../context/AppContext'
 import { AppLink } from '../router'
 
-const KEYWORD_MEGAMI_MAP: Record<string, string> = {
-  決闘: 'yurina',
-  八相: 'saine',
-  連火: 'himika',
-  境地: 'tokoyo',
-  設置: 'oboro',
-  遠心: 'hagane',
-  灰塵: 'utsuro',
-  機巧: 'kururu',
-  凍結: 'korunu',
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-const KEYWORD_REGEX = new RegExp(`(${Object.keys(KEYWORD_MEGAMI_MAP).join('|')})`, 'g')
-
 export function KeywordText({ text }: { text: string }) {
+  const { catalog } = useApp()
+
+  const { kwMap, kwRegex } = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const m of catalog.megami) {
+      const kw = (m.keywordAbility ?? '').trim()
+      if (!kw || kw === '-') continue
+      const originVariant =
+        catalog.variants.find((v) => v.megamiSlug === m.slug && v.variantType === 'origin') ??
+        catalog.variants.find((v) => v.megamiSlug === m.slug)
+      const targetSlug = originVariant?.slug ?? m.slug
+      for (const token of kw.split(/[・/／,、\s]+/).map((s) => s.trim()).filter(Boolean)) {
+        if (token && token !== '-' && !map.has(token)) {
+          map.set(token, targetSlug)
+        }
+      }
+    }
+    const keys = [...map.keys()].sort((a, b) => b.length - a.length)
+    const regex = keys.length > 0 ? new RegExp(`(${keys.map(escapeRegex).join('|')})`, 'g') : null
+    return { kwMap: map, kwRegex: regex }
+  }, [catalog.megami, catalog.variants])
+
   if (!text) return null
-  const parts = text.split(KEYWORD_REGEX)
+  if (!kwRegex) return <>{text}</>
+
+  const parts = text.split(kwRegex)
   return (
     <>
       {parts.map((part, idx) => {
-        const megamiSlug = KEYWORD_MEGAMI_MAP[part]
+        const megamiSlug = kwMap.get(part)
         if (megamiSlug) {
           return (
             <AppLink key={idx} to={`/megami/${megamiSlug}`} className="keyword-link">

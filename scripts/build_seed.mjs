@@ -11,6 +11,8 @@ const OUT_FILE = path.join(ROOT, 'src', 'data', 'seedCatalog.json')
 
 function parseCsv(text) {
   const clean = text.replace(/^\uFEFF/, '')
+  const firstLine = clean.split(/\r?\n/, 1)[0] ?? ''
+  const delim = !firstLine.includes(',') && firstLine.includes('\t') ? '\t' : ','
   const rows = []
   let row = []
   let field = ''
@@ -32,7 +34,7 @@ function parseCsv(text) {
     } else {
       if (ch === '"') {
         inQuotes = true
-      } else if (ch === ',') {
+      } else if (ch === delim) {
         row.push(field)
         field = ''
       } else if (ch === '\r') {
@@ -69,12 +71,20 @@ function parseCsv(text) {
   })
 }
 
+function decodeCsvBuffer(buf) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(buf)
+  } catch {
+    return new TextDecoder('shift_jis').decode(buf)
+  }
+}
+
 function readCsv(filename) {
   const fullPath = path.join(CSV_DIR, filename)
   if (!fs.existsSync(fullPath)) {
     throw new Error(`Missing CSV file: ${fullPath}`)
   }
-  return parseCsv(fs.readFileSync(fullPath, 'utf8'))
+  return parseCsv(decodeCsvBuffer(fs.readFileSync(fullPath)))
 }
 
 function toNullInt(val) {
@@ -105,14 +115,15 @@ const seasons = readCsv('seasons.csv').map((r) => ({
   name: r.name.trim(),
   startsOn: r.starts_on.trim(),
   isCurrent: toBool(r.is_current),
+  isUnreleased: toBool(r.is_unreleased || '0'),
 }))
 const seasonSet = new Set(seasons.map((s) => s.code))
 
 const megami = readCsv('megami.csv').map((r) => ({
   slug: r.slug.trim(),
   name: r.name.trim(),
-  weapon: r.weapon.trim(),
   sortOrder: Number(r.sort_order),
+  keywordAbility: (r.keyword_ability || '').trim() || null,
 }))
 const megamiSet = new Set(megami.map((m) => m.slug))
 
@@ -123,22 +134,23 @@ const variants = readCsv('megami_variants.csv').map((r) => {
   if (releasedSeasonCode && !seasonSet.has(releasedSeasonCode)) {
     throw new Error(`Unknown released_season_code: ${releasedSeasonCode}`)
   }
+  const status = (r.status || '').trim() === 'lore_only' ? 'lore_only' : 'active'
   return {
     megamiSlug,
     slug: r.slug.trim(),
     variantType: r.variant_type.trim(),
     title: r.title.trim() || null,
+    weapon: (r.weapon || '').trim() || null,
     roleLabel: r.role_label.trim() || null,
     bestRange: r.best_range.trim() || null,
     difficulty: r.difficulty.trim() || null,
     setName: r.set_name.trim() || null,
     poolSeries: r.pool_series.trim(),
     releasedSeasonCode,
-    acquisitionNote: r.acquisition_note.trim() || null,
     loreIntro: r.lore_intro.trim() || null,
     tarotImagePath: (r.tarot_image_path || '').trim() || null,
     sdImagePath: (r.sd_image_path || '').trim() || null,
-    keywordAbility: (r.keyword_ability || '').trim() || null,
+    status,
   }
 })
 const variantSet = new Set(variants.map((v) => v.slug))
@@ -156,32 +168,25 @@ const variantAvailability = readCsv('variant_availability.csv').map((r) => {
   }
 })
 
-const cards = readCsv('cards.csv').map((r) => {
+const cardVersions = readCsv('cards.csv').map((r) => {
+  const cardSlug = r.slug.trim()
   const variantSlug = r.variant_slug.trim()
+  const seasonCode = r.season_code.trim()
+  const poolSeries = r.pool_series.trim()
   if (!variantSet.has(variantSlug)) throw new Error(`Unknown variant_slug in cards: ${variantSlug}`)
+  if (!seasonSet.has(seasonCode)) throw new Error(`Unknown season_code in cards: ${seasonCode}`)
   return {
-    slug: r.slug.trim(),
+    id: `${cardSlug}::${seasonCode}::${poolSeries}`,
+    cardSlug,
     variantSlug,
     slot: r.slot.trim(),
+    seasonCode,
+    poolSeries,
     name: r.name.trim(),
     reading: r.reading.trim() || null,
     kind: r.kind.trim(),
     isExtra: toBool(r.is_extra || '0'),
     obtainFrom: (r.obtain_from || '').trim() || null,
-  }
-})
-const cardSet = new Set(cards.map((c) => c.slug))
-
-const cardVersions = readCsv('card_versions.csv').map((r) => {
-  const cardSlug = r.card_slug.trim()
-  const seasonCode = r.season_code.trim()
-  if (!cardSet.has(cardSlug)) throw new Error(`Unknown card_slug in card_versions: ${cardSlug}`)
-  if (!seasonSet.has(seasonCode)) throw new Error(`Unknown season_code in card_versions: ${seasonCode}`)
-  return {
-    id: `${cardSlug}::${seasonCode}::${r.pool_series.trim()}`,
-    cardSlug,
-    seasonCode,
-    poolSeries: r.pool_series.trim(),
     cardType: r.card_type.trim(),
     subtypes: toPipeList(r.subtypes),
     rangeMin: toNullInt(r.range_min),
@@ -197,6 +202,28 @@ const cardVersions = readCsv('card_versions.csv').map((r) => {
   }
 })
 const versionSet = new Set(cardVersions.map((v) => v.id))
+
+const seasonOrder = new Map(
+  [...seasons].sort((a, b) => a.startsOn.localeCompare(b.startsOn)).map((s, idx) => [s.code, idx])
+)
+const cardMap = new Map()
+for (const cv of cardVersions) {
+  const prev = cardMap.get(cv.cardSlug)
+  if (!prev || (seasonOrder.get(cv.seasonCode) ?? -1) >= (seasonOrder.get(prev.seasonCode) ?? -1)) {
+    cardMap.set(cv.cardSlug, cv)
+  }
+}
+const cards = [...cardMap.values()].map((cv) => ({
+  slug: cv.cardSlug,
+  variantSlug: cv.variantSlug,
+  slot: cv.slot,
+  name: cv.name,
+  reading: cv.reading,
+  kind: cv.kind,
+  isExtra: cv.isExtra,
+  obtainFrom: cv.obtainFrom,
+}))
+const cardSet = new Set(cards.map((c) => c.slug))
 
 const cardBans = readCsv('card_bans.csv').map((r) => ({
   cardSlug: r.card_slug.trim(),

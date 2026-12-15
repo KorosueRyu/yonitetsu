@@ -1,4 +1,4 @@
-category,code,name,description
+﻿category,code,name,description
 reaction_ability,negate_attack,攻撃打ち消し,攻撃を打ち消して無効化する対応能力
 reaction_ability,shift_range,間合移動（ステップ対応）,間合を離れる・近づくことで適正間合外への回避を狙う対応能力
 reaction_ability,reduce_damage,ダメージ軽減,オーラまたはライフへのダメージを軽減する対応能力

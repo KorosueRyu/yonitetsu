@@ -10,6 +10,8 @@ import {
   formatLabel,
   formatRange,
   getCurrentSeasonCode,
+  getUnreleasedSeasonCodes,
+  hasPrereleaseContent,
   isVariantAvailable,
   resolveCardVersion,
   subtypeLabel,
@@ -32,7 +34,18 @@ export function MegamiListPage() {
   }, [])
 
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
-  const weapons = useMemo(() => [...new Set(catalog.megami.map((m) => m.weapon))], [catalog.megami])
+  const weapons = useMemo(
+    () =>
+      [
+        ...new Set(
+          catalog.variants
+            .filter((v) => v.status !== 'lore_only')
+            .map((v) => v.weapon)
+            .filter((w): w is string => Boolean(w))
+        ),
+      ],
+    [catalog.variants]
+  )
   const sets = useMemo(
     () => [...new Set(catalog.variants.map((v) => v.setName).filter((s): s is string => Boolean(s)))],
     [catalog.variants]
@@ -44,11 +57,12 @@ export function MegamiListPage() {
       if (!isVariantAvailable(catalog, v.slug, format, seasonCode)) return false
       const m = megamiMap.get(v.megamiSlug)
       if (!m) return false
+      const weapon = v.weapon ?? ''
       if (q) {
-        const hay = `${m.name} ${m.weapon} ${v.title ?? ''} ${v.roleLabel ?? ''}`.toLowerCase()
+        const hay = `${m.name} ${weapon} ${v.title ?? ''} ${v.roleLabel ?? ''}`.toLowerCase()
         if (!hay.includes(q)) return false
       }
-      if (weaponFilter && m.weapon !== weaponFilter) return false
+      if (weaponFilter && weapon !== weaponFilter) return false
       if (setFilter && v.setName !== setFilter) return false
       if (variantFilter === 'origin' && v.variantType !== 'origin') return false
       if (variantFilter === 'another' && v.variantType === 'origin') return false
@@ -151,7 +165,7 @@ export function MegamiListPage() {
                       </AppLink>
                     </td>
                     <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
-                    <td>{m.weapon}</td>
+                    <td>{v.weapon ?? '-'}</td>
                     <td className="mono">{v.bestRange ?? '-'}</td>
                     <td>{v.roleLabel ?? '-'}</td>
                     <td>{v.difficulty ?? '-'}</td>
@@ -297,7 +311,7 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
                       </AppLink>
                     </td>
                     <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
-                    <td>{m.weapon}</td>
+                    <td>{v.weapon ?? '-'}</td>
                     <td className="mono">{v.bestRange ?? '-'}</td>
                     <td>{v.roleLabel ?? '-'}</td>
                     <td>{v.setName ?? '-'}</td>
@@ -370,43 +384,69 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
     )
   }
 
-  const available = isVariantAvailable(catalog, variant.slug, format, latestSeasonCode)
-  const kigenAvailable = isVariantAvailable(catalog, variant.slug, 'kigen', latestSeasonCode)
-  const kanzenAvailable = isVariantAvailable(catalog, variant.slug, 'kanzen', latestSeasonCode)
-  const kotenAvailable = isVariantAvailable(catalog, variant.slug, 'koten', latestSeasonCode)
+  const isLoreOnly = variant.status === 'lore_only'
+  const unreleasedCodes = getUnreleasedSeasonCodes(catalog)
+  const isPrerelease =
+    !isLoreOnly && variant.releasedSeasonCode !== null && unreleasedCodes.has(variant.releasedSeasonCode)
+  const effectiveLatestSeason = isPrerelease ? variant.releasedSeasonCode! : latestSeasonCode
+
+  const available = isVariantAvailable(catalog, variant.slug, format, effectiveLatestSeason)
+  const kigenAvailable = isVariantAvailable(catalog, variant.slug, 'kigen', effectiveLatestSeason)
+  const kanzenAvailable = isVariantAvailable(catalog, variant.slug, 'kanzen', effectiveLatestSeason)
+  const kotenAvailable = isVariantAvailable(catalog, variant.slug, 'koten', effectiveLatestSeason)
   const siblingVariants = catalog.variants.filter((v) => v.megamiSlug === megami.slug)
 
   // 対策・解説・警戒カードは最新シーズンのものを表示
   const editorial = catalog.megamiEditorials.find(
-    (e) => e.variantSlug === variant.slug && e.seasonCode === latestSeasonCode && e.status === 'published'
+    (e) => e.variantSlug === variant.slug && e.seasonCode === effectiveLatestSeason && e.status === 'published'
   )
 
   const latestCards = catalog.cards
     .filter((c) => c.variantSlug === variant.slug)
-    .map((c) => ({
-      card: c,
-      version: resolveCardVersion(catalog, c, format, latestSeasonCode),
-      ban: catalog.cardBans.find(
-        (b) => b.cardSlug === c.slug && b.seasonCode === latestSeasonCode && b.format === format
-      ),
-    }))
-    .filter((x): x is { card: typeof x.card; version: NonNullable<typeof x.version>; ban: typeof x.ban } =>
-      Boolean(x.version)
-    )
+    .map((c) => {
+      const version = resolveCardVersion(catalog, c, format, latestSeasonCode)
+      if (!version) return null
+      return {
+        card: {
+          ...c,
+          slot: version.slot ?? c.slot,
+          name: version.name ?? c.name,
+          reading: version.reading !== undefined ? version.reading : c.reading,
+          kind: version.kind ?? c.kind,
+          isExtra: version.isExtra !== undefined ? version.isExtra : c.isExtra,
+          obtainFrom: version.obtainFrom !== undefined ? version.obtainFrom : c.obtainFrom,
+        },
+        version,
+        ban: catalog.cardBans.find(
+          (b) => b.cardSlug === c.slug && b.seasonCode === latestSeasonCode && b.format === format
+        ),
+      }
+    })
+    .filter((x): x is NonNullable<typeof x> => Boolean(x))
 
   // カードリストのみ選択中シーズンで切り替え
   const cardListItems = catalog.cards
     .filter((c) => c.variantSlug === variant.slug)
-    .map((c) => ({
-      card: c,
-      version: resolveCardVersion(catalog, c, format, cardSeasonCode),
-      ban: catalog.cardBans.find(
-        (b) => b.cardSlug === c.slug && b.seasonCode === cardSeasonCode && b.format === format
-      ),
-    }))
-    .filter((x): x is { card: typeof x.card; version: NonNullable<typeof x.version>; ban: typeof x.ban } =>
-      Boolean(x.version)
-    )
+    .map((c) => {
+      const version = resolveCardVersion(catalog, c, format, cardSeasonCode)
+      if (!version) return null
+      return {
+        card: {
+          ...c,
+          slot: version.slot ?? c.slot,
+          name: version.name ?? c.name,
+          reading: version.reading !== undefined ? version.reading : c.reading,
+          kind: version.kind ?? c.kind,
+          isExtra: version.isExtra !== undefined ? version.isExtra : c.isExtra,
+          obtainFrom: version.obtainFrom !== undefined ? version.obtainFrom : c.obtainFrom,
+        },
+        version,
+        ban: catalog.cardBans.find(
+          (b) => b.cardSlug === c.slug && b.seasonCode === cardSeasonCode && b.format === format
+        ),
+      }
+    })
+    .filter((x): x is NonNullable<typeof x> => Boolean(x))
 
   const relatedPosts = posts.filter(
     (p) => p.format === format && (p.selfVariants.includes(variant.slug) || p.opponentVariants.includes(variant.slug))
@@ -443,11 +483,23 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
         { label: `${megami.name}${variant.variantType !== 'origin' ? `（${variant.title}）` : ''}` },
       ]}
     >
-      {!available && (
-        <FormatUnavailableBanner
-          variantSlug={variant.slug}
-          entityName={`${megami.name}${variant.title ? `（${variant.title}）` : ''}`}
-        />
+      {isLoreOnly ? (
+        <div className="notice-box info-box" role="status">
+          <strong>【設定・キーワードのみ公開（未実装）】</strong>{' '}
+          このメガミは設定・キーワード能力のみ公開されており、カード未実装のためメガミ一覧等には表示されません。
+        </div>
+      ) : isPrerelease ? (
+        <div className="notice-box info-box" role="status">
+          <strong>【プレリリース（未実装環境）先行公開】</strong>{' '}
+          このメガミは次期シーズン（{variant.releasedSeasonCode}）で登場予定の先行公開情報です。通常環境の図鑑・対戦ツールにはまだ含まれません。
+        </div>
+      ) : (
+        !available && (
+          <FormatUnavailableBanner
+            variantSlug={variant.slug}
+            entityName={`${megami.name}${variant.title ? `（${variant.title}）` : ''}`}
+          />
+        )
       )}
 
       {/* 1. ヘッダー */}
@@ -469,7 +521,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                 )}
               </h1>
               <p className="muted">
-                象徴武器：{megami.weapon}
+                象徴武器：{variant.weapon ?? '-'}
               </p>
             </div>
           </div>
@@ -550,8 +602,8 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                 <tr>
                   <th>キーワード能力</th>
                   <td>
-                    {variant.keywordAbility ? (
-                      <KeywordText text={variant.keywordAbility} />
+                    {megami.keywordAbility ? (
+                      <KeywordText text={megami.keywordAbility} />
                     ) : (
                       '-'
                     )}
@@ -940,9 +992,12 @@ export function SetListPage() {
 
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
 
+  const unreleasedCodes = getUnreleasedSeasonCodes(catalog)
   const groupedSets = useMemo(() => {
     const map = new Map<string, typeof catalog.variants>()
     for (const v of catalog.variants) {
+      if (v.status === 'lore_only') continue
+      if (v.releasedSeasonCode && unreleasedCodes.has(v.releasedSeasonCode)) continue
       const key = v.setName ?? 'その他・未分類'
       const list = map.get(key) ?? []
       list.push(v)
@@ -1013,7 +1068,7 @@ export function SetListPage() {
                         </AppLink>
                       </td>
                       <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
-                      <td>{m.weapon}</td>
+                      <td>{v.weapon ?? '-'}</td>
                       <td className="mono">{v.bestRange ?? '-'}</td>
                       <td>{v.roleLabel ?? '-'}</td>
                       <td>
@@ -1037,6 +1092,150 @@ export function SetListPage() {
           </div>
         </section>
       ))}
+    </Layout>
+  )
+}
+
+export function PrereleasePage() {
+  const { catalog } = useApp()
+  const hasPrerelease = hasPrereleaseContent(catalog)
+
+  useEffect(() => {
+    document.title = hasPrerelease
+      ? 'プレリリース（未実装環境先行公開）｜ふるよに徹底攻略（よに徹）'
+      : 'ページが見つかりません｜ふるよに徹底攻略（よに徹）'
+  }, [hasPrerelease])
+
+  if (!hasPrerelease) {
+    return (
+      <Layout breadcrumbs={[{ label: '404' }]}>
+        <section className="panel">
+          <h1>プレリリース情報はありません</h1>
+          <p className="muted">現在、未実装環境（次期シーズン）の先行公開メガミ・カード情報はありません。</p>
+          <p>
+            <AppLink to="/">トップページへ戻る</AppLink>
+          </p>
+        </section>
+      </Layout>
+    )
+  }
+
+  const megamiMap = new Map(catalog.megami.map((m) => [m.slug, m]))
+  const unreleasedSeasons = catalog.seasons.filter((s) => Boolean(s.isUnreleased))
+
+  return (
+    <Layout breadcrumbs={[{ label: 'プレリリース' }]}>
+      <section className="panel">
+        <div className="panel-header">
+          <div>
+            <h1>プレリリース（未実装環境・先行公開）</h1>
+            <p className="muted">
+              まだゲームに実装されていない次期シーズンで先行公開されているメガミ・カード情報です。
+            </p>
+          </div>
+          <span className="auto-label">先行公開</span>
+        </div>
+      </section>
+
+      {unreleasedSeasons.map((season) => {
+        const prereleaseVariants = catalog.variants.filter(
+          (v) => v.releasedSeasonCode === season.code
+        )
+        const prereleaseCards = catalog.cardVersions.filter((cv) => cv.seasonCode === season.code)
+        if (prereleaseVariants.length === 0 && prereleaseCards.length === 0) return null
+
+        return (
+          <section key={season.code} className="panel">
+            <h2>{season.name}</h2>
+
+            {prereleaseVariants.length > 0 && (
+              <div className="mt-sm">
+                <h3>先行公開メガミ（{prereleaseVariants.length}柱）</h3>
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>メガミ</th>
+                        <th>区分</th>
+                        <th>象徴武器</th>
+                        <th>得意間合</th>
+                        <th>戦術タイプ</th>
+                        <th>キーワード能力</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {prereleaseVariants.map((v) => {
+                        const m = megamiMap.get(v.megamiSlug)
+                        if (!m) return null
+                        return (
+                          <tr key={v.slug}>
+                            <td>
+                              <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
+                                {v.sdImagePath && (
+                                  <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                                )}
+                                <span>
+                                  {m.name}
+                                  {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                                </span>
+                              </AppLink>
+                            </td>
+                            <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
+                            <td>{v.weapon ?? '-'}</td>
+                            <td className="mono">{v.bestRange ?? '-'}</td>
+                            <td>{v.roleLabel ?? '-'}</td>
+                            <td>
+                              {m.keywordAbility ? <KeywordText text={m.keywordAbility} /> : '-'}
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {prereleaseCards.length > 0 && (
+              <div className="mt-md">
+                <h3>先行公開カード（{prereleaseCards.length}枚）</h3>
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>カード名</th>
+                        <th>分類</th>
+                        <th>カードタイプ</th>
+                        <th>間合</th>
+                        <th>ダメージ</th>
+                        <th>効果</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {prereleaseCards.map((cv) => (
+                        <tr key={cv.id}>
+                          <td>
+                            <AppLink to={`/card/${cv.cardSlug}`} className="strong-link">
+                              {cv.name ?? cv.cardSlug}
+                            </AppLink>
+                          </td>
+                          <td>{cv.kind ? cardKindLabel(cv.kind) : '-'}</td>
+                          <td>{cardTypeLabel(cv.cardType)}</td>
+                          <td className="mono">{formatRange(cv)}</td>
+                          <td className="mono">{formatDamage(cv)}</td>
+                          <td>
+                            <KeywordText text={cv.effectText} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </section>
+        )
+      })}
     </Layout>
   )
 }

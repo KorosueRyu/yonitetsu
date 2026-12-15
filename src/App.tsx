@@ -1,4 +1,6 @@
+import { useApp } from './context/AppContext'
 import { AppProvider } from './context/AppContext'
+import { hasPrereleaseContent } from './engine/counterEngine'
 import { BuildCreatePage, BuildDetailPage, BuildListPage, PairAggregatePage } from './pages/BuildPages'
 import { CardDetailPage, CardListPage } from './pages/CardPages'
 import { HomePage } from './pages/HomePage'
@@ -12,12 +14,13 @@ import {
   UserProfilePage,
   VsMatrixPage,
 } from './pages/InfoPages'
-import { FormatPage, MegamiDetailPage, MegamiListPage, SetListPage } from './pages/MegamiPages'
+import { FormatPage, MegamiDetailPage, MegamiListPage, PrereleasePage, SetListPage } from './pages/MegamiPages'
 import { QuickRefPage } from './pages/QuickRefPage'
 import { SimulatorPage } from './pages/ToolsPages'
 import { useRouter } from './router'
 
 function RouteView() {
+  const { catalog } = useApp()
   const { pathname } = useRouter()
   const normalized = pathname.replace(/\/+$/, '') || '/'
 
@@ -34,6 +37,9 @@ function RouteView() {
   }
 
   if (normalized === '/set') return <SetListPage />
+  if (normalized === '/prerelease') {
+    return hasPrereleaseContent(catalog) ? <PrereleasePage /> : <NotFoundPage />
+  }
 
   if (normalized === '/card') return <CardListPage />
   if (normalized.startsWith('/card/')) {
