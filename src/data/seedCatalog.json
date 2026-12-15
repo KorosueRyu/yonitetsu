@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T16:14:59.449Z",
+  "generatedAt": "2026-12-15T02:45:45.084Z",
   "seasons": [
     {
       "code": "re-s1",
@@ -85,7 +85,8 @@
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "桜降る代の中心に立つ刀のメガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_01_yurina.png",
-      "sdImagePath": "/images/megami/sd/sd_yurina.png"
+      "sdImagePath": "/images/megami/sd/sd_yurina.png",
+      "keywordAbility": "決闘"
     },
     {
       "megamiSlug": "yurina",
@@ -101,7 +102,8 @@
       "acquisitionNote": "拡張セット収録（※暫定データ）",
       "loreIntro": "ユリナのアナザー版（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_01_yurina_a1.png",
-      "sdImagePath": "/images/megami/sd/sd_yurina_a1.png"
+      "sdImagePath": "/images/megami/sd/sd_yurina_a1.png",
+      "keywordAbility": "決闘"
     },
     {
       "megamiSlug": "saine",
@@ -117,7 +119,8 @@
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "八相を軸に正確な間合管理を行う薙刀のメガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_02_saine.png",
-      "sdImagePath": "/images/megami/sd/sd_saine.png"
+      "sdImagePath": "/images/megami/sd/sd_saine.png",
+      "keywordAbility": "八相"
     },
     {
       "megamiSlug": "himika",
@@ -133,7 +136,8 @@
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "遠間合からの連射と後退で主導権を握る銃のメガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_03_himika.png",
-      "sdImagePath": "/images/megami/sd/sd_himika.png"
+      "sdImagePath": "/images/megami/sd/sd_himika.png",
+      "keywordAbility": "連火"
     },
     {
       "megamiSlug": "tokoyo",
@@ -149,7 +153,8 @@
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "境地と豊富な対応札で試合を制する扇のメガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_04_tokoyo.png",
-      "sdImagePath": "/images/megami/sd/sd_tokoyo.png"
+      "sdImagePath": "/images/megami/sd/sd_tokoyo.png",
+      "keywordAbility": "境地"
     },
     {
       "megamiSlug": "oboro",
@@ -165,7 +170,8 @@
       "acquisitionNote": "基本セット収録（※暫定データ）",
       "loreIntro": "設置とリソース操作で相手を翻弄する忍のメガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_05_oboro.png",
-      "sdImagePath": "/images/megami/sd/sd_oboro.png"
+      "sdImagePath": "/images/megami/sd/sd_oboro.png",
+      "keywordAbility": "設置"
     },
     {
       "megamiSlug": "hagane",
@@ -181,7 +187,8 @@
       "acquisitionNote": "拡張セット収録（※暫定データ）",
       "loreIntro": "間合の移動を力に変える鎚のメガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_08_hagane.png",
-      "sdImagePath": "/images/megami/sd/sd_hagane.png"
+      "sdImagePath": "/images/megami/sd/sd_hagane.png",
+      "keywordAbility": "遠心"
     },
     {
       "megamiSlug": "utsuro",
@@ -197,7 +204,8 @@
       "acquisitionNote": "拡張セット収録（※暫定データ）",
       "loreIntro": "ダストとフレアを操り持久戦を制する鎌のメガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_13_utsuro.png",
-      "sdImagePath": "/images/megami/sd/sd_utsuro.png"
+      "sdImagePath": "/images/megami/sd/sd_utsuro.png",
+      "keywordAbility": "灰塵"
     },
     {
       "megamiSlug": "kururu",
@@ -213,7 +221,8 @@
       "acquisitionNote": "拡張セット収録（※暫定データ）",
       "loreIntro": "機巧の条件を満たして多様な効果を発揮するメガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_10_kururu.png",
-      "sdImagePath": "/images/megami/sd/sd_kururu.png"
+      "sdImagePath": "/images/megami/sd/sd_kururu.png",
+      "keywordAbility": "機巧"
     },
     {
       "megamiSlug": "korunu",
@@ -229,7 +238,8 @@
       "acquisitionNote": "新幕シリーズ収録（※暫定データ）",
       "loreIntro": "凍結で基本動作を縛る古典戦プール枠メガミ（※暫定紹介文）。",
       "tarotImagePath": "/images/megami/tarot/tarot_15_korunu.png",
-      "sdImagePath": "/images/megami/sd/sd_korunu.png"
+      "sdImagePath": "/images/megami/sd/sd_korunu.png",
+      "keywordAbility": "凍結"
     }
   ],
   "variantAvailability": [
@@ -565,7 +575,9 @@
       "slot": "N1",
       "name": "斬",
       "reading": "ざん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "issen",
@@ -573,7 +585,9 @@
       "slot": "N2",
       "name": "一閃",
       "reading": "いっせん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "tsukauchi",
@@ -581,7 +595,9 @@
       "slot": "N3",
       "name": "柄打ち",
       "reading": "つかうち",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "iai",
@@ -589,7 +605,9 @@
       "slot": "N4",
       "name": "居合",
       "reading": "いあい",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kihaku",
@@ -597,7 +615,9 @@
       "slot": "N5",
       "name": "気魄",
       "reading": "きはく",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "akki",
@@ -605,7 +625,9 @@
       "slot": "N6",
       "name": "圧気",
       "reading": "あっき",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "taisabaki",
@@ -613,7 +635,9 @@
       "slot": "N7",
       "name": "体捌き",
       "reading": "たいさばき",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "tsukikage-otoshi",
@@ -621,7 +645,9 @@
       "slot": "S1",
       "name": "月影落",
       "reading": "つきかげおとし",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "uranami-arashi",
@@ -629,7 +655,9 @@
       "slot": "S2",
       "name": "浦波嵐",
       "reading": "うらなみあらし",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "ukifuneyado",
@@ -637,7 +665,9 @@
       "slot": "S3",
       "name": "浮舟宿",
       "reading": "うきふねやど",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "amane-yuraha",
@@ -645,7 +675,9 @@
       "slot": "S4",
       "name": "天音揺波の底力",
       "reading": "あまねゆらはのそこぢから",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-zan",
@@ -653,7 +685,9 @@
       "slot": "N1",
       "name": "斬（絆）",
       "reading": "ざん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-randa",
@@ -661,7 +695,9 @@
       "slot": "N2",
       "name": "乱打",
       "reading": "らんだ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-tsukauchi",
@@ -669,7 +705,9 @@
       "slot": "N3",
       "name": "柄打ち（絆）",
       "reading": "つかうち",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-iai",
@@ -677,7 +715,9 @@
       "slot": "N4",
       "name": "居合（絆）",
       "reading": "いあい",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-kihaku",
@@ -685,7 +725,9 @@
       "slot": "N5",
       "name": "気魄（絆）",
       "reading": "きはく",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-mondo",
@@ -693,7 +735,9 @@
       "slot": "N6",
       "name": "問答",
       "reading": "もんどう",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-taisabaki",
@@ -701,7 +745,9 @@
       "slot": "N7",
       "name": "体捌き（絆）",
       "reading": "たいさばき",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-tsukikage",
@@ -709,7 +755,9 @@
       "slot": "S1",
       "name": "月影落（絆）",
       "reading": "つきかげおとし",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-fukanzen",
@@ -717,7 +765,9 @@
       "slot": "S2",
       "name": "不完全浦波嵐",
       "reading": "ふかんぜんうらなみあらし",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-ukifune",
@@ -725,7 +775,9 @@
       "slot": "S3",
       "name": "浮舟宿（絆）",
       "reading": "うきふねやど",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yurina-a1-sokojikara",
@@ -733,7 +785,9 @@
       "slot": "S4",
       "name": "神座渡",
       "reading": "かむくらわたり",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "happofuri",
@@ -741,7 +795,9 @@
       "slot": "N1",
       "name": "八方振り",
       "reading": "はっぽうふり",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "nagigiri",
@@ -749,7 +805,9 @@
       "slot": "N2",
       "name": "薙斬り",
       "reading": "なぎぎり",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "ishizuki",
@@ -757,7 +815,9 @@
       "slot": "N3",
       "name": "石突",
       "reading": "いしづき",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "mikiri",
@@ -765,7 +825,9 @@
       "slot": "N4",
       "name": "見切り",
       "reading": "みきり",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "keniki",
@@ -773,7 +835,9 @@
       "slot": "N5",
       "name": "圏域",
       "reading": "けんいき",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "shouonshou",
@@ -781,7 +845,9 @@
       "slot": "N6",
       "name": "衝音晶",
       "reading": "しょうおんしょう",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "muonheki",
@@ -789,7 +855,9 @@
       "slot": "N7",
       "name": "無音壁",
       "reading": "むおんへき",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "ritsudou-kogeki",
@@ -797,7 +865,9 @@
       "slot": "S1",
       "name": "律動弧戟",
       "reading": "りつどうこげき",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kyoumei-kyoushin",
@@ -805,7 +875,9 @@
       "slot": "S2",
       "name": "響鳴共振",
       "reading": "きょうめいきょうしん",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "otonashi-saihyou",
@@ -813,7 +885,9 @@
       "slot": "S3",
       "name": "音無砕氷",
       "reading": "おとなしさいひょう",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "hisame-saine",
@@ -821,7 +895,9 @@
       "slot": "S4",
       "name": "氷雨細音の果ての果て",
       "reading": "ひさめさいねのはてのはて",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "shoot",
@@ -829,7 +905,9 @@
       "slot": "N1",
       "name": "シュート",
       "reading": "しゅーと",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "rapid-fire",
@@ -837,7 +915,9 @@
       "slot": "N2",
       "name": "ラピッドファイア",
       "reading": "らぴっどふぁいあ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "magnum-cannon",
@@ -845,7 +925,9 @@
       "slot": "N3",
       "name": "マグナムカノン",
       "reading": "まぐなむかのん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "full-burst",
@@ -853,7 +935,9 @@
       "slot": "N4",
       "name": "フルバースト",
       "reading": "ふるばーすと",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "backstep",
@@ -861,7 +945,9 @@
       "slot": "N5",
       "name": "バックステップ",
       "reading": "ばっくすてっぷ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "backdraft",
@@ -869,7 +955,9 @@
       "slot": "N6",
       "name": "バックドラフト",
       "reading": "ばっくどらふと",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "smoke",
@@ -877,7 +965,9 @@
       "slot": "N7",
       "name": "スモーク",
       "reading": "すもーく",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "red-bullet",
@@ -885,7 +975,9 @@
       "slot": "S1",
       "name": "レッドバレット",
       "reading": "れっどばれっと",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "crimson-zero",
@@ -893,7 +985,9 @@
       "slot": "S2",
       "name": "クリムゾンゼロ",
       "reading": "くりむぞんぜろ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "scarlet-imagine",
@@ -901,7 +995,9 @@
       "slot": "S3",
       "name": "スカーレットイマジン",
       "reading": "すかーれっといまじん",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "vermilion-field",
@@ -909,7 +1005,9 @@
       "slot": "S4",
       "name": "ヴァーミリオンフィールド",
       "reading": "ゔぁーみりおんふぃーるど",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kushinagashi",
@@ -917,7 +1015,9 @@
       "slot": "N1",
       "name": "梳流し",
       "reading": "くしながし",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "miyabiuchi",
@@ -925,7 +1025,9 @@
       "slot": "N2",
       "name": "雅打ち",
       "reading": "みやびうち",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "haneusagi",
@@ -933,7 +1035,9 @@
       "slot": "N3",
       "name": "跳ね兎",
       "reading": "はねうさぎ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "utamai",
@@ -941,7 +1045,9 @@
       "slot": "N4",
       "name": "詩舞",
       "reading": "うたまい",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kanamegaeshi",
@@ -949,7 +1055,9 @@
       "slot": "N5",
       "name": "要返し",
       "reading": "かなめがえし",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kazabutai",
@@ -957,7 +1065,9 @@
       "slot": "N6",
       "name": "風舞台",
       "reading": "かざぶたい",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "harebutai",
@@ -965,7 +1075,9 @@
       "slot": "N7",
       "name": "晴舞台",
       "reading": "はれぶたい",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kuon-no-hana",
@@ -973,7 +1085,9 @@
       "slot": "S1",
       "name": "久遠ノ花",
       "reading": "くおんのはな",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "chitose-no-tori",
@@ -981,7 +1095,9 @@
       "slot": "S2",
       "name": "千歳ノ鳥",
       "reading": "ちとせのとり",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "mukyu-no-kaze",
@@ -989,7 +1105,9 @@
       "slot": "S3",
       "name": "無窮ノ風",
       "reading": "むきゅうのかぜ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "tokoyo-no-tsuki",
@@ -997,7 +1115,9 @@
       "slot": "S4",
       "name": "常世ノ月",
       "reading": "とこよのつき",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "haganeito",
@@ -1005,7 +1125,9 @@
       "slot": "N1",
       "name": "鋼糸",
       "reading": "はがねいと",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kagebishi",
@@ -1013,7 +1135,9 @@
       "slot": "N2",
       "name": "影菱",
       "reading": "かげびし",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "zangeki-ranbu",
@@ -1021,7 +1145,9 @@
       "slot": "N3",
       "name": "斬撃乱舞",
       "reading": "ざんげきらんぶ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "shinobiashi",
@@ -1029,7 +1155,9 @@
       "slot": "N4",
       "name": "忍歩",
       "reading": "しのびあし",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yudou",
@@ -1037,7 +1165,9 @@
       "slot": "N5",
       "name": "誘導",
       "reading": "ゆうどう",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "bunshin-no-jutsu",
@@ -1045,7 +1175,9 @@
       "slot": "N6",
       "name": "分身の術",
       "reading": "ぶんしんのじゅつ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "seibutsu-kassei",
@@ -1053,7 +1185,9 @@
       "slot": "N7",
       "name": "生物活性",
       "reading": "せいぶつかっせい",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "mizukazura",
@@ -1061,7 +1195,9 @@
       "slot": "S1",
       "name": "壬蔓",
       "reading": "みづかづら",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "tobikage",
@@ -1069,7 +1205,9 @@
       "slot": "S2",
       "name": "鳶影",
       "reading": "とびかげ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "uroo",
@@ -1077,7 +1215,9 @@
       "slot": "S3",
       "name": "虚魚",
       "reading": "うろお",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "jindaishi",
@@ -1085,7 +1225,9 @@
       "slot": "S4",
       "name": "神代枝",
       "reading": "じんだいし",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "enshin-gaki",
@@ -1093,7 +1235,9 @@
       "slot": "N1",
       "name": "遠心撃",
       "reading": "えんしんげき",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "sunakake",
@@ -1101,7 +1245,9 @@
       "slot": "N2",
       "name": "砂風塵",
       "reading": "すなかぜじん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "daichikudaki",
@@ -1109,7 +1255,9 @@
       "slot": "N3",
       "name": "大地砕き",
       "reading": "だいちくだき",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "chouhanpatsu",
@@ -1117,7 +1265,9 @@
       "slot": "N4",
       "name": "超反発",
       "reading": "ちょうはんぱつ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "marusukumi",
@@ -1125,7 +1275,9 @@
       "slot": "N5",
       "name": "円月輪",
       "reading": "えんげつりん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kanenarashi",
@@ -1133,7 +1285,9 @@
       "slot": "N6",
       "name": "鐘鳴らし",
       "reading": "かねならし",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "jiryoku-ba",
@@ -1141,7 +1295,9 @@
       "slot": "N7",
       "name": "引力場",
       "reading": "いんりょくば",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "daisharin",
@@ -1149,7 +1305,9 @@
       "slot": "S1",
       "name": "大破鐘",
       "reading": "だいはしょう",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "daichouwa",
@@ -1157,7 +1315,9 @@
       "slot": "S2",
       "name": "大天空クラッシュ",
       "reading": "だいてんくうくらっしゅ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "daikazan",
@@ -1165,7 +1325,9 @@
       "slot": "S3",
       "name": "大山脈リスペクト",
       "reading": "だいさんみゃくりすぺくと",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "shinzui-ichigeki",
@@ -1173,7 +1335,9 @@
       "slot": "S4",
       "name": "大重力アトラクト",
       "reading": "だいじゅうりょくあとらくと",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "enburen",
@@ -1181,7 +1345,9 @@
       "slot": "N1",
       "name": "円舞錬",
       "reading": "えんぶれん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "karitori",
@@ -1189,7 +1355,9 @@
       "slot": "N2",
       "name": "刈取り",
       "reading": "かりとり",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kuroki-tsubasa",
@@ -1197,7 +1365,9 @@
       "slot": "N3",
       "name": "黒き波動",
       "reading": "くろきはどう",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "shigemi-kage",
@@ -1205,7 +1375,9 @@
       "slot": "N4",
       "name": "重圧",
       "reading": "じゅうあつ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "ikusa-gami",
@@ -1213,7 +1385,9 @@
       "slot": "N5",
       "name": "影の壁",
       "reading": "かげのかべ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "shinku-no-kaze",
@@ -1221,7 +1395,9 @@
       "slot": "N6",
       "name": "遺灰呪",
       "reading": "いはいじゅ",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kage-no-ya",
@@ -1229,7 +1405,9 @@
       "slot": "N7",
       "name": "魔食",
       "reading": "ましょく",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "hai-ni-kaere",
@@ -1237,7 +1415,9 @@
       "slot": "S1",
       "name": "灰滅",
       "reading": "はいめつ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kyoumu-to-shi",
@@ -1245,7 +1425,9 @@
       "slot": "S2",
       "name": "虚偽",
       "reading": "きょぎ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "shuen-no-kage",
@@ -1253,7 +1435,9 @@
       "slot": "S3",
       "name": "終末",
       "reading": "しゅうまつ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kuroki-hoshi",
@@ -1261,7 +1445,9 @@
       "slot": "S4",
       "name": "魔天の星",
       "reading": "まてんのほし",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "erekitetsu",
@@ -1269,7 +1455,9 @@
       "slot": "N1",
       "name": "エレキテル",
       "reading": "えれきてる",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "akuseraa",
@@ -1277,7 +1465,9 @@
       "slot": "N2",
       "name": "アクセラレーション",
       "reading": "あくせられーしょん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kururu-beam",
@@ -1285,7 +1475,9 @@
       "slot": "N3",
       "name": "くるるーん",
       "reading": "くるるーん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "tornado",
@@ -1293,7 +1485,9 @@
       "slot": "N4",
       "name": "トルネード",
       "reading": "とるねーど",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "rigiga",
@@ -1301,7 +1495,9 @@
       "slot": "N5",
       "name": "りげいなー",
       "reading": "りげいなー",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "mojyura",
@@ -1309,7 +1505,9 @@
       "slot": "N6",
       "name": "もじゅるー",
       "reading": "もじゅるー",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "rikuroa",
@@ -1317,7 +1515,9 @@
       "slot": "N7",
       "name": "りふれくた",
       "reading": "りふれくた",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "chouhandou",
@@ -1325,7 +1525,9 @@
       "slot": "S1",
       "name": "超反動",
       "reading": "ちょうはんどう",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "dorian",
@@ -1333,7 +1535,9 @@
       "slot": "S2",
       "name": "どれーんでびる",
       "reading": "どれーんでびる",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "big-golem",
@@ -1341,7 +1545,9 @@
       "slot": "S3",
       "name": "びっぐごーれむ",
       "reading": "びっぐごーれむ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "inndasutoria",
@@ -1349,7 +1555,9 @@
       "slot": "S4",
       "name": "いんだすとりあ",
       "reading": "いんだすとりあ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "yuki-no-kiba",
@@ -1357,7 +1565,9 @@
       "slot": "N1",
       "name": "雪刃",
       "reading": "ゆきば",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "senpu-kyaku",
@@ -1365,7 +1575,9 @@
       "slot": "N2",
       "name": "旋回刃",
       "reading": "せんかいじん",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "kogoeru-kaze",
@@ -1373,7 +1585,9 @@
       "slot": "N3",
       "name": "剣の舞",
       "reading": "つるぎのまい",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "hyoushou",
@@ -1381,7 +1595,9 @@
       "slot": "N4",
       "name": "雪渡り",
       "reading": "ゆきわたり",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "touketsu-step",
@@ -1389,7 +1605,9 @@
       "slot": "N5",
       "name": "絶対零度",
       "reading": "ぜったいれいど",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "shimo-no-kabe",
@@ -1397,7 +1615,9 @@
       "slot": "N6",
       "name": "霜の茨",
       "reading": "しものいばら",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "koori-no-ne",
@@ -1405,7 +1625,9 @@
       "slot": "N7",
       "name": "凍てつく根",
       "reading": "いてつくね",
-      "kind": "normal"
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "concel-ruro",
@@ -1413,7 +1635,9 @@
       "slot": "S1",
       "name": "コンルルヤンペ",
       "reading": "こんるるやんぺ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "upasutumu",
@@ -1421,7 +1645,9 @@
       "slot": "S2",
       "name": "ウパシトゥム",
       "reading": "うぱしとぅむ",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "poru-shari",
@@ -1429,7 +1655,9 @@
       "slot": "S3",
       "name": "ポルチャルトー",
       "reading": "ぽるちゃるとー",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     },
     {
       "slug": "retopu",
@@ -1437,7 +1665,9 @@
       "slot": "S4",
       "name": "レタルレラ",
       "reading": "れたるれら",
-      "kind": "trump"
+      "kind": "trump",
+      "isExtra": false,
+      "obtainFrom": null
     }
   ],
   "cardVersions": [
@@ -3680,6 +3910,12 @@
       "code": "setup",
       "name": "設置カード",
       "description": "伏せ札から設置として発動可能"
+    },
+    {
+      "category": "property",
+      "code": "watch_card",
+      "name": "警戒カード",
+      "description": "早見表やメガミページで警戒カードとして表示する対象"
     }
   ],
   "cardVersionTags": [
@@ -4049,6 +4285,30 @@
     {
       "cardVersionId": "seibutsu-kassei::re-s2::re",
       "tagCode": "setup",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tsukikage-otoshi::re-s2::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "amane-yuraha::re-s2::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kuon-no-hana::re-s2::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hisame-saine::re-s2::re",
+      "tagCode": "watch_card",
       "params": {},
       "timing": null
     }

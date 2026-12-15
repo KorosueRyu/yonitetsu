@@ -1,4 +1,5 @@
 import { AppLink } from '../router'
+import { KeywordText } from './KeywordText'
 import { cardTypeLabel } from '../engine/counterEngine'
 import type { AttackCountersResult } from '../engine/counterEngine'
 import type { ReactionNegationRow, TimingKind } from '../types/domain'
@@ -50,11 +51,16 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
                   {row.isOverride && <span className="mini-tag override-tag">注記</span>}
                 </td>
                 <td>
-                  <AppLink to={`/megami/${row.reaction.variant.slug}`}>
-                    {row.reaction.megami.name}
-                    {row.reaction.variant.variantType !== 'origin' && (
-                      <small> ({row.reaction.variant.title})</small>
+                  <AppLink to={`/megami/${row.reaction.variant.slug}`} className="megami-cell-link">
+                    {row.reaction.variant.sdImagePath && (
+                      <img src={row.reaction.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                     )}
+                    <span>
+                      {row.reaction.megami.name}
+                      {row.reaction.variant.variantType !== 'origin' && (
+                        <small> ({row.reaction.variant.title})</small>
+                      )}
+                    </span>
                   </AppLink>
                 </td>
                 <td>
@@ -63,10 +69,12 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
                   </span>{' '}
                   <small>{cardTypeLabel(row.reaction.version.cardType)}</small>
                 </td>
-                <td>{row.conditionsText}</td>
+                <td>
+                  <KeywordText text={row.conditionsText} />
+                </td>
                 <td>
                   <span className={`outcome-badge outcome-${row.outcomeType}`}>
-                    {row.resultText}
+                    <KeywordText text={row.resultText} />
                   </span>
                 </td>
               </tr>
@@ -118,8 +126,16 @@ export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] })
                         </AppLink>
                       </td>
                       <td>
-                        <AppLink to={`/megami/${row.card.variant.slug}`}>
-                          {row.card.megami.name}
+                        <AppLink to={`/megami/${row.card.variant.slug}`} className="megami-cell-link">
+                          {row.card.variant.sdImagePath && (
+                            <img src={row.card.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                          )}
+                          <span>
+                            {row.card.megami.name}
+                            {row.card.variant.variantType !== 'origin' && (
+                              <small> ({row.card.variant.title})</small>
+                            )}
+                          </span>
                         </AppLink>
                       </td>
                       <td>
@@ -127,8 +143,12 @@ export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] })
                           {row.card.card.kind === 'trump' ? '切札' : '通常'}
                         </span>
                       </td>
-                      <td>{row.matchedCondition}</td>
-                      <td>{row.reason}</td>
+                      <td>
+                        <KeywordText text={row.matchedCondition} />
+                      </td>
+                      <td>
+                        <KeywordText text={row.reason} />
+                      </td>
                     </tr>
                   ))}
                 </tbody>

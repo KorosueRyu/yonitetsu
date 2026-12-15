@@ -254,7 +254,7 @@ export function HomePage() {
                 <th>メガミ</th>
                 <th>枠</th>
                 <th>間合</th>
-                <th>ダメ / 消費</th>
+                <th>ダメージ / 消費</th>
                 <th>効果・対策の入口</th>
               </tr>
             </thead>

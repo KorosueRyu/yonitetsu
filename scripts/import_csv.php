@@ -118,9 +118,9 @@ try {
 
     // 3. megami_variants
     $stmt = $pdo->prepare(
-        'INSERT INTO megami_variants (megami_id, slug, variant_type, title, role_label, best_range, difficulty, set_name, pool_series, released_season_id, acquisition_note, lore_intro, tarot_image_path, sd_image_path)
-         VALUES (:megami_id, :slug, :variant_type, :title, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :acquisition_note, :lore_intro, :tarot_image_path, :sd_image_path)
-         ON DUPLICATE KEY UPDATE megami_id = VALUES(megami_id), variant_type = VALUES(variant_type), title = VALUES(title), role_label = VALUES(role_label), best_range = VALUES(best_range), difficulty = VALUES(difficulty), set_name = VALUES(set_name), pool_series = VALUES(pool_series), released_season_id = VALUES(released_season_id), acquisition_note = VALUES(acquisition_note), lore_intro = VALUES(lore_intro), tarot_image_path = VALUES(tarot_image_path), sd_image_path = VALUES(sd_image_path)'
+        'INSERT INTO megami_variants (megami_id, slug, variant_type, title, role_label, best_range, difficulty, set_name, pool_series, released_season_id, acquisition_note, lore_intro, tarot_image_path, sd_image_path, keyword_ability)
+         VALUES (:megami_id, :slug, :variant_type, :title, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :acquisition_note, :lore_intro, :tarot_image_path, :sd_image_path, :keyword_ability)
+         ON DUPLICATE KEY UPDATE megami_id = VALUES(megami_id), variant_type = VALUES(variant_type), title = VALUES(title), role_label = VALUES(role_label), best_range = VALUES(best_range), difficulty = VALUES(difficulty), set_name = VALUES(set_name), pool_series = VALUES(pool_series), released_season_id = VALUES(released_season_id), acquisition_note = VALUES(acquisition_note), lore_intro = VALUES(lore_intro), tarot_image_path = VALUES(tarot_image_path), sd_image_path = VALUES(sd_image_path), keyword_ability = VALUES(keyword_ability)'
     );
     foreach (read_csv_assoc("{$csvDir}/megami_variants.csv") as $r) {
         $relCode = null_str($r['released_season_code'] ?? '');
@@ -139,6 +139,7 @@ try {
             ':lore_intro' => null_str($r['lore_intro'] ?? ''),
             ':tarot_image_path' => null_str($r['tarot_image_path'] ?? ''),
             ':sd_image_path' => null_str($r['sd_image_path'] ?? ''),
+            ':keyword_ability' => null_str($r['keyword_ability'] ?? ''),
         ]);
     }
     $variantIds = $pdo->query('SELECT slug, id FROM megami_variants')->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -160,9 +161,9 @@ try {
 
     // 5. cards
     $stmt = $pdo->prepare(
-        'INSERT INTO cards (slug, variant_id, slot, name, reading, kind)
-         VALUES (:slug, :variant_id, :slot, :name, :reading, :kind)
-         ON DUPLICATE KEY UPDATE variant_id = VALUES(variant_id), slot = VALUES(slot), name = VALUES(name), reading = VALUES(reading), kind = VALUES(kind)'
+        'INSERT INTO cards (slug, variant_id, slot, name, reading, kind, is_extra, obtain_from)
+         VALUES (:slug, :variant_id, :slot, :name, :reading, :kind, :is_extra, :obtain_from)
+         ON DUPLICATE KEY UPDATE variant_id = VALUES(variant_id), slot = VALUES(slot), name = VALUES(name), reading = VALUES(reading), kind = VALUES(kind), is_extra = VALUES(is_extra), obtain_from = VALUES(obtain_from)'
     );
     foreach (read_csv_assoc("{$csvDir}/cards.csv") as $r) {
         $stmt->execute([
@@ -172,6 +173,8 @@ try {
             ':name' => trim($r['name']),
             ':reading' => null_str($r['reading'] ?? ''),
             ':kind' => trim($r['kind']),
+            ':is_extra' => bool_int($r['is_extra'] ?? '0'),
+            ':obtain_from' => null_str($r['obtain_from'] ?? ''),
         ]);
     }
     $cardIds = $pdo->query('SELECT slug, id FROM cards')->fetchAll(PDO::FETCH_KEY_PAIR);
