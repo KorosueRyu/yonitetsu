@@ -43,7 +43,8 @@ try {
         'SELECT m.slug AS megamiSlug, v.slug, v.variant_type AS variantType, v.title, v.role_label AS roleLabel,
                 v.best_range AS bestRange, v.difficulty, v.set_name AS setName, v.pool_series AS poolSeries,
                 s.code AS releasedSeasonCode, v.acquisition_note AS acquisitionNote, v.lore_intro AS loreIntro,
-                v.tarot_image_path AS tarotImagePath, v.sd_image_path AS sdImagePath
+                v.tarot_image_path AS tarotImagePath, v.sd_image_path AS sdImagePath,
+                v.keyword_ability AS keywordAbility
          FROM megami_variants v
          JOIN megami m ON m.id = v.megami_id
          LEFT JOIN seasons s ON s.id = v.released_season_id
@@ -62,11 +63,16 @@ try {
     unset($va);
 
     $cards = $pdo->query(
-        'SELECT c.slug, v.slug AS variantSlug, c.slot, c.name, c.reading, c.kind
+        'SELECT c.slug, v.slug AS variantSlug, c.slot, c.name, c.reading, c.kind,
+                c.is_extra AS isExtra, c.obtain_from AS obtainFrom
          FROM cards c
          JOIN megami_variants v ON v.id = c.variant_id
          ORDER BY v.id ASC, c.slot ASC'
     )->fetchAll();
+    foreach ($cards as &$c) {
+        $c['isExtra'] = (bool)$c['isExtra'];
+    }
+    unset($c);
 
     $cardVersions = $pdo->query(
         'SELECT CONCAT(c.slug, "::", s.code, "::", cv.pool_series) AS id,

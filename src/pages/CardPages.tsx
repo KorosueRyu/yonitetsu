@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AttackCounterTable, ReactionNegationTable } from '../components/CounterTables'
 import { FormatUnavailableBanner } from '../components/FormatUnavailableBanner'
+import { KeywordText } from '../components/KeywordText'
 import { Layout } from '../components/Layout'
 import { RangeMapBar } from '../components/RangeMapBar'
 import { useApp } from '../context/AppContext'
@@ -329,7 +330,7 @@ export function CardListPage() {
                 />
               </label>
               <label>
-                最小オーラダメ
+                最小オーラダメージ
                 <input
                   type="number"
                   min={0}
@@ -340,7 +341,7 @@ export function CardListPage() {
                 />
               </label>
               <label>
-                最小ライフダメ
+                最小ライフダメージ
                 <input
                   type="number"
                   min={0}
@@ -411,9 +412,14 @@ export function CardListPage() {
                     {item.isBanned && <span className="mini-tag ban-tag">禁止</span>}
                   </td>
                   <td>
-                    <AppLink to={`/megami/${item.variant.slug}`}>
-                      {item.megami.name}
-                      {item.variant.variantType !== 'origin' ? `（${item.variant.title}）` : ''}
+                    <AppLink to={`/megami/${item.variant.slug}`} className="megami-cell-link">
+                      {item.variant.sdImagePath && (
+                        <img src={item.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                      )}
+                      <span>
+                        {item.megami.name}
+                        {item.variant.variantType !== 'origin' ? `（${item.variant.title}）` : ''}
+                      </span>
                     </AppLink>
                   </td>
                   <td>
@@ -564,17 +570,22 @@ export function CardDetailPage({ slug }: { slug: string }) {
               {card.name}
               {card.reading && <span className="reading">（{card.reading}）</span>}
             </h1>
-            <p className="muted">
-              所属：
-              <AppLink to={`/megami/${variant.slug}`}>
-                {megami.name}
-                {variant.variantType !== 'origin' ? `（${variant.title}）` : ''}
+            <p className="muted card-meta-line">
+              <span>所属：</span>
+              <AppLink to={`/megami/${variant.slug}`} className="megami-cell-link">
+                {variant.sdImagePath && (
+                  <img src={variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                )}
+                <span>
+                  {megami.name}
+                  {variant.variantType !== 'origin' ? `（${variant.title}）` : ''}
+                </span>
               </AppLink>
-              {' ／ '}
+              <span> ／ </span>
               <AppLink to={`/card/?kind=${card.kind}`} className={`kind-badge ${card.kind}`}>
                 {cardKindLabel(card.kind)}
               </AppLink>
-              {' ／ '}
+              <span> ／ </span>
               <AppLink to={`/card/?type=${resolved.version.cardType}`}>
                 {cardTypeLabel(resolved.version.cardType)}
               </AppLink>
@@ -606,7 +617,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
         <div className="entity-hero-grid mt-md">
           <div>
             <div className="table-wrap">
-              <table className="kv-table">
+              <table className="kv-table kv-vertical">
                 <tbody>
                   <tr>
                     <th>カードタイプ</th>
@@ -615,6 +626,8 @@ export function CardDetailPage({ slug }: { slug: string }) {
                         {cardTypeLabel(resolved.version.cardType)}
                       </AppLink>
                     </td>
+                  </tr>
+                  <tr>
                     <th>サブタイプ</th>
                     <td>
                       {resolved.version.subtypes.length === 0 ? (
@@ -629,37 +642,53 @@ export function CardDetailPage({ slug }: { slug: string }) {
                     </td>
                   </tr>
                   {resolved.version.cardType === 'attack' && (
-                    <tr>
-                      <th>適正間合</th>
-                      <td className="mono">{formatRange(resolved.version)}</td>
-                      <th>オーラ / ライフダメ</th>
-                      <td className="mono">{formatDamage(resolved.version)}</td>
-                    </tr>
+                    <>
+                      <tr>
+                        <th>適正間合</th>
+                        <td className="mono">{formatRange(resolved.version)}</td>
+                      </tr>
+                      <tr>
+                        <th>オーラ / ライフダメージ</th>
+                        <td className="mono">{formatDamage(resolved.version)}</td>
+                      </tr>
+                    </>
                   )}
                   {card.kind === 'trump' && (
-                    <tr>
-                      <th>消費フレア</th>
-                      <td className="mono">
-                        {resolved.version.flareCost !== null ? resolved.version.flareCost : '-'}
-                      </td>
-                      <th>再起条件</th>
-                      <td>{resolved.version.rechargeCondition ?? '-'}</td>
-                    </tr>
+                    <>
+                      <tr>
+                        <th>消費フレア</th>
+                        <td className="mono">
+                          {resolved.version.flareCost !== null ? resolved.version.flareCost : '-'}
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>再起条件</th>
+                        <td>
+                          {resolved.version.rechargeCondition ? (
+                            <KeywordText text={resolved.version.rechargeCondition} />
+                          ) : (
+                            '-'
+                          )}
+                        </td>
+                      </tr>
+                    </>
                   )}
                   {resolved.version.cardType === 'grant' && (
                     <tr>
                       <th>納</th>
-                      <td colSpan={3} className="mono">
+                      <td className="mono">
                         {resolved.version.chargeCost !== null ? resolved.version.chargeCost : '-'}
                       </td>
                     </tr>
                   )}
+                  <tr>
+                    <th>効果</th>
+                    <td>
+                      <KeywordText text={resolved.version.effectText} />
+                    </td>
+                  </tr>
                 </tbody>
               </table>
-            </div>
-
-            <div className="conclusion-box mt-md">
-              <strong>効果：</strong> {resolved.version.effectText}
             </div>
           </div>
 
@@ -694,11 +723,25 @@ export function CardDetailPage({ slug }: { slug: string }) {
         )}
       </section>
 
-      {/* 3. 対策（表が主、文章は補足） */}
+      {/* 3. 自分で使う場合 */}
       <section className="panel">
         <div className="panel-header">
-          <h2>対策（自動生成表 ＋ 補足）</h2>
-          <span className="auto-label">タグから自動生成</span>
+          <h2>自分で使う場合</h2>
+          <span className="mono">
+            投稿採用率：{adoption.pct !== null ? `${adoption.pct}% (${adoption.count}/${adoption.total}件)` : 'データなし'}
+          </span>
+        </div>
+        {editorial?.usageText ? (
+          <p>{editorial.usageText}</p>
+        ) : (
+          <p className="muted">使い方の解説は準備中です。</p>
+        )}
+      </section>
+
+      {/* 4. 対策（表が主、文章は補足） */}
+      <section className="panel">
+        <div className="panel-header">
+          <h2>対策</h2>
         </div>
 
         {resolved.version.cardType === 'attack' && (
@@ -744,10 +787,26 @@ export function CardDetailPage({ slug }: { slug: string }) {
             <h3>この対応札の有効条件と無効化手段（逆表）</h3>
             <p className="kv-inline">
               <strong>有効条件：</strong>{' '}
-              <span className="cond-pill">{formatConditionTags(resolved.tags)}</span>
-              {resolved.version.flareCost !== null && (
-                <span className="cond-pill">消費フレア {resolved.version.flareCost}</span>
-              )}
+              {(() => {
+                const condStr = formatConditionTags(resolved.tags)
+                const hasTagCond = condStr !== '有効条件なし'
+                const hasFlare = resolved.version.flareCost !== null
+                if (!hasTagCond && !hasFlare) {
+                  return <span className="cond-pill">有効条件なし</span>
+                }
+                return (
+                  <>
+                    {hasTagCond && (
+                      <span className="cond-pill">
+                        <KeywordText text={condStr} />
+                      </span>
+                    )}
+                    {hasFlare && (
+                      <span className="cond-pill">消費フレア {resolved.version.flareCost}</span>
+                    )}
+                  </>
+                )
+              })()}
             </p>
             <ReactionNegationTable rows={reactionNegations} />
           </div>
@@ -756,25 +815,12 @@ export function CardDetailPage({ slug }: { slug: string }) {
         {editorial?.counterText ? (
           <div className="editorial-note mt-md">
             <h3>立ち回り・受け判断の補足</h3>
-            <p>{editorial.counterText}</p>
+            <p>
+              <KeywordText text={editorial.counterText} />
+            </p>
           </div>
         ) : (
           <p className="muted mt-sm">※補足コメントは準備中です。</p>
-        )}
-      </section>
-
-      {/* 4. 自分で使う場合 */}
-      <section className="panel">
-        <div className="panel-header">
-          <h2>自分で使う場合</h2>
-          <span className="mono">
-            投稿採用率：{adoption.pct !== null ? `${adoption.pct}% (${adoption.count}/${adoption.total}件)` : 'データなし'}
-          </span>
-        </div>
-        {editorial?.usageText ? (
-          <p>{editorial.usageText}</p>
-        ) : (
-          <p className="muted">使い方の解説は準備中です。</p>
         )}
       </section>
 

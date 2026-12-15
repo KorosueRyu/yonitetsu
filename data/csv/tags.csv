@@ -19,3 +19,4 @@ after_attack,after_resource,攻撃後リソース移動,攻撃後に桜花結晶
 property,unblockable,対応不可,対応札を使用できない攻撃
 property,full_power,全力カード,全力フェイズにのみ使用可能
 property,setup,設置カード,伏せ札から設置として発動可能
+property,watch_card,警戒カード,早見表やメガミページで警戒カードとして表示する対象

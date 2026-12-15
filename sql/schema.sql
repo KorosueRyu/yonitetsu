@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS megami_variants (
   lore_intro TEXT NULL,
   tarot_image_path VARCHAR(255) NULL,
   sd_image_path VARCHAR(255) NULL,
+  keyword_ability VARCHAR(128) NULL,
   UNIQUE KEY uq_megami_variants_slug (slug),
   INDEX idx_variants_megami (megami_id),
   CONSTRAINT fk_variants_megami FOREIGN KEY (megami_id) REFERENCES megami(id) ON DELETE CASCADE,
@@ -70,6 +71,8 @@ CREATE TABLE IF NOT EXISTS cards (
   name VARCHAR(128) NOT NULL,
   reading VARCHAR(128) NULL,
   kind ENUM('normal', 'trump', 'other') NOT NULL,
+  is_extra BOOLEAN NOT NULL DEFAULT FALSE,
+  obtain_from VARCHAR(128) NULL,
   UNIQUE KEY uq_cards_slug (slug),
   INDEX idx_cards_variant (variant_id),
   CONSTRAINT fk_cards_variant FOREIGN KEY (variant_id) REFERENCES megami_variants(id) ON DELETE CASCADE

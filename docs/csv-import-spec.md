@@ -54,6 +54,7 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 | `lore_intro` | - | string | 設定・紹介（引用時は出典明記） |
 | `tarot_image_path` | - | string | メガミタロット画像パス（例: `/images/megami/tarot/tarot_01_yurina.png`） |
 | `sd_image_path` | - | string | ちびキャラ画像パス（例: `/images/megami/sd/sd_yurina.png`） |
+| `keyword_ability` | - | string | キーワード能力（例: `八相`, `境地`, `設置`） |
 
 ## 4. `variant_availability.csv`
 
@@ -78,6 +79,8 @@ DB の自動採番 ID ではなく `slug` / `code` をキーとして参照す�
 | `name` | ○ | string | カード名。例: `月影落` |
 | `reading` | - | string | よみがな。例: `つきかげおとし` |
 | `kind` | ○ | `normal` / `trump` / `other` | 通常札=`normal`, 切札=`trump`, その他=`other` |
+| `is_extra` | - | `1` / `0` | 追加札なら `1`（空欄は `0`） |
+| `obtain_from` | - | string | 追加札の取得元（例: カード名・効果名） |
 
 ## 6. `card_versions.csv`
 

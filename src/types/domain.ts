@@ -36,6 +36,7 @@ export interface MegamiVariant {
   loreIntro: string | null
   tarotImagePath: string | null
   sdImagePath: string | null
+  keywordAbility: string | null
 }
 
 export interface VariantAvailability {
@@ -52,6 +53,8 @@ export interface Card {
   name: string
   reading: string | null
   kind: CardKind
+  isExtra?: boolean
+  obtainFrom?: string | null
 }
 
 export interface CardVersion {

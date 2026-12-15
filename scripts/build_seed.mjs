@@ -138,6 +138,7 @@ const variants = readCsv('megami_variants.csv').map((r) => {
     loreIntro: r.lore_intro.trim() || null,
     tarotImagePath: (r.tarot_image_path || '').trim() || null,
     sdImagePath: (r.sd_image_path || '').trim() || null,
+    keywordAbility: (r.keyword_ability || '').trim() || null,
   }
 })
 const variantSet = new Set(variants.map((v) => v.slug))
@@ -165,6 +166,8 @@ const cards = readCsv('cards.csv').map((r) => {
     name: r.name.trim(),
     reading: r.reading.trim() || null,
     kind: r.kind.trim(),
+    isExtra: toBool(r.is_extra || '0'),
+    obtainFrom: (r.obtain_from || '').trim() || null,
   }
 })
 const cardSet = new Set(cards.map((c) => c.slug))

@@ -388,7 +388,7 @@ export function SimulatorPage() {
                   <th>選択</th>
                   <th>カード名</th>
                   <th>間合</th>
-                  <th>ダメ</th>
+                  <th>ダメージ</th>
                 </tr>
               </thead>
               <tbody>
@@ -406,7 +406,7 @@ export function SimulatorPage() {
                           type="checkbox"
                           checked={selected}
                           disabled={c.isBanned}
-                          onChange={() => {}}
+                          onChange={() => { }}
                           aria-label={`${c.card.name}を選択`}
                         />
                       </td>
@@ -434,7 +434,7 @@ export function SimulatorPage() {
                   <th>選択</th>
                   <th>カード名</th>
                   <th>消費</th>
-                  <th>間合 / ダメ</th>
+                  <th>間合 / ダメージ</th>
                 </tr>
               </thead>
               <tbody>
@@ -452,7 +452,7 @@ export function SimulatorPage() {
                           type="checkbox"
                           checked={selected}
                           disabled={c.isBanned}
-                          onChange={() => {}}
+                          onChange={() => { }}
                           aria-label={`${c.card.name}を選択`}
                         />
                       </td>
