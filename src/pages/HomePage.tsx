@@ -39,7 +39,7 @@ export function HomePage() {
           return (
             m?.name.toLowerCase().includes(q) ||
             (v.title ?? '').toLowerCase().includes(q) ||
-            (m?.weapon ?? '').toLowerCase().includes(q)
+            (v.weapon ?? '').toLowerCase().includes(q)
           )
         })
         .slice(0, 6),
@@ -361,7 +361,7 @@ export function HomePage() {
                         {v.variantType !== 'origin' ? `（${v.title}）` : ''}
                       </AppLink>
                     </td>
-                    <td>{m.weapon}</td>
+                    <td>{v.weapon ?? '-'}</td>
                     <td>{v.roleLabel ?? '-'}</td>
                     <td className="mono">{v.bestRange ?? '-'}</td>
                     <td>{v.setName ?? '-'}</td>

@@ -16,6 +16,7 @@ import {
 } from '../data/communitySeed'
 import { getCurrentSeasonCode, getResolvedCards } from '../engine/counterEngine'
 import type {
+  AuthProvidersStatus,
   BbsTopic,
   BuildPost,
   CatalogData,
@@ -86,8 +87,18 @@ interface AppContextValue {
   toggleTheme: () => void
   setTheme: (t: 'light' | 'dark') => void
   user: UserProfile | null
+  authMode: 'api' | 'demo'
+  authProviders: AuthProvidersStatus
+  authModalOpen: boolean
+  openAuthModal: () => void
+  closeAuthModal: () => void
+  authError: string | null
+  clearAuthError: () => void
+  loginWithEmail: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>
+  registerWithEmail: (name: string, email: string, password: string) => Promise<{ ok: boolean; error?: string }>
+  startOAuthLogin: (provider: 'google' | 'x' | 'discord') => void
   loginAs: (provider: UserProfile['provider'], name?: string) => void
-  logout: () => void
+  logout: () => Promise<void>
   posts: BuildPost[]
   addPost: (post: Omit<BuildPost, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>) => BuildPost | null
   comments: PostComment[]
@@ -160,6 +171,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   })
 
   const [user, setUser] = useState<UserProfile | null>(() => loadJsonStorage<UserProfile | null>(LS_USER, null))
+  const [authMode, setAuthMode] = useState<'api' | 'demo'>('demo')
+  const [authProviders, setAuthProviders] = useState<AuthProvidersStatus>({
+    email: false,
+    google: false,
+    x: false,
+    discord: false,
+  })
+  const [csrfToken, setCsrfToken] = useState<string | null>(null)
+  const [authModalOpen, setAuthModalOpen] = useState(false)
+  const [authError, setAuthError] = useState<string | null>(null)
   const [posts, setPosts] = useState<BuildPost[]>(() => loadJsonStorage<BuildPost[]>(LS_POSTS, INITIAL_POSTS))
   const [comments, setComments] = useState<PostComment[]>(() =>
     loadJsonStorage<PostComment[]>(LS_COMMENTS, INITIAL_COMMENTS)
@@ -219,8 +240,123 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'))
   }, [])
 
+  useEffect(() => {
+    let cancelled = false
+    const params = new URLSearchParams(window.location.search)
+    const errCode = params.get('auth_error')
+    if (errCode) {
+      const msgMap: Record<string, string> = {
+        provider_not_configured: '選択されたSNSログインはサーバー側でまだ設定されていません。',
+        oauth_state_mismatch: '認証状態の検証に失敗しました。もう一度お試しください。',
+        oauth_failed: 'SNS連携ログインに失敗しました。',
+        oauth_unavailable: '現在SNS連携ログインを利用できません。',
+        invalid_provider: '無効な認証プロバイダです。',
+      }
+      setAuthError(msgMap[errCode] ?? 'ログイン処理でエラーが発生しました。')
+      setAuthModalOpen(true)
+      params.delete('auth_error')
+      const cleanUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '')
+      window.history.replaceState({}, '', cleanUrl)
+    }
+
+    fetch('/api/auth/me.php', { credentials: 'same-origin' })
+      .then(async (res) => {
+        if (!res.ok) return null
+        return (await res.json()) as {
+          ok?: boolean
+          mode?: 'api' | 'demo'
+          user?: UserProfile | null
+          csrfToken?: string | null
+          providers?: AuthProvidersStatus
+        }
+      })
+      .then((data) => {
+        if (cancelled || !data?.ok) return
+        if (data.mode === 'api') {
+          setAuthMode('api')
+          setCsrfToken(data.csrfToken ?? null)
+          if (data.providers) setAuthProviders(data.providers)
+          setUser(data.user ?? null)
+          localStorage.removeItem(LS_USER)
+        }
+      })
+      .catch(() => {
+        // PHP API 未使用のローカル環境ではデモモードのまま動作
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const openAuthModal = useCallback(() => {
+    setAuthError(null)
+    setAuthModalOpen(true)
+  }, [])
+  const closeAuthModal = useCallback(() => setAuthModalOpen(false), [])
+  const clearAuthError = useCallback(() => setAuthError(null), [])
+
+  const loginWithEmail = useCallback(async (email: string, password: string) => {
+    try {
+      const res = await fetch('/api/auth/login.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+      const data = (await res.json()) as {
+        ok?: boolean
+        user?: UserProfile
+        csrfToken?: string
+        error?: string
+      }
+      if (!res.ok || !data.ok || !data.user) {
+        return { ok: false, error: data.error ?? 'ログインに失敗しました。' }
+      }
+      setUser(data.user)
+      if (data.csrfToken) setCsrfToken(data.csrfToken)
+      setAuthModalOpen(false)
+      setAuthError(null)
+      return { ok: true }
+    } catch {
+      return { ok: false, error: '通信エラーが発生しました。' }
+    }
+  }, [])
+
+  const registerWithEmail = useCallback(async (name: string, email: string, password: string) => {
+    try {
+      const res = await fetch('/api/auth/register.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password }),
+      })
+      const data = (await res.json()) as {
+        ok?: boolean
+        user?: UserProfile
+        csrfToken?: string
+        error?: string
+      }
+      if (!res.ok || !data.ok || !data.user) {
+        return { ok: false, error: data.error ?? 'アカウント登録に失敗しました。' }
+      }
+      setUser(data.user)
+      if (data.csrfToken) setCsrfToken(data.csrfToken)
+      setAuthModalOpen(false)
+      setAuthError(null)
+      return { ok: true }
+    } catch {
+      return { ok: false, error: '通信エラーが発生しました。' }
+    }
+  }, [])
+
+  const startOAuthLogin = useCallback((provider: 'google' | 'x' | 'discord') => {
+    window.location.href = `/api/auth/oauth_start.php?provider=${encodeURIComponent(provider)}`
+  }, [])
+
   const loginAs = useCallback((provider: UserProfile['provider'], name?: string) => {
     const labelMap: Record<UserProfile['provider'], string> = {
+      email: 'メールユーザー',
       google: 'Google連携ミコト',
       x: 'X連携ミコト',
       discord: 'Discord連携ミコト',
@@ -233,12 +369,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
     setUser(next)
     localStorage.setItem(LS_USER, JSON.stringify(next))
+    setAuthModalOpen(false)
   }, [])
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    if (authMode === 'api') {
+      try {
+        await fetch('/api/auth/logout.php', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: csrfToken ? { 'X-CSRF-Token': csrfToken } : {},
+        })
+      } catch {
+        // 通信失敗時もクライアント状態はリセット
+      }
+    }
     setUser(null)
     localStorage.removeItem(LS_USER)
-  }, [])
+  }, [authMode, csrfToken])
 
   const addPost = useCallback(
     (input: Omit<BuildPost, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>) => {
@@ -449,6 +597,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toggleTheme,
     setTheme,
     user,
+    authMode,
+    authProviders,
+    authModalOpen,
+    openAuthModal,
+    closeAuthModal,
+    authError,
+    clearAuthError,
+    loginWithEmail,
+    registerWithEmail,
+    startOAuthLogin,
     loginAs,
     logout,
     posts,

@@ -1,4 +1,4 @@
-card_slug,season_code,note
-tsukikage-otoshi,re-s2,（暫定テスト用更新履歴）シーズン2にてライフダメージ表記を 3 → 4 のテストデータへ更新。
-kuon-no-hana,re-s2,（暫定テスト用更新履歴）テキスト表現を現行基準に合わせて整理。
-mikiri,re-s2,（暫定テスト用更新履歴）八相条件の注記表記を統一。
+﻿card_slug,season_code,note
+tsukikage-otoshi,re-s1-2,（暫定テスト用更新履歴）シーズン2にてライフダメージ表記を 3 → 4 のテストデータへ更新。
+kuon-no-hana,re-s1-2,（暫定テスト用更新履歴）テキスト表現を現行基準に合わせて整理。
+mikiri,re-s1-2,（暫定テスト用更新履歴）八相条件の注記表記を統一。

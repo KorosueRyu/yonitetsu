@@ -19,18 +19,32 @@ function read_csv_assoc(string $path): array
     if (!is_file($path)) {
         throw new RuntimeException("CSV file not found: {$path}");
     }
-    $handle = fopen($path, 'rb');
-    if ($handle === false) {
+    $raw = file_get_contents($path);
+    if ($raw === false) {
         throw new RuntimeException("Failed to open CSV: {$path}");
     }
 
     // UTF-8 BOM を除去
-    $bom = fread($handle, 3);
-    if ($bom !== "\xEF\xBB\xBF") {
-        rewind($handle);
+    if (substr($raw, 0, 3) === "\xEF\xBB\xBF") {
+        $raw = substr($raw, 3);
     }
 
-    $headers = fgetcsv($handle, 0, ',', '"', '\\');
+    // UTF-8 でない場合（Excel が Shift-JIS/CP932 で保存した場合）は自動変換
+    if (function_exists('mb_check_encoding') && !mb_check_encoding($raw, 'UTF-8')) {
+        $raw = mb_convert_encoding($raw, 'UTF-8', 'CP932');
+    }
+
+    $firstLine = strtok($raw, "\r\n") ?: '';
+    $delim = (strpos($firstLine, ',') === false && strpos($firstLine, "\t") !== false) ? "\t" : ',';
+
+    $handle = fopen('php://temp', 'r+b');
+    if ($handle === false) {
+        throw new RuntimeException("Failed to open temp stream for CSV: {$path}");
+    }
+    fwrite($handle, $raw);
+    rewind($handle);
+
+    $headers = fgetcsv($handle, 0, $delim, '"', '\\');
     if ($headers === false) {
         fclose($handle);
         return [];
@@ -38,7 +52,7 @@ function read_csv_assoc(string $path): array
     $headers = array_map(static fn($h) => trim((string)$h), $headers);
 
     $rows = [];
-    while (($data = fgetcsv($handle, 0, ',', '"', '\\')) !== false) {
+    while (($data = fgetcsv($handle, 0, $delim, '"', '\\')) !== false) {
         if (count($data) === 1 && trim((string)$data[0]) === '') {
             continue;
         }
@@ -86,9 +100,9 @@ $pdo->beginTransaction();
 try {
     // 1. seasons
     $stmt = $pdo->prepare(
-        'INSERT INTO seasons (code, name, starts_on, is_current)
-         VALUES (:code, :name, :starts_on, :is_current)
-         ON DUPLICATE KEY UPDATE name = VALUES(name), starts_on = VALUES(starts_on), is_current = VALUES(is_current)'
+        'INSERT INTO seasons (code, name, starts_on, is_current, is_unreleased)
+         VALUES (:code, :name, :starts_on, :is_current, :is_unreleased)
+         ON DUPLICATE KEY UPDATE name = VALUES(name), starts_on = VALUES(starts_on), is_current = VALUES(is_current), is_unreleased = VALUES(is_unreleased)'
     );
     foreach (read_csv_assoc("{$csvDir}/seasons.csv") as $r) {
         $stmt->execute([
@@ -96,50 +110,55 @@ try {
             ':name' => trim($r['name']),
             ':starts_on' => trim($r['starts_on']),
             ':is_current' => bool_int($r['is_current']),
+            ':is_unreleased' => bool_int($r['is_unreleased'] ?? '0'),
         ]);
     }
     $seasonIds = $pdo->query('SELECT code, id FROM seasons')->fetchAll(PDO::FETCH_KEY_PAIR);
 
     // 2. megami
     $stmt = $pdo->prepare(
-        'INSERT INTO megami (slug, name, weapon, sort_order)
-         VALUES (:slug, :name, :weapon, :sort_order)
-         ON DUPLICATE KEY UPDATE name = VALUES(name), weapon = VALUES(weapon), sort_order = VALUES(sort_order)'
+        'INSERT INTO megami (slug, name, sort_order, keyword_ability)
+         VALUES (:slug, :name, :sort_order, :keyword_ability)
+         ON DUPLICATE KEY UPDATE name = VALUES(name), sort_order = VALUES(sort_order), keyword_ability = VALUES(keyword_ability)'
     );
     foreach (read_csv_assoc("{$csvDir}/megami.csv") as $r) {
         $stmt->execute([
             ':slug' => trim($r['slug']),
             ':name' => trim($r['name']),
-            ':weapon' => trim($r['weapon']),
             ':sort_order' => (int)$r['sort_order'],
+            ':keyword_ability' => null_str($r['keyword_ability'] ?? ''),
         ]);
     }
     $megamiIds = $pdo->query('SELECT slug, id FROM megami')->fetchAll(PDO::FETCH_KEY_PAIR);
 
     // 3. megami_variants
     $stmt = $pdo->prepare(
-        'INSERT INTO megami_variants (megami_id, slug, variant_type, title, role_label, best_range, difficulty, set_name, pool_series, released_season_id, acquisition_note, lore_intro, tarot_image_path, sd_image_path, keyword_ability)
-         VALUES (:megami_id, :slug, :variant_type, :title, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :acquisition_note, :lore_intro, :tarot_image_path, :sd_image_path, :keyword_ability)
-         ON DUPLICATE KEY UPDATE megami_id = VALUES(megami_id), variant_type = VALUES(variant_type), title = VALUES(title), role_label = VALUES(role_label), best_range = VALUES(best_range), difficulty = VALUES(difficulty), set_name = VALUES(set_name), pool_series = VALUES(pool_series), released_season_id = VALUES(released_season_id), acquisition_note = VALUES(acquisition_note), lore_intro = VALUES(lore_intro), tarot_image_path = VALUES(tarot_image_path), sd_image_path = VALUES(sd_image_path), keyword_ability = VALUES(keyword_ability)'
+        'INSERT INTO megami_variants (megami_id, slug, variant_type, title, weapon, role_label, best_range, difficulty, set_name, pool_series, released_season_id, lore_intro, tarot_image_path, sd_image_path, status)
+         VALUES (:megami_id, :slug, :variant_type, :title, :weapon, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :lore_intro, :tarot_image_path, :sd_image_path, :status)
+         ON DUPLICATE KEY UPDATE megami_id = VALUES(megami_id), variant_type = VALUES(variant_type), title = VALUES(title), weapon = VALUES(weapon), role_label = VALUES(role_label), best_range = VALUES(best_range), difficulty = VALUES(difficulty), set_name = VALUES(set_name), pool_series = VALUES(pool_series), released_season_id = VALUES(released_season_id), lore_intro = VALUES(lore_intro), tarot_image_path = VALUES(tarot_image_path), sd_image_path = VALUES(sd_image_path), status = VALUES(status)'
     );
     foreach (read_csv_assoc("{$csvDir}/megami_variants.csv") as $r) {
         $relCode = null_str($r['released_season_code'] ?? '');
+        $status = trim($r['status'] ?? '');
+        if ($status !== 'lore_only') {
+            $status = 'active';
+        }
         $stmt->execute([
             ':megami_id' => $megamiIds[trim($r['megami_slug'])],
             ':slug' => trim($r['slug']),
             ':variant_type' => trim($r['variant_type']),
             ':title' => null_str($r['title'] ?? ''),
+            ':weapon' => null_str($r['weapon'] ?? ''),
             ':role_label' => null_str($r['role_label'] ?? ''),
             ':best_range' => null_str($r['best_range'] ?? ''),
             ':difficulty' => null_str($r['difficulty'] ?? ''),
             ':set_name' => null_str($r['set_name'] ?? ''),
             ':pool_series' => trim($r['pool_series']),
             ':released_season_id' => $relCode !== null ? $seasonIds[$relCode] : null,
-            ':acquisition_note' => null_str($r['acquisition_note'] ?? ''),
             ':lore_intro' => null_str($r['lore_intro'] ?? ''),
             ':tarot_image_path' => null_str($r['tarot_image_path'] ?? ''),
             ':sd_image_path' => null_str($r['sd_image_path'] ?? ''),
-            ':keyword_ability' => null_str($r['keyword_ability'] ?? ''),
+            ':status' => $status,
         ]);
     }
     $variantIds = $pdo->query('SELECT slug, id FROM megami_variants')->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -159,37 +178,39 @@ try {
         ]);
     }
 
-    // 5. cards
+    // 5. cards（版統合テーブル）
     $stmt = $pdo->prepare(
-        'INSERT INTO cards (slug, variant_id, slot, name, reading, kind, is_extra, obtain_from)
-         VALUES (:slug, :variant_id, :slot, :name, :reading, :kind, :is_extra, :obtain_from)
-         ON DUPLICATE KEY UPDATE variant_id = VALUES(variant_id), slot = VALUES(slot), name = VALUES(name), reading = VALUES(reading), kind = VALUES(kind), is_extra = VALUES(is_extra), obtain_from = VALUES(obtain_from)'
+        'INSERT INTO cards (
+            slug, variant_id, slot, season_id, pool_series, name, reading, kind, is_extra, obtain_from,
+            card_type, subtypes, range_min, range_max, aura_damage, life_damage, flare_cost,
+            recharge_condition, charge_cost, effect_text, source_ref, image_path
+         )
+         VALUES (
+            :slug, :variant_id, :slot, :season_id, :pool_series, :name, :reading, :kind, :is_extra, :obtain_from,
+            :card_type, :subtypes, :range_min, :range_max, :aura_damage, :life_damage, :flare_cost,
+            :recharge_condition, :charge_cost, :effect_text, :source_ref, :image_path
+         )
+         ON DUPLICATE KEY UPDATE
+            variant_id = VALUES(variant_id), slot = VALUES(slot), name = VALUES(name),
+            reading = VALUES(reading), kind = VALUES(kind), is_extra = VALUES(is_extra),
+            obtain_from = VALUES(obtain_from), card_type = VALUES(card_type), subtypes = VALUES(subtypes),
+            range_min = VALUES(range_min), range_max = VALUES(range_max), aura_damage = VALUES(aura_damage),
+            life_damage = VALUES(life_damage), flare_cost = VALUES(flare_cost),
+            recharge_condition = VALUES(recharge_condition), charge_cost = VALUES(charge_cost),
+            effect_text = VALUES(effect_text), source_ref = VALUES(source_ref), image_path = VALUES(image_path)'
     );
     foreach (read_csv_assoc("{$csvDir}/cards.csv") as $r) {
         $stmt->execute([
             ':slug' => trim($r['slug']),
             ':variant_id' => $variantIds[trim($r['variant_slug'])],
             ':slot' => trim($r['slot']),
+            ':season_id' => $seasonIds[trim($r['season_code'])],
+            ':pool_series' => trim($r['pool_series']),
             ':name' => trim($r['name']),
             ':reading' => null_str($r['reading'] ?? ''),
             ':kind' => trim($r['kind']),
             ':is_extra' => bool_int($r['is_extra'] ?? '0'),
             ':obtain_from' => null_str($r['obtain_from'] ?? ''),
-        ]);
-    }
-    $cardIds = $pdo->query('SELECT slug, id FROM cards')->fetchAll(PDO::FETCH_KEY_PAIR);
-
-    // 6. card_versions
-    $stmt = $pdo->prepare(
-        'INSERT INTO card_versions (card_id, season_id, pool_series, card_type, subtypes, range_min, range_max, aura_damage, life_damage, flare_cost, recharge_condition, charge_cost, effect_text, source_ref, image_path)
-         VALUES (:card_id, :season_id, :pool_series, :card_type, :subtypes, :range_min, :range_max, :aura_damage, :life_damage, :flare_cost, :recharge_condition, :charge_cost, :effect_text, :source_ref, :image_path)
-         ON DUPLICATE KEY UPDATE card_type = VALUES(card_type), subtypes = VALUES(subtypes), range_min = VALUES(range_min), range_max = VALUES(range_max), aura_damage = VALUES(aura_damage), life_damage = VALUES(life_damage), flare_cost = VALUES(flare_cost), recharge_condition = VALUES(recharge_condition), charge_cost = VALUES(charge_cost), effect_text = VALUES(effect_text), source_ref = VALUES(source_ref), image_path = VALUES(image_path)'
-    );
-    foreach (read_csv_assoc("{$csvDir}/card_versions.csv") as $r) {
-        $stmt->execute([
-            ':card_id' => $cardIds[trim($r['card_slug'])],
-            ':season_id' => $seasonIds[trim($r['season_code'])],
-            ':pool_series' => trim($r['pool_series']),
             ':card_type' => trim($r['card_type']),
             ':subtypes' => pipe_to_json($r['subtypes'] ?? ''),
             ':range_min' => null_int($r['range_min'] ?? ''),
@@ -206,25 +227,24 @@ try {
     }
 
     $cvRows = $pdo->query(
-        'SELECT cv.id, c.slug AS card_slug, s.code AS season_code, cv.pool_series
-         FROM card_versions cv
-         JOIN cards c ON c.id = cv.card_id
-         JOIN seasons s ON s.id = cv.season_id'
+        'SELECT c.id, c.slug AS card_slug, s.code AS season_code, c.pool_series
+         FROM cards c
+         JOIN seasons s ON s.id = c.season_id'
     )->fetchAll();
     $versionIds = [];
     foreach ($cvRows as $cv) {
         $versionIds["{$cv['card_slug']}::{$cv['season_code']}::{$cv['pool_series']}"] = (int)$cv['id'];
     }
 
-    // 7. card_bans
+    // 6. card_bans
     $stmt = $pdo->prepare(
-        'INSERT INTO card_bans (card_id, season_id, format, reason)
-         VALUES (:card_id, :season_id, :format, :reason)
+        'INSERT INTO card_bans (card_slug, season_id, format, reason)
+         VALUES (:card_slug, :season_id, :format, :reason)
          ON DUPLICATE KEY UPDATE reason = VALUES(reason)'
     );
     foreach (read_csv_assoc("{$csvDir}/card_bans.csv") as $r) {
         $stmt->execute([
-            ':card_id' => $cardIds[trim($r['card_slug'])],
+            ':card_slug' => trim($r['card_slug']),
             ':season_id' => $seasonIds[trim($r['season_code'])],
             ':format' => trim($r['format']),
             ':reason' => null_str($r['reason'] ?? ''),
@@ -307,15 +327,15 @@ try {
         ]);
     }
 
-    // 12. card_editorials
+    // 11. card_editorials
     $stmt = $pdo->prepare(
-        'INSERT INTO card_editorials (card_id, season_id, summary, counter_text, usage_text, status)
-         VALUES (:card_id, :season_id, :summary, :counter_text, :usage_text, :status)
+        'INSERT INTO card_editorials (card_slug, season_id, summary, counter_text, usage_text, status)
+         VALUES (:card_slug, :season_id, :summary, :counter_text, :usage_text, :status)
          ON DUPLICATE KEY UPDATE summary = VALUES(summary), counter_text = VALUES(counter_text), usage_text = VALUES(usage_text), status = VALUES(status)'
     );
     foreach (read_csv_assoc("{$csvDir}/card_editorials.csv") as $r) {
         $stmt->execute([
-            ':card_id' => $cardIds[trim($r['card_slug'])],
+            ':card_slug' => trim($r['card_slug']),
             ':season_id' => $seasonIds[trim($r['season_code'])],
             ':summary' => null_str($r['summary'] ?? ''),
             ':counter_text' => null_str($r['counter_text'] ?? ''),
@@ -324,31 +344,31 @@ try {
         ]);
     }
 
-    // 13. rulings
+    // 12. rulings
     $pdo->exec('DELETE FROM rulings');
     $stmt = $pdo->prepare(
-        'INSERT INTO rulings (card_id, question, answer, source_url)
-         VALUES (:card_id, :question, :answer, :source_url)'
+        'INSERT INTO rulings (card_slug, question, answer, source_url)
+         VALUES (:card_slug, :question, :answer, :source_url)'
     );
     foreach (read_csv_assoc("{$csvDir}/rulings.csv") as $r) {
         $cSlug = null_str($r['card_slug'] ?? '');
         $stmt->execute([
-            ':card_id' => $cSlug !== null ? $cardIds[$cSlug] : null,
+            ':card_slug' => $cSlug,
             ':question' => trim($r['question']),
             ':answer' => trim($r['answer']),
             ':source_url' => null_str($r['source_url'] ?? ''),
         ]);
     }
 
-    // 14. card_updates
+    // 13. card_updates
     $pdo->exec('DELETE FROM card_updates');
     $stmt = $pdo->prepare(
-        'INSERT INTO card_updates (card_id, season_id, note)
-         VALUES (:card_id, :season_id, :note)'
+        'INSERT INTO card_updates (card_slug, season_id, note)
+         VALUES (:card_slug, :season_id, :note)'
     );
     foreach (read_csv_assoc("{$csvDir}/card_updates.csv") as $r) {
         $stmt->execute([
-            ':card_id' => $cardIds[trim($r['card_slug'])],
+            ':card_slug' => trim($r['card_slug']),
             ':season_id' => $seasonIds[trim($r['season_code'])],
             ':note' => trim($r['note']),
         ]);

@@ -164,7 +164,7 @@ export function BuildDetailPage({ id }: { id: string }) {
     ratedPostIds,
     toggleRating,
     user,
-    loginAs,
+    openAuthModal,
   } = useApp()
 
   const [commentBody, setCommentBody] = useState('')
@@ -368,8 +368,8 @@ export function BuildDetailPage({ id }: { id: string }) {
         ) : (
           <div className="notice-box info-box mt-md">
             <p>コメントや評価を書き込むにはアカウント連携が必要です（閲覧は自由）。</p>
-            <button type="button" className="btn btn-sm btn-primary" onClick={() => loginAs('demo')}>
-              デモアカウントでログイン
+            <button type="button" className="btn btn-sm btn-primary" onClick={openAuthModal}>
+              ログイン / 新規登録
             </button>
           </div>
         )}
@@ -387,7 +387,7 @@ export function BuildCreatePage() {
     posts,
     addPost,
     user,
-    loginAs,
+    openAuthModal,
     simulatorHandoff,
     setSimulatorHandoff,
   } = useApp()
@@ -462,17 +462,11 @@ export function BuildCreatePage() {
         {!user ? (
           <div className="notice-box warn-box mt-md">
             <p>
-              設計方針（1.3）により、投稿の書き込みにはアカウント連携が必須です。以下のデモログインで動作確認できます。
+              設計方針（1.3）により、投稿の書き込みにはアカウント連携が必須です。ログインまたは新規登録を行ってください。
             </p>
             <div className="inline-actions mt-sm">
-              <button type="button" className="btn btn-sm btn-primary" onClick={() => loginAs('google')}>
-                Google連携（デモ）
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => loginAs('x')}>
-                X連携（デモ）
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => loginAs('discord')}>
-                Discord連携（デモ）
+              <button type="button" className="btn btn-sm btn-primary" onClick={openAuthModal}>
+                ログイン / 新規登録を開く
               </button>
             </div>
           </div>

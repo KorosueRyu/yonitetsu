@@ -12,13 +12,14 @@ export interface Season {
   name: string
   startsOn: string
   isCurrent: boolean
+  isUnreleased?: boolean
 }
 
 export interface Megami {
   slug: string
   name: string
-  weapon: string
   sortOrder: number
+  keywordAbility?: string | null
 }
 
 export interface MegamiVariant {
@@ -26,17 +27,17 @@ export interface MegamiVariant {
   slug: string
   variantType: VariantType
   title: string | null
+  weapon: string | null
   roleLabel: string | null
   bestRange: string | null
   difficulty: string | null
   setName: string | null
   poolSeries: PoolSeries
   releasedSeasonCode: string | null
-  acquisitionNote: string | null
   loreIntro: string | null
   tarotImagePath: string | null
   sdImagePath: string | null
-  keywordAbility: string | null
+  status?: 'active' | 'lore_only'
 }
 
 export interface VariantAvailability {
@@ -60,8 +61,15 @@ export interface Card {
 export interface CardVersion {
   id: string
   cardSlug: string
+  variantSlug?: string
+  slot?: string
   seasonCode: string
   poolSeries: PoolSeries
+  name?: string
+  reading?: string | null
+  kind?: CardKind
+  isExtra?: boolean
+  obtainFrom?: string | null
   cardType: CardType
   subtypes: string[]
   rangeMin: number | null
@@ -233,7 +241,16 @@ export interface CardSearchFilter {
 export interface UserProfile {
   id: string
   name: string
-  provider: 'google' | 'x' | 'discord' | 'demo'
+  provider: 'email' | 'google' | 'x' | 'discord' | 'demo'
+  email?: string | null
+  avatarUrl?: string | null
+}
+
+export interface AuthProvidersStatus {
+  email: boolean
+  google: boolean
+  x: boolean
+  discord: boolean
 }
 
 export interface DeckSelection {

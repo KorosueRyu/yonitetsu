@@ -6,7 +6,7 @@ import { formatDamage, formatLabel, formatRange, isVariantAvailable, resolveCard
 import { AppLink, navigate, useRouter } from '../router'
 
 export function VsMatrixPage({ focusSlug }: { focusSlug?: string }) {
-  const { catalog, format, seasonCode, vsVotes, castVsVote, user, loginAs } = useApp()
+  const { catalog, format, seasonCode, vsVotes, castVsVote, user, openAuthModal } = useApp()
 
   useEffect(() => {
     document.title = '相性投票マトリクス｜ふるよに徹底攻略（よに徹）'
@@ -90,8 +90,8 @@ export function VsMatrixPage({ focusSlug }: { focusSlug?: string }) {
           ) : (
             <div className="inline-actions mt-sm">
               <span className="muted">投票にはログインが必要です：</span>
-              <button type="button" className="btn btn-sm" onClick={() => loginAs('demo')}>
-                デモログイン
+              <button type="button" className="btn btn-sm btn-primary" onClick={openAuthModal}>
+                ログイン / 新規登録
               </button>
             </div>
           )}
