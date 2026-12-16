@@ -9,7 +9,6 @@ import type {
   CounterOverride,
   CounterTableRow,
   FormatCode,
-  MegamiVariant,
   PoolSeries,
   RangeMapCell,
   ReactionNegationRow,
