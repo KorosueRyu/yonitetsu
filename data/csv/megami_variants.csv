@@ -1,4 +1,4 @@
-megami_slug,slug,variant_type,title,weapon,role_label,best_range,difficulty,set_name,pool_series,released_season_code,lore_intro,tarot_image_path,sd_image_path,status
+﻿megami_slug,slug,variant_type,title,weapon,role_label,best_range,difficulty,set_name,pool_series,released_season_code,lore_intro,tarot_image_path,sd_image_path,status
 yurina,yurina,origin,オリジン,刀,近距離高火力・決闘者,2～4,初心者向け,基本セット,re,re-s1-1,桜降る代の中心に立つ刀のメガミ。,/images/megami/tarot/tarot_01_yurina.png,/images/megami/sd/sd_yurina.png,active
 yurina,yurina-a1,another1,第一章,古刀,中近距離・柔軟打点,2～3,標準,基本セット,re,re-s1-1,ユリナのアナザー版。,/images/megami/tarot/tarot_01_yurina_a1.png,/images/megami/sd/sd_yurina_a1.png,active
 yurina,yurina-a2,another2,調停者,心,未設定（※暫定）,2～5,標準,基本セット,re,re-s1-1,ユリナのアナザー2版。,/images/megami/tarot/tarot_01_yurina_a2.png,,active
