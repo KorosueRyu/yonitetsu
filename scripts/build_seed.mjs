@@ -138,6 +138,38 @@ function normalizeSubtypes(val) {
     .map((s) => map[s] ?? s)
 }
 
+function parseRanges(rangesVal, minVal, maxVal) {
+  const raw = (rangesVal || '').trim()
+  const nums = new Set()
+  if (raw !== '' && raw !== '#N/A' && raw !== '-') {
+    for (const part of raw.split(/[,|、\s]+/)) {
+      const p = part.trim()
+      if (!p) continue
+      const rm = p.match(/^(-?\d+)\s*[-〜~]\s*(-?\d+)$/)
+      if (rm) {
+        const a = Number(rm[1])
+        const b = Number(rm[2])
+        const lo = Math.min(a, b)
+        const hi = Math.max(a, b)
+        for (let n = lo; n <= hi; n++) nums.add(n)
+      } else if (/^-?\d+$/.test(p)) {
+        nums.add(Number(p))
+      }
+    }
+  } else {
+    const rMin = toNullInt(minVal)
+    const rMax = toNullInt(maxVal)
+    if (rMin !== null && rMax !== null) {
+      for (let n = Math.min(rMin, rMax); n <= Math.max(rMin, rMax); n++) nums.add(n)
+    } else if (rMin !== null) {
+      nums.add(rMin)
+    } else if (rMax !== null) {
+      nums.add(rMax)
+    }
+  }
+  return [...nums].sort((a, b) => a - b)
+}
+
 function toJsonOr(val, fallback) {
   if (!val || val.trim() === '') return fallback
   return JSON.parse(val)
@@ -195,7 +227,8 @@ const cardVersions = readCsv('cards.csv').map((r) => {
   const poolSeries = r.pool_series.trim()
   if (!variantSet.has(variantSlug)) throw new Error(`Unknown variant_slug in cards: ${variantSlug}`)
   if (!seasonSet.has(seasonCode)) throw new Error(`Unknown season_code in cards: ${seasonCode}`)
-  return {
+    const ranges = parseRanges(r.ranges, r.range_min, r.range_max)
+    return {
     id: `${cardSlug}::${seasonCode}::${poolSeries}`,
     cardSlug,
     variantSlug,
@@ -209,8 +242,9 @@ const cardVersions = readCsv('cards.csv').map((r) => {
     obtainFrom: (r.obtain_from || '').trim() || null,
     cardType: normalizeCardType(r.card_type),
     subtypes: normalizeSubtypes(r.subtypes),
-    rangeMin: toNullInt(r.range_min),
-    rangeMax: toNullInt(r.range_max),
+    ranges,
+    rangeMin: ranges.length > 0 ? ranges[0] : null,
+    rangeMax: ranges.length > 0 ? ranges[ranges.length - 1] : null,
     auraDamage: toNullInt(r.aura_damage),
     lifeDamage: toNullInt(r.life_damage),
     flareCost: toNullInt(r.flare_cost),

@@ -4,18 +4,25 @@ import { computeRangeMap } from '../engine/counterEngine'
 interface RangeMapBarProps {
   rangeMin: number | null
   rangeMax: number | null
+  ranges?: number[]
   title?: string
 }
 
-export function RangeMapBar({ rangeMin, rangeMax, title = '間合マップ（0〜10）' }: RangeMapBarProps) {
+export function RangeMapBar({
+  rangeMin,
+  rangeMax,
+  ranges,
+  title = '間合マップ（0〜10）',
+}: RangeMapBarProps) {
   const [expandFar, setExpandFar] = useState(0)
   const [expandNear, setExpandNear] = useState(0)
 
-  if (rangeMin === null || rangeMax === null) {
+  const hasRanges = (ranges && ranges.length > 0) || (rangeMin !== null && rangeMax !== null)
+  if (!hasRanges) {
     return null
   }
 
-  const cells = computeRangeMap(rangeMin, rangeMax, expandFar, expandNear)
+  const cells = computeRangeMap(rangeMin, rangeMax, expandFar, expandNear, ranges)
 
   return (
     <div className="range-map-box">

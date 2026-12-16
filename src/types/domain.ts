@@ -78,6 +78,7 @@ export interface CardVersion {
   obtainFrom?: string | null
   cardType: CardType
   subtypes: string[]
+  ranges: number[]
   rangeMin: number | null
   rangeMax: number | null
   auraDamage: number | null

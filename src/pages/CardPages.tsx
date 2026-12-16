@@ -732,6 +732,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
             <RangeMapBar
               rangeMin={resolved.version.rangeMin}
               rangeMax={resolved.version.rangeMax}
+              ranges={resolved.version.ranges}
             />
           </div>
         )}
