@@ -4,6 +4,7 @@ import { KeywordText } from '../components/KeywordText'
 import { Layout } from '../components/Layout'
 import { useApp } from '../context/AppContext'
 import {
+  cardHasVariant,
   cardKindLabel,
   cardTypeLabel,
   formatDamage,
@@ -404,9 +405,9 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
   )
 
   const latestCards = catalog.cards
-    .filter((c) => c.variantSlug === variant.slug)
+    .filter((c) => cardHasVariant(c, variant.slug))
     .map((c) => {
-      const version = resolveCardVersion(catalog, c, format, latestSeasonCode)
+      const version = resolveCardVersion(catalog, c, format, latestSeasonCode, variant.slug)
       if (!version) return null
       return {
         card: {
@@ -428,9 +429,9 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
 
   // カードリストのみ選択中シーズンで切り替え
   const cardListItems = catalog.cards
-    .filter((c) => c.variantSlug === variant.slug)
+    .filter((c) => cardHasVariant(c, variant.slug))
     .map((c) => {
-      const version = resolveCardVersion(catalog, c, format, cardSeasonCode)
+      const version = resolveCardVersion(catalog, c, format, cardSeasonCode, variant.slug)
       if (!version) return null
       return {
         card: {

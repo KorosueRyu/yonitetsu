@@ -47,10 +47,16 @@ export interface MegamiVariant {
   status?: 'active' | 'lore_only'
 }
 
+export interface CardAppearance {
+  variantSlug: string
+  slot: string
+}
+
 export interface Card {
   slug: string
   variantSlug: string
   slot: string
+  appearances?: CardAppearance[]
   name: string
   reading: string | null
   kind: CardKind

@@ -101,13 +101,21 @@ export function isVariantAvailable(
   return true
 }
 
+export function cardHasVariant(card: Card, variantSlug: string): boolean {
+  return card.appearances
+    ? card.appearances.some((a) => a.variantSlug === variantSlug)
+    : card.variantSlug === variantSlug
+}
+
 export function resolveCardVersion(
   catalog: CatalogData,
   card: Card,
   format: FormatCode,
-  seasonCode: string
+  seasonCode: string,
+  variantSlugOverride?: string
 ): CardVersion | null {
-  const variant = catalog.variants.find((v) => v.slug === card.variantSlug)
+  const targetVariantSlug = variantSlugOverride ?? card.variantSlug
+  const variant = catalog.variants.find((v) => v.slug === targetVariantSlug)
   if (!variant) return null
 
   const preferredPool: PoolSeries =
@@ -119,6 +127,9 @@ export function resolveCardVersion(
   const versions = catalog.cardVersions
     .filter((cv) => cv.cardSlug === card.slug && (orderMap.get(cv.seasonCode) ?? -1) <= targetOrder)
     .sort((a, b) => {
+      const aVarScore = variantSlugOverride && a.variantSlug === variantSlugOverride ? 1 : 0
+      const bVarScore = variantSlugOverride && b.variantSlug === variantSlugOverride ? 1 : 0
+      if (aVarScore !== bVarScore) return bVarScore - aVarScore
       const aPoolScore = a.poolSeries === preferredPool ? 1 : 0
       const bPoolScore = b.poolSeries === preferredPool ? 1 : 0
       if (aPoolScore !== bPoolScore) return bPoolScore - aPoolScore
@@ -149,16 +160,25 @@ export function getResolvedCards(
 
   const results: ResolvedCard[] = []
   for (const card of catalog.cards) {
-    const variant = variantMap.get(card.variantSlug)
+    const variantSlugs = card.appearances
+      ? [...new Set(card.appearances.map((a) => a.variantSlug))]
+      : [card.variantSlug]
+    const activeVariantSlug =
+      variantSlugs.find((vs) => isVariantAvailable(catalog, vs, format, seasonCode)) ??
+      card.variantSlug
+    const variant = variantMap.get(activeVariantSlug)
     if (!variant) continue
     const megami = megamiMap.get(variant.megamiSlug)
     if (!megami) continue
 
-    if (!includeUnavailableVariants && !isVariantAvailable(catalog, variant.slug, format, seasonCode)) {
+    if (
+      !includeUnavailableVariants &&
+      !variantSlugs.some((vs) => isVariantAvailable(catalog, vs, format, seasonCode))
+    ) {
       continue
     }
 
-    const version = resolveCardVersion(catalog, card, format, seasonCode)
+    const version = resolveCardVersion(catalog, card, format, seasonCode, activeVariantSlug)
     if (!version) continue
 
     const ban = catalog.cardBans.find(
@@ -323,7 +343,13 @@ export function generateAttackCounters(
 
   for (const cand of availableCards) {
     if (cand.isBanned) continue
-    if (filterSet && !filterSet.has(cand.variant.slug)) continue
+    if (
+      filterSet &&
+      !cand.card.appearances?.some((a) => filterSet.has(a.variantSlug)) &&
+      !filterSet.has(cand.variant.slug)
+    ) {
+      continue
+    }
 
     const isReaction =
       cand.version.subtypes.includes('reaction') ||
@@ -716,7 +742,7 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
       if (!hay.includes(q)) return false
     }
 
-    if (filter.variantSlug && item.variant.slug !== filter.variantSlug) return false
+    if (filter.variantSlug && !cardHasVariant(item.card, filter.variantSlug)) return false
     if (filter.kind && item.card.kind !== filter.kind) return false
     if (filter.cardType && v.cardType !== filter.cardType) return false
     if (filter.subtype) {

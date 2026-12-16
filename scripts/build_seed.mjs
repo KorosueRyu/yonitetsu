@@ -107,6 +107,37 @@ function toPipeList(val) {
   return val.split('|').map((s) => s.trim()).filter(Boolean)
 }
 
+function normalizeCardType(val) {
+  const t = (val || '').trim()
+  const map = {
+    attack: 'attack',
+    攻撃: 'attack',
+    action: 'action',
+    行動: 'action',
+    grant: 'grant',
+    付与: 'grant',
+    variable: 'variable',
+    不定: 'variable',
+    other: 'other',
+    その他: 'other',
+  }
+  return map[t] ?? 'other'
+}
+
+function normalizeSubtypes(val) {
+  const map = {
+    全力: 'full_power',
+    対応: 'reaction',
+    設置: 'setup',
+    対応不可: 'unblockable',
+    終端: 'terminal',
+    不定: 'variable',
+  }
+  return toPipeList(val)
+    .filter((s) => s !== '0' && s !== '#N/A')
+    .map((s) => map[s] ?? s)
+}
+
 function toJsonOr(val, fallback) {
   if (!val || val.trim() === '') return fallback
   return JSON.parse(val)
@@ -176,8 +207,8 @@ const cardVersions = readCsv('cards.csv').map((r) => {
     kind: r.kind.trim(),
     isExtra: toBool(r.is_extra || '0'),
     obtainFrom: (r.obtain_from || '').trim() || null,
-    cardType: r.card_type.trim(),
-    subtypes: toPipeList(r.subtypes),
+    cardType: normalizeCardType(r.card_type),
+    subtypes: normalizeSubtypes(r.subtypes),
     rangeMin: toNullInt(r.range_min),
     rangeMax: toNullInt(r.range_max),
     auraDamage: toNullInt(r.aura_damage),
@@ -196,22 +227,34 @@ const seasonOrder = new Map(
   [...seasons].sort((a, b) => a.startsOn.localeCompare(b.startsOn)).map((s, idx) => [s.code, idx])
 )
 const cardMap = new Map()
+const cardAppearances = new Map()
 for (const cv of cardVersions) {
   const prev = cardMap.get(cv.cardSlug)
-  if (!prev || (seasonOrder.get(cv.seasonCode) ?? -1) >= (seasonOrder.get(prev.seasonCode) ?? -1)) {
-    cardMap.set(cv.cardSlug, cv)
+  if (!prev || (seasonOrder.get(cv.seasonCode) ?? -1) > (seasonOrder.get(prev.seasonCode) ?? -1)) {
+    if (!prev) cardMap.set(cv.cardSlug, cv)
+    else {
+      // Keep first variantSlug/slot as primary appearance, update metadata from newer season
+      cardMap.set(cv.cardSlug, { ...cv, variantSlug: prev.variantSlug, slot: prev.slot })
+    }
   }
+  if (!cardAppearances.has(cv.cardSlug)) cardAppearances.set(cv.cardSlug, new Map())
+  const appMap = cardAppearances.get(cv.cardSlug)
+  appMap.set(cv.variantSlug, { variantSlug: cv.variantSlug, slot: cv.slot })
 }
-const cards = [...cardMap.values()].map((cv) => ({
-  slug: cv.cardSlug,
-  variantSlug: cv.variantSlug,
-  slot: cv.slot,
-  name: cv.name,
-  reading: cv.reading,
-  kind: cv.kind,
-  isExtra: cv.isExtra,
-  obtainFrom: cv.obtainFrom,
-}))
+const cards = [...cardMap.values()].map((cv) => {
+  const apps = [...(cardAppearances.get(cv.cardSlug)?.values() ?? [])]
+  return {
+    slug: cv.cardSlug,
+    variantSlug: cv.variantSlug,
+    slot: cv.slot,
+    ...(apps.length > 1 ? { appearances: apps } : {}),
+    name: cv.name,
+    reading: cv.reading,
+    kind: cv.kind,
+    isExtra: cv.isExtra,
+    obtainFrom: cv.obtainFrom,
+  }
+})
 const cardSet = new Set(cards.map((c) => c.slug))
 
 const cardBans = readCsv('card_bans.csv').map((r) => ({
