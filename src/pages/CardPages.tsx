@@ -6,6 +6,7 @@ import { Layout } from '../components/Layout'
 import { RangeMapBar } from '../components/RangeMapBar'
 import { useApp } from '../context/AppContext'
 import {
+  cardHasVariant,
   cardKindLabel,
   cardTypeLabel,
   formatConditionTags,
@@ -540,7 +541,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
   )
 
   const siblingCards = catalog.cards.filter(
-    (c) => c.variantSlug === variant.slug && c.slug !== card.slug
+    (c) => cardHasVariant(c, variant.slug) && c.slug !== card.slug
   )
 
   return (
@@ -572,15 +573,28 @@ export function CardDetailPage({ slug }: { slug: string }) {
             </h1>
             <p className="muted card-meta-line">
               <span>所属：</span>
-              <AppLink to={`/megami/${variant.slug}`} className="megami-cell-link">
-                {variant.sdImagePath && (
-                  <img src={variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
-                )}
-                <span>
-                  {megami.name}
-                  {variant.variantType !== 'origin' ? `（${variant.title}）` : ''}
-                </span>
-              </AppLink>
+              {(card.appearances ?? [{ variantSlug: variant.slug, slot: card.slot }]).map(
+                (app, idx) => {
+                  const av = catalog.variants.find((v) => v.slug === app.variantSlug)
+                  const am = av ? megamiMap.get(av.megamiSlug) : undefined
+                  if (!av || !am) return null
+                  return (
+                    <span key={`${app.variantSlug}-${app.slot}`}>
+                      {idx > 0 && '・'}
+                      <AppLink to={`/megami/${av.slug}`} className="megami-cell-link">
+                        {av.sdImagePath && (
+                          <img src={av.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                        )}
+                        <span>
+                          {am.name}
+                          {av.variantType !== 'origin' ? `（${av.title}）` : ''}
+                          {card.appearances && card.appearances.length > 1 ? ` [${app.slot}]` : ''}
+                        </span>
+                      </AppLink>
+                    </span>
+                  )
+                }
+              )}
               <span> ／ </span>
               <AppLink to={`/card/?kind=${card.kind}`} className={`kind-badge ${card.kind}`}>
                 {cardKindLabel(card.kind)}

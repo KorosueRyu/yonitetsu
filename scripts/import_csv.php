@@ -75,7 +75,53 @@ function null_str(string $v): ?string
 function null_int(string $v): ?int
 {
     $t = trim($v);
-    return $t === '' ? null : (int)$t;
+    if ($t === '' || !preg_match('/^-?\d+$/', $t)) {
+        return null;
+    }
+    return (int)$t;
+}
+
+function normalize_card_type(string $v): string
+{
+    $t = trim($v);
+    $map = [
+        'attack' => 'attack',
+        '攻撃' => 'attack',
+        'action' => 'action',
+        '行動' => 'action',
+        'grant' => 'grant',
+        '付与' => 'grant',
+        'variable' => 'variable',
+        '不定' => 'variable',
+        'other' => 'other',
+        'その他' => 'other',
+    ];
+    return $map[$t] ?? 'other';
+}
+
+function normalize_subtypes(string $v): string
+{
+    $t = trim($v);
+    if ($t === '' || $t === '0' || $t === '#N/A') {
+        return '[]';
+    }
+    $map = [
+        '全力' => 'full_power',
+        '対応' => 'reaction',
+        '設置' => 'setup',
+        '対応不可' => 'unblockable',
+        '終端' => 'terminal',
+        '不定' => 'variable',
+    ];
+    $items = [];
+    foreach (explode('|', $t) as $part) {
+        $p = trim($part);
+        if ($p === '' || $p === '0' || $p === '#N/A') {
+            continue;
+        }
+        $items[] = $map[$p] ?? $p;
+    }
+    return json_encode(array_values(array_unique($items)), JSON_UNESCAPED_UNICODE);
 }
 
 function bool_int(string $v): int
@@ -131,7 +177,12 @@ try {
     }
     $megamiIds = $pdo->query('SELECT slug, id FROM megami')->fetchAll(PDO::FETCH_KEY_PAIR);
 
-    // 3. megami_variants
+    // 3. megami_variants（既存DBの variant_type ENUM が古い場合は自動マイグレーション）
+    $vtCol = $pdo->query("SHOW COLUMNS FROM megami_variants LIKE 'variant_type'")->fetch();
+    $vtType = (string)($vtCol['Type'] ?? '');
+    if (strpos($vtType, 'origin1') === false) {
+        $pdo->exec("ALTER TABLE megami_variants MODIFY COLUMN variant_type ENUM('origin', 'origin1', 'origin2', 'origin3', 'another1', 'another2', 'another3') NOT NULL DEFAULT 'origin'");
+    }
     $stmt = $pdo->prepare(
         'INSERT INTO megami_variants (megami_id, slug, variant_type, title, weapon, role_label, best_range, difficulty, set_name, pool_series, released_season_id, lore_intro, tarot_image_path, sd_image_path, status)
          VALUES (:megami_id, :slug, :variant_type, :title, :weapon, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :lore_intro, :tarot_image_path, :sd_image_path, :status)
@@ -196,8 +247,8 @@ try {
             ':kind' => trim($r['kind']),
             ':is_extra' => bool_int($r['is_extra'] ?? '0'),
             ':obtain_from' => null_str($r['obtain_from'] ?? ''),
-            ':card_type' => trim($r['card_type']),
-            ':subtypes' => pipe_to_json($r['subtypes'] ?? ''),
+            ':card_type' => normalize_card_type($r['card_type'] ?? ''),
+            ':subtypes' => normalize_subtypes($r['subtypes'] ?? ''),
             ':range_min' => null_int($r['range_min'] ?? ''),
             ':range_max' => null_int($r['range_max'] ?? ''),
             ':aura_damage' => null_int($r['aura_damage'] ?? ''),

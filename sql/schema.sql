@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS megami_variants (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   megami_id BIGINT UNSIGNED NOT NULL,
   slug VARCHAR(64) NOT NULL,
-  variant_type ENUM('origin', 'another1', 'another2', 'another3') NOT NULL DEFAULT 'origin',
+  variant_type ENUM('origin', 'origin1', 'origin2', 'origin3', 'another1', 'another2', 'another3') NOT NULL DEFAULT 'origin',
   title VARCHAR(128) NULL,
   weapon VARCHAR(64) NULL,
   role_label VARCHAR(128) NULL,

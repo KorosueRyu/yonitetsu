@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Layout } from '../components/Layout'
 import { useApp } from '../context/AppContext'
-import { formatLabel, isVariantAvailable } from '../engine/counterEngine'
+import { cardHasVariant, formatLabel, isVariantAvailable } from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
 import type { PostType } from '../types/domain'
 
@@ -621,7 +621,7 @@ export function PairAggregatePage({ pairSlug }: { pairSlug: string }) {
       p.selfVariants.includes(slugB)
   )
 
-  const pairCards = catalog.cards.filter((c) => c.variantSlug === slugA || c.variantSlug === slugB)
+  const pairCards = catalog.cards.filter((c) => cardHasVariant(c, slugA) || cardHasVariant(c, slugB))
   const deckPosts = pairPosts.filter((p) => p.deck)
 
   const vsRecord = vsVotes.find(
