@@ -43,6 +43,7 @@ export function Layout({
     startOAuthLogin,
     loginAs,
     logout,
+    popularItems,
   } = useApp()
   const { pathname } = useRouter()
   const [headerQuery, setHeaderQuery] = useState('')
@@ -183,7 +184,7 @@ export function Layout({
                 type="search"
                 value={headerQuery}
                 onChange={(e) => setHeaderQuery(e.target.value)}
-                placeholder="困ったカード名・メガミ名で検索"
+                placeholder="カード名・メガミ名で検索"
                 aria-label="カード名・メガミ名で検索"
               />
               <button type="submit" className="btn btn-primary btn-sm">
@@ -375,23 +376,13 @@ export function Layout({
 
         <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} aria-label="カテゴリ目次">
           <section className="side-box">
-            <h2 className="side-title">よく検索される対策</h2>
+            <h2 className="side-title">よく表示される項目</h2>
             <ul className="side-list">
-              <li>
-                <AppLink to="/card/tsukikage-otoshi">月影落（ユリナ）</AppLink>
-              </li>
-              <li>
-                <AppLink to="/card/kuon-no-hana">久遠ノ花（トコヨ）</AppLink>
-              </li>
-              <li>
-                <AppLink to="/card/mikiri">見切り（サイネ）</AppLink>
-              </li>
-              <li>
-                <AppLink to="/card/kanenarashi">鐘鳴らし（ハガネ）</AppLink>
-              </li>
-              <li>
-                <AppLink to="/card/yudou">誘導（オボロ）</AppLink>
-              </li>
+              {popularItems.map((item) => (
+                <li key={`${item.itemType}:${item.slug}`}>
+                  <AppLink to={item.to}>{item.sidebarLabel}</AppLink>
+                </li>
+              ))}
             </ul>
           </section>
 

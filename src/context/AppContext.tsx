@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -23,6 +24,8 @@ import type {
   DeckSelection,
   FormatCode,
   MatchupVariation,
+  PopularDisplayItem,
+  PopularItemRef,
   PostComment,
   ResolvedCard,
   UserProfile,
@@ -41,6 +44,15 @@ const LS_RATINGS = 'yonitetsu_ratings_v1'
 const LS_VS = 'yonitetsu_vs_v1'
 const LS_BBS = 'yonitetsu_bbs_v1'
 const LS_QUICK_RECENT = 'yonitetsu_quick_recent_v1'
+const LS_PAGE_VIEWS = 'yonitetsu_page_views_v1'
+
+const DEFAULT_POPULAR_REFS: PopularItemRef[] = [
+  { itemType: 'card', slug: 'tsukikage-otoshi' },
+  { itemType: 'card', slug: 'kuon-no-hana' },
+  { itemType: 'card', slug: 'mikiri' },
+  { itemType: 'megami', slug: 'yurina' },
+  { itemType: 'megami', slug: 'tokoyo' },
+]
 
 function isFormatCode(v: string | null): v is FormatCode {
   return v === 'kigen' || v === 'kanzen' || v === 'koten'
@@ -114,6 +126,8 @@ interface AppContextValue {
   addBbsReply: (topicId: string, body: string) => boolean
   recentQuickPairs: { v1: string; v2: string }[]
   recordQuickPair: (v1: string, v2: string) => void
+  popularItems: PopularDisplayItem[]
+  recordPageView: (itemType: 'card' | 'megami', slug: string) => void
   simulatorHandoff: SimulatorHandoff | null
   setSimulatorHandoff: (data: SimulatorHandoff | null) => void
   getCardAdoptionRate: (cardSlug: string, variantSlug: string) => { count: number; total: number; pct: number | null }
@@ -139,6 +153,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
       .catch(() => {
         // DB未設定またはローカル開発時はバンドル済みシードデータをそのまま使用
       })
+    fetch('/api/popular.php?limit=5')
+      .then(async (res) => {
+        if (!res.ok) return null
+        return (await res.json()) as { ok?: boolean; source?: string; items?: PopularItemRef[] }
+      })
+      .then((data) => {
+        if (!cancelled && data?.ok && data.source === 'mysql' && Array.isArray(data.items)) {
+          setServerPopularItems(data.items)
+        }
+      })
+      .catch(() => {
+        // DB未設定またはローカル開発時はローカル集計＋初期値を使用
+      })
+
     return () => {
       cancelled = true
     }
@@ -192,6 +220,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [recentQuickPairs, setRecentQuickPairs] = useState<{ v1: string; v2: string }[]>(() =>
     loadJsonStorage<{ v1: string; v2: string }[]>(LS_QUICK_RECENT, [])
   )
+  const [serverPopularItems, setServerPopularItems] = useState<PopularItemRef[]>([])
+  const [localViewCounts, setLocalViewCounts] = useState<Record<string, number>>(() =>
+    loadJsonStorage<Record<string, number>>(LS_PAGE_VIEWS, {})
+  )
+  const lastViewRef = useRef<{ key: string; at: number } | null>(null)
   const [simulatorHandoff, setSimulatorHandoff] = useState<SimulatorHandoff | null>(null)
 
   useEffect(() => {
@@ -282,6 +315,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => {
         // PHP API 未使用のローカル環境ではデモモードのまま動作
+      })
+
+    fetch('/api/popular.php?limit=5')
+      .then(async (res) => {
+        if (!res.ok) return null
+        return (await res.json()) as { ok?: boolean; source?: string; items?: PopularItemRef[] }
+      })
+      .then((data) => {
+        if (!cancelled && data?.ok && data.source === 'mysql' && Array.isArray(data.items)) {
+          setServerPopularItems(data.items)
+        }
+      })
+      .catch(() => {
+        // DB未設定またはローカル開発時はローカル集計＋初期値を使用
       })
 
     return () => {
@@ -566,6 +613,103 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const recordPageView = useCallback((itemType: 'card' | 'megami', slug: string) => {
+    if (!slug) return
+    const key = `${itemType}:${slug}`
+    const now = Date.now()
+    if (lastViewRef.current && lastViewRef.current.key === key && now - lastViewRef.current.at < 2000) {
+      return
+    }
+    lastViewRef.current = { key, at: now }
+
+    setLocalViewCounts((prev) => {
+      const next = { ...prev, [key]: (prev[key] ?? 0) + 1 }
+      try {
+        localStorage.setItem(LS_PAGE_VIEWS, JSON.stringify(next))
+      } catch {
+        // ignore storage quota errors
+      }
+      return next
+    })
+
+    fetch('/api/popular.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ itemType, slug }),
+    }).catch(() => {
+      // ignore network/demo-mode errors
+    })
+  }, [])
+
+  const popularItems = useMemo<PopularDisplayItem[]>(() => {
+    const megamiBySlug = new Map(catalog.megami.map((m) => [m.slug, m]))
+    const variantBySlug = new Map(catalog.variants.map((v) => [v.slug, v]))
+    const cardBySlug = new Map<string, (typeof catalog.cards)[number]>()
+    for (const c of catalog.cards) {
+      if (!cardBySlug.has(c.slug)) {
+        cardBySlug.set(c.slug, c)
+      }
+    }
+
+    const resolveItem = (ref: PopularItemRef): PopularDisplayItem | null => {
+      if (ref.itemType === 'card') {
+        const card = cardBySlug.get(ref.slug)
+        if (!card) return null
+        const variant = variantBySlug.get(card.variantSlug)
+        const megami = variant ? megamiBySlug.get(variant.megamiSlug) : undefined
+        return {
+          ...ref,
+          to: `/card/${card.slug}`,
+          shortLabel: card.name,
+          sidebarLabel: megami ? `${card.name}（${megami.name}）` : card.name,
+        }
+      }
+      const variant = variantBySlug.get(ref.slug)
+      if (!variant) return null
+      const megami = megamiBySlug.get(variant.megamiSlug)
+      if (!megami) return null
+      const label =
+        variant.variantType === 'origin'
+          ? megami.name
+          : `${megami.name}（${variant.title ?? variant.variantType}）`
+      return {
+        ...ref,
+        to: `/megami/${variant.slug}`,
+        shortLabel: label,
+        sidebarLabel: label,
+      }
+    }
+
+    const localRefs: PopularItemRef[] = Object.entries(localViewCounts)
+      .filter(([, count]) => count > 0)
+      .sort((a, b) => b[1] - a[1])
+      .map(([key, count]) => {
+        const sep = key.indexOf(':')
+        const itemType = key.slice(0, sep) as 'card' | 'megami'
+        const slug = key.slice(sep + 1)
+        return { itemType, slug, viewCount: count }
+      })
+      .filter((r) => r.itemType === 'card' || r.itemType === 'megami')
+
+    const candidates =
+      serverPopularItems.length > 0
+        ? [...serverPopularItems, ...localRefs, ...DEFAULT_POPULAR_REFS]
+        : [...localRefs, ...DEFAULT_POPULAR_REFS]
+
+    const result: PopularDisplayItem[] = []
+    const seen = new Set<string>()
+    for (const ref of candidates) {
+      const key = `${ref.itemType}:${ref.slug}`
+      if (seen.has(key)) continue
+      const resolved = resolveItem(ref)
+      if (!resolved) continue
+      seen.add(key)
+      result.push(resolved)
+      if (result.length >= 5) break
+    }
+    return result
+  }, [catalog, localViewCounts, serverPopularItems])
+
   const resolvedCards = useMemo(
     () => getResolvedCards(catalog, format, seasonCode),
     [catalog, format, seasonCode]
@@ -624,6 +768,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     addBbsReply,
     recentQuickPairs,
     recordQuickPair,
+    popularItems,
+    recordPageView,
     simulatorHandoff,
     setSimulatorHandoff,
     getCardAdoptionRate,

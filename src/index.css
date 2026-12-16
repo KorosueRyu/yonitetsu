@@ -123,8 +123,9 @@ p {
 
 .brand-block {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
 }
 
 .brand-title {
@@ -472,6 +473,8 @@ p {
 
 input[type='text'],
 input[type='search'],
+input[type='email'],
+input[type='password'],
 input[type='number'],
 select,
 textarea {
@@ -989,6 +992,19 @@ textarea {
   border-top: 1px solid var(--border);
 }
 
+.auth-banner {
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.auth-modal-panel .panel-header {
+  margin-bottom: 8px;
+}
+
+.auth-modal-panel > p {
+  margin: 0 0 10px;
+}
+
 /* Footer */
 .site-footer {
   background: var(--surface);
@@ -1200,12 +1216,15 @@ textarea {
   .header-top {
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
   .header-controls {
     width: 100%;
     justify-content: space-between;
+    gap: 8px;
   }
 
   .format-tabs {
@@ -1221,6 +1240,9 @@ textarea {
   .header-nav-inner {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
+    padding-top: 8px;
+    padding-bottom: 10px;
   }
 
   .main-nav {
@@ -1234,11 +1256,23 @@ textarea {
 
   .header-search {
     width: 100%;
-    flex: 1 1 100%;
+    flex: 0 0 auto;
+  }
+
+  .auth-banner {
+    margin-top: 10px;
+    margin-bottom: 2px;
   }
 
   .hero-search-form {
     flex-direction: column;
+    gap: 8px;
+  }
+
+  .quick-chip-row,
+  .chip-bar {
+    margin-top: 12px;
+    gap: 8px;
   }
 
   .hero-search-form input,

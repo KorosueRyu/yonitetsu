@@ -50,16 +50,6 @@ CREATE TABLE IF NOT EXISTS megami_variants (
   CONSTRAINT fk_variants_season FOREIGN KEY (released_season_id) REFERENCES seasons(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS variant_availability (
-  variant_id BIGINT UNSIGNED NOT NULL,
-  season_id BIGINT UNSIGNED NOT NULL,
-  format ENUM('kigen', 'kanzen', 'koten') NOT NULL,
-  available BOOLEAN NOT NULL DEFAULT TRUE,
-  PRIMARY KEY (variant_id, season_id, format),
-  CONSTRAINT fk_avail_variant FOREIGN KEY (variant_id) REFERENCES megami_variants(id) ON DELETE CASCADE,
-  CONSTRAINT fk_avail_season FOREIGN KEY (season_id) REFERENCES seasons(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 -- ============================================================
 -- 2. カード系
 -- ============================================================
@@ -108,12 +98,14 @@ CREATE TABLE IF NOT EXISTS card_bans (
 
 CREATE TABLE IF NOT EXISTS tags (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  category ENUM('reaction_ability', 'condition', 'effect', 'after_attack', 'property') NOT NULL,
+  category ENUM('condition', 'effect', 'after_attack', 'property', 'unique', 'style') NOT NULL,
   code VARCHAR(64) NOT NULL,
+  parent_code VARCHAR(64) NULL,
   name VARCHAR(128) NOT NULL,
   description VARCHAR(255) NULL,
   UNIQUE KEY uq_tags_code (code),
-  INDEX idx_tags_category (category)
+  INDEX idx_tags_category (category),
+  INDEX idx_tags_parent (parent_code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS card_version_tags (
@@ -277,4 +269,13 @@ CREATE TABLE IF NOT EXISTS simulator_shares (
   image_path VARCHAR(255) NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uq_sim_token (token)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS page_views (
+  item_type ENUM('card', 'megami') NOT NULL,
+  item_slug VARCHAR(96) NOT NULL,
+  view_count BIGINT UNSIGNED NOT NULL DEFAULT 1,
+  last_viewed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (item_type, item_slug),
+  INDEX idx_pv_count (view_count DESC, last_viewed_at DESC)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
