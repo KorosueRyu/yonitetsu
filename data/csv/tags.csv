@@ -1,234 +1,234 @@
-category	code	parent_code	name	description
-property	card		ƒJ[ƒh	
-property	normal_card	card	’ÊíD	
-property	trump_card	card	ØD	
-property	extra_card	card	’Ç‰ÁD	
-property	unselected_card	card	Šá‘O\’z‚µ‚È‚©‚Á‚½ƒJ[ƒh	
-property	opponent_card	card	‘Šè‚ÌƒJ[ƒh	
-property	type		ƒJ[ƒhƒ^ƒCƒv	
-property	attack_card	type	UŒ‚	
-property	action_card	type	s“®	
-property	grant_card	type	•t—^	
-property	reaction_card	type	‘Î‰	
-property	full_power	type	‘S—Í	
-property	variable_card	type	•s’è	
-property	other	type	‚»‚Ì‘¼	
-effect	eff		ƒJ[ƒhŒø‰Ê	
-effect	chokoku	eff	’´	
-effect	make_full_power	eff	‘S—Í‰»	
-effect	full_power_to_terminal	eff	‘S—Í‚ÌI’[‰»	
-effect	terminal	eff	I’[	
-effect	remove_terminal	eff	I’[œ‹	
-effect	opening	eff	Œ„	
-effect	used	eff	g—pÏ	
-effect	always_active	eff	í	
-effect	on_deploy	eff	“WŠJ	
-effect	while_deployed	eff	“WŠJ’†	
-effect	on_discard	eff	”jŠü	
-effect	reconstruct	eff	Ä\¬	
-effect	exile	eff	œŠO	
-effect	seal	eff	••ˆó	
-effect	generate_attack	eff	UŒ‚¶¬	
-effect	arrow		–îˆóŒø‰Ê	
-effect	move_resource	arrow	ŠÔ‡{	
-effect	range_minus	arrow	ŠÔ‡|	
-effect	dust_plus	arrow	ƒ_ƒXƒg{	
-effect	dust_minus	arrow	ƒ_ƒXƒg|	
-effect	self_aura_plus	arrow	©ƒI[ƒ‰{	
-effect	self_aura_minus	arrow	©ƒI[ƒ‰|	
-effect	self_flare_plus	arrow	©ƒtƒŒƒA{	
-effect	self_flare_minus	arrow	©ƒtƒŒƒA|	
-effect	self_life_plus	arrow	©ƒ‰ƒCƒt{	
-effect	self_life_minus	arrow	©ƒ‰ƒCƒt|	
-effect	opp_aura_plus	arrow	‘ŠƒI[ƒ‰{	
-effect	opp_aura_minus	arrow	‘ŠƒI[ƒ‰|	
-effect	opp_flare_plus	arrow	‘ŠƒtƒŒƒA{	
-effect	opp_flare_minus	arrow	‘ŠƒtƒŒƒA|	
-effect	opp_life_plus	arrow	‘Šƒ‰ƒCƒt{	
-effect	opp_life_minus	arrow	‘Šƒ‰ƒCƒt|	
-effect	gain_from_outside	arrow	ƒQ[ƒ€ŠO‚©‚çŠl“¾	
-effect	exile_outside	arrow	ƒQ[ƒ€ŠO‚ÖœŠO	
-effect	flow_plus	arrow	ƒtƒ[{	
-effect	flow_minus	arrow	ƒtƒ[|	
-effect	lost_plus	arrow	ƒƒXƒg{	
-effect	lost_minus	arrow	ƒƒXƒg|	
-effect	basic		Šî–{“®ì	
-effect	matoi	basic	“Z‚¢	
-effect	yadoshi	basic	h‚µ	
-effect	zenshin	basic	‘Oi	
-effect	ridatsu	basic	—£’E	
-effect	koutai	basic	Œã‘Ş	
-effect	any_basic_action	basic	”CˆÓ‚ÌŠî–{“®ì	
-effect	add_basic_action	basic	’Ç‰ÁŠî–{“®ì	
-effect	range		‹——£C³	
-effect	expand_range_far	range	‹——£Šg‘åi‰“j	
-effect	shrink_range_far	range	‹——£k¬i‰“j	
-effect	expand_range_near	range	‹——£Šg‘åi‹ßj	
-effect	shrink_range_near	range	‹——£k¬i‹ßj	
-effect	exclusive_range	range	“K«‹——£“Æè	
-effect	current_range_plus	range	Œ»İŠÔ‡{	
-effect	current_range_set	range	Œ»İŠÔ‡iw’èj	
-effect	current_range_minus	range	Œ»İŠÔ‡|	
-effect	master_range_plus	range	’Bl‚ÌŠÔ‡{	
-effect	master_range_minus	range	’Bl‚ÌŠÔ‡|	
-effect	conc		W’†—Í	
-effect	modify_concentration	conc	‘ŠFW’†—Í|	
-effect	opp_conc_plus	conc	‘ŠFW’†—Í{	
-effect	self_conc_minus	conc	©FW’†—Í|	
-effect	self_conc_plus	conc	©FW’†—Í{	
-effect	opp_cower	conc	‘ŠFˆØk	
-effect	self_cower	conc	©FˆØk	
-effect	def		–hŒä	
-effect	negate_attack	def	‘Å‚¿Á‚µ	
-effect	negate_damage	def	ƒ_ƒ[ƒW‘Å‚¿Á‚µ	
-effect	negate_after_attack	def	UŒ‚ŒãŒø‰Ê‘Å‚¿Á‚µ	
-effect	negate_on_discard	def	”jŠüŒø‰Ê–³Œø‰»	
-effect	recover_aura	def	ƒI[ƒ‰‰ñ•œ	
-effect	recover_life	def	ƒ‰ƒCƒt‰ñ•œ	
-effect	recover_deck	def	RD‰ñ•œ	
-effect	shift_range	def	ŠÔ‡ˆÚ“®iƒXƒeƒbƒv‘Î‰j	ŠÔ‡‚ğ—£‚ê‚éE‹ß‚Ã‚­‚±‚Æ‚Å“K³ŠÔ‡ŠO‚Ö‚Ì‰ñ”ğ‚ğ‘_‚¤‘Î‰”\—Í
-effect	recover	def	ó‚¯‚Ä‚©‚ç‰ñ•œ	UŒ‚‰ğŒˆŒã‚ÉƒI[ƒ‰‚Ü‚½‚Íƒ‰ƒCƒt‚ğ‰ñ•œ‚·‚é‘Î‰”\—Í
-effect	disrupt		–WŠQ	
-effect	block_recovery	disrupt	‰ñ•œ‘jŠQ	
-effect	block_basic_action	disrupt	Šî–{“®ì‘jŠQ	
-effect	block_draw	disrupt	ƒhƒ[‘jŠQ	
-effect	destroy_flare	disrupt	ƒtƒŒƒA”j‰ó	
-effect	destroy_hand	disrupt	èD”j‰ó	
-effect	destroy_deck	disrupt	RD”j‰ó	
-effect	dmgmod		ƒ_ƒ[ƒWC³	
-effect	reduce_damage	dmgmod	ƒI[ƒ‰ƒ_ƒ[ƒW|	ƒI[ƒ‰‚Ö‚Ìƒ_ƒ[ƒW‚ğŒyŒ¸‚·‚é‘Î‰”\—Í
-effect	reduce_life_damage	dmgmod	ƒ‰ƒCƒtƒ_ƒ[ƒW|	ƒ‰ƒCƒt‚Ö‚Ìƒ_ƒ[ƒW‚ğŒyŒ¸‚·‚é‘Î‰”\—Í
-effect	grant_to_next_attack	dmgmod	ƒI[ƒ‰ƒ_ƒ[ƒW{	ƒI[ƒ‰ƒ_ƒ[ƒW‚ğ‹­‰»‚·‚éŒø‰Ê
-effect	grant_life_damage	dmgmod	ƒ‰ƒCƒtƒ_ƒ[ƒW{	ƒ‰ƒCƒtƒ_ƒ[ƒW‚ğ‹­‰»‚·‚éŒø‰Ê
-effect	substitute_damage	dmgmod	ƒ_ƒ[ƒW‘ã“ü	
-effect	swap_damage	dmgmod	ƒ_ƒ[ƒW“ü‚ê‘Ö‚¦	
-property	unblockable		‘Î‰•s‰Â	‘Î‰D‚ğg—p‚Å‚«‚È‚¢UŒ‚
-property	unblockable_normal	unblockable	‘Î‰•s‰Âi’ÊíDj	
-property	unblockable_trump	unblockable	‘Î‰•s‰ÂiØDj	
-property	unblockable_attack	unblockable	‘Î‰•s‰ÂiUŒ‚j	
-property	unblockable_action	unblockable	‘Î‰•s‰Âis“®j	
-property	unblockable_grant	unblockable	‘Î‰•s‰Âi•t—^j	
-property	unavoidable	unblockable	•s‰Â”ğ	
-property	negate_unblockable	unblockable	‘Î‰•s‰Â–³Œø	
-effect	deck		RD‘€ì	
-effect	hand_interference	deck	Rã‘€ì	
-effect	deck_bottom_control	deck	R’ê‘€ì	
-effect	hand		èD	
-effect	opp_draw	hand	‘ŠFƒhƒ[	
-effect	self_draw	hand	©Fƒhƒ[	
-effect	expand_hand_limit	hand	èDãŒÀŠg’£	
-effect	reprise		Ä‹N	
-effect	instant_reprise	reprise	‘¦Ä‹N	
-effect	grant_reprise	reprise	Ä‹N‚³‚¹‚é	
-effect	reuse	reprise	Äg—p	
-property	megami		ƒƒKƒ~î•ñ	
-property	non_megami_card	megami	”ñƒƒKƒ~ƒJ[ƒh	
-property	other_megami	megami	‘¼‚ÌƒƒKƒ~	
-property	specific_megami	megami	“Á’è‚ÌƒƒKƒ~	
-property	dmg		ƒ_ƒ[ƒW	
-property	both_aura_life	dmg	ƒI[ƒ‰/ƒ‰ƒCƒt—¼•û	
-property	dmg_3_1	dmg	3Œ1“ú	
-property	dmg_2_2	dmg	2Œ2“ú	
-property	dmg_3_2	dmg	3Œ2“ú	
-property	aura_less_than_life	dmg	ƒI[ƒ‰ƒƒ‰ƒCƒt	
-property	no_aura_choice	dmg	ƒI[ƒ‰‘I‘ğ•s‰Â	
-property	no_life_choice	dmg	ƒ‰ƒCƒt‘I‘ğ•s‰Â	
-property	fixed_aura_damage	dmg	Šm’èƒI[ƒ‰ƒ_ƒ[ƒW	
-property	fixed_life_damage	dmg	Šm’èƒ‰ƒCƒtƒ_ƒ[ƒW	
-effect	winlose		Ÿ”sˆ—	
-effect	special_win	winlose	“ÁêŸ—˜	
-effect	special_lose	winlose	“Áê”s–k	
-effect	cannot_win	winlose	Ÿ—˜‚Å‚«‚È‚¢	
-effect	cannot_lose	winlose	”s–k‚µ‚È‚¢	
-condition	timing		ƒ^ƒCƒ~ƒ“ƒO	
-condition	start_phase	timing	ŠJnƒtƒFƒCƒY	
-condition	main_phase	timing	ƒƒCƒ“ƒtƒFƒCƒY	
-condition	end_phase	timing	I—¹ƒtƒFƒCƒY	
-condition	own_turn_only	timing	©ƒ^[ƒ“‚Ì‚İ	
-condition	ref		QÆ	
-condition	ref_opp_hand_count	ref	‘ŠFèD–‡”QÆ	
-condition	ref_self_hand_count	ref	©FèD–‡”QÆ	
-condition	expand_aura_limit	ref	ƒI[ƒ‰ãŒÀŠg’£	
-condition	ref_opp_aura	ref	‘ŠFƒI[ƒ‰QÆ	
-condition	ref_opp_flare	ref	‘ŠFƒtƒŒƒAQÆ	
-condition	ref_opp_conc	ref	‘ŠFW’†—ÍQÆ	
-condition	ref_self_life	ref	©Fƒ‰ƒCƒtQÆ	
-condition	ref_life_diff	ref	ƒ‰ƒCƒt·QÆ	
-condition	ref_range	ref	ŠÔ‡QÆ	
-condition	range_restriction	ref	ŠÔ‡§ŒÀ	
-condition	ref_discard	ref	Ì‚ÄDQÆ	
-condition	ref_facedown	ref	•š‚¹DQÆ	
-unique	unique		ŒÅ—LŒø‰Ê	
-unique	kesshi	unique	Œˆ€	
-unique	hassou	unique	”ª‘Š	
-unique	renka	unique	˜A‰Î	
-unique	kyouchi	unique	‹«’n	
-unique	setup	unique	İ’u	
-unique	digi_setup	unique	ƒfƒWİ’u	
-unique	parts	unique	ƒp[ƒc	
-unique	henbou	unique	•Ï–eiŠJ/•Âj	
-unique	umbrella_toggle	unique	P‚ÌŠJ•Â	
-unique	keiryaku	unique	Œv—ª	
-unique	enshin	unique	‰“S	
-unique	rensei_attack	unique	˜B¬UŒ‚	
-unique	poison	unique	“Å	
-unique	ref_poison	unique	“ÅQÆ	
-unique	karakuri	unique	‹@I	
-unique	great_discovery	unique	¢‹I‚Ì‘å”­Œ©	
-unique	quiz	unique	ƒNƒCƒY	
-unique	nenshou	unique	”RÄ	
-unique	kidou	unique	‹R“®	
-unique	transform	unique	ƒgƒ‰ƒ“ƒXƒtƒH[ƒ€	
-unique	recover_artificial_petal	unique	‘¢‰ÔŒ‹»‰ñ•œ	
-unique	ref_transform_count	unique	•ÏŒ`‰ñ”QÆ	
-unique	fuurai_gauge_plus	unique	•——‹ƒQ[ƒW{	
-unique	ref_fuurai_gauge	unique	•——‹ƒQ[ƒWQÆ	
-unique	storm_power	unique	—’‚Ì—Í	
-unique	kaijin	unique	ŠDo	
-unique	shadow_of_end	unique	Ià‚Ì‰e	
-unique	kaika	unique	ŠJ‰Ô	
-unique	freeze	unique	“€Œ‹	
-unique	ref_freeze	unique	“€Œ‹QÆ	
-unique	kyouei	unique	‹¾‰f	
-unique	kanzentai	unique	Š®‘S‘Ô	
-unique	tabiji	unique	—·˜H	
-unique	koukai	unique	qŠCi‡•—/‹t•—j	
-unique	sensui	unique	ö…	
-unique	chouhei	unique	’¥•º	
-unique	heisha	unique	•ºÉ	
-unique	heiin	unique	•ºˆõ	
-unique	fudou	unique	•s“®	
-unique	houga	unique	–G‰è	
-unique	ref_soil	unique	“yëQÆ	
-unique	ref_seed_crystal	unique	íŒ‹»QÆ	
-unique	kasouju	unique	‰¼‘z÷	
-unique	kousou	unique	\‘z	
-unique	kinki	unique	‹ÖŠõ	
-unique	gishou	unique	‹UØ	
-unique	on_refutation_fail	unique	”½Ø¸”s	
-unique	gishou_setup	unique	‹UØİ’u	
-unique	kizamareshi_koromo	unique	‚Ü‚ê‚µˆß	
-unique	kenbu	unique	Œ••‘	
-unique	toushiken	unique	“Š‘Œ”	
-unique	flow	unique	ƒtƒ[	
-unique	kaishuu	unique	‰ñû	
-unique	jika	unique	‰¿	
-unique	resshou	unique	—ô	
-unique	make_resshou	unique	—ô‰»	
-unique	resshou_to_damage	unique	—ô‚Ìƒ_ƒ[ƒW‰»	
-unique	ref_aim	unique	Æ€QÆ	
-unique	change_aim	unique	Æ€•ÏX	
-unique	tsuihi	unique	’Ç”ö	
-unique	kyoumei	unique	‹¤–Â	
-unique	fate_control	unique	‰^–½‘€ì	
-unique	fate_execute	unique	‰^–½Às	
-unique	azanaeru_fate	unique	‹Š‚¦‚é‰^–½	
-style	style		ƒvƒŒƒCƒXƒ^ƒCƒ‹	
-style	range_lock_near	style	ƒŒƒ“ƒWƒƒbƒNi‹ßj	
-style	range_lock_far	style	ƒŒƒ“ƒWƒƒbƒNi‰“j	
-style	clock	style	ƒNƒƒbƒN	
-style	beatdown	style	ƒr[ƒgƒ_ƒEƒ“	
-style	control	style	ƒRƒ“ƒgƒ[ƒ‹	
-style	one_shot	style	ƒƒ“ƒVƒ‡ƒbƒg	
-property	quick		‘Œ©•\	
-property	watch_card	quick	Œx‰úƒJ[ƒh	‘Œ©•\‚âƒƒKƒ~ƒy[ƒW‚ÅŒx‰úƒJ[ƒh‚Æ‚µ‚Ä•\¦‚·‚é‘ÎÛ
+ï»¿category,code,parent_code,name,description
+property,card,,ã‚«ãƒ¼ãƒ‰,
+property,normal_card,card,é€šå¸¸æœ­,
+property,trump_card,card,åˆ‡æœ­,
+property,extra_card,card,è¿½åŠ æœ­,
+property,unselected_card,card,çœ¼å‰æ§‹ç¯‰ã—ãªã‹ã£ãŸã‚«ãƒ¼ãƒ‰,
+property,opponent_card,card,ç›¸æ‰‹ã®ã‚«ãƒ¼ãƒ‰,
+property,type,,ã‚«ãƒ¼ãƒ‰ã‚¿ã‚¤ãƒ—,
+property,attack_card,type,æ”»æ’ƒ,
+property,action_card,type,è¡Œå‹•,
+property,grant_card,type,ä»˜ä¸,
+property,reaction_card,type,å¯¾å¿œ,
+property,full_power,type,å…¨åŠ›,
+property,variable_card,type,ä¸å®š,
+property,other,type,ãã®ä»–,
+effect,eff,,ã‚«ãƒ¼ãƒ‰åŠ¹æœ,
+effect,chokoku,eff,è¶…å…‹,
+effect,make_full_power,eff,å…¨åŠ›åŒ–,
+effect,full_power_to_terminal,eff,å…¨åŠ›ã®çµ‚ç«¯åŒ–,
+effect,terminal,eff,çµ‚ç«¯,
+effect,remove_terminal,eff,çµ‚ç«¯é™¤å»,
+effect,opening,eff,éš™,
+effect,used,eff,ä½¿ç”¨æ¸ˆ,
+effect,always_active,eff,å¸¸æ™‚,
+effect,on_deploy,eff,å±•é–‹æ™‚,
+effect,while_deployed,eff,å±•é–‹ä¸­,
+effect,on_discard,eff,ç ´æ£„æ™‚,
+effect,reconstruct,eff,å†æ§‹æˆ,
+effect,exile,eff,é™¤å¤–,
+effect,seal,eff,å°å°,
+effect,generate_attack,eff,æ”»æ’ƒç”Ÿæˆ,
+effect,arrow,,çŸ¢å°åŠ¹æœ,
+effect,move_resource,arrow,é–“åˆï¼‹,
+effect,range_minus,arrow,é–“åˆï¼,
+effect,dust_plus,arrow,ãƒ€ã‚¹ãƒˆï¼‹,
+effect,dust_minus,arrow,ãƒ€ã‚¹ãƒˆï¼,
+effect,self_aura_plus,arrow,è‡ªã‚ªãƒ¼ãƒ©ï¼‹,
+effect,self_aura_minus,arrow,è‡ªã‚ªãƒ¼ãƒ©ï¼,
+effect,self_flare_plus,arrow,è‡ªãƒ•ãƒ¬ã‚¢ï¼‹,
+effect,self_flare_minus,arrow,è‡ªãƒ•ãƒ¬ã‚¢ï¼,
+effect,self_life_plus,arrow,è‡ªãƒ©ã‚¤ãƒ•ï¼‹,
+effect,self_life_minus,arrow,è‡ªãƒ©ã‚¤ãƒ•ï¼,
+effect,opp_aura_plus,arrow,ç›¸ã‚ªãƒ¼ãƒ©ï¼‹,
+effect,opp_aura_minus,arrow,ç›¸ã‚ªãƒ¼ãƒ©ï¼,
+effect,opp_flare_plus,arrow,ç›¸ãƒ•ãƒ¬ã‚¢ï¼‹,
+effect,opp_flare_minus,arrow,ç›¸ãƒ•ãƒ¬ã‚¢ï¼,
+effect,opp_life_plus,arrow,ç›¸ãƒ©ã‚¤ãƒ•ï¼‹,
+effect,opp_life_minus,arrow,ç›¸ãƒ©ã‚¤ãƒ•ï¼,
+effect,gain_from_outside,arrow,ã‚²ãƒ¼ãƒ å¤–ã‹ã‚‰ç²å¾—,
+effect,exile_outside,arrow,ã‚²ãƒ¼ãƒ å¤–ã¸é™¤å¤–,
+effect,flow_plus,arrow,ãƒ•ãƒ­ãƒ¼ï¼‹,
+effect,flow_minus,arrow,ãƒ•ãƒ­ãƒ¼ï¼,
+effect,lost_plus,arrow,ãƒ­ã‚¹ãƒˆï¼‹,
+effect,lost_minus,arrow,ãƒ­ã‚¹ãƒˆï¼,
+effect,basic,,åŸºæœ¬å‹•ä½œ,
+effect,matoi,basic,çºã„,
+effect,yadoshi,basic,å®¿ã—,
+effect,zenshin,basic,å‰é€²,
+effect,ridatsu,basic,é›¢è„±,
+effect,koutai,basic,å¾Œé€€,
+effect,any_basic_action,basic,ä»»æ„ã®åŸºæœ¬å‹•ä½œ,
+effect,add_basic_action,basic,è¿½åŠ åŸºæœ¬å‹•ä½œ,
+effect,range,,è·é›¢ä¿®æ­£,
+effect,expand_range_far,range,è·é›¢æ‹¡å¤§ï¼ˆé ï¼‰,
+effect,shrink_range_far,range,è·é›¢ç¸®å°ï¼ˆé ï¼‰,
+effect,expand_range_near,range,è·é›¢æ‹¡å¤§ï¼ˆè¿‘ï¼‰,
+effect,shrink_range_near,range,è·é›¢ç¸®å°ï¼ˆè¿‘ï¼‰,
+effect,exclusive_range,range,é©æ€§è·é›¢ç‹¬å ,
+effect,current_range_plus,range,ç¾åœ¨é–“åˆï¼‹,
+effect,current_range_set,range,ç¾åœ¨é–“åˆï¼ˆæŒ‡å®šï¼‰,
+effect,current_range_minus,range,ç¾åœ¨é–“åˆï¼,
+effect,master_range_plus,range,é”äººã®é–“åˆï¼‹,
+effect,master_range_minus,range,é”äººã®é–“åˆï¼,
+effect,conc,,é›†ä¸­åŠ›,
+effect,modify_concentration,conc,ç›¸ï¼šé›†ä¸­åŠ›ï¼,
+effect,opp_conc_plus,conc,ç›¸ï¼šé›†ä¸­åŠ›ï¼‹,
+effect,self_conc_minus,conc,è‡ªï¼šé›†ä¸­åŠ›ï¼,
+effect,self_conc_plus,conc,è‡ªï¼šé›†ä¸­åŠ›ï¼‹,
+effect,opp_cower,conc,ç›¸ï¼šç•ç¸®,
+effect,self_cower,conc,è‡ªï¼šç•ç¸®,
+effect,def,,é˜²å¾¡,
+effect,negate_attack,def,æ‰“ã¡æ¶ˆã—,
+effect,negate_damage,def,ãƒ€ãƒ¡ãƒ¼ã‚¸æ‰“ã¡æ¶ˆã—,
+effect,negate_after_attack,def,æ”»æ’ƒå¾ŒåŠ¹æœæ‰“ã¡æ¶ˆã—,
+effect,negate_on_discard,def,ç ´æ£„æ™‚åŠ¹æœç„¡åŠ¹åŒ–,
+effect,recover_aura,def,ã‚ªãƒ¼ãƒ©å›å¾©,
+effect,recover_life,def,ãƒ©ã‚¤ãƒ•å›å¾©,
+effect,recover_deck,def,å±±æœ­å›å¾©,
+effect,shift_range,def,é–“åˆç§»å‹•ï¼ˆã‚¹ãƒ†ãƒƒãƒ—å¯¾å¿œï¼‰,é–“åˆã‚’é›¢ã‚Œã‚‹ãƒ»è¿‘ã¥ãã“ã¨ã§é©æ­£é–“åˆå¤–ã¸ã®å›é¿ã‚’ç‹™ã†å¯¾å¿œèƒ½åŠ›
+effect,recover,def,å—ã‘ã¦ã‹ã‚‰å›å¾©,æ”»æ’ƒè§£æ±ºå¾Œã«ã‚ªãƒ¼ãƒ©ã¾ãŸã¯ãƒ©ã‚¤ãƒ•ã‚’å›å¾©ã™ã‚‹å¯¾å¿œèƒ½åŠ›
+effect,disrupt,,å¦¨å®³,
+effect,block_recovery,disrupt,å›å¾©é˜»å®³,
+effect,block_basic_action,disrupt,åŸºæœ¬å‹•ä½œé˜»å®³,
+effect,block_draw,disrupt,ãƒ‰ãƒ­ãƒ¼é˜»å®³,
+effect,destroy_flare,disrupt,ãƒ•ãƒ¬ã‚¢ç ´å£Š,
+effect,destroy_hand,disrupt,æ‰‹æœ­ç ´å£Š,
+effect,destroy_deck,disrupt,å±±æœ­ç ´å£Š,
+effect,dmgmod,,ãƒ€ãƒ¡ãƒ¼ã‚¸ä¿®æ­£,
+effect,reduce_damage,dmgmod,ã‚ªãƒ¼ãƒ©ãƒ€ãƒ¡ãƒ¼ã‚¸ï¼,ã‚ªãƒ¼ãƒ©ã¸ã®ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’è»½æ¸›ã™ã‚‹å¯¾å¿œèƒ½åŠ›
+effect,reduce_life_damage,dmgmod,ãƒ©ã‚¤ãƒ•ãƒ€ãƒ¡ãƒ¼ã‚¸ï¼,ãƒ©ã‚¤ãƒ•ã¸ã®ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’è»½æ¸›ã™ã‚‹å¯¾å¿œèƒ½åŠ›
+effect,grant_to_next_attack,dmgmod,ã‚ªãƒ¼ãƒ©ãƒ€ãƒ¡ãƒ¼ã‚¸ï¼‹,ã‚ªãƒ¼ãƒ©ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å¼·åŒ–ã™ã‚‹åŠ¹æœ
+effect,grant_life_damage,dmgmod,ãƒ©ã‚¤ãƒ•ãƒ€ãƒ¡ãƒ¼ã‚¸ï¼‹,ãƒ©ã‚¤ãƒ•ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å¼·åŒ–ã™ã‚‹åŠ¹æœ
+effect,substitute_damage,dmgmod,ãƒ€ãƒ¡ãƒ¼ã‚¸ä»£å…¥,
+effect,swap_damage,dmgmod,ãƒ€ãƒ¡ãƒ¼ã‚¸å…¥ã‚Œæ›¿ãˆ,
+property,unblockable,,å¯¾å¿œä¸å¯,å¯¾å¿œæœ­ã‚’ä½¿ç”¨ã§ããªã„æ”»æ’ƒ
+property,unblockable_normal,unblockable,å¯¾å¿œä¸å¯ï¼ˆé€šå¸¸æœ­ï¼‰,
+property,unblockable_trump,unblockable,å¯¾å¿œä¸å¯ï¼ˆåˆ‡æœ­ï¼‰,
+property,unblockable_attack,unblockable,å¯¾å¿œä¸å¯ï¼ˆæ”»æ’ƒï¼‰,
+property,unblockable_action,unblockable,å¯¾å¿œä¸å¯ï¼ˆè¡Œå‹•ï¼‰,
+property,unblockable_grant,unblockable,å¯¾å¿œä¸å¯ï¼ˆä»˜ä¸ï¼‰,
+property,unavoidable,unblockable,ä¸å¯é¿,
+property,negate_unblockable,unblockable,å¯¾å¿œä¸å¯ç„¡åŠ¹,
+effect,deck,,å±±æœ­æ“ä½œ,
+effect,hand_interference,deck,å±±ä¸Šæ“ä½œ,
+effect,deck_bottom_control,deck,å±±åº•æ“ä½œ,
+effect,hand,,æ‰‹æœ­,
+effect,opp_draw,hand,ç›¸ï¼šãƒ‰ãƒ­ãƒ¼,
+effect,self_draw,hand,è‡ªï¼šãƒ‰ãƒ­ãƒ¼,
+effect,expand_hand_limit,hand,æ‰‹æœ­ä¸Šé™æ‹¡å¼µ,
+effect,reprise,,å†èµ·,
+effect,instant_reprise,reprise,å³å†èµ·,
+effect,grant_reprise,reprise,å†èµ·ã•ã›ã‚‹,
+effect,reuse,reprise,å†ä½¿ç”¨,
+property,megami,,ãƒ¡ã‚¬ãƒŸæƒ…å ±,
+property,non_megami_card,megami,éãƒ¡ã‚¬ãƒŸã‚«ãƒ¼ãƒ‰,
+property,other_megami,megami,ä»–ã®ãƒ¡ã‚¬ãƒŸ,
+property,specific_megami,megami,ç‰¹å®šã®ãƒ¡ã‚¬ãƒŸ,
+property,dmg,,ãƒ€ãƒ¡ãƒ¼ã‚¸,
+property,both_aura_life,dmg,ã‚ªãƒ¼ãƒ©/ãƒ©ã‚¤ãƒ•ä¸¡æ–¹,
+property,dmg_3_1,dmg,3æœˆ1æ—¥,
+property,dmg_2_2,dmg,2æœˆ2æ—¥,
+property,dmg_3_2,dmg,3æœˆ2æ—¥,
+property,aura_less_than_life,dmg,ã‚ªãƒ¼ãƒ©ï¼œãƒ©ã‚¤ãƒ•,
+property,no_aura_choice,dmg,ã‚ªãƒ¼ãƒ©é¸æŠä¸å¯,
+property,no_life_choice,dmg,ãƒ©ã‚¤ãƒ•é¸æŠä¸å¯,
+property,fixed_aura_damage,dmg,ç¢ºå®šã‚ªãƒ¼ãƒ©ãƒ€ãƒ¡ãƒ¼ã‚¸,
+property,fixed_life_damage,dmg,ç¢ºå®šãƒ©ã‚¤ãƒ•ãƒ€ãƒ¡ãƒ¼ã‚¸,
+effect,winlose,,å‹æ•—å‡¦ç†,
+effect,special_win,winlose,ç‰¹æ®Šå‹åˆ©,
+effect,special_lose,winlose,ç‰¹æ®Šæ•—åŒ—,
+effect,cannot_win,winlose,å‹åˆ©ã§ããªã„,
+effect,cannot_lose,winlose,æ•—åŒ—ã—ãªã„,
+condition,timing,,ã‚¿ã‚¤ãƒŸãƒ³ã‚°,
+condition,start_phase,timing,é–‹å§‹ãƒ•ã‚§ã‚¤ã‚º,
+condition,main_phase,timing,ãƒ¡ã‚¤ãƒ³ãƒ•ã‚§ã‚¤ã‚º,
+condition,end_phase,timing,çµ‚äº†ãƒ•ã‚§ã‚¤ã‚º,
+condition,own_turn_only,timing,è‡ªã‚¿ãƒ¼ãƒ³ã®ã¿,
+condition,ref,,å‚ç…§,
+condition,ref_opp_hand_count,ref,ç›¸ï¼šæ‰‹æœ­æšæ•°å‚ç…§,
+condition,ref_self_hand_count,ref,è‡ªï¼šæ‰‹æœ­æšæ•°å‚ç…§,
+condition,expand_aura_limit,ref,ã‚ªãƒ¼ãƒ©ä¸Šé™æ‹¡å¼µ,
+condition,ref_opp_aura,ref,ç›¸ï¼šã‚ªãƒ¼ãƒ©å‚ç…§,
+condition,ref_opp_flare,ref,ç›¸ï¼šãƒ•ãƒ¬ã‚¢å‚ç…§,
+condition,ref_opp_conc,ref,ç›¸ï¼šé›†ä¸­åŠ›å‚ç…§,
+condition,ref_self_life,ref,è‡ªï¼šãƒ©ã‚¤ãƒ•å‚ç…§,
+condition,ref_life_diff,ref,ãƒ©ã‚¤ãƒ•å·®å‚ç…§,
+condition,ref_range,ref,é–“åˆå‚ç…§,
+condition,range_restriction,ref,é–“åˆåˆ¶é™,
+condition,ref_discard,ref,æ¨ã¦æœ­å‚ç…§,
+condition,ref_facedown,ref,ä¼ã›æœ­å‚ç…§,
+unique,unique,,å›ºæœ‰åŠ¹æœ,
+unique,kesshi,unique,æ±ºæ­»,
+unique,hassou,unique,å…«ç›¸,
+unique,renka,unique,é€£ç«,
+unique,kyouchi,unique,å¢ƒåœ°,
+unique,setup,unique,è¨­ç½®,
+unique,digi_setup,unique,ãƒ‡ã‚¸è¨­ç½®,
+unique,parts,unique,ãƒ‘ãƒ¼ãƒ„,
+unique,henbou,unique,å¤‰è²Œï¼ˆé–‹/é–‰ï¼‰,
+unique,umbrella_toggle,unique,å‚˜ã®é–‹é–‰,
+unique,keiryaku,unique,è¨ˆç•¥,
+unique,enshin,unique,é å¿ƒ,
+unique,rensei_attack,unique,éŒ¬æˆæ”»æ’ƒ,
+unique,poison,unique,æ¯’,
+unique,ref_poison,unique,æ¯’å‚ç…§,
+unique,karakuri,unique,æ©Ÿå·§,
+unique,great_discovery,unique,ä¸–ç´€ã®å¤§ç™ºè¦‹,
+unique,quiz,unique,ã‚¯ã‚¤ã‚º,
+unique,nenshou,unique,ç‡ƒç„¼,
+unique,kidou,unique,é¨å‹•,
+unique,transform,unique,ãƒˆãƒ©ãƒ³ã‚¹ãƒ•ã‚©ãƒ¼ãƒ ,
+unique,recover_artificial_petal,unique,é€ èŠ±çµæ™¶å›å¾©,
+unique,ref_transform_count,unique,å¤‰å½¢å›æ•°å‚ç…§,
+unique,fuurai_gauge_plus,unique,é¢¨é›·ã‚²ãƒ¼ã‚¸ï¼‹,
+unique,ref_fuurai_gauge,unique,é¢¨é›·ã‚²ãƒ¼ã‚¸å‚ç…§,
+unique,storm_power,unique,åµã®åŠ›,
+unique,kaijin,unique,ç°å¡µ,
+unique,shadow_of_end,unique,çµ‚ç„‰ã®å½±,
+unique,kaika,unique,é–‹èŠ±,
+unique,freeze,unique,å‡çµ,
+unique,ref_freeze,unique,å‡çµå‚ç…§,
+unique,kyouei,unique,é¡æ˜ ,
+unique,kanzentai,unique,å®Œå…¨æ…‹,
+unique,tabiji,unique,æ—…è·¯,
+unique,koukai,unique,èˆªæµ·ï¼ˆé †é¢¨/é€†é¢¨ï¼‰,
+unique,sensui,unique,æ½œæ°´,
+unique,chouhei,unique,å¾´å…µ,
+unique,heisha,unique,å…µèˆ,
+unique,heiin,unique,å…µå“¡,
+unique,fudou,unique,ä¸å‹•,
+unique,houga,unique,èŒèŠ½,
+unique,ref_soil,unique,åœŸå£Œå‚ç…§,
+unique,ref_seed_crystal,unique,ç¨®çµæ™¶å‚ç…§,
+unique,kasouju,unique,ä»®æƒ³æ¨¹,
+unique,kousou,unique,æ§‹æƒ³,
+unique,kinki,unique,ç¦å¿Œ,
+unique,gishou,unique,å½è¨¼,
+unique,on_refutation_fail,unique,åè¨¼å¤±æ•—æ™‚,
+unique,gishou_setup,unique,å½è¨¼è¨­ç½®,
+unique,kizamareshi_koromo,unique,åˆ»ã¾ã‚Œã—è¡£,
+unique,kenbu,unique,å‰£èˆ,
+unique,toushiken,unique,æŠ•è³‡åˆ¸,
+unique,flow,unique,ãƒ•ãƒ­ãƒ¼,
+unique,kaishuu,unique,å›å,
+unique,jika,unique,æ™‚ä¾¡,
+unique,resshou,unique,è£‚å‚·,
+unique,make_resshou,unique,è£‚å‚·åŒ–,
+unique,resshou_to_damage,unique,è£‚å‚·ã®ãƒ€ãƒ¡ãƒ¼ã‚¸åŒ–,
+unique,ref_aim,unique,ç…§æº–å‚ç…§,
+unique,change_aim,unique,ç…§æº–å¤‰æ›´,
+unique,tsuihi,unique,è¿½å°¾,
+unique,kyoumei,unique,å…±é³´,
+unique,fate_control,unique,é‹å‘½æ“ä½œ,
+unique,fate_execute,unique,é‹å‘½å®Ÿè¡Œ,
+unique,azanaeru_fate,unique,ç³¾ãˆã‚‹é‹å‘½,
+style,style,,ãƒ—ãƒ¬ã‚¤ã‚¹ã‚¿ã‚¤ãƒ«,
+style,range_lock_near,style,ãƒ¬ãƒ³ã‚¸ãƒ­ãƒƒã‚¯ï¼ˆè¿‘ï¼‰,
+style,range_lock_far,style,ãƒ¬ãƒ³ã‚¸ãƒ­ãƒƒã‚¯ï¼ˆé ï¼‰,
+style,clock,style,ã‚¯ãƒ­ãƒƒã‚¯,
+style,beatdown,style,ãƒ“ãƒ¼ãƒˆãƒ€ã‚¦ãƒ³,
+style,control,style,ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«,
+style,one_shot,style,ãƒ¯ãƒ³ã‚·ãƒ§ãƒƒãƒˆ,
+property,quick,,æ—©è¦‹è¡¨,
+property,watch_card,quick,è­¦æˆ’ã‚«ãƒ¼ãƒ‰,æ—©è¦‹è¡¨ã‚„ãƒ¡ã‚¬ãƒŸãƒšãƒ¼ã‚¸ã§è­¦æˆ’ã‚«ãƒ¼ãƒ‰ã¨ã—ã¦è¡¨ç¤ºã™ã‚‹å¯¾è±¡
