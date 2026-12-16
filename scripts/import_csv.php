@@ -130,6 +130,45 @@ function bool_int(string $v): int
     return ($t === '1' || $t === 'true') ? 1 : 0;
 }
 
+function parse_ranges(?string $rangesVal, ?string $minVal, ?string $maxVal): array
+{
+    $raw = trim((string)$rangesVal);
+    $nums = [];
+    if ($raw !== '' && $raw !== '#N/A' && $raw !== '-') {
+        $parts = preg_split('/[,|、\s]+/u', $raw) ?: [];
+        foreach ($parts as $part) {
+            $p = trim($part);
+            if ($p === '') {
+                continue;
+            }
+            if (preg_match('/^(-?\d+)\s*[-〜~]\s*(-?\d+)$/u', $p, $m)) {
+                $lo = min((int)$m[1], (int)$m[2]);
+                $hi = max((int)$m[1], (int)$m[2]);
+                for ($n = $lo; $n <= $hi; $n++) {
+                    $nums[$n] = true;
+                }
+            } elseif (preg_match('/^-?\d+$/', $p)) {
+                $nums[(int)$p] = true;
+            }
+        }
+    } else {
+        $rMin = null_int((string)$minVal);
+        $rMax = null_int((string)$maxVal);
+        if ($rMin !== null && $rMax !== null) {
+            for ($n = min($rMin, $rMax); $n <= max($rMin, $rMax); $n++) {
+                $nums[$n] = true;
+            }
+        } elseif ($rMin !== null) {
+            $nums[$rMin] = true;
+        } elseif ($rMax !== null) {
+            $nums[$rMax] = true;
+        }
+    }
+    $list = array_keys($nums);
+    sort($list, SORT_NUMERIC);
+    return $list;
+}
+
 function pipe_to_json(string $v): string
 {
     $t = trim($v);
@@ -141,6 +180,43 @@ function pipe_to_json(string $v): string
 }
 
 $pdo = get_pdo();
+
+// スキーマ自動マイグレーション（DDLは暗黙コミットを伴うためトランザクション開始前に実行）
+$vtCol = $pdo->query("SHOW COLUMNS FROM megami_variants LIKE 'variant_type'")->fetch();
+$vtType = (string)($vtCol['Type'] ?? '');
+if (strpos($vtType, 'origin1') === false) {
+    $pdo->exec("ALTER TABLE megami_variants MODIFY COLUMN variant_type ENUM('origin', 'origin1', 'origin2', 'origin3', 'another1', 'another2', 'another3') NOT NULL DEFAULT 'origin'");
+}
+
+$tagCols = $pdo->query('SHOW COLUMNS FROM tags')->fetchAll(PDO::FETCH_COLUMN);
+if (!in_array('parent_code', $tagCols, true)) {
+    $pdo->exec('ALTER TABLE tags ADD COLUMN parent_code VARCHAR(64) NULL AFTER code, ADD INDEX idx_tags_parent (parent_code)');
+}
+if (in_array('group_code', $tagCols, true)) {
+    $pdo->exec('ALTER TABLE tags DROP COLUMN group_code');
+}
+if (in_array('group_name', $tagCols, true)) {
+    $pdo->exec('ALTER TABLE tags DROP COLUMN group_name');
+}
+$catCol = $pdo->query("SHOW COLUMNS FROM tags LIKE 'category'")->fetch();
+$catType = (string)($catCol['Type'] ?? '');
+if (
+    strpos($catType, 'reaction_ability') !== false ||
+    strpos($catType, 'defense_ability') !== false ||
+    strpos($catType, 'unique') === false ||
+    strpos($catType, 'style') === false
+) {
+    if (strpos($catType, 'reaction_ability') !== false || strpos($catType, 'defense_ability') !== false) {
+        $pdo->exec("UPDATE tags SET category = 'effect' WHERE category IN ('reaction_ability', 'defense_ability')");
+    }
+    $pdo->exec("ALTER TABLE tags MODIFY COLUMN category ENUM('condition', 'effect', 'after_attack', 'property', 'unique', 'style') NOT NULL");
+}
+
+$cardCols = $pdo->query('SHOW COLUMNS FROM cards')->fetchAll(PDO::FETCH_COLUMN);
+if (!in_array('ranges', $cardCols, true)) {
+    $pdo->exec('ALTER TABLE cards ADD COLUMN ranges JSON NULL AFTER subtypes');
+}
+
 $pdo->beginTransaction();
 
 try {
@@ -151,6 +227,7 @@ try {
          ON DUPLICATE KEY UPDATE name = VALUES(name), starts_on = VALUES(starts_on), is_current = VALUES(is_current), is_unreleased = VALUES(is_unreleased)'
     );
     foreach (read_csv_assoc("{$csvDir}/seasons.csv") as $r) {
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':code' => trim($r['code']),
             ':name' => trim($r['name']),
@@ -168,6 +245,7 @@ try {
          ON DUPLICATE KEY UPDATE name = VALUES(name), sort_order = VALUES(sort_order), keyword_ability = VALUES(keyword_ability)'
     );
     foreach (read_csv_assoc("{$csvDir}/megami.csv") as $r) {
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':slug' => trim($r['slug']),
             ':name' => trim($r['name']),
@@ -177,12 +255,7 @@ try {
     }
     $megamiIds = $pdo->query('SELECT slug, id FROM megami')->fetchAll(PDO::FETCH_KEY_PAIR);
 
-    // 3. megami_variants（既存DBの variant_type ENUM が古い場合は自動マイグレーション）
-    $vtCol = $pdo->query("SHOW COLUMNS FROM megami_variants LIKE 'variant_type'")->fetch();
-    $vtType = (string)($vtCol['Type'] ?? '');
-    if (strpos($vtType, 'origin1') === false) {
-        $pdo->exec("ALTER TABLE megami_variants MODIFY COLUMN variant_type ENUM('origin', 'origin1', 'origin2', 'origin3', 'another1', 'another2', 'another3') NOT NULL DEFAULT 'origin'");
-    }
+    // 3. megami_variants
     $stmt = $pdo->prepare(
         'INSERT INTO megami_variants (megami_id, slug, variant_type, title, weapon, role_label, best_range, difficulty, set_name, pool_series, released_season_id, lore_intro, tarot_image_path, sd_image_path, status)
          VALUES (:megami_id, :slug, :variant_type, :title, :weapon, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :lore_intro, :tarot_image_path, :sd_image_path, :status)
@@ -194,6 +267,7 @@ try {
         if ($status !== 'lore_only') {
             $status = 'active';
         }
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':megami_id' => $megamiIds[trim($r['megami_slug'])],
             ':slug' => trim($r['slug']),
@@ -218,24 +292,25 @@ try {
     $stmt = $pdo->prepare(
         'INSERT INTO cards (
             slug, variant_id, slot, season_id, pool_series, name, reading, kind, is_extra, obtain_from,
-            card_type, subtypes, range_min, range_max, aura_damage, life_damage, flare_cost,
+            card_type, subtypes, ranges, range_min, range_max, aura_damage, life_damage, flare_cost,
             recharge_condition, charge_cost, effect_text, source_ref, image_path
          )
          VALUES (
             :slug, :variant_id, :slot, :season_id, :pool_series, :name, :reading, :kind, :is_extra, :obtain_from,
-            :card_type, :subtypes, :range_min, :range_max, :aura_damage, :life_damage, :flare_cost,
+            :card_type, :subtypes, :ranges, :range_min, :range_max, :aura_damage, :life_damage, :flare_cost,
             :recharge_condition, :charge_cost, :effect_text, :source_ref, :image_path
          )
          ON DUPLICATE KEY UPDATE
             variant_id = VALUES(variant_id), slot = VALUES(slot), name = VALUES(name),
             reading = VALUES(reading), kind = VALUES(kind), is_extra = VALUES(is_extra),
             obtain_from = VALUES(obtain_from), card_type = VALUES(card_type), subtypes = VALUES(subtypes),
-            range_min = VALUES(range_min), range_max = VALUES(range_max), aura_damage = VALUES(aura_damage),
+            ranges = VALUES(ranges), range_min = VALUES(range_min), range_max = VALUES(range_max), aura_damage = VALUES(aura_damage),
             life_damage = VALUES(life_damage), flare_cost = VALUES(flare_cost),
             recharge_condition = VALUES(recharge_condition), charge_cost = VALUES(charge_cost),
             effect_text = VALUES(effect_text), source_ref = VALUES(source_ref), image_path = VALUES(image_path)'
     );
     foreach (read_csv_assoc("{$csvDir}/cards.csv") as $r) {
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':slug' => trim($r['slug']),
             ':variant_id' => $variantIds[trim($r['variant_slug'])],
@@ -249,8 +324,9 @@ try {
             ':obtain_from' => null_str($r['obtain_from'] ?? ''),
             ':card_type' => normalize_card_type($r['card_type'] ?? ''),
             ':subtypes' => normalize_subtypes($r['subtypes'] ?? ''),
-            ':range_min' => null_int($r['range_min'] ?? ''),
-            ':range_max' => null_int($r['range_max'] ?? ''),
+            ':ranges' => json_encode($ranges, JSON_UNESCAPED_UNICODE),
+            ':range_min' => count($ranges) > 0 ? $ranges[0] : null,
+            ':range_max' => count($ranges) > 0 ? $ranges[count($ranges) - 1] : null,
             ':aura_damage' => null_int($r['aura_damage'] ?? ''),
             ':life_damage' => null_int($r['life_damage'] ?? ''),
             ':flare_cost' => null_int($r['flare_cost'] ?? ''),
@@ -279,6 +355,7 @@ try {
          ON DUPLICATE KEY UPDATE reason = VALUES(reason)'
     );
     foreach (read_csv_assoc("{$csvDir}/card_bans.csv") as $r) {
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':card_slug' => trim($r['card_slug']),
             ':season_id' => $seasonIds[trim($r['season_code'])],
@@ -287,37 +364,14 @@ try {
         ]);
     }
 
-    // 8. tags（既存DBに parent_code が無い場合や category ENUM が古い場合も自動マイグレーション）
-    $tagCols = $pdo->query('SHOW COLUMNS FROM tags')->fetchAll(PDO::FETCH_COLUMN);
-    if (!in_array('parent_code', $tagCols, true)) {
-        $pdo->exec('ALTER TABLE tags ADD COLUMN parent_code VARCHAR(64) NULL AFTER code, ADD INDEX idx_tags_parent (parent_code)');
-    }
-    if (in_array('group_code', $tagCols, true)) {
-        $pdo->exec('ALTER TABLE tags DROP COLUMN group_code');
-    }
-    if (in_array('group_name', $tagCols, true)) {
-        $pdo->exec('ALTER TABLE tags DROP COLUMN group_name');
-    }
-    $catCol = $pdo->query("SHOW COLUMNS FROM tags LIKE 'category'")->fetch();
-    $catType = (string)($catCol['Type'] ?? '');
-    if (
-        strpos($catType, 'reaction_ability') !== false ||
-        strpos($catType, 'defense_ability') !== false ||
-        strpos($catType, 'unique') === false ||
-        strpos($catType, 'style') === false
-    ) {
-        if (strpos($catType, 'reaction_ability') !== false || strpos($catType, 'defense_ability') !== false) {
-            $pdo->exec("UPDATE tags SET category = 'effect' WHERE category IN ('reaction_ability', 'defense_ability')");
-        }
-        $pdo->exec("ALTER TABLE tags MODIFY COLUMN category ENUM('condition', 'effect', 'after_attack', 'property', 'unique', 'style') NOT NULL");
-    }
-
+    // 8. tags
     $stmt = $pdo->prepare(
         'INSERT INTO tags (category, code, parent_code, name, description)
          VALUES (:category, :code, :parent_code, :name, :description)
          ON DUPLICATE KEY UPDATE category = VALUES(category), parent_code = VALUES(parent_code), name = VALUES(name), description = VALUES(description)'
     );
     foreach (read_csv_assoc("{$csvDir}/tags.csv") as $r) {
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':category' => trim($r['category']),
             ':code' => trim($r['code']),
@@ -337,6 +391,7 @@ try {
     foreach (read_csv_assoc("{$csvDir}/card_version_tags.csv") as $r) {
         $key = trim($r['card_slug']) . '::' . trim($r['season_code']) . '::' . trim($r['pool_series']);
         $params = null_str($r['params_json'] ?? '');
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':cv_id' => $versionIds[$key],
             ':tag_id' => $tagIds[trim($r['tag_code'])],
@@ -359,6 +414,7 @@ try {
             $reactKey = $reactSlug . '::' . trim($r['reaction_season_code']) . '::' . trim($r['reaction_pool_series']);
             $reactId = $versionIds[$reactKey];
         }
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':attack_id' => $versionIds[$atkKey],
             ':reaction_id' => $reactId,
@@ -374,6 +430,7 @@ try {
          ON DUPLICATE KEY UPDATE summary = VALUES(summary), counter_text = VALUES(counter_text), usage_text = VALUES(usage_text), win_condition = VALUES(win_condition), avoid_actions_json = VALUES(avoid_actions_json), deck_check_json = VALUES(deck_check_json), card_notes_json = VALUES(card_notes_json), status = VALUES(status)'
     );
     foreach (read_csv_assoc("{$csvDir}/megami_editorials.csv") as $r) {
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':variant_id' => $variantIds[trim($r['variant_slug'])],
             ':season_id' => $seasonIds[trim($r['season_code'])],
@@ -395,6 +452,7 @@ try {
          ON DUPLICATE KEY UPDATE summary = VALUES(summary), counter_text = VALUES(counter_text), usage_text = VALUES(usage_text), status = VALUES(status)'
     );
     foreach (read_csv_assoc("{$csvDir}/card_editorials.csv") as $r) {
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':card_slug' => trim($r['card_slug']),
             ':season_id' => $seasonIds[trim($r['season_code'])],
@@ -413,6 +471,7 @@ try {
     );
     foreach (read_csv_assoc("{$csvDir}/rulings.csv") as $r) {
         $cSlug = null_str($r['card_slug'] ?? '');
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':card_slug' => $cSlug,
             ':question' => trim($r['question']),
@@ -428,6 +487,7 @@ try {
          VALUES (:card_slug, :season_id, :note)'
     );
     foreach (read_csv_assoc("{$csvDir}/card_updates.csv") as $r) {
+        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':card_slug' => trim($r['card_slug']),
             ':season_id' => $seasonIds[trim($r['season_code'])],
@@ -435,7 +495,9 @@ try {
         ]);
     }
 
-    $pdo->commit();
+    if ($pdo->inTransaction()) {
+        $pdo->commit();
+    }
     fwrite(STDOUT, "CSV import completed successfully.\n");
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {

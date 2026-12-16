@@ -587,23 +587,47 @@ export function generateReactionNegations(
   return rows
 }
 
+export function getVersionRanges(
+  v: Pick<CardVersion, 'ranges' | 'rangeMin' | 'rangeMax'>
+): number[] {
+  if (Array.isArray(v.ranges) && v.ranges.length > 0) return v.ranges
+  if (v.rangeMin !== null && v.rangeMax !== null) {
+    const res: number[] = []
+    for (let n = v.rangeMin; n <= v.rangeMax; n++) res.push(n)
+    return res
+  }
+  return []
+}
+
 export function computeRangeMap(
   rangeMin: number | null,
   rangeMax: number | null,
   expandFar = 0,
-  expandNear = 0
+  expandNear = 0,
+  ranges?: number[]
 ): RangeMapCell[] {
-  if (rangeMin === null || rangeMax === null) return []
+  const baseList =
+    ranges && ranges.length > 0
+      ? ranges
+      : rangeMin !== null && rangeMax !== null
+        ? Array.from({ length: rangeMax - rangeMin + 1 }, (_, i) => rangeMin + i)
+        : []
+  if (baseList.length === 0) return []
 
-  const expMin = Math.max(0, rangeMin - expandNear)
-  const expMax = Math.min(10, rangeMax + expandFar)
+  const baseSet = new Set(baseList)
+  const expandedSet = new Set<number>()
+  for (const b of baseList) {
+    const lo = Math.max(0, b - expandNear)
+    const hi = Math.min(10, b + expandFar)
+    for (let n = lo; n <= hi; n++) expandedSet.add(n)
+  }
 
   const cells: RangeMapCell[] = []
   for (let r = 0; r <= 10; r++) {
-    const inBaseRange = r >= rangeMin && r <= rangeMax
-    const inExpandedRange = r >= expMin && r <= expMax
-    const evadableByAway1 = inExpandedRange && r + 1 > expMax
-    const evadableByToward1 = inExpandedRange && r - 1 < expMin
+    const inBaseRange = baseSet.has(r)
+    const inExpandedRange = expandedSet.has(r)
+    const evadableByAway1 = inExpandedRange && !expandedSet.has(r + 1)
+    const evadableByToward1 = inExpandedRange && !expandedSet.has(r - 1)
 
     let status: RangeMapCell['status'] = 'out'
     let symbol = '－'
@@ -753,14 +777,23 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
     }
 
     if (rangeMinFilter !== null && rangeMaxFilter !== null) {
-      if (v.rangeMin === null || v.rangeMax === null) return false
+      const vRanges = getVersionRanges(v)
+      if (vRanges.length === 0) return false
+      const rSet = new Set(vRanges)
+      const lo = Math.min(rangeMinFilter, rangeMaxFilter)
+      const hi = Math.max(rangeMinFilter, rangeMaxFilter)
       const mode = filter.rangeMode ?? 'contains'
       if (mode === 'contains') {
-        if (!(v.rangeMin <= rangeMinFilter && v.rangeMax >= rangeMaxFilter)) return false
+        for (let n = lo; n <= hi; n++) {
+          if (!rSet.has(n)) return false
+        }
       } else if (mode === 'overlaps') {
-        if (v.rangeMax < rangeMinFilter || v.rangeMin > rangeMaxFilter) return false
+        if (!vRanges.some((n) => n >= lo && n <= hi)) return false
       } else if (mode === 'exact') {
-        if (v.rangeMin !== rangeMinFilter || v.rangeMax !== rangeMaxFilter) return false
+        if (vRanges.length !== hi - lo + 1) return false
+        for (let n = lo; n <= hi; n++) {
+          if (!rSet.has(n)) return false
+        }
       }
     }
 
@@ -808,8 +841,22 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
 }
 
 export function formatRange(v: CardVersion): string {
-  if (v.rangeMin === null || v.rangeMax === null) return '-'
-  return v.rangeMin === v.rangeMax ? `${v.rangeMin}` : `${v.rangeMin}-${v.rangeMax}`
+  const list = getVersionRanges(v)
+  if (list.length === 0) return '-'
+  const parts: string[] = []
+  let start = list[0]
+  let end = list[0]
+  for (let i = 1; i < list.length; i++) {
+    if (list[i] === end + 1) {
+      end = list[i]
+    } else {
+      parts.push(start === end ? `${start}` : `${start}-${end}`)
+      start = list[i]
+      end = list[i]
+    }
+  }
+  parts.push(start === end ? `${start}` : `${start}-${end}`)
+  return parts.join(', ')
 }
 
 export function formatDamage(v: CardVersion): string {

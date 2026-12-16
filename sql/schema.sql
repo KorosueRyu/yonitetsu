@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS cards (
   obtain_from VARCHAR(128) NULL,
   card_type ENUM('attack', 'action', 'grant', 'variable', 'other') NOT NULL,
   subtypes JSON NOT NULL,
+  ranges JSON NULL,
   range_min TINYINT NULL,
   range_max TINYINT NULL,
   aura_damage TINYINT NULL,
