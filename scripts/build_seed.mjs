@@ -88,10 +88,12 @@ function readCsv(filename) {
 }
 
 function toNullInt(val) {
-  if (val === undefined || val === null || val.trim() === '') return null
-  const n = Number(val.trim())
+  if (val === undefined || val === null) return null
+  const trimmed = val.trim()
+  if (trimmed === '' || trimmed === '#N/A') return null
+  const n = Number(trimmed)
   if (!Number.isInteger(n)) {
-    throw new Error(`Expected integer, got "${val}"`)
+    return null
   }
   return n
 }
