@@ -72,4 +72,4 @@ jobs:
           rsync -avz --delete \
             --rsync-path="/usr/local/bin/rsync" \
             data/csv/ "${SSH_USER}@${SSH_HOST}:${DEST}data/csv/"
-          ssh "${SSH_USER}@${SSH_HOST}" "php '${DEST}scripts/import_csv.php'; STATUS=\$?; rm -rf '${DEST}scripts' '${DEST}data'; exit \$STATUS"
+          ssh "${SSH_USER}@${SSH_HOST}" "sh -c 'php \"${DEST}scripts/import_csv.php\"; STATUS=\$?; rm -rf \"${DEST}scripts\" \"${DEST}data\"; exit \$STATUS'"
