@@ -155,19 +155,6 @@ const variants = readCsv('megami_variants.csv').map((r) => {
 })
 const variantSet = new Set(variants.map((v) => v.slug))
 
-const variantAvailability = readCsv('variant_availability.csv').map((r) => {
-  const variantSlug = r.variant_slug.trim()
-  const seasonCode = r.season_code.trim()
-  if (!variantSet.has(variantSlug)) throw new Error(`Unknown variant_slug in availability: ${variantSlug}`)
-  if (!seasonSet.has(seasonCode)) throw new Error(`Unknown season_code in availability: ${seasonCode}`)
-  return {
-    variantSlug,
-    seasonCode,
-    format: r.format.trim(),
-    available: toBool(r.available),
-  }
-})
-
 const cardVersions = readCsv('cards.csv').map((r) => {
   const cardSlug = r.slug.trim()
   const variantSlug = r.variant_slug.trim()
@@ -197,7 +184,7 @@ const cardVersions = readCsv('cards.csv').map((r) => {
     rechargeCondition: r.recharge_condition.trim() || null,
     chargeCost: toNullInt(r.charge_cost),
     effectText: r.effect_text.trim(),
-    sourceRef: r.source_ref.trim() || null,
+    sourceRef: (r.source_ref || '').trim() || null,
     imagePath: r.image_path.trim() || null,
   }
 })
@@ -235,10 +222,16 @@ const cardBans = readCsv('card_bans.csv').map((r) => ({
 const tags = readCsv('tags.csv').map((r) => ({
   category: r.category.trim(),
   code: r.code.trim(),
+  parentCode: (r.parent_code || '').trim() || null,
   name: r.name.trim(),
   description: r.description.trim() || null,
 }))
 const tagSet = new Set(tags.map((t) => t.code))
+for (const t of tags) {
+  if (t.parentCode && !tagSet.has(t.parentCode)) {
+    throw new Error(`Unknown parent_code in tags.csv: ${t.parentCode} (tag: ${t.code})`)
+  }
+}
 
 const cardVersionTags = readCsv('card_version_tags.csv').map((r) => {
   const versionId = `${r.card_slug.trim()}::${r.season_code.trim()}::${r.pool_series.trim()}`
@@ -314,7 +307,6 @@ const output = {
   seasons,
   megami,
   variants,
-  variantAvailability,
   cards,
   cardVersions,
   cardBans,

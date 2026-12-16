@@ -6,7 +6,7 @@ import { formatDamage, formatLabel, formatRange, isVariantAvailable } from '../e
 import { AppLink, navigate } from '../router'
 
 export function HomePage() {
-  const { catalog, format, seasonCode, resolvedCards, posts } = useApp()
+  const { catalog, format, seasonCode, resolvedCards, posts, popularItems } = useApp()
   const [mode, setMode] = useState<'card' | 'megami' | 'build'>('card')
   const [query, setQuery] = useState('')
 
@@ -119,8 +119,8 @@ export function HomePage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="困ったカード名・メガミ名で検索（例：月影落、久遠ノ花、見切り、ユリナ）"
-            aria-label="困ったカード名・メガミ名で検索"
+            placeholder="カード名・メガミ名で検索（例：月影落、久遠ノ花、見切り、ユリナ）"
+            aria-label="カード名・メガミ名で検索"
           />
           <button type="submit" className="btn btn-primary">
             検索する
@@ -189,22 +189,12 @@ export function HomePage() {
         )}
 
         <div className="quick-chip-row">
-          <span className="muted">よく検索される対策：</span>
-          <AppLink to="/card/tsukikage-otoshi" className="chip-link">
-            月影落
-          </AppLink>
-          <AppLink to="/card/kuon-no-hana" className="chip-link">
-            久遠ノ花
-          </AppLink>
-          <AppLink to="/card/mikiri" className="chip-link">
-            見切り
-          </AppLink>
-          <AppLink to="/megami/yurina" className="chip-link">
-            ユリナ
-          </AppLink>
-          <AppLink to="/megami/tokoyo" className="chip-link">
-            トコヨ
-          </AppLink>
+          <span className="muted">よく表示される項目：</span>
+          {popularItems.map((item) => (
+            <AppLink key={`${item.itemType}:${item.slug}`} to={item.to} className="chip-link">
+              {item.shortLabel}
+            </AppLink>
+          ))}
           <AppLink to="/card/" className="chip-link accent">
             適正間合・効果で詳細検索 →
           </AppLink>

@@ -9,12 +9,31 @@ import type {
   CounterOverride,
   CounterTableRow,
   FormatCode,
+  MegamiVariant,
   PoolSeries,
   RangeMapCell,
   ReactionNegationRow,
   ResolvedCard,
   TimingKind,
+  VariantType,
 } from '../types/domain'
+
+export function isOriginVariant(variantType: VariantType): boolean {
+  return (
+    variantType === 'origin' ||
+    variantType === 'origin1' ||
+    variantType === 'origin2' ||
+    variantType === 'origin3'
+  )
+}
+
+export function variantTypeLabel(variantType: VariantType): string {
+  if (variantType === 'origin') return 'オリジン'
+  if (variantType === 'origin1') return 'オリジン1'
+  if (variantType === 'origin2') return 'オリジン2'
+  if (variantType === 'origin3') return 'オリジン3'
+  return 'アナザー'
+}
 
 const TIMING_LABELS: Record<TimingKind, string> = {
   before_attack: '攻撃前',
@@ -62,6 +81,15 @@ export function isVariantAvailable(
   if (!variant) return false
   if (variant.status === 'lore_only') return false
 
+  // フォーマット別のプール基本ルール
+  // 起源戦: 再演のオリジンのみ / 完全戦: 再演のオリジン・アナザーのみ / 古典戦: 再演 + 再演未実装の新幕すべて
+  if (format === 'kigen' && (variant.poolSeries !== 're' || !isOriginVariant(variant.variantType))) {
+    return false
+  }
+  if (format === 'kanzen' && variant.poolSeries !== 're') {
+    return false
+  }
+
   const unreleased = getUnreleasedSeasonCodes(catalog)
   if (
     !unreleased.has(seasonCode) &&
@@ -71,26 +99,6 @@ export function isVariantAvailable(
     return false
   }
 
-  const exact = catalog.variantAvailability.find(
-    (a) => a.variantSlug === variantSlug && a.seasonCode === seasonCode && a.format === format
-  )
-  if (exact) return exact.available
-
-  const orderMap = getSeasonOrderMap(catalog)
-  const targetOrder = orderMap.get(seasonCode) ?? Number.MAX_SAFE_INTEGER
-  const candidates = catalog.variantAvailability
-    .filter(
-      (a) =>
-        a.variantSlug === variantSlug &&
-        a.format === format &&
-        (orderMap.get(a.seasonCode) ?? -1) <= targetOrder
-    )
-    .sort((a, b) => (orderMap.get(b.seasonCode) ?? -1) - (orderMap.get(a.seasonCode) ?? -1))
-
-  if (candidates.length > 0) return candidates[0].available
-
-  if (format === 'kigen') return variant.poolSeries === 're' && variant.variantType === 'origin'
-  if (format === 'kanzen') return variant.poolSeries === 're'
   return true
 }
 
@@ -183,7 +191,11 @@ export function getResolvedCards(
 }
 
 export function formatConditionTags(tags: CardVersionTag[]): string {
-  const condTags = tags.filter((t) => t.tagCode.startsWith('requires_'))
+  const condTags = tags.filter(
+    (t) =>
+      t.tagCode.startsWith('requires_') ||
+      ['hassou', 'kyouchi', 'range_restriction'].includes(t.tagCode)
+  )
   if (condTags.length === 0) return 'なし'
 
   const parts = condTags.map((t) => {
@@ -427,11 +439,19 @@ export function generateReactionNegations(
   const hasFlareReq =
     reaction.tags.some((t) => t.tagCode === 'requires_flare_min') ||
     (reaction.version.flareCost !== null && reaction.version.flareCost >= 3)
-  const hasAuraMax = reaction.tags.some((t) => t.tagCode === 'requires_aura_max')
-  const hasStateReq = reaction.tags.some((t) => t.tagCode === 'requires_state')
-  const hasConcReq = reaction.tags.some((t) => t.tagCode === 'requires_concentration')
+  const hasAuraMax = reaction.tags.some(
+    (t) => t.tagCode === 'requires_aura_max' || t.tagCode === 'hassou'
+  )
+  const hasStateReq = reaction.tags.some(
+    (t) => t.tagCode === 'requires_state' || t.tagCode === 'kyouchi'
+  )
+  const hasConcReq = reaction.tags.some(
+    (t) => t.tagCode === 'requires_concentration' || t.tagCode === 'self_conc_minus'
+  )
   const hasHandReq = reaction.tags.some((t) => t.tagCode === 'requires_hand')
-  const hasRangeReq = reaction.tags.some((t) => t.tagCode === 'requires_range_in')
+  const hasRangeReq = reaction.tags.some(
+    (t) => t.tagCode === 'requires_range_in' || t.tagCode === 'range_restriction'
+  )
   const hasShift = reaction.tags.some((t) => t.tagCode === 'shift_range')
 
   const rows: ReactionNegationRow[] = []

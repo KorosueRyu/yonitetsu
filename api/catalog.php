@@ -51,17 +51,6 @@ try {
          ORDER BY m.sort_order ASC, v.id ASC'
     )->fetchAll();
 
-    $variantAvailability = $pdo->query(
-        'SELECT v.slug AS variantSlug, s.code AS seasonCode, va.format, va.available
-         FROM variant_availability va
-         JOIN megami_variants v ON v.id = va.variant_id
-         JOIN seasons s ON s.id = va.season_id'
-    )->fetchAll();
-    foreach ($variantAvailability as &$va) {
-        $va['available'] = (bool)$va['available'];
-    }
-    unset($va);
-
     $cardVersions = $pdo->query(
         'SELECT CONCAT(c.slug, "::", s.code, "::", c.pool_series) AS id,
                 c.slug AS cardSlug, v.slug AS variantSlug, c.slot, s.code AS seasonCode, c.pool_series AS poolSeries,
@@ -105,7 +94,7 @@ try {
          JOIN seasons s ON s.id = cb.season_id'
     )->fetchAll();
 
-    $tags = $pdo->query('SELECT category, code, name, description FROM tags ORDER BY id ASC')->fetchAll();
+    $tags = $pdo->query('SELECT category, code, parent_code AS parentCode, name, description FROM tags ORDER BY id ASC')->fetchAll();
 
     $cardVersionTags = $pdo->query(
         'SELECT CONCAT(c.slug, "::", s.code, "::", c.pool_series) AS cardVersionId,
@@ -183,7 +172,6 @@ try {
             'seasons' => $seasons,
             'megami' => $megami,
             'variants' => $variants,
-            'variantAvailability' => $variantAvailability,
             'cards' => $cards,
             'cardVersions' => $cardVersions,
             'cardBans' => $cardBans,

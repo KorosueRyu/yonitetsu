@@ -12,9 +12,11 @@ import {
   getCurrentSeasonCode,
   getUnreleasedSeasonCodes,
   hasPrereleaseContent,
+  isOriginVariant,
   isVariantAvailable,
   resolveCardVersion,
   subtypeLabel,
+  variantTypeLabel,
 } from '../engine/counterEngine'
 import { AppLink, useRouter } from '../router'
 import type { FormatCode } from '../types/domain'
@@ -64,8 +66,8 @@ export function MegamiListPage() {
       }
       if (weaponFilter && weapon !== weaponFilter) return false
       if (setFilter && v.setName !== setFilter) return false
-      if (variantFilter === 'origin' && v.variantType !== 'origin') return false
-      if (variantFilter === 'another' && v.variantType === 'origin') return false
+      if (variantFilter === 'origin' && !isOriginVariant(v.variantType)) return false
+      if (variantFilter === 'another' && isOriginVariant(v.variantType)) return false
       if (kigenOnly && !isVariantAvailable(catalog, v.slug, 'kigen', seasonCode)) return false
       return true
     })
@@ -164,7 +166,7 @@ export function MegamiListPage() {
                         </span>
                       </AppLink>
                     </td>
-                    <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
+                    <td>{variantTypeLabel(v.variantType)}</td>
                     <td>{v.weapon ?? '-'}</td>
                     <td className="mono">{v.bestRange ?? '-'}</td>
                     <td>{v.roleLabel ?? '-'}</td>
@@ -310,7 +312,7 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
                         </span>
                       </AppLink>
                     </td>
-                    <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
+                    <td>{variantTypeLabel(v.variantType)}</td>
                     <td>{v.weapon ?? '-'}</td>
                     <td className="mono">{v.bestRange ?? '-'}</td>
                     <td>{v.roleLabel ?? '-'}</td>
@@ -517,7 +519,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
               <h1>
                 {megami.name}
                 {variant.variantType !== 'origin' && (
-                  <span className="variant-sub">（アナザー：{variant.title}）</span>
+                  <span className="variant-sub">（{variantTypeLabel(variant.variantType)}：{variant.title}）</span>
                 )}
               </h1>
               <p className="muted">
@@ -1067,7 +1069,7 @@ export function SetListPage() {
                           </span>
                         </AppLink>
                       </td>
-                      <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
+                      <td>{variantTypeLabel(v.variantType)}</td>
                       <td>{v.weapon ?? '-'}</td>
                       <td className="mono">{v.bestRange ?? '-'}</td>
                       <td>{v.roleLabel ?? '-'}</td>
@@ -1180,7 +1182,7 @@ export function PrereleasePage() {
                                 </span>
                               </AppLink>
                             </td>
-                            <td>{v.variantType === 'origin' ? 'オリジン' : 'アナザー'}</td>
+                            <td>{variantTypeLabel(v.variantType)}</td>
                             <td>{v.weapon ?? '-'}</td>
                             <td className="mono">{v.bestRange ?? '-'}</td>
                             <td>{v.roleLabel ?? '-'}</td>

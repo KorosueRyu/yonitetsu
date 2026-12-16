@@ -163,22 +163,7 @@ try {
     }
     $variantIds = $pdo->query('SELECT slug, id FROM megami_variants')->fetchAll(PDO::FETCH_KEY_PAIR);
 
-    // 4. variant_availability
-    $stmt = $pdo->prepare(
-        'INSERT INTO variant_availability (variant_id, season_id, format, available)
-         VALUES (:variant_id, :season_id, :format, :available)
-         ON DUPLICATE KEY UPDATE available = VALUES(available)'
-    );
-    foreach (read_csv_assoc("{$csvDir}/variant_availability.csv") as $r) {
-        $stmt->execute([
-            ':variant_id' => $variantIds[trim($r['variant_slug'])],
-            ':season_id' => $seasonIds[trim($r['season_code'])],
-            ':format' => trim($r['format']),
-            ':available' => bool_int($r['available']),
-        ]);
-    }
-
-    // 5. cards（版統合テーブル）
+    // 4. cards（版統合テーブル）
     $stmt = $pdo->prepare(
         'INSERT INTO cards (
             slug, variant_id, slot, season_id, pool_series, name, reading, kind, is_extra, obtain_from,
@@ -251,16 +236,41 @@ try {
         ]);
     }
 
-    // 8. tags
+    // 8. tags（既存DBに parent_code が無い場合や category ENUM が古い場合も自動マイグレーション）
+    $tagCols = $pdo->query('SHOW COLUMNS FROM tags')->fetchAll(PDO::FETCH_COLUMN);
+    if (!in_array('parent_code', $tagCols, true)) {
+        $pdo->exec('ALTER TABLE tags ADD COLUMN parent_code VARCHAR(64) NULL AFTER code, ADD INDEX idx_tags_parent (parent_code)');
+    }
+    if (in_array('group_code', $tagCols, true)) {
+        $pdo->exec('ALTER TABLE tags DROP COLUMN group_code');
+    }
+    if (in_array('group_name', $tagCols, true)) {
+        $pdo->exec('ALTER TABLE tags DROP COLUMN group_name');
+    }
+    $catCol = $pdo->query("SHOW COLUMNS FROM tags LIKE 'category'")->fetch();
+    $catType = (string)($catCol['Type'] ?? '');
+    if (
+        strpos($catType, 'reaction_ability') !== false ||
+        strpos($catType, 'defense_ability') !== false ||
+        strpos($catType, 'unique') === false ||
+        strpos($catType, 'style') === false
+    ) {
+        if (strpos($catType, 'reaction_ability') !== false || strpos($catType, 'defense_ability') !== false) {
+            $pdo->exec("UPDATE tags SET category = 'effect' WHERE category IN ('reaction_ability', 'defense_ability')");
+        }
+        $pdo->exec("ALTER TABLE tags MODIFY COLUMN category ENUM('condition', 'effect', 'after_attack', 'property', 'unique', 'style') NOT NULL");
+    }
+
     $stmt = $pdo->prepare(
-        'INSERT INTO tags (category, code, name, description)
-         VALUES (:category, :code, :name, :description)
-         ON DUPLICATE KEY UPDATE category = VALUES(category), name = VALUES(name), description = VALUES(description)'
+        'INSERT INTO tags (category, code, parent_code, name, description)
+         VALUES (:category, :code, :parent_code, :name, :description)
+         ON DUPLICATE KEY UPDATE category = VALUES(category), parent_code = VALUES(parent_code), name = VALUES(name), description = VALUES(description)'
     );
     foreach (read_csv_assoc("{$csvDir}/tags.csv") as $r) {
         $stmt->execute([
             ':category' => trim($r['category']),
             ':code' => trim($r['code']),
+            ':parent_code' => null_str($r['parent_code'] ?? ''),
             ':name' => trim($r['name']),
             ':description' => null_str($r['description'] ?? ''),
         ]);

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useApp } from './context/AppContext'
 import { AppProvider } from './context/AppContext'
 import { hasPrereleaseContent } from './engine/counterEngine'
@@ -20,9 +21,23 @@ import { SimulatorPage } from './pages/ToolsPages'
 import { useRouter } from './router'
 
 function RouteView() {
-  const { catalog } = useApp()
+  const { catalog, recordPageView } = useApp()
   const { pathname } = useRouter()
   const normalized = pathname.replace(/\/+$/, '') || '/'
+
+  useEffect(() => {
+    if (normalized.startsWith('/card/')) {
+      const slug = decodeURIComponent(normalized.slice('/card/'.length))
+      if (catalog.cards.some((c) => c.slug === slug)) {
+        recordPageView('card', slug)
+      }
+    } else if (normalized.startsWith('/megami/')) {
+      const slug = decodeURIComponent(normalized.slice('/megami/'.length))
+      if (catalog.variants.some((v) => v.slug === slug)) {
+        recordPageView('megami', slug)
+      }
+    }
+  }, [normalized, catalog.cards, catalog.variants, recordPageView])
 
   if (normalized === '/') return <HomePage />
 

@@ -1,5 +1,6 @@
 import { Fragment, useMemo } from 'react'
 import { useApp } from '../context/AppContext'
+import { isOriginVariant } from '../engine/counterEngine'
 import { AppLink } from '../router'
 
 function escapeRegex(s: string): string {
@@ -15,7 +16,7 @@ export function KeywordText({ text }: { text: string }) {
       const kw = (m.keywordAbility ?? '').trim()
       if (!kw || kw === '-') continue
       const originVariant =
-        catalog.variants.find((v) => v.megamiSlug === m.slug && v.variantType === 'origin') ??
+        catalog.variants.find((v) => v.megamiSlug === m.slug && isOriginVariant(v.variantType)) ??
         catalog.variants.find((v) => v.megamiSlug === m.slug)
       const targetSlug = originVariant?.slug ?? m.slug
       for (const token of kw.split(/[・/／,、\s]+/).map((s) => s.trim()).filter(Boolean)) {

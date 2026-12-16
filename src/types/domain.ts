@@ -1,9 +1,16 @@
 export type FormatCode = 'kigen' | 'kanzen' | 'koten'
 export type PoolSeries = 're' | 'shinmaku'
-export type VariantType = 'origin' | 'another1' | 'another2' | 'another3'
+export type VariantType =
+  | 'origin'
+  | 'origin1'
+  | 'origin2'
+  | 'origin3'
+  | 'another1'
+  | 'another2'
+  | 'another3'
 export type CardKind = 'normal' | 'trump' | 'other'
 export type CardType = 'attack' | 'action' | 'grant' | 'variable' | 'other'
-export type TagCategory = 'reaction_ability' | 'condition' | 'effect' | 'after_attack' | 'property'
+export type TagCategory = 'condition' | 'effect' | 'after_attack' | 'property' | 'unique' | 'style'
 export type TimingKind = 'before_attack' | 'on_attack' | 'state'
 export type PostType = 'deck' | 'combo'
 
@@ -38,13 +45,6 @@ export interface MegamiVariant {
   tarotImagePath: string | null
   sdImagePath: string | null
   status?: 'active' | 'lore_only'
-}
-
-export interface VariantAvailability {
-  variantSlug: string
-  seasonCode: string
-  format: FormatCode
-  available: boolean
 }
 
 export interface Card {
@@ -94,6 +94,7 @@ export interface CardBan {
 export interface TagDef {
   category: TagCategory
   code: string
+  parentCode?: string | null
   name: string
   description: string | null
 }
@@ -154,7 +155,6 @@ export interface CatalogData {
   seasons: Season[]
   megami: Megami[]
   variants: MegamiVariant[]
-  variantAvailability: VariantAvailability[]
   cards: Card[]
   cardVersions: CardVersion[]
   cardBans: CardBan[]
@@ -316,4 +316,16 @@ export interface NewsItem {
   title: string
   summary: string
   link?: string
+}
+
+export interface PopularItemRef {
+  itemType: 'card' | 'megami'
+  slug: string
+  viewCount?: number
+}
+
+export interface PopularDisplayItem extends PopularItemRef {
+  to: string
+  shortLabel: string
+  sidebarLabel: string
 }
