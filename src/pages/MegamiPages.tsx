@@ -9,6 +9,7 @@ import {
   cardTypeLabel,
   formatDamage,
   formatLabel,
+  formatMegamiDisplayName,
   formatRange,
   getCurrentSeasonCode,
   getUnreleasedSeasonCodes,
@@ -32,7 +33,6 @@ export function MegamiListPage() {
   const [weaponFilter, setWeaponFilter] = useState('')
   const [setFilter, setSetFilter] = useState('')
   const [variantFilter, setVariantFilter] = useState<'' | 'origin' | 'another'>('')
-  const [kigenOnly, setKigenOnly] = useState(false)
 
   useEffect(() => {
     document.title = 'メガミ図鑑一覧｜ふるよに徹底攻略（よに徹）'
@@ -71,10 +71,9 @@ export function MegamiListPage() {
       if (setFilter && v.setName !== setFilter) return false
       if (variantFilter === 'origin' && !isOriginVariant(v.variantType)) return false
       if (variantFilter === 'another' && isOriginVariant(v.variantType)) return false
-      if (kigenOnly && !isVariantAvailable(catalog, v.slug, 'kigen', seasonCode)) return false
       return true
     })
-  }, [catalog, format, seasonCode, megamiMap, query, weaponFilter, setFilter, variantFilter, kigenOnly])
+  }, [catalog, format, seasonCode, megamiMap, query, weaponFilter, setFilter, variantFilter])
 
   return (
     <Layout breadcrumbs={[{ label: 'メガミ図鑑' }]}>
@@ -129,15 +128,6 @@ export function MegamiListPage() {
           </label>
         </div>
 
-        <label className="inline-check mt-sm">
-          <input
-            type="checkbox"
-            checked={kigenOnly}
-            onChange={(e) => setKigenOnly(e.target.checked)}
-          />
-          起源戦でも使用可能なメガミのみに絞る
-        </label>
-
         <div className="table-wrap mt-md">
           <table className="data-table">
             <thead>
@@ -162,8 +152,7 @@ export function MegamiListPage() {
                           <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                         )}
                         <span>
-                          {m.name}
-                          {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                          {formatMegamiDisplayName(m.name, v)}
                         </span>
                       </AppLink>
                     </td>
@@ -307,8 +296,7 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
                           <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                         )}
                         <span>
-                          {m.name}
-                          {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                          {formatMegamiDisplayName(m.name, v)}
                         </span>
                       </AppLink>
                     </td>
@@ -541,7 +529,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
 
   useEffect(() => {
     if (megami && variant) {
-      const label = variant.variantType === 'origin' ? megami.name : `${megami.name}（${variant.title}）`
+      const label = formatMegamiDisplayName(megami.name, variant)
       document.title = `${label}の対策と使い方｜ふるよに徹底攻略`
     } else {
       document.title = 'メガミが見つかりません｜ふるよに徹底攻略'
@@ -606,8 +594,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
   const megamiMap = new Map(catalog.megami.map((m) => [m.slug, m]))
   const formatNavVariantName = (v: MegamiVariant) => {
     const name = megamiMap.get(v.megamiSlug)?.name ?? v.slug
-    if (isOriginVariant(v.variantType)) return name
-    return `${name}（${variantTypeLabel(v.variantType)}${v.title ? `：${v.title}` : ''}）`
+    return formatMegamiDisplayName(name, v)
   }
   const cardMap = new Map(latestCards.map((c) => [c.card.slug, c]))
 
@@ -621,7 +608,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
     <Layout
       breadcrumbs={[
         { label: 'メガミ図鑑', to: '/megami/' },
-        { label: `${megami.name}${variant.variantType !== 'origin' ? `（${variant.title}）` : ''}` },
+        { label: formatMegamiDisplayName(megami.name, variant) },
       ]}
     >
       {isLoreOnly ? (
@@ -656,22 +643,19 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
             )}
             <div>
               <h1>
-                {megami.name}
+                {formatMegamiDisplayName(megami.name, variant, false)}
                 {variant.variantType !== 'origin' && (
                   <span className="variant-sub">（{variantTypeLabel(variant.variantType)}：{variant.title}）</span>
                 )}
               </h1>
-              <p className="muted">
-                象徴武器：{variant.weapon ?? '-'}
-              </p>
             </div>
           </div>
           <div className="inline-actions">
             <AppLink to={`/quick/?o1=${variant.slug}`} className="btn btn-sm btn-primary">
               早見表で見る
             </AppLink>
-            <AppLink to={`/tool/simulator/?s1=${variant.slug}`} className="btn btn-sm">
-              シミュレータで組む
+            <AppLink to={`/build/new?s1=${variant.slug}`} className="btn btn-sm">
+              デッキ作成・投稿
             </AppLink>
           </div>
         </div>
@@ -680,7 +664,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
         {siblingVariants.length > 1 && (
           <div className="subtab-bar">
             <div className="tab-group">
-              <span className="tab-label">版：</span>
+              <span className="tab-label"></span>
               {siblingVariants.map((sv) => (
                 <AppLink
                   key={sv.slug}
@@ -759,7 +743,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
               <figure className="entity-media-frame">
                 <img
                   src={variant.tarotImagePath}
-                  alt={`${megami.name}${variant.variantType !== 'origin' ? `（${variant.title}）` : ''} メガミタロット`}
+                  alt={`${formatMegamiDisplayName(megami.name, variant)} メガミタロット`}
                   className="tarot-img"
                 />
                 <figcaption className="media-caption">メガミタロット</figcaption>
@@ -1005,46 +989,46 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
         {watchCards.length === 0 ? (
           <p className="muted">警戒タグ（<code>watch_card</code>）が付与されたカードはまだありません。</p>
         ) : (
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>カード名</th>
-                <th>枠</th>
-                <th>間合</th>
-                <th>ダメージ / 消費</th>
-                <th>効果要約</th>
-              </tr>
-            </thead>
-            <tbody>
-              {watchCards.map(({ card, version }) => (
-                <tr key={card.slug}>
-                  <td>
-                    <AppLink to={`/card/${card.slug}`} className="strong-link">
-                      {card.name}
-                    </AppLink>
-                  </td>
-                  <td>
-                    <span className={`kind-badge ${card.kind}`}>
-                      {cardKindLabel(card.kind)}
-                    </span>
-                  </td>
-                  <td className="mono">{formatRange(version)}</td>
-                  <td className="mono">
-                    {version.cardType === 'attack'
-                      ? formatDamage(version)
-                      : version.flareCost !== null
-                        ? `フレア${version.flareCost}`
-                        : '-'}
-                  </td>
-                  <td>
-                    <KeywordText text={version.effectText} />
-                  </td>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>カード名</th>
+                  <th>枠</th>
+                  <th>間合</th>
+                  <th>ダメージ / 消費</th>
+                  <th>効果要約</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {watchCards.map(({ card, version }) => (
+                  <tr key={card.slug}>
+                    <td>
+                      <AppLink to={`/card/${card.slug}`} className="strong-link">
+                        {card.name}
+                      </AppLink>
+                    </td>
+                    <td>
+                      <span className={`kind-badge ${card.kind}`}>
+                        {cardKindLabel(card.kind)}
+                      </span>
+                    </td>
+                    <td className="mono">{formatRange(version)}</td>
+                    <td className="mono">
+                      {version.cardType === 'attack'
+                        ? formatDamage(version)
+                        : version.flareCost !== null
+                          ? `フレア${version.flareCost}`
+                          : '-'}
+                    </td>
+                    <td>
+                      <KeywordText text={version.effectText} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 
@@ -1061,7 +1045,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
             <ul className="compact-list">
               {relatedPosts.map((p) => (
                 <li key={p.id}>
-                  <span className="mini-tag">{p.postType === 'combo' ? 'コンボレシピ' : 'デッキレシピ'}</span>{' '}
+                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : 'デッキレシピ'}</span>{' '}
                   <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
                 </li>
               ))}
@@ -1213,8 +1197,7 @@ export function SetListPage() {
                             <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                           )}
                           <span>
-                            {m.name}
-                            {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                            {formatMegamiDisplayName(m.name, v)}
                           </span>
                         </AppLink>
                       </td>
@@ -1326,8 +1309,7 @@ export function PrereleasePage() {
                                   <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                                 )}
                                 <span>
-                                  {m.name}
-                                  {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                                  {formatMegamiDisplayName(m.name, v)}
                                 </span>
                               </AppLink>
                             </td>

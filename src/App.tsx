@@ -17,7 +17,6 @@ import {
 } from './pages/InfoPages'
 import { FormatPage, MegamiDetailPage, MegamiListPage, PrereleasePage, SetListPage } from './pages/MegamiPages'
 import { QuickRefPage } from './pages/QuickRefPage'
-import { SimulatorPage } from './pages/ToolsPages'
 import { useRouter } from './router'
 
 function RouteView() {
@@ -63,10 +62,14 @@ function RouteView() {
 
   if (normalized === '/quick') return <QuickRefPage />
 
-  if (normalized === '/tool/simulator') return <SimulatorPage />
+  if (normalized === '/tool/simulator') return <BuildCreatePage />
 
   if (normalized === '/build') return <BuildListPage />
   if (normalized === '/build/new') return <BuildCreatePage />
+  if (normalized.startsWith('/build/') && normalized.endsWith('/edit')) {
+    const editId = decodeURIComponent(normalized.slice('/build/'.length, -'/edit'.length))
+    return <BuildCreatePage editPostId={editId} />
+  }
   if (normalized.startsWith('/build/')) {
     return <BuildDetailPage id={decodeURIComponent(normalized.slice('/build/'.length))} />
   }

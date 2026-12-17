@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Layout } from '../components/Layout'
 import { GLOSSARY_ITEMS, NEWS_ITEMS } from '../data/communitySeed'
 import { useApp } from '../context/AppContext'
-import { formatDamage, formatLabel, formatRange, isVariantAvailable, resolveCardVersion } from '../engine/counterEngine'
+import { formatDamage, formatLabel, formatMegamiDisplayName, formatRange, isVariantAvailable, resolveCardVersion } from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
 
 export function VsMatrixPage({ focusSlug }: { focusSlug?: string }) {
@@ -20,7 +20,7 @@ export function VsMatrixPage({ focusSlug }: { focusSlug?: string }) {
   const labelFor = (slug: string) => {
     const v = catalog.variants.find((x) => x.slug === slug)
     const m = v ? megamiMap.get(v.megamiSlug) : undefined
-    return v && m ? (v.variantType === 'origin' ? m.name : `${m.name}（${v.title}）`) : slug
+    return v && m ? formatMegamiDisplayName(m.name, v) : slug
   }
 
   const [varA, setVarA] = useState(focusSlug ?? availableVariants[0]?.slug ?? 'yurina')

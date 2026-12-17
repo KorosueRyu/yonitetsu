@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Layout } from '../components/Layout'
 import { NEWS_ITEMS } from '../data/communitySeed'
 import { useApp } from '../context/AppContext'
-import { formatDamage, formatLabel, formatRange, isVariantAvailable } from '../engine/counterEngine'
+import { formatDamage, formatLabel, formatMegamiDisplayName, formatRange, isVariantAvailable } from '../engine/counterEngine'
 import { AppLink, navigate } from '../router'
 
 export function HomePage() {
@@ -85,7 +85,7 @@ export function HomePage() {
         <div className="hero-head">
           <h1>ふるよに徹底攻略（よに徹）</h1>
           <p className="muted">
-            『桜降る代に決闘を』のカード対策・対応表自動生成・眼前構築シミュレータ・対戦中早見表（現在表示：
+            『桜降る代に決闘を』のカード対策・対応表自動生成・眼前構築シミュレータ・対戦早見表（現在表示：
             <strong>{formatLabel(format)}</strong>）
           </p>
         </div>
@@ -159,8 +159,7 @@ export function HomePage() {
                       return (
                         <li key={v.slug}>
                           <AppLink to={`/megami/${v.slug}`}>
-                            {m?.name}
-                            {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                            {m ? formatMegamiDisplayName(m.name, v) : v.slug}
                           </AppLink>
                         </li>
                       )
@@ -205,7 +204,7 @@ export function HomePage() {
       <section className="grid-2">
         <div className="panel feature-box">
           <div className="panel-header">
-            <h2>対戦中早見表</h2>
+            <h2>対戦早見表</h2>
           </div>
           <p>
             相手の2柱を選んで、<strong>相手の対応札</strong>と<strong>危険なカード</strong>を一目で確認！
@@ -217,13 +216,13 @@ export function HomePage() {
 
         <div className="panel feature-box">
           <div className="panel-header">
-            <h2>眼前構築シミュレータ</h2>
+            <h2>デッキ作成・眼前構築</h2>
           </div>
           <p>
-            2柱22枚から通常7＋切札3を選び、対面別バリエーション作成・URL共有・構築画像出力・構築投稿への連携が可能です。
+            2柱22枚から通常7＋切札3を選び、対面別バリエーション作成・URL共有・構築画像出力・公開投稿が可能です。三拾一捨選出の投稿にも対応。
           </p>
-          <AppLink to="/tool/simulator/" className="btn btn-primary btn-sm">
-            シミュレータを起動
+          <AppLink to="/build/new" className="btn btn-primary btn-sm">
+            デッキを作成する
           </AppLink>
         </div>
       </section>
@@ -290,7 +289,7 @@ export function HomePage() {
             <ul className="compact-list">
               {featuredPosts.map((p) => (
                 <li key={p.id}>
-                  <span className="mini-tag">{p.postType === 'combo' ? 'コンボレシピ' : 'デッキレシピ'}</span>{' '}
+                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : 'デッキレシピ'}</span>{' '}
                   <AppLink to={`/build/${p.id}`} className="strong-link">
                     {p.title}
                   </AppLink>
@@ -344,9 +343,11 @@ export function HomePage() {
                 return (
                   <tr key={v.slug}>
                     <td>
-                      <AppLink to={`/megami/${v.slug}`} className="strong-link">
-                        {m.name}
-                        {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                      <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
+                        {v.sdImagePath && (
+                          <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
+                        )}
+                        <span>{formatMegamiDisplayName(m.name, v)}</span>
                       </AppLink>
                     </td>
                     <td>{v.weapon ?? '-'}</td>

@@ -12,6 +12,7 @@ import {
   formatConditionTags,
   formatDamage,
   formatLabel,
+  formatMegamiDisplayName,
   formatRange,
   generateAttackCounters,
   generateReactionNegations,
@@ -242,8 +243,7 @@ export function CardListPage() {
                     const m = megamiMap.get(v.megamiSlug)
                     return (
                       <option key={v.slug} value={v.slug}>
-                        {m?.name}
-                        {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                        {m ? formatMegamiDisplayName(m.name, v) : v.slug}
                       </option>
                     )
                   })}
@@ -436,8 +436,7 @@ export function CardListPage() {
                         <img src={item.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                       )}
                       <span>
-                        {item.megami.name}
-                        {item.variant.variantType !== 'origin' ? `（${item.variant.title}）` : ''}
+                        {formatMegamiDisplayName(item.megami.name, item.variant)}
                       </span>
                     </AppLink>
                   </td>
@@ -604,8 +603,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
                           <img src={av.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                         )}
                         <span>
-                          {am.name}
-                          {av.variantType !== 'origin' ? `（${av.title}）` : ''}
+                          {formatMegamiDisplayName(am.name, av)}
                           {card.appearances && card.appearances.length > 1 ? ` [${app.slot}]` : ''}
                         </span>
                       </AppLink>
@@ -814,8 +812,10 @@ export function CardDetailPage({ slug }: { slug: string }) {
                 <option value="">指定なし（すべて）</option>
                 {availableVariants.map((v) => (
                   <option key={v.slug} value={v.slug}>
-                    {megamiMap.get(v.megamiSlug)?.name}
-                    {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                    {(() => {
+                      const m = megamiMap.get(v.megamiSlug)
+                      return m ? formatMegamiDisplayName(m.name, v) : v.slug
+                    })()}
                   </option>
                 ))}
               </select>
@@ -827,8 +827,10 @@ export function CardDetailPage({ slug }: { slug: string }) {
                 <option value="">指定なし</option>
                 {availableVariants.map((v) => (
                   <option key={v.slug} value={v.slug}>
-                    {megamiMap.get(v.megamiSlug)?.name}
-                    {v.variantType !== 'origin' ? `（${v.title}）` : ''}
+                    {(() => {
+                      const m = megamiMap.get(v.megamiSlug)
+                      return m ? formatMegamiDisplayName(m.name, v) : v.slug
+                    })()}
                   </option>
                 ))}
               </select>
@@ -891,7 +893,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
           <ul className="compact-list">
             {adoptingPosts.map((p) => (
               <li key={p.id}>
-                <span className="mini-tag">{p.postType === 'combo' ? 'コンボレシピ' : 'デッキレシピ'}</span>{' '}
+                <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : 'デッキレシピ'}</span>{' '}
                 <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
               </li>
             ))}

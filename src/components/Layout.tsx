@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useApp } from '../context/AppContext'
-import { formatLabel, hasPrereleaseContent, isVariantAvailable } from '../engine/counterEngine'
+import { formatLabel, formatMegamiDisplayName, hasPrereleaseContent, isVariantAvailable } from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
 import type { FormatCode } from '../types/domain'
 
@@ -155,16 +155,16 @@ export function Layout({
                 カード図鑑・詳細検索
               </AppLink>
               <AppLink to="/quick/" className={pathname.startsWith('/quick') ? 'active' : ''}>
-                対戦中早見表
+                対戦早見表
               </AppLink>
               <AppLink
-                to="/tool/simulator/"
-                className={pathname.startsWith('/tool/simulator') ? 'active' : ''}
+                to="/build/new"
+                className={pathname === '/build/new' || pathname.startsWith('/tool/simulator') ? 'active' : ''}
               >
-                眼前構築シミュレータ
+                デッキ作成・投稿
               </AppLink>
-              <AppLink to="/build/" className={pathname.startsWith('/build') ? 'active' : ''}>
-                投稿・レシピ
+              <AppLink to="/build/" className={pathname.startsWith('/build') && pathname !== '/build/new' ? 'active' : ''}>
+                投稿一覧
               </AppLink>
               {showPrerelease && (
                 <AppLink to="/prerelease/" className={pathname.startsWith('/prerelease') ? 'active' : ''}>
@@ -397,9 +397,7 @@ export function Layout({
                 return (
                   <li key={v.slug}>
                     <AppLink to={`/megami/${v.slug}`}>
-                      {m.name}
-                      {v.variantType !== 'origin' ? `（${v.title}）` : ''}
-                      <span className="side-sub">{v.weapon ?? '-'}</span>
+                      {formatMegamiDisplayName(m.name, v)}
                     </AppLink>
                   </li>
                 )
@@ -429,10 +427,10 @@ export function Layout({
             <h2 className="side-title">対戦・構築ツール</h2>
             <ul className="side-list">
               <li>
-                <AppLink to="/quick/">対戦中早見表</AppLink>
+                <AppLink to="/quick/">対戦早見表</AppLink>
               </li>
               <li>
-                <AppLink to="/tool/simulator/">眼前構築シミュレータ</AppLink>
+                <AppLink to="/build/new">デッキ作成・投稿</AppLink>
               </li>
             </ul>
           </section>

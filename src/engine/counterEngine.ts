@@ -9,6 +9,7 @@ import type {
   CounterOverride,
   CounterTableRow,
   FormatCode,
+  MegamiVariant,
   PoolSeries,
   RangeMapCell,
   ReactionNegationRow,
@@ -31,7 +32,22 @@ export function variantTypeLabel(variantType: VariantType): string {
   if (variantType === 'origin1') return 'オリジン1'
   if (variantType === 'origin2') return 'オリジン2'
   if (variantType === 'origin3') return 'オリジン3'
+  if (variantType === 'another1') return 'アナザー1'
+  if (variantType === 'another2') return 'アナザー2'
+  if (variantType === 'another3') return 'アナザー3'
   return 'アナザー'
+}
+
+export function formatMegamiDisplayName(
+  megamiName: string,
+  variant: Pick<MegamiVariant, 'variantType' | 'weapon' | 'title'>,
+  includeTitle = true
+): string {
+  const base = variant.weapon ? `${megamiName}【${variant.weapon}】` : megamiName
+  if (!includeTitle || variant.variantType === 'origin' || !variant.title) {
+    return base
+  }
+  return `${base}（${variant.title}）`
 }
 
 const TIMING_LABELS: Record<TimingKind, string> = {
