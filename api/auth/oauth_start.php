@@ -36,6 +36,7 @@ if ($provider === 'google') {
         'access_type' => 'online',
         'prompt' => 'select_account',
     ]);
+    session_write_close();
     header("Location: https://accounts.google.com/o/oauth2/v2/auth?{$params}");
     exit;
 }
@@ -48,6 +49,7 @@ if ($provider === 'discord') {
         'scope' => 'identify email',
         'state' => $state,
     ]);
+    session_write_close();
     header("Location: https://discord.com/api/oauth2/authorize?{$params}");
     exit;
 }
@@ -66,5 +68,6 @@ $params = http_build_query([
     'code_challenge' => $challenge,
     'code_challenge_method' => 'S256',
 ]);
+session_write_close();
 header("Location: https://twitter.com/i/oauth2/authorize?{$params}");
 exit;

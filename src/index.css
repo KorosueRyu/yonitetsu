@@ -663,6 +663,12 @@ textarea {
   border-color: transparent;
 }
 
+.kind-badge.object {
+  background: var(--err-bg);
+  color: var(--err-text);
+  border-color: transparent;
+}
+
 .auto-label {
   background: var(--primary-soft);
   color: var(--primary);
@@ -845,6 +851,143 @@ textarea {
   padding: 0 5px;
   border-radius: 2px;
   font-weight: 700;
+}
+
+/* Megami Detail Range 1..10 Distribution Chart */
+.megami-range-chart {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.megami-range-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.megami-range-chart-header h3 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.megami-range-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.megami-range-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legend-dot.normal,
+.megami-range-seg.normal {
+  background: var(--primary);
+}
+
+.legend-dot.trump,
+.megami-range-seg.trump {
+  background: #d97706;
+}
+
+:root[data-theme='dark'] .legend-dot.trump,
+:root[data-theme='dark'] .megami-range-seg.trump {
+  background: #f59e0b;
+}
+
+.legend-dot.other,
+.megami-range-seg.other {
+  background: #0d9488;
+}
+
+:root[data-theme='dark'] .legend-dot.other,
+:root[data-theme='dark'] .megami-range-seg.other {
+  background: #2dd4bf;
+}
+
+.legend-dot.object,
+.megami-range-seg.object {
+  background: #dc2626;
+}
+
+:root[data-theme='dark'] .legend-dot.object,
+:root[data-theme='dark'] .megami-range-seg.object {
+  background: #f87171;
+}
+
+.megami-range-bars {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+}
+
+.megami-range-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.megami-range-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.megami-range-count.zero {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.megami-range-track {
+  width: 100%;
+  max-width: 34px;
+  height: 84px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.megami-range-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: 2px;
+  overflow: hidden;
+  min-height: 4px;
+}
+
+.megami-range-seg {
+  width: 100%;
+}
+
+.megami-range-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 /* Tag filters, Quick Ref, Simulator */

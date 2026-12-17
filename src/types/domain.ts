@@ -8,7 +8,7 @@ export type VariantType =
   | 'another1'
   | 'another2'
   | 'another3'
-export type CardKind = 'normal' | 'trump' | 'other'
+export type CardKind = 'normal' | 'trump' | 'other' | 'object'
 export type CardType = 'attack' | 'action' | 'grant' | 'variable' | 'other'
 export type TagCategory = 'condition' | 'effect' | 'after_attack' | 'property' | 'unique' | 'style'
 export type TimingKind = 'before_attack' | 'on_attack' | 'state'
@@ -20,6 +20,7 @@ export interface Season {
   startsOn: string
   isCurrent: boolean
   isUnreleased?: boolean
+  updateUrl?: string | null
 }
 
 export interface Megami {
@@ -95,7 +96,9 @@ export interface CardBan {
   cardSlug: string
   seasonCode: string
   format: FormatCode
+  banCondition?: string | null
   reason: string | null
+  sourceUrl?: string | null
 }
 
 export interface TagDef {
@@ -242,6 +245,7 @@ export interface CardSearchFilter {
   minLifeDamage?: number | null
   maxFlareCost?: number | null
   tagCodes?: string[]
+  includeObjects?: boolean
   sortBy?: 'name' | 'rangeMin' | 'auraDamage' | 'lifeDamage' | 'flareCost'
 }
 

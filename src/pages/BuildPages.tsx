@@ -462,7 +462,7 @@ export function BuildCreatePage() {
         {!user ? (
           <div className="notice-box warn-box mt-md">
             <p>
-              設計方針（1.3）により、投稿の書き込みにはアカウント連携が必須です。ログインまたは新規登録を行ってください。
+              投稿の書き込みにはアカウント連携が必須です。ログインまたは新規登録を行ってください。
             </p>
             <div className="inline-actions mt-sm">
               <button type="button" className="btn btn-sm btn-primary" onClick={openAuthModal}>

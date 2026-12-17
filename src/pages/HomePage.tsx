@@ -205,11 +205,10 @@ export function HomePage() {
       <section className="grid-2">
         <div className="panel feature-box">
           <div className="panel-header">
-            <h2>対戦中早見表 /quick/</h2>
-            <span className="mini-tag">スマホ最適化</span>
+            <h2>対戦中早見表</h2>
           </div>
           <p>
-            相手の2柱を選ぶだけで、<strong>対応札の有効条件・無効化手段</strong>と<strong>大型切札の数値</strong>を1画面に表示。盤面パラメータ（間合・オーラ・フレア）から「今打てるか」も即判定できます。
+            相手の2柱を選んで、<strong>相手の対応札</strong>と<strong>危険なカード</strong>を一目で確認！
           </p>
           <AppLink to="/quick/" className="btn btn-primary btn-sm">
             早見表を開く
@@ -219,10 +218,9 @@ export function HomePage() {
         <div className="panel feature-box">
           <div className="panel-header">
             <h2>眼前構築シミュレータ</h2>
-            <span className="mini-tag">目玉機能</span>
           </div>
           <p>
-            2柱22枚から通常7＋切札3を選び、対面別バリエーション作成・URL共有・構築PNG画像出力（クレジット焼き込み対応）・構築投稿への連携が可能です。
+            2柱22枚から通常7＋切札3を選び、対面別バリエーション作成・URL共有・構築画像出力・構築投稿への連携が可能です。
           </p>
           <AppLink to="/tool/simulator/" className="btn btn-primary btn-sm">
             シミュレータを起動
@@ -233,7 +231,7 @@ export function HomePage() {
       {/* ポケ徹風の情報密度高めテーブル群 */}
       <section className="panel">
         <div className="panel-header">
-          <h2>対策がよく検索される主要カード（{formatLabel(format)}）</h2>
+          <h2>よく表示されるカード（{formatLabel(format)}）</h2>
           <AppLink to="/card/">すべてのカードを見る →</AppLink>
         </div>
         <div className="table-wrap">
@@ -245,7 +243,7 @@ export function HomePage() {
                 <th>枠</th>
                 <th>間合</th>
                 <th>ダメージ / 消費</th>
-                <th>効果・対策の入口</th>
+                <th>効果</th>
               </tr>
             </thead>
             <tbody>
@@ -324,7 +322,7 @@ export function HomePage() {
 
       <section className="panel">
         <div className="panel-header">
-          <h2>メガミ一覧（{formatLabel(format)} 使用可能プール）</h2>
+          <h2>メガミ一覧（{formatLabel(format)}）</h2>
           <AppLink to="/megami/">絞り込み検索へ →</AppLink>
         </div>
         <div className="table-wrap">
