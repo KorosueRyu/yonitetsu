@@ -181,6 +181,7 @@ const seasons = readCsv('seasons.csv').map((r) => ({
   startsOn: r.starts_on.trim(),
   isCurrent: toBool(r.is_current),
   isUnreleased: toBool(r.is_unreleased || '0'),
+  updateUrl: (r.update_url || '').trim() || null,
 }))
 const seasonSet = new Set(seasons.map((s) => s.code))
 
@@ -295,7 +296,9 @@ const cardBans = readCsv('card_bans.csv').map((r) => ({
   cardSlug: r.card_slug.trim(),
   seasonCode: r.season_code.trim(),
   format: r.format.trim(),
-  reason: r.reason.trim() || null,
+  banCondition: (r.ban_condition || '').trim() || null,
+  reason: (r.reason || '').trim() || null,
+  sourceUrl: (r.source_url || '').trim() || null,
 }))
 
 const tags = readCsv('tags.csv').map((r) => ({
@@ -373,12 +376,58 @@ const rulings = readCsv('rulings.csv').map((r, i) => ({
   sourceUrl: r.source_url.trim() || null,
 }))
 
-const cardUpdates = readCsv('card_updates.csv').map((r, i) => ({
+const manualCardUpdates = readCsv('card_updates.csv').map((r, i) => ({
   id: i + 1,
   cardSlug: r.card_slug.trim(),
   seasonCode: r.season_code.trim(),
   note: r.note.trim(),
 }))
+const manualUpdateKeys = new Set(manualCardUpdates.map((u) => `${u.cardSlug}::${u.seasonCode}`))
+const seasonOrderMap = new Map(
+  [...seasons]
+    .sort((a, b) => a.startsOn.localeCompare(b.startsOn))
+    .map((s, idx) => [s.code, idx])
+)
+const versionsByCardPool = new Map()
+for (const cv of cardVersions) {
+  const key = `${cv.cardSlug}::${cv.poolSeries}`
+  const arr = versionsByCardPool.get(key)
+  if (arr) arr.push(cv)
+  else versionsByCardPool.set(key, [cv])
+}
+const autoCardUpdates = []
+for (const [, vers] of versionsByCardPool) {
+  if (vers.length < 2) continue
+  const sorted = [...vers].sort(
+    (a, b) => (seasonOrderMap.get(a.seasonCode) ?? 0) - (seasonOrderMap.get(b.seasonCode) ?? 0)
+  )
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = sorted[i - 1]
+    const cur = sorted[i]
+    if (prev.seasonCode === cur.seasonCode) continue
+    const key = `${cur.cardSlug}::${cur.seasonCode}`
+    if (manualUpdateKeys.has(key)) continue
+    manualUpdateKeys.add(key)
+    const diffs = []
+    if (prev.ranges.join(',') !== cur.ranges.join(',')) diffs.push('間合')
+    if (prev.auraDamage !== cur.auraDamage || prev.lifeDamage !== cur.lifeDamage) diffs.push('ダメージ')
+    if (prev.flareCost !== cur.flareCost) diffs.push('消費フレア')
+    if (prev.chargeCost !== cur.chargeCost) diffs.push('納')
+    if (prev.subtypes.join(',') !== cur.subtypes.join(',')) diffs.push('サブタイプ')
+    if (prev.effectText !== cur.effectText) diffs.push('効果')
+    const note =
+      diffs.length > 0
+        ? `cards.csv のシーズン更新（${diffs.join('・')}）`
+        : `cards.csv のシーズン更新（${cur.seasonCode} 版収録）`
+    autoCardUpdates.push({
+      id: manualCardUpdates.length + autoCardUpdates.length + 1,
+      cardSlug: cur.cardSlug,
+      seasonCode: cur.seasonCode,
+      note,
+    })
+  }
+}
+const cardUpdates = [...manualCardUpdates, ...autoCardUpdates]
 
 fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true })
 const output = {

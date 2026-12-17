@@ -23,14 +23,15 @@ const kotenCards = getResolvedCards(catalog, 'koten', 're-s1-2')
 // フォーマット絞り込み確認
 assert.equal(isVariantAvailable(catalog, 'yurina-a1', 'kigen', 're-s1-2'), false)
 assert.equal(isVariantAvailable(catalog, 'yurina-a1', 'kanzen', 're-s1-2'), true)
-assert.equal(isVariantAvailable(catalog, 'korunu', 'kanzen', 're-s1-2'), false)
-assert.equal(isVariantAvailable(catalog, 'korunu', 'koten', 're-s1-2'), true)
+assert.equal(isVariantAvailable(catalog, 'korunu', 'kanzen', 're-s1-2'), true)
+assert.equal(isVariantAvailable(catalog, 'honoka', 'kanzen', 're-s1-2'), false)
+assert.equal(isVariantAvailable(catalog, 'honoka', 'koten', 're-s1-2'), true)
 assert.ok(kigenCards.length < kanzenCards.length)
 assert.ok(kanzenCards.length < kotenCards.length)
 
 // テストケース1: 久遠ノ花
-const kuon = kanzenCards.find((c) => c.card.slug === 'kuon-no-hana')
-assert.ok(kuon, 'kuon-no-hana exists in kanzen')
+const kuon = kanzenCards.find((c) => c.card.slug === 'kuonnohana')
+assert.ok(kuon, 'kuonnohana exists in kanzen')
 const kuonNegations = generateReactionNegations(kuon, kanzenCards)
 const kuonBefore = kuonNegations
   .filter((r) => r.timing === 'before_attack')
@@ -45,7 +46,7 @@ const mikiri = kanzenCards.find((c) => c.card.slug === 'mikiri')
 assert.ok(mikiri, 'mikiri exists in kanzen')
 const mikiriNegations = generateReactionNegations(mikiri, kanzenCards)
 assert.ok(
-  mikiriNegations.some((r) => r.card.card.slug === 'yudou' && r.timing === 'state'),
+  mikiriNegations.some((r) => r.card.card.slug === 'yuudou' && r.timing === 'state'),
   '誘導が状態操作に出ること'
 )
 assert.ok(
@@ -67,7 +68,7 @@ const tsukikage = kanzenCards.find((c) => c.card.slug === 'tsukikage-otoshi')
 assert.ok(tsukikage, 'tsukikage-otoshi exists')
 const tsukikageCounters = generateAttackCounters(catalog, tsukikage, kanzenCards)
 assert.equal(tsukikageCounters.unblockable, false)
-const backstepRow = tsukikageCounters.rows.find((r) => r.reaction.card.slug === 'backstep')
+const backstepRow = tsukikageCounters.rows.find((r) => r.reaction.card.slug === 'bakkusuteppu')
 assert.ok(backstepRow, 'バックステップが対策表に出ること')
 assert.ok(backstepRow.resultText.includes('間合4で打たれた場合のみ不発'), '条件付き回避が出ること')
 
@@ -105,9 +106,9 @@ assert.equal(mikiriPlayFail.playable, false)
 // 詳細検索3モード検証
 const exact34 = searchCards(kanzenCards, { rangeMode: 'exact', rangeMin: 3, rangeMax: 4 })
 assert.ok(exact34.some((c) => c.card.slug === 'tsukikage-otoshi'))
-assert.ok(!exact34.some((c) => c.card.slug === 'happofuri'))
+assert.ok(!exact34.some((c) => c.card.slug === 'happo-buri'))
 
-const contains3 = searchCards(kanzenCards, { rangeMode: 'contains', rangeMin: 3, rangeMax: 3 })
-assert.ok(contains3.some((c) => c.card.slug === 'happofuri'))
+const contains4 = searchCards(kanzenCards, { rangeMode: 'contains', rangeMin: 4, rangeMax: 4 })
+assert.ok(contains4.some((c) => c.card.slug === 'happo-buri'))
 
 console.log('All counter engine verification assertions passed!')

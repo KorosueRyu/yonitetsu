@@ -12,15 +12,17 @@ import {
   formatRange,
   getCurrentSeasonCode,
   getUnreleasedSeasonCodes,
+  getVersionRanges,
   hasPrereleaseContent,
   isOriginVariant,
   isVariantAvailable,
+  parseObtainFrom,
   resolveCardVersion,
   subtypeLabel,
   variantTypeLabel,
 } from '../engine/counterEngine'
 import { AppLink, useRouter } from '../router'
-import type { FormatCode } from '../types/domain'
+import type { CatalogData, FormatCode, MegamiVariant } from '../types/domain'
 
 export function MegamiListPage() {
   const { catalog, format, seasonCode } = useApp()
@@ -147,13 +149,11 @@ export function MegamiListPage() {
                 <th>戦術タイプ</th>
                 <th>難易度</th>
                 <th>収録</th>
-                <th>起源戦</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((v) => {
                 const m = megamiMap.get(v.megamiSlug)!
-                const kigenOk = isVariantAvailable(catalog, v.slug, 'kigen', seasonCode)
                 return (
                   <tr key={v.slug}>
                     <td>
@@ -181,7 +181,6 @@ export function MegamiListPage() {
                         '-'
                       )}
                     </td>
-                    <td>{kigenOk ? '○' : '×'}</td>
                   </tr>
                 )
               })}
@@ -335,7 +334,16 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
                 return (
                   <li key={`${b.cardSlug}-${b.format}`}>
                     <AppLink to={`/card/${b.cardSlug}`}>{card?.name ?? b.cardSlug}</AppLink>
+                    {b.banCondition && <span>（{b.banCondition}）</span>}
                     {b.reason && <span className="muted"> — {b.reason}</span>}
+                    {b.sourceUrl && (
+                      <>
+                        {' '}
+                        <a href={b.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          [更新記事 ↗]
+                        </a>
+                      </>
+                    )}
                   </li>
                 )
               })}
@@ -344,6 +352,176 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
         )}
       </section>
     </Layout>
+  )
+}
+
+function resolveVariantCardList(
+  catalog: CatalogData,
+  variant: MegamiVariant,
+  format: FormatCode,
+  seasonCode: string
+) {
+  const resolveForVariant = (targetVariantSlug: string) =>
+    catalog.cards
+      .filter((c) => cardHasVariant(c, targetVariantSlug))
+      .map((c) => {
+        const version = resolveCardVersion(catalog, c, format, seasonCode, targetVariantSlug)
+        if (!version) return null
+        const appSlot = c.appearances?.find((a) => a.variantSlug === targetVariantSlug)?.slot
+        return {
+          card: {
+            ...c,
+            slot: version.slot ?? appSlot ?? c.slot,
+            name: version.name ?? c.name,
+            reading: version.reading !== undefined ? version.reading : c.reading,
+            kind: version.kind ?? c.kind,
+            isExtra: version.isExtra !== undefined ? version.isExtra : c.isExtra,
+            obtainFrom: version.obtainFrom !== undefined ? version.obtainFrom : c.obtainFrom,
+          },
+          version,
+          ban: catalog.cardBans.find(
+            (b) => b.cardSlug === c.slug && b.seasonCode === seasonCode && b.format === format
+          ),
+        }
+      })
+      .filter((x): x is NonNullable<typeof x> => Boolean(x))
+
+  const ownItems = resolveForVariant(variant.slug)
+  if (isOriginVariant(variant.variantType)) {
+    return ownItems
+  }
+
+  const originVariant = catalog.variants.find(
+    (v) => v.megamiSlug === variant.megamiSlug && isOriginVariant(v.variantType)
+  )
+  if (!originVariant) {
+    return ownItems
+  }
+
+  const usedSlots = new Set(ownItems.map((x) => x.card.slot))
+  const originItems = resolveForVariant(originVariant.slug).filter(
+    (x) => !usedSlots.has(x.card.slot)
+  )
+
+  return [...ownItems, ...originItems].sort((a, b) =>
+    a.card.slot.localeCompare(b.card.slot, undefined, { numeric: true })
+  )
+}
+
+function MegamiRangeChart({ items }: { items: ReturnType<typeof resolveVariantCardList> }) {
+  const [includeObjects, setIncludeObjects] = useState(true)
+  const hasObjects = items.some((x) => x.card.kind === 'object')
+
+  const buckets = useMemo(() => {
+    const counts = Array.from({ length: 10 }, (_, idx) => ({
+      range: idx + 1,
+      normal: 0,
+      trump: 0,
+      other: 0,
+      object: 0,
+      total: 0,
+      names: [] as string[],
+    }))
+    for (const { card, version } of items) {
+      if (!includeObjects && card.kind === 'object') continue
+      const rangeSet = new Set(getVersionRanges(version))
+      for (const r of rangeSet) {
+        if (r < 1 || r > 10) continue
+        const bucket = counts[r - 1]
+        bucket.total += 1
+        bucket.names.push(card.name)
+        if (card.kind === 'normal') bucket.normal += 1
+        else if (card.kind === 'trump') bucket.trump += 1
+        else if (card.kind === 'object') bucket.object += 1
+        else bucket.other += 1
+      }
+    }
+    return counts
+  }, [items, includeObjects])
+
+  const maxCount = Math.max(1, ...buckets.map((b) => b.total))
+  const hasAnyRange = buckets.some((b) => b.total > 0)
+
+  return (
+    <div className="megami-range-chart mt-md">
+      <div className="megami-range-chart-header">
+        <h3>間合別カード枚数（1〜10）</h3>
+        <div className="megami-range-legend">
+          {hasObjects && (
+            <label className="inline-check">
+              <input
+                type="checkbox"
+                checked={includeObjects}
+                onChange={(e) => setIncludeObjects(e.target.checked)}
+              />
+              攻撃オブジェクトを含める
+            </label>
+          )}
+          <span>
+            <span className="legend-dot normal" />
+            通常札
+          </span>
+          <span>
+            <span className="legend-dot trump" />
+            切札
+          </span>
+          {buckets.some((b) => b.other > 0) && (
+            <span>
+              <span className="legend-dot other" />
+              その他
+            </span>
+          )}
+          {includeObjects && buckets.some((b) => b.object > 0) && (
+            <span>
+              <span className="legend-dot object" />
+              攻撃オブジェクト
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="megami-range-bars" role="img" aria-label="間合1〜10ごとの保有カード枚数グラフ">
+        {buckets.map((b) => {
+          const title =
+            b.total > 0
+              ? `間合${b.range}（${b.total}枚）：${b.names.join('、')}`
+              : `間合${b.range}：0枚`
+          return (
+            <div key={b.range} className="megami-range-col" title={title}>
+              <span className={`megami-range-count mono ${b.total === 0 ? 'zero' : ''}`}>
+                {b.total}
+              </span>
+              <div className="megami-range-track">
+                {b.total > 0 && (
+                  <div
+                    className="megami-range-stack"
+                    style={{ height: `${(b.total / maxCount) * 100}%` }}
+                  >
+                    {b.object > 0 && (
+                      <div className="megami-range-seg object" style={{ flexGrow: b.object }} />
+                    )}
+                    {b.other > 0 && (
+                      <div className="megami-range-seg other" style={{ flexGrow: b.other }} />
+                    )}
+                    {b.trump > 0 && (
+                      <div className="megami-range-seg trump" style={{ flexGrow: b.trump }} />
+                    )}
+                    {b.normal > 0 && (
+                      <div className="megami-range-seg normal" style={{ flexGrow: b.normal }} />
+                    )}
+                  </div>
+                )}
+              </div>
+              <span className="megami-range-label mono">{b.range}</span>
+            </div>
+          )
+        })}
+      </div>
+      {!hasAnyRange && (
+        <p className="muted mt-xs" style={{ fontSize: '0.8rem', marginBottom: 0 }}>
+          ※ 間合データが登録されているカードがないため、すべて0枚で表示されています。
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -404,52 +582,10 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
     (e) => e.variantSlug === variant.slug && e.seasonCode === effectiveLatestSeason && e.status === 'published'
   )
 
-  const latestCards = catalog.cards
-    .filter((c) => cardHasVariant(c, variant.slug))
-    .map((c) => {
-      const version = resolveCardVersion(catalog, c, format, latestSeasonCode, variant.slug)
-      if (!version) return null
-      return {
-        card: {
-          ...c,
-          slot: version.slot ?? c.slot,
-          name: version.name ?? c.name,
-          reading: version.reading !== undefined ? version.reading : c.reading,
-          kind: version.kind ?? c.kind,
-          isExtra: version.isExtra !== undefined ? version.isExtra : c.isExtra,
-          obtainFrom: version.obtainFrom !== undefined ? version.obtainFrom : c.obtainFrom,
-        },
-        version,
-        ban: catalog.cardBans.find(
-          (b) => b.cardSlug === c.slug && b.seasonCode === latestSeasonCode && b.format === format
-        ),
-      }
-    })
-    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+  const latestCards = resolveVariantCardList(catalog, variant, format, latestSeasonCode)
 
   // カードリストのみ選択中シーズンで切り替え
-  const cardListItems = catalog.cards
-    .filter((c) => cardHasVariant(c, variant.slug))
-    .map((c) => {
-      const version = resolveCardVersion(catalog, c, format, cardSeasonCode, variant.slug)
-      if (!version) return null
-      return {
-        card: {
-          ...c,
-          slot: version.slot ?? c.slot,
-          name: version.name ?? c.name,
-          reading: version.reading !== undefined ? version.reading : c.reading,
-          kind: version.kind ?? c.kind,
-          isExtra: version.isExtra !== undefined ? version.isExtra : c.isExtra,
-          obtainFrom: version.obtainFrom !== undefined ? version.obtainFrom : c.obtainFrom,
-        },
-        version,
-        ban: catalog.cardBans.find(
-          (b) => b.cardSlug === c.slug && b.seasonCode === cardSeasonCode && b.format === format
-        ),
-      }
-    })
-    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+  const cardListItems = resolveVariantCardList(catalog, variant, format, cardSeasonCode)
 
   const relatedPosts = posts.filter(
     (p) => p.format === format && (p.selfVariants.includes(variant.slug) || p.opponentVariants.includes(variant.slug))
@@ -471,6 +607,11 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
   const nextVariant =
     currentIdx >= 0 && currentIdx < availablePool.length - 1 ? availablePool[currentIdx + 1] : null
   const megamiMap = new Map(catalog.megami.map((m) => [m.slug, m]))
+  const formatNavVariantName = (v: MegamiVariant) => {
+    const name = megamiMap.get(v.megamiSlug)?.name ?? v.slug
+    if (isOriginVariant(v.variantType)) return name
+    return `${name}（${variantTypeLabel(v.variantType)}${v.title ? `：${v.title}` : ''}）`
+  }
   const cardMap = new Map(latestCards.map((c) => [c.card.slug, c]))
 
   const watchCards = latestCards.filter(({ version }) =>
@@ -686,6 +827,8 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
           </label>
         </div>
 
+        <MegamiRangeChart items={cardListItems} />
+
         {(
           [
             {
@@ -693,6 +836,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
               items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'normal'),
               showKind: false,
               showObtainFrom: false,
+              obtainFromLabel: '取得元',
               showFlare: false,
               alwaysShow: true,
             },
@@ -701,16 +845,16 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
               items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'trump'),
               showKind: false,
               showObtainFrom: false,
+              obtainFromLabel: '取得元',
               showFlare: true,
               alwaysShow: true,
             },
             {
               title: 'その他',
-              items: cardListItems.filter(
-                (x) => !x.card.isExtra && x.card.kind !== 'normal' && x.card.kind !== 'trump'
-              ),
+              items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'other'),
               showKind: true,
               showObtainFrom: false,
+              obtainFromLabel: '取得元',
               showFlare: false,
               alwaysShow: false,
             },
@@ -719,7 +863,17 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
               items: cardListItems.filter((x) => Boolean(x.card.isExtra)),
               showKind: true,
               showObtainFrom: true,
+              obtainFromLabel: '取得元',
               showFlare: true,
+              alwaysShow: false,
+            },
+            {
+              title: '攻撃オブジェクト',
+              items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'object'),
+              showKind: false,
+              showObtainFrom: true,
+              obtainFromLabel: '発生源',
+              showFlare: false,
               alwaysShow: false,
             },
           ] as const
@@ -737,7 +891,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                       <th>No</th>
                       <th>カード名</th>
                       {group.showKind && <th>分類</th>}
-                      {group.showObtainFrom && <th>取得元</th>}
+                      {group.showObtainFrom && <th>{group.obtainFromLabel}</th>}
                       {group.showFlare && <th>消費フレア</th>}
                       <th>カードタイプ</th>
                       <th>サブタイプ</th>
@@ -749,9 +903,10 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                   </thead>
                   <tbody>
                     {group.items.map(({ card, version, ban }) => {
-                      const obtainCard = card.obtainFrom
-                        ? catalog.cards.find((c) => c.name === card.obtainFrom || c.slug === card.obtainFrom)
-                        : undefined
+                      const obtainRefs = parseObtainFrom(card.obtainFrom).map((ref) => ({
+                        ref,
+                        target: catalog.cards.find((c) => c.slug === ref || c.name === ref),
+                      }))
                       return (
                         <tr key={card.slug}>
                           <td className="mono">{card.slot}</td>
@@ -770,10 +925,21 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                           )}
                           {group.showObtainFrom && (
                             <td>
-                              {obtainCard ? (
-                                <AppLink to={`/card/${obtainCard.slug}`}>{obtainCard.name}</AppLink>
+                              {obtainRefs.length === 0 ? (
+                                <span className="muted">-</span>
                               ) : (
-                                (card.obtainFrom ?? <span className="muted">-</span>)
+                                obtainRefs.map((item, idx) => (
+                                  <span key={`${item.ref}-${idx}`}>
+                                    {idx > 0 && '、'}
+                                    {item.target ? (
+                                      <AppLink to={`/card/${item.target.slug}`}>
+                                        {item.target.name}
+                                      </AppLink>
+                                    ) : (
+                                      item.ref
+                                    )}
+                                  </span>
+                                ))
                               )}
                             </td>
                           )}
@@ -878,7 +1044,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                   </td>
                   <td>
                     <span className={`kind-badge ${card.kind}`}>
-                      {card.kind === 'trump' ? '切札' : '通常'}
+                      {cardKindLabel(card.kind)}
                     </span>
                   </td>
                   <td className="mono">{formatRange(version)}</td>
@@ -968,14 +1134,14 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
           <div>
             {prevVariant && (
               <AppLink to={`/megami/${prevVariant.slug}`}>
-                ← 前のメガミ：{megamiMap.get(prevVariant.megamiSlug)?.name}
+                ← 前のメガミ：{formatNavVariantName(prevVariant)}
               </AppLink>
             )}
           </div>
           <div>
             {nextVariant && (
               <AppLink to={`/megami/${nextVariant.slug}`}>
-                次のメガミ：{megamiMap.get(nextVariant.megamiSlug)?.name} →
+                次のメガミ：{formatNavVariantName(nextVariant)} →
               </AppLink>
             )}
           </div>

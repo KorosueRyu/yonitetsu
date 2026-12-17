@@ -1,4 +1,8 @@
-﻿card_slug,season_code,note
-tsukikage-otoshi,re-s1-2,（暫定テスト用更新履歴）シーズン2にてライフダメージ表記を 3 → 4 のテストデータへ更新。
-kuonnohana,re-s1-2,（暫定テスト用更新履歴）テキスト表現を現行基準に合わせて整理。
-mikiri,re-s1-2,（暫定テスト用更新履歴）八相条件の注記表記を統一。
+card_slug,season_code,note
+mondou,re-s1-2,cards.csv のシーズン更新（オーラダメージ 2→3 等）
+rikoiruban,re-s1-2,cards.csv のシーズン更新（オーラダメージ 2→3、効果更新）
+seitaikassei,re-s1-2,cards.csv のシーズン更新（re-s1-2 版収録）
+yokoito-tateito,re-s1-2,cards.csv のシーズン更新（間合 2-7→3-8）
+daichikudaki,re-s1-2,cards.csv のシーズン更新（間合更新）
+kanenarashi,re-s1-2,cards.csv のシーズン更新（re-s1-2 版収録）
+hankinomatoidoku,re-s1-2,cards.csv のシーズン更新（消費フレア 2→4、サブタイプ・間合更新）

@@ -685,7 +685,8 @@ export function evaluateBoardState(reaction: ResolvedCard, board: BoardState): B
         }
         break
       }
-      case 'requires_aura_max': {
+      case 'requires_aura_max':
+      case 'hassou': {
         const max = Number(p.max ?? 1)
         if (board.opponentAura > max) {
           reasons.push(`オーラ条件外（${max}以下が必要 / 現在${board.opponentAura}）`)
@@ -767,6 +768,9 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
     }
 
     if (filter.variantSlug && !cardHasVariant(item.card, filter.variantSlug)) return false
+    if (!filter.includeObjects && filter.kind !== 'object' && item.card.kind === 'object') {
+      return false
+    }
     if (filter.kind && item.card.kind !== filter.kind) return false
     if (filter.cardType && v.cardType !== filter.cardType) return false
     if (filter.subtype) {
@@ -866,9 +870,18 @@ export function formatDamage(v: CardVersion): string {
   return `${a}/${l}`
 }
 
+export function parseObtainFrom(obtainFrom: string | null | undefined): string[] {
+  if (!obtainFrom) return []
+  return obtainFrom
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+}
+
 export function cardKindLabel(kind: Card['kind']): string {
   if (kind === 'normal') return '通常札'
   if (kind === 'trump') return '切札'
+  if (kind === 'object') return '攻撃オブジェクト'
   return 'その他'
 }
 

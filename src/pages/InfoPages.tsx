@@ -141,7 +141,10 @@ export function SeasonPage({ seasonId }: { seasonId?: string }) {
 
   const cardMap = useMemo(() => new Map(catalog.cards.map((c) => [c.slug, c])), [catalog.cards])
   const updates = catalog.cardUpdates.filter((u) => u.seasonCode === targetSeason)
-  const bans = catalog.cardBans.filter((b) => b.seasonCode === targetSeason)
+  const bans = catalog.cardBans.filter((b) => b.seasonCode === targetSeason && b.format === format)
+  const targetSeasonIdx = catalog.seasons.findIndex((s) => s.code === targetSeason)
+  const prevSeasonCode =
+    targetSeasonIdx > 0 ? catalog.seasons[targetSeasonIdx - 1].code : catalog.seasons[0]?.code
 
   return (
     <Layout breadcrumbs={[{ label: 'シーズン更新', to: `/season/${targetSeason}` }, { label: seasonObj?.name ?? targetSeason }]}>
@@ -161,6 +164,15 @@ export function SeasonPage({ seasonId }: { seasonId?: string }) {
           </div>
         </div>
 
+        {seasonObj?.updateUrl && (
+          <p className="mt-sm">
+            <strong>公式カード更新記事：</strong>{' '}
+            <a href={seasonObj.updateUrl} target="_blank" rel="noopener noreferrer">
+              {seasonObj.updateUrl} ↗
+            </a>
+          </p>
+        )}
+
         <h2 className="mt-md">更新カード一覧・新旧比較</h2>
         {updates.length === 0 ? (
           <p className="muted">このシーズンの更新記録はありません。</p>
@@ -177,9 +189,10 @@ export function SeasonPage({ seasonId }: { seasonId?: string }) {
               <tbody>
                 {updates.map((u) => {
                   const card = cardMap.get(u.cardSlug)
-                  const prevVer = card
-                    ? resolveCardVersion(catalog, card, format, catalog.seasons[0].code)
-                    : null
+                  const prevVer =
+                    card && prevSeasonCode
+                      ? resolveCardVersion(catalog, card, format, prevSeasonCode)
+                      : null
                   const curVer = card ? resolveCardVersion(catalog, card, format, targetSeason) : null
                   return (
                     <tr key={u.id}>
@@ -202,29 +215,41 @@ export function SeasonPage({ seasonId }: { seasonId?: string }) {
           </div>
         )}
 
-        <h2 className="mt-md">フォーマット別 禁止カード（{targetSeason}）</h2>
+        <h2 className="mt-md">
+          禁止カード（{formatLabel(format)} / {targetSeason}）
+        </h2>
         {bans.length === 0 ? (
-          <p className="muted">登録された禁止カードはありません。</p>
+          <p className="muted">このフォーマットで登録された禁止カードはありません。</p>
         ) : (
           <div className="table-wrap">
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>フォーマット</th>
                   <th>カード名</th>
+                  <th>禁止条件</th>
                   <th>理由・補足</th>
+                  <th>更新記事</th>
                 </tr>
               </thead>
               <tbody>
                 {bans.map((b, idx) => (
                   <tr key={idx}>
-                    <td>{formatLabel(b.format)}</td>
                     <td>
                       <AppLink to={`/card/${b.cardSlug}`}>
                         {cardMap.get(b.cardSlug)?.name ?? b.cardSlug}
                       </AppLink>
                     </td>
+                    <td>{b.banCondition ?? '-'}</td>
                     <td>{b.reason ?? '-'}</td>
+                    <td>
+                      {b.sourceUrl ? (
+                        <a href={b.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          記事 ↗
+                        </a>
+                      ) : (
+                        '-'
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

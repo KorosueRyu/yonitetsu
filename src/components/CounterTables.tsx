@@ -1,6 +1,6 @@
 import { AppLink } from '../router'
 import { KeywordText } from './KeywordText'
-import { cardTypeLabel } from '../engine/counterEngine'
+import { cardKindLabel, cardTypeLabel } from '../engine/counterEngine'
 import type { AttackCountersResult } from '../engine/counterEngine'
 import type { ReactionNegationRow, TimingKind } from '../types/domain'
 
@@ -65,7 +65,7 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
                 </td>
                 <td>
                   <span className={`kind-badge ${row.reaction.card.kind}`}>
-                    {row.reaction.card.kind === 'trump' ? '切札' : '通常'}
+                    {cardKindLabel(row.reaction.card.kind)}
                   </span>{' '}
                   <small>{cardTypeLabel(row.reaction.version.cardType)}</small>
                 </td>
@@ -140,7 +140,7 @@ export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] })
                       </td>
                       <td>
                         <span className={`kind-badge ${row.card.card.kind}`}>
-                          {row.card.card.kind === 'trump' ? '切札' : '通常'}
+                          {cardKindLabel(row.card.card.kind)}
                         </span>
                       </td>
                       <td>

@@ -17,11 +17,13 @@ $verifier = (string)($_SESSION['oauth_code_verifier'] ?? '');
 unset($_SESSION['oauth_state'], $_SESSION['oauth_provider'], $_SESSION['oauth_code_verifier']);
 
 if ($code === '' || $state === '' || $sessionState === '' || !hash_equals($sessionState, $state)) {
+    session_write_close();
     header("Location: {$baseUrl}/?auth_error=oauth_state_mismatch");
     exit;
 }
 
 if (!in_array($provider, ['google', 'discord', 'x'], true) || !is_db_configured()) {
+    session_write_close();
     header("Location: {$baseUrl}/?auth_error=oauth_unavailable");
     exit;
 }
@@ -62,6 +64,7 @@ try {
     $providerId = '';
     $displayName = '';
     $email = null;
+    $emailVerified = false;
     $avatarUrl = null;
 
     if ($provider === 'google') {
@@ -85,9 +88,14 @@ try {
             ["Authorization: Bearer {$accessToken}"]
         );
         $providerId = (string)($profile['id'] ?? '');
-        $displayName = trim((string)($profile['name'] ?? 'Googleユーザー'));
-        $email = isset($profile['email']) ? strtolower(trim((string)$profile['email'])) : null;
-        $avatarUrl = isset($profile['picture']) ? (string)$profile['picture'] : null;
+        $displayName = trim((string)($profile['name'] ?? ''));
+        if ($displayName === '') {
+            $displayName = 'Googleユーザー';
+        }
+        $rawEmail = isset($profile['email']) ? strtolower(trim((string)$profile['email'])) : '';
+        $email = $rawEmail !== '' ? $rawEmail : null;
+        $emailVerified = !empty($profile['verified_email']);
+        $avatarUrl = isset($profile['picture']) && $profile['picture'] !== '' ? (string)$profile['picture'] : null;
     } elseif ($provider === 'discord') {
         $tokenRes = http_request_json(
             'https://discord.com/api/oauth2/token',
@@ -109,8 +117,13 @@ try {
             ["Authorization: Bearer {$accessToken}"]
         );
         $providerId = (string)($profile['id'] ?? '');
-        $displayName = trim((string)($profile['global_name'] ?? $profile['username'] ?? 'Discordユーザー'));
-        $email = isset($profile['email']) ? strtolower(trim((string)$profile['email'])) : null;
+        $displayName = trim((string)($profile['global_name'] ?? $profile['username'] ?? ''));
+        if ($displayName === '') {
+            $displayName = 'Discordユーザー';
+        }
+        $rawEmail = isset($profile['email']) ? strtolower(trim((string)$profile['email'])) : '';
+        $email = $rawEmail !== '' ? $rawEmail : null;
+        $emailVerified = !empty($profile['verified']);
         if (!empty($profile['avatar']) && $providerId !== '') {
             $avatarUrl = "https://cdn.discordapp.com/avatars/{$providerId}/{$profile['avatar']}.png";
         }
@@ -140,38 +153,78 @@ try {
         );
         $profile = is_array($profileWrap['data'] ?? null) ? $profileWrap['data'] : [];
         $providerId = (string)($profile['id'] ?? '');
-        $displayName = trim((string)($profile['name'] ?? $profile['username'] ?? 'Xユーザー'));
-        $avatarUrl = isset($profile['profile_image_url']) ? (string)$profile['profile_image_url'] : null;
+        $displayName = trim((string)($profile['name'] ?? $profile['username'] ?? ''));
+        if ($displayName === '') {
+            $displayName = 'Xユーザー';
+        }
+        $avatarUrl = isset($profile['profile_image_url']) && $profile['profile_image_url'] !== '' ? (string)$profile['profile_image_url'] : null;
     }
 
     if ($providerId === '') {
         throw new RuntimeException('Empty provider user id');
     }
 
-    $pdo = get_pdo();
-    $stmt = $pdo->prepare(
-        'INSERT INTO users (name, email, provider, provider_id, avatar_url)
-         VALUES (:name, :email, :provider, :provider_id, :avatar_url)
-         ON DUPLICATE KEY UPDATE name = VALUES(name), avatar_url = VALUES(avatar_url)'
-    );
-    $stmt->execute([
-        ':name' => mb_substr($displayName, 0, 64, 'UTF-8'),
-        ':email' => $email,
-        ':provider' => $provider,
-        ':provider_id' => $providerId,
-        ':avatar_url' => $avatarUrl,
-    ]);
+    if (!$emailVerified) {
+        $email = null;
+    }
 
+    $safeName = function_exists('mb_substr')
+        ? mb_substr($displayName, 0, 64, 'UTF-8')
+        : substr($displayName, 0, 64);
+    $safeAvatar = $avatarUrl !== null ? substr($avatarUrl, 0, 255) : null;
+
+    $pdo = get_pdo();
     $find = $pdo->prepare('SELECT id FROM users WHERE provider = :provider AND provider_id = :provider_id LIMIT 1');
     $find->execute([':provider' => $provider, ':provider_id' => $providerId]);
     $userId = (int)$find->fetchColumn();
 
+    if ($userId > 0) {
+        $update = $pdo->prepare('UPDATE users SET name = :name, avatar_url = :avatar_url WHERE id = :id');
+        $update->execute([
+            ':name' => $safeName,
+            ':avatar_url' => $safeAvatar,
+            ':id' => $userId,
+        ]);
+    } elseif ($email !== null) {
+        $findByEmail = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
+        $findByEmail->execute([':email' => $email]);
+        $userId = (int)$findByEmail->fetchColumn();
+        if ($userId > 0) {
+            $update = $pdo->prepare('UPDATE users SET avatar_url = COALESCE(avatar_url, :avatar_url) WHERE id = :id');
+            $update->execute([
+                ':avatar_url' => $safeAvatar,
+                ':id' => $userId,
+            ]);
+        }
+    }
+
+    if ($userId <= 0) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO users (name, email, provider, provider_id, avatar_url)
+             VALUES (:name, :email, :provider, :provider_id, :avatar_url)'
+        );
+        $stmt->execute([
+            ':name' => $safeName,
+            ':email' => $email,
+            ':provider' => $provider,
+            ':provider_id' => $providerId,
+            ':avatar_url' => $safeAvatar,
+        ]);
+        $userId = (int)$pdo->lastInsertId();
+    }
+
+    if ($userId <= 0) {
+        throw new RuntimeException('Failed to resolve user id');
+    }
+
     session_regenerate_id(true);
     $_SESSION['user_id'] = $userId;
+    session_write_close();
 
     header("Location: {$baseUrl}/");
     exit;
 } catch (Throwable $e) {
+    session_write_close();
     header("Location: {$baseUrl}/?auth_error=oauth_failed");
     exit;
 }

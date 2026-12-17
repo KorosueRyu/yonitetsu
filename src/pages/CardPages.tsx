@@ -17,6 +17,7 @@ import {
   generateReactionNegations,
   getResolvedCards,
   isVariantAvailable,
+  parseObtainFrom,
   searchCards,
   subtypeLabel,
 } from '../engine/counterEngine'
@@ -47,6 +48,7 @@ export function CardListPage() {
   const [sortBy, setSortBy] = useState<NonNullable<CardSearchFilter['sortBy']>>(
     (params.get('sort') as NonNullable<CardSearchFilter['sortBy']>) ?? 'name'
   )
+  const [includeObjects, setIncludeObjects] = useState(params.get('obj') === '1')
   const [filtersOpen, setFiltersOpen] = useState(true)
 
   useEffect(() => {
@@ -69,6 +71,7 @@ export function CardListPage() {
     if (minLifeStr) p.set('life', minLifeStr)
     if (maxFlareStr) p.set('flare', maxFlareStr)
     if (selectedTags.length > 0) p.set('tags', selectedTags.join(','))
+    if (includeObjects) p.set('obj', '1')
     if (sortBy !== 'name') p.set('sort', sortBy)
     const qs = p.toString()
     const nextUrl = qs ? `/card/?${qs}` : '/card/'
@@ -88,6 +91,7 @@ export function CardListPage() {
     minLifeStr,
     maxFlareStr,
     selectedTags,
+    includeObjects,
     sortBy,
   ])
 
@@ -113,6 +117,7 @@ export function CardListPage() {
       minLifeDamage: minLifeStr !== '' ? Number(minLifeStr) : null,
       maxFlareCost: maxFlareStr !== '' ? Number(maxFlareStr) : null,
       tagCodes: selectedTags,
+      includeObjects,
       sortBy,
     })
   }, [
@@ -129,6 +134,7 @@ export function CardListPage() {
     minLifeStr,
     maxFlareStr,
     selectedTags,
+    includeObjects,
     sortBy,
   ])
 
@@ -151,6 +157,7 @@ export function CardListPage() {
     setMinLifeStr('')
     setMaxFlareStr('')
     setSelectedTags([])
+    setIncludeObjects(false)
     setSortBy('name')
   }
 
@@ -250,6 +257,7 @@ export function CardListPage() {
                   <option value="normal">通常札</option>
                   <option value="trump">切札</option>
                   <option value="other">その他</option>
+                  <option value="object">攻撃オブジェクト</option>
                 </select>
               </label>
 
@@ -381,6 +389,16 @@ export function CardListPage() {
                 ))}
               </div>
             </div>
+
+            <label className="inline-check mt-sm">
+              <input
+                type="checkbox"
+                checked={includeObjects || kind === 'object'}
+                disabled={kind === 'object'}
+                onChange={(e) => setIncludeObjects(e.target.checked)}
+              />
+              攻撃オブジェクトを含める
+            </label>
           </div>
         )}
 
@@ -701,6 +719,28 @@ export function CardDetailPage({ slug }: { slug: string }) {
                       <KeywordText text={resolved.version.effectText} />
                     </td>
                   </tr>
+                  {card.obtainFrom && (
+                    <tr>
+                      <th>取得元</th>
+                      <td>
+                        {parseObtainFrom(card.obtainFrom).map((ref, idx) => {
+                          const target = catalog.cards.find(
+                            (c) => c.slug === ref || c.name === ref
+                          )
+                          return (
+                            <span key={`${ref}-${idx}`}>
+                              {idx > 0 && '、'}
+                              {target ? (
+                                <AppLink to={`/card/${target.slug}`}>{target.name}</AppLink>
+                              ) : (
+                                ref
+                              )}
+                            </span>
+                          )
+                        })}
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
