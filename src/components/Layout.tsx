@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useApp } from '../context/AppContext'
-import { formatLabel, hasPrereleaseContent, isVariantAvailable } from '../engine/counterEngine'
+import { formatLabel, formatMegamiDisplayName, hasPrereleaseContent, isVariantAvailable } from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
 import type { FormatCode } from '../types/domain'
 
@@ -75,9 +75,8 @@ export function Layout({
         <div className="header-top container">
           <div className="brand-block">
             <AppLink to="/" className="brand-title">
-              ふるよに徹底攻略 <span className="brand-short">よに徹</span>
+              ふるよに徹底攻略
             </AppLink>
-            <span className="unofficial-pill">非公式ファンサイト</span>
           </div>
 
           <div className="header-controls">
@@ -155,16 +154,19 @@ export function Layout({
                 カード図鑑・詳細検索
               </AppLink>
               <AppLink to="/quick/" className={pathname.startsWith('/quick') ? 'active' : ''}>
-                対戦中早見表
+                対戦早見表
+              </AppLink>
+              <AppLink to="/build/" className={pathname === '/build' || pathname === '/build/' ? 'active' : ''}>
+                構築案
+              </AppLink>
+              <AppLink to="/sanjitsu/" className={pathname.startsWith('/sanjitsu') ? 'active' : ''}>
+                三拾一捨選出案
               </AppLink>
               <AppLink
-                to="/tool/simulator/"
-                className={pathname.startsWith('/tool/simulator') ? 'active' : ''}
+                to="/build/new"
+                className={pathname === '/build/new' || pathname.startsWith('/tool/simulator') ? 'active' : ''}
               >
-                眼前構築シミュレータ
-              </AppLink>
-              <AppLink to="/build/" className={pathname.startsWith('/build') ? 'active' : ''}>
-                投稿・レシピ
+                投稿
               </AppLink>
               {showPrerelease && (
                 <AppLink to="/prerelease/" className={pathname.startsWith('/prerelease') ? 'active' : ''}>
@@ -397,9 +399,10 @@ export function Layout({
                 return (
                   <li key={v.slug}>
                     <AppLink to={`/megami/${v.slug}`}>
-                      {m.name}
-                      {v.variantType !== 'origin' ? `（${v.title}）` : ''}
-                      <span className="side-sub">{v.weapon ?? '-'}</span>
+                      <span>{formatMegamiDisplayName(m.name, v, false)}</span>
+                      {v.variantType !== 'origin' && v.title && (
+                        <span className="side-sub">{v.title}</span>
+                      )}
                     </AppLink>
                   </li>
                 )
@@ -429,10 +432,16 @@ export function Layout({
             <h2 className="side-title">対戦・構築ツール</h2>
             <ul className="side-list">
               <li>
-                <AppLink to="/quick/">対戦中早見表</AppLink>
+                <AppLink to="/quick/">対戦早見表</AppLink>
               </li>
               <li>
-                <AppLink to="/tool/simulator/">眼前構築シミュレータ</AppLink>
+                <AppLink to="/build/new">構築作成・投稿</AppLink>
+              </li>
+              <li>
+                <AppLink to="/build/">構築案検索</AppLink>
+              </li>
+              <li>
+                <AppLink to="/sanjitsu/">三拾一捨検索</AppLink>
               </li>
             </ul>
           </section>
@@ -486,7 +495,7 @@ export function Layout({
         <div className="container footer-inner">
           <div className="footer-credits">
             <p className="footer-unofficial">
-              <strong>ふるよに徹底攻略（よに徹）</strong>は『桜降る代に決闘を』の<strong>非公式ファンサイト</strong>であり、公式とは関係ありません。掲載中のカード数値・解説の一部には開発検証用の暫定データが含まれます。
+              <strong>ふるよに徹底攻略</strong>は『桜降る代に決闘を』の<strong>非公式ファンサイト</strong>であり、公式とは関係ありません。掲載中のカード数値・解説の一部には開発検証用の暫定データが含まれます。
             </p>
             <ul className="credit-list">
               <li>

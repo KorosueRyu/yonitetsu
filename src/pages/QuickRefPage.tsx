@@ -7,6 +7,7 @@ import {
   formatConditionTags,
   formatDamage,
   formatLabel,
+  formatMegamiDisplayName,
   formatRange,
   generateAttackCounters,
   generateReactionNegations,
@@ -62,7 +63,7 @@ export function QuickRefPage() {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    document.title = '対戦中早見表｜ふるよに徹底攻略（よに徹）'
+    document.title = '対戦早見表｜ふるよに徹底攻略'
   }, [])
 
   useEffect(() => {
@@ -142,20 +143,20 @@ export function QuickRefPage() {
     const v = catalog.variants.find((x) => x.slug === vSlug)
     const m = v ? megamiMap.get(v.megamiSlug) : undefined
     if (!v || !m) return vSlug
-    return v.variantType === 'origin' ? m.name : `${m.name}（${v.title}）`
+    return formatMegamiDisplayName(m.name, v)
   }
 
   return (
-    <Layout breadcrumbs={[{ label: '対戦中早見表' }]}>
+    <Layout breadcrumbs={[{ label: '対戦早見表' }]}>
       <section className="panel quick-panel">
         <div className="panel-header">
           <div>
-            <h1>対戦中早見表（{formatLabel(format)}）</h1>
+            <h1>対戦早見表（{formatLabel(format)}）</h1>
             <p className="muted">相手の2柱を選ぶと、対応札と警戒カード（条件・対策）を1画面に表示します。</p>
           </div>
           <div className="inline-actions">
             <button type="button" className="btn btn-sm" onClick={toggleTheme}>
-              {theme === 'dark' ? '☀ ライト' : '🌙 ダーク（推奨）'}
+              {theme === 'dark' ? '☀ ライト' : '🌙 ダーク'}
             </button>
             <button type="button" className="btn btn-sm btn-primary" onClick={copyShareUrl}>
               {copied ? 'URLをコピーしました' : '共有URLをコピー'}
@@ -331,8 +332,8 @@ export function QuickRefPage() {
                   const isAtk = wc.version.cardType === 'attack'
                   const atkCounters = isAtk
                     ? generateAttackCounters(catalog, wc, resolvedCards, {
-                        filterVariantSlugs: selfSlugs,
-                      })
+                      filterVariantSlugs: selfSlugs,
+                    })
                     : null
                   const negations = generateReactionNegations(wc, resolvedCards)
                   const ownNegations =

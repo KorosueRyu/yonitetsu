@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:18:41.885Z",
+  "generatedAt": "2026-12-17T07:00:10.413Z",
   "seasons": [
     {
       "code": "re-s1-1",
@@ -15,7 +15,7 @@
       "startsOn": "2026-04-01",
       "isCurrent": true,
       "isUnreleased": false,
-      "updateUrl": null
+      "updateUrl": "https://blog.sekiseiro.com/posts/2026110601"
     },
     {
       "code": "re-s2-1",
@@ -5866,6 +5866,36 @@
       "kind": "other",
       "isExtra": true,
       "obtainFrom": "yarifurui,kesou,teikan,urosousetsu,inirunoruniruazanaeru"
+    },
+    {
+      "slug": "shihatsugeki",
+      "variantSlug": "kiseki",
+      "slot": "N1",
+      "name": "始発撃",
+      "reading": "しはつげき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
+    },
+    {
+      "slug": "tekihatsu",
+      "variantSlug": "kiseki",
+      "slot": "N3",
+      "name": "摘発",
+      "reading": "てきはつ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
+    },
+    {
+      "slug": "shuppatsusinkou",
+      "variantSlug": "kiseki",
+      "slot": "N5",
+      "name": "出発進行",
+      "reading": "しゅっぱつしんこう",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null
     }
   ],
   "cardVersions": [
@@ -5896,7 +5926,7 @@
       "chargeCost": null,
       "effectText": "",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_n_1.png"
+      "imagePath": "/images/cards/01_yurina_o_n_1.png"
     },
     {
       "id": "issen::re-s1-1::re",
@@ -5925,7 +5955,7 @@
       "chargeCost": null,
       "effectText": "【常時】決死-あなたのライフが3以下ならば、この《攻撃》は+1/+0となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_n_2.png"
+      "imagePath": "/images/cards/01_yurina_o_n_2.png"
     },
     {
       "id": "tsukauchi::re-s1-1::re",
@@ -5954,7 +5984,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】決死―あなたのライフが3以下ならば、このターンにあなたが次に行う《攻撃》は+1/+0となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_n_3.png"
+      "imagePath": "/images/cards/01_yurina_o_n_3.png"
     },
     {
       "id": "iai::re-s1-1::re",
@@ -5986,7 +6016,7 @@
       "chargeCost": null,
       "effectText": "【常時】現在の間合が2以下ならば、この攻撃は-1/-1となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_n_4.png"
+      "imagePath": "/images/cards/01_yurina_o_n_4.png"
     },
     {
       "id": "taisabaki::re-s1-1::re",
@@ -6012,7 +6042,7 @@
       "chargeCost": null,
       "effectText": "このターンにあなたが次に行う《攻撃》は距離拡大（遠1）を得る。あなたのライフが相手のライフよりも小さいならば、基本動作を2回まで行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_n_5.png"
+      "imagePath": "/images/cards/001_yurina_o_n_5.png"
     },
     {
       "id": "akki::re-s1-1::re",
@@ -6038,7 +6068,7 @@
       "chargeCost": 2,
       "effectText": "隙【破棄時】攻撃『適正距離1-4、3/-』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_n_6.png"
+      "imagePath": "/images/cards/01_yurina_o_n_6.png"
     },
     {
       "id": "kien-banjo::re-s1-1::re",
@@ -6066,7 +6096,7 @@
       "chargeCost": 4,
       "effectText": "【展開中】決死-あなたのライフが3以下ならば、あなたの他のメガミによる《攻撃》は+1/+1となるとともに超克を得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_n_7.png"
+      "imagePath": "/images/cards/01_yurina_o_n_7.png"
     },
     {
       "id": "tsukikage-otoshi::re-s1-1::re",
@@ -6095,7 +6125,7 @@
       "chargeCost": null,
       "effectText": "",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_s_1.png"
+      "imagePath": "/images/cards/01_yurina_o_s_1.png"
     },
     {
       "id": "uranami-arashi::re-s1-1::re",
@@ -6135,7 +6165,7 @@
       "chargeCost": null,
       "effectText": "終端【攻撃後】対応した《攻撃》は-2/+0となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_s_2.png"
+      "imagePath": "/images/cards/01_yurina_o_s_2.png"
     },
     {
       "id": "ukihune-yadoshi::re-s1-1::re",
@@ -6161,7 +6191,7 @@
       "chargeCost": null,
       "effectText": "ダスト→自オーラ：5----【即再起】決死-あなたのライフが3以下になる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_s_3.png"
+      "imagePath": "/images/cards/01_yurina_o_s_3.png"
     },
     {
       "id": "amaneyurina-no-sokodikara::re-s1-1::re",
@@ -6194,7 +6224,7 @@
       "chargeCost": null,
       "effectText": "【常時】決死-あなたのライフが3以下でないと、このカードは使用できない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_o_s_4.png"
+      "imagePath": "/images/cards/01_yurina_o_s_4.png"
     },
     {
       "id": "randa::re-s1-1::re",
@@ -6222,7 +6252,7 @@
       "chargeCost": null,
       "effectText": "【常時】決死―あなたのライフが3以下ならば、この《攻撃》は+0/+2となり、対応不可を得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_a1_n_1.png"
+      "imagePath": "/images/cards/01_yurina_a1_n_1.png"
     },
     {
       "id": "kanshakudama::re-s1-1::re",
@@ -6250,7 +6280,7 @@
       "chargeCost": 1,
       "effectText": "【破棄時】攻撃『適正距離0-4、1/-、対応不可、【攻撃後】相手を畏縮させる』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_a1_n_6.png"
+      "imagePath": "/images/cards/01_yurina_a1_n_6.png"
     },
     {
       "id": "fukanzenuranamiarashi::re-s1-1::re",
@@ -6290,14 +6320,14 @@
       "chargeCost": null,
       "effectText": "終端【攻撃後】対応した《攻撃》は-3/+0となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_a1_s_2.png"
+      "imagePath": "/images/cards/01_yurina_a1_s_2.png"
     },
     {
-      "id": "mondou::re-s1-2::re",
+      "id": "mondou::re-s1-1::re",
       "cardSlug": "mondou",
       "variantSlug": "yurina-a2",
       "slot": "N2",
-      "seasonCode": "re-s1-2",
+      "seasonCode": "re-s1-1",
       "poolSeries": "re",
       "name": "問答",
       "reading": "もんどう",
@@ -6315,20 +6345,20 @@
       "rangeMin": 2,
       "rangeMax": 5,
       "auraDamage": 3,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "【攻撃後】相手がライフへのダメージを選んだならば、相手の山札の上から3枚を伏せ札にして、あなたは基本動作を1回行い、相手は同じ基本動作を可能ならば行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_a2_n_2_s1_2.png"
+      "imagePath": "/images/cards/01_yurina_a2_n_2_s1_2.png"
     },
     {
-      "id": "mondou::re-s1-1::re",
+      "id": "mondou::re-s1-2::re",
       "cardSlug": "mondou",
       "variantSlug": "yurina-a2",
       "slot": "N3",
-      "seasonCode": "re-s1-1",
+      "seasonCode": "re-s1-2",
       "poolSeries": "re",
       "name": "問答",
       "reading": "もんどう",
@@ -6337,17 +6367,21 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 2,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "【攻撃後】相手がライフへのダメージを選んだならば、相手の山札の上から3枚を伏せ札にして、あなたは基本動作を1回行い、相手は同じ基本動作を可能ならば行う。",
+      "effectText": "【攻撃後】相手がライフへのダメージを選んだならば、相手の山札の上から2枚を伏せ札にして、あなたは基本動作を1回行い、相手は同じ基本動作を可能ならば行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_a2_n_3.png"
+      "imagePath": "/images/cards/01_yurina_a2_n_3.png"
     },
     {
       "id": "aun::re-s1-1::re",
@@ -6363,16 +6397,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 0,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -6380,7 +6407,7 @@
       "chargeCost": 3,
       "effectText": "【展開中】各ターンで《攻撃》のダメージまたは基本動作で初めて相手のオーラが変化した時、その《攻撃》や基本動作の解決後にあなたは以下のいずれかを行ってもよい。・基本動作《纏い》を行う。その後、基本動作《宿し》を行ってもよい。・攻撃『適正距離3-5、2/1』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_a2_n_7.png"
+      "imagePath": "/images/cards/01_yurina_a2_n_7.png"
     },
     {
       "id": "kamukurawatashi::re-s1-1::re",
@@ -6399,10 +6426,14 @@
         "full_power"
       ],
       "ranges": [
+        0,
+        1,
+        2,
+        3,
         4,
         5
       ],
-      "rangeMin": 4,
+      "rangeMin": 0,
       "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": 2,
@@ -6411,7 +6442,7 @@
       "chargeCost": null,
       "effectText": "対応不可【常時】Xはこのカードのコストを支払う際のあなたのフレアに等しい。【攻撃後】基本動作《纏い》か《宿し》を合計X回まで行う。あなたの使用済の切札をX枚まで選び、それらを未使用に戻す。このターンの間、手札の上限がX増加する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_yurina_a2_s_1.png"
+      "imagePath": "/images/cards/01_yurina_a2_s_1.png"
     },
     {
       "id": "happo-buri::re-s1-1::re",
@@ -6440,7 +6471,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】八相-あなたのオーラが1以下ならば、攻撃『適正距離4-5、2/1』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_n_1.png"
+      "imagePath": "/images/cards/02_saine_o_n_1.png"
     },
     {
       "id": "nagigiri::re-s1-1::re",
@@ -6459,11 +6490,11 @@
         "reaction"
       ],
       "ranges": [
-        2,
-        3
+        4,
+        5
       ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -6471,7 +6502,7 @@
       "chargeCost": null,
       "effectText": "【常時】ダストが0ならば、この《攻撃》は+0/+1となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_n_2.png"
+      "imagePath": "/images/cards/02_saine_o_n_2.png"
     },
     {
       "id": "ishiduki::re-s1-1::re",
@@ -6489,9 +6520,12 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -6499,7 +6533,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】八相-あなたのオーラが1以下ならば、ダスト→間合：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_n_3.png"
+      "imagePath": "/images/cards/02_saine_o_n_3.png"
     },
     {
       "id": "mikiri::re-s1-1::re",
@@ -6525,7 +6559,7 @@
       "chargeCost": null,
       "effectText": "【常時】八相-あなたのオーラが1以下ならば、このカードを《対応》を持つかのように相手の《攻撃》に割り込んで使用できる。間合⇔ダスト：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_n_4.png"
+      "imagePath": "/images/cards/02_saine_o_n_4.png"
     },
     {
       "id": "keniki::re-s1-1::re",
@@ -6551,7 +6585,7 @@
       "chargeCost": 2,
       "effectText": "【展開中】この付与札の上の桜花結晶がダストへと送られるならば、それは代わりに間合に動かす。【展開中】達人の間合は1大きくなる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_n_5.png"
+      "imagePath": "/images/cards/02_saine_o_n_5.png"
     },
     {
       "id": "shoonsho::re-s1-1::re",
@@ -6579,7 +6613,7 @@
       "chargeCost": 1,
       "effectText": "【展開時】対応した《攻撃》は-1/+0となる。【破棄時】攻撃『適正距離0-10、1/-、対応不可』を行い、ダスト→間合：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_n_6.png"
+      "imagePath": "/images/cards/02_saine_o_n_6.png"
     },
     {
       "id": "muonheki::re-s1-1::re",
@@ -6607,7 +6641,7 @@
       "chargeCost": 5,
       "effectText": "【展開中】あなたへのダメージを解決するに際し、このカードの上に置かれた桜花結晶をあなたのオーラにあるかのように扱う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_n_7.png"
+      "imagePath": "/images/cards/02_saine_o_n_7.png"
     },
     {
       "id": "ritsudoukogeki::re-s1-1::re",
@@ -6633,7 +6667,7 @@
       "chargeCost": null,
       "effectText": "攻撃『適正距離3-4、1/1』を行う。攻撃『適正距離4-5、1/1』を行う。攻撃『適正距離3-5、2/2』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_s_1.png"
+      "imagePath": "/images/cards/02_saine_o_s_1.png"
     },
     {
       "id": "kyoumeikyoushin::re-s1-1::re",
@@ -6649,21 +6683,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 8,
@@ -6671,7 +6693,7 @@
       "chargeCost": null,
       "effectText": "【常時】このカードの消費は相手のオーラの数だけ少なくなる。相オーラ→間合：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_s_2.png"
+      "imagePath": "/images/cards/02_saine_o_s_2.png"
     },
     {
       "id": "otonashisaihyou::re-s1-1::re",
@@ -6690,14 +6712,20 @@
         "reaction"
       ],
       "ranges": [
+        0,
         1,
         2,
         3,
         4,
-        5
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
       ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -6705,7 +6733,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】対応した《攻撃》は-1/-1となる。----【再起】八相-あなたのオーラが1以下である。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_s_3.png"
+      "imagePath": "/images/cards/02_saine_o_s_3.png"
     },
     {
       "id": "hisamesainenohatenohate::re-s1-1::re",
@@ -6723,9 +6751,15 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 5,
       "lifeDamage": 5,
       "flareCost": 5,
@@ -6733,7 +6767,7 @@
       "chargeCost": null,
       "effectText": "【常時】このカードは切札に対する対応でしか使用できない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_o_s_4.png"
+      "imagePath": "/images/cards/02_saine_o_s_4.png"
     },
     {
       "id": "gassou::re-s1-1::re",
@@ -6755,13 +6789,13 @@
       "rangeMin": null,
       "rangeMax": null,
       "auraDamage": 3,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "相オーラ→ダスト：1このカードを対応で使用したならば、さらに相オーラ→ダスト：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_a1_n_1.png"
+      "imagePath": "/images/cards/02_saine_a1_n_1.png"
     },
     {
       "id": "bansou::re-s1-1::re",
@@ -6787,7 +6821,7 @@
       "chargeCost": 3,
       "effectText": "【展開中】八相―相手が各ターンで初めて《攻撃》を行った時、あなたのオーラが1以下または他のメガミの切札が使用済ならば、その《攻撃》は対応不可を失い、-1/+0となる。【展開時/破棄時】サイネの切札が使用済ならば、このターン中あなたの切札の消費は1少なくなる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_a1_n_6.png"
+      "imagePath": "/images/cards/02_saine_a1_n_6.png"
     },
     {
       "id": "nijuusoudansouhyoumei::re-s1-1::re",
@@ -6803,12 +6837,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -6816,7 +6847,7 @@
       "chargeCost": null,
       "effectText": "【常時】八相―あなたのオーラが1以下ならば、このカードの消費は1少なくなる。このターン中、あなたは《攻撃》を行えない。【使用済】あなたの他のメガミによる《攻撃》は+0/+1となる。----【即再起】あなたが《攻撃》によりライフに1以上のダメージを受ける。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_a1_s_2.png"
+      "imagePath": "/images/cards/02_saine_a1_s_2.png"
     },
     {
       "id": "uragiri::re-s1-1::re",
@@ -6832,9 +6863,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -6842,7 +6876,7 @@
       "chargeCost": null,
       "effectText": "対応不可（切札）【常時】この《攻撃》が行われた時、相手のオーラが1以下ならば、この《攻撃》のオーラへのダメージとライフへのダメージを入れ替える。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_a2_n_2.png"
+      "imagePath": "/images/cards/02_saine_a2_n_2.png"
     },
     {
       "id": "ikyouheki::re-s1-1::re",
@@ -6858,21 +6892,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -6880,7 +6902,7 @@
       "chargeCost": 2,
       "effectText": "【展開中】あなたへのダメージを解決するに際し、このカードの上に置かれた桜花結晶をあなたのオーラにあるかのように扱う。【破棄時】八相―あなたのオーラが1以下かつ現在のターンがあなたのターンならば、攻撃『適正距離0-5、0/0、【攻撃後】相手のオーラに2ダメージを与え、このターンにあなたが次に行う《攻撃》は+0/+1となる』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_a2_n_7.png"
+      "imagePath": "/images/cards/02_saine_a2_n_7.png"
     },
     {
       "id": "zesshouzekka::re-s1-1::re",
@@ -6899,6 +6921,44 @@
         "reaction"
       ],
       "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": 2,
+      "lifeDamage": null,
+      "flareCost": 1,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "終端【攻撃後】対応した《攻撃》の解決後に、その《攻撃》でオーラへのダメージが選ばれ、かつあなたのオーラが0ならば現在のフェイズを終了する。",
+      "sourceRef": null,
+      "imagePath": "/images/cards/02_saine_a2_s_3.png"
+    },
+    {
+      "id": "shuto::re-s1-1::re",
+      "cardSlug": "shuto",
+      "variantSlug": "himika",
+      "slot": "N1",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "シュート",
+      "reading": "しゅーと",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
         4,
         5,
         6,
@@ -6910,23 +6970,23 @@
       "rangeMin": 4,
       "rangeMax": 10,
       "auraDamage": 2,
-      "lifeDamage": null,
-      "flareCost": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "終端【攻撃後】対応した《攻撃》の解決後に、その《攻撃》でオーラへのダメージが選ばれ、かつあなたのオーラが0ならば現在のフェイズを終了する。",
+      "effectText": "",
       "sourceRef": null,
-      "imagePath": "/images/cards/2_saine_a2_s_3.png"
+      "imagePath": "/images/cards/03_himika_o_n_1.png"
     },
     {
-      "id": "shuto::re-s1-1::re",
-      "cardSlug": "shuto",
+      "id": "rapiddofaia::re-s1-1::re",
+      "cardSlug": "rapiddofaia",
       "variantSlug": "himika",
-      "slot": "N1",
+      "slot": "N2",
       "seasonCode": "re-s1-1",
       "poolSeries": "re",
-      "name": "シュート",
-      "reading": "しゅーと",
+      "name": "ラピッドファイア",
+      "reading": "らぴっどふぁいあ",
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
@@ -6944,40 +7004,9 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "",
-      "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_n_1.png"
-    },
-    {
-      "id": "rapiddofaia::re-s1-1::re",
-      "cardSlug": "rapiddofaia",
-      "variantSlug": "himika",
-      "slot": "N2",
-      "seasonCode": "re-s1-1",
-      "poolSeries": "re",
-      "name": "ラピッドファイア",
-      "reading": "らぴっどふぁいあ",
-      "kind": "normal",
-      "isExtra": false,
-      "obtainFrom": null,
-      "cardType": "attack",
-      "subtypes": [],
-      "ranges": [
-        5,
-        6,
-        7,
-        8
-      ],
-      "rangeMin": 5,
-      "rangeMax": 8,
-      "auraDamage": 2,
-      "lifeDamage": 1,
-      "flareCost": null,
-      "rechargeCondition": null,
-      "chargeCost": null,
       "effectText": "【常時】連火-このカードがこのターンに使用した3枚目以降のカードならば、この《攻撃》は+1/+1となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_n_2.png"
+      "imagePath": "/images/cards/03_himika_o_n_2.png"
     },
     {
       "id": "rikoiruban::re-s1-1::re",
@@ -6994,14 +7023,16 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        2,
+        3,
+        4,
         5,
         6,
         7,
-        8,
-        9
+        8
       ],
-      "rangeMin": 5,
-      "rangeMax": 9,
+      "rangeMin": 2,
+      "rangeMax": 8,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -7009,7 +7040,7 @@
       "chargeCost": null,
       "effectText": "未入力",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_n_3.png"
+      "imagePath": "/images/cards/03_himika_o_n_3.png"
     },
     {
       "id": "rikoiruban::re-s1-2::re",
@@ -7025,9 +7056,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 5,
+      "rangeMax": 8,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -7035,7 +7071,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】自ライフ→ダスト：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_n_3_s1_2.png"
+      "imagePath": "/images/cards/03_himika_o_n_3_s1_2.png"
     },
     {
       "id": "furubasuto::re-s1-1::re",
@@ -7053,9 +7089,15 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rangeMin": 5,
+      "rangeMax": 9,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7063,7 +7105,7 @@
       "chargeCost": null,
       "effectText": "【常時】この《攻撃》がダメージを与えるならば、相手は片方を選ぶのではなく両方のダメージを受ける。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_n_4.png"
+      "imagePath": "/images/cards/03_himika_o_n_4.png"
     },
     {
       "id": "bakkusuteppu::re-s1-1::re",
@@ -7089,7 +7131,7 @@
       "chargeCost": null,
       "effectText": "カードを1枚引く。ダスト→間合：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_n_5.png"
+      "imagePath": "/images/cards/03_himika_o_n_5.png"
     },
     {
       "id": "bakkudorafuto::re-s1-1::re",
@@ -7105,16 +7147,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 5,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7122,7 +7157,7 @@
       "chargeCost": null,
       "effectText": "相手を畏縮させる。連火―このカードがこのターンに使用した3枚目以降のカードならば、このターンにあなたが次に行う他のメガミによるオーラへのダメージが3以下の《攻撃》は+1/+1となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_n_6.png"
+      "imagePath": "/images/cards/03_himika_o_n_6.png"
     },
     {
       "id": "rirodingu::re-s1-1::re",
@@ -7138,13 +7173,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2
-      ],
-      "rangeMin": 0,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7152,7 +7183,7 @@
       "chargeCost": 3,
       "effectText": "【展開中】カードの矢印(→)により間合にある桜花結晶は移動しない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_n_7.png"
+      "imagePath": "/images/cards/03_himika_o_n_7.png"
     },
     {
       "id": "reddobaretto::re-s1-1::re",
@@ -7168,9 +7199,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 5,
+      "rangeMax": 10,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": 0,
@@ -7178,7 +7216,7 @@
       "chargeCost": null,
       "effectText": "",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_s_1.png"
+      "imagePath": "/images/cards/03_himika_o_s_1.png"
     },
     {
       "id": "kurimuzonzero::re-s1-1::re",
@@ -7194,9 +7232,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2
+      ],
+      "rangeMin": 0,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 5,
@@ -7204,7 +7246,7 @@
       "chargeCost": null,
       "effectText": "【常時】この《攻撃》がダメージを与えるならば、相手は片方を選ぶのではなく両方のダメージを受ける。【常時】現在の間合が0ならば、この《攻撃》は対応不可を得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_s_2.png"
+      "imagePath": "/images/cards/03_himika_o_s_2.png"
     },
     {
       "id": "sukarettoimajin::re-s1-1::re",
@@ -7220,13 +7262,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -7234,7 +7272,7 @@
       "chargeCost": null,
       "effectText": "カードを2枚引く。その後、あなたは手札を1枚伏せ札にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_s_3.png"
+      "imagePath": "/images/cards/03_himika_o_s_3.png"
     },
     {
       "id": "amirionfirudo::re-s1-1::re",
@@ -7260,7 +7298,7 @@
       "chargeCost": null,
       "effectText": "連火-このカードがこのターンに使用した3枚目以降のカードならば、ダスト→間合：2----【再起】あなたの手札が0枚である。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_o_s_4.png"
+      "imagePath": "/images/cards/03_himika_o_s_4.png"
     },
     {
       "id": "kaenryuu::re-s1-1::re",
@@ -7277,17 +7315,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
         1,
         2,
-        3,
-        4,
-        5,
-        6,
-        7
+        3
       ],
-      "rangeMin": 0,
-      "rangeMax": 7,
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7295,7 +7328,7 @@
       "chargeCost": null,
       "effectText": "【常時】連火―このカードがこのターンに使用した3枚目以降のカードならば、この《攻撃》は+0/+1となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_a1_n_2.png"
+      "imagePath": "/images/cards/03_himika_a1_n_2.png"
     },
     {
       "id": "satsui::re-s1-1::re",
@@ -7311,11 +7344,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7323,7 +7354,7 @@
       "chargeCost": null,
       "effectText": "あなたの手札が0枚ならば、相オーラ→ダスト：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_a1_n_5.png"
+      "imagePath": "/images/cards/03_himika_a1_n_5.png"
     },
     {
       "id": "entenkurenaihimika::re-s1-1::re",
@@ -7341,9 +7372,18 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 0,
+      "rangeMax": 7,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -7351,7 +7391,7 @@
       "chargeCost": null,
       "effectText": "対応不可【常時】Xは8から現在の間合を引いた値に等しい。【攻撃後】あなたは敗北する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/3_himika_a1_s_2.png"
+      "imagePath": "/images/cards/03_himika_a1_s_2.png"
     },
     {
       "id": "sukinagashi::re-s1-1::re",
@@ -7368,11 +7408,9 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3,
         4
       ],
-      "rangeMin": 2,
+      "rangeMin": 4,
       "rangeMax": 4,
       "auraDamage": null,
       "lifeDamage": 1,
@@ -7381,7 +7419,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】境地-あなたの集中力が2ならば、このカードを山札の上に戻す。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_n_1.png"
+      "imagePath": "/images/cards/04_tokoyo_o_n_1.png"
     },
     {
       "id": "haneusagi::re-s1-1::re",
@@ -7401,13 +7439,13 @@
       "rangeMin": null,
       "rangeMax": null,
       "auraDamage": 1,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "現在の間合が3以下ならば、ダスト→間合：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_n_2.png"
+      "imagePath": "/images/cards/04_tokoyo_o_n_2.png"
     },
     {
       "id": "miyabiuchi::re-s1-1::re",
@@ -7425,9 +7463,13 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7435,7 +7477,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】境地-あなたの集中力が2ならば、対応した切札でない《攻撃》を打ち消す。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_n_3.png"
+      "imagePath": "/images/cards/04_tokoyo_o_n_3.png"
     },
     {
       "id": "shibu::re-s1-1::re",
@@ -7463,7 +7505,7 @@
       "chargeCost": null,
       "effectText": "集中力を1得て、以下から1つを選ぶ。・自フレア→自オーラ：1・自オーラ→間合：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_n_4.png"
+      "imagePath": "/images/cards/04_tokoyo_o_n_4.png"
     },
     {
       "id": "harebutai::re-s1-1::re",
@@ -7489,7 +7531,7 @@
       "chargeCost": 2,
       "effectText": "終端【展開時】あなたの集中力は2になる。【破棄時】攻撃『適正距離3-6、-/1』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_n_5.png"
+      "imagePath": "/images/cards/04_tokoyo_o_n_5.png"
     },
     {
       "id": "kazabutai::re-s1-1::re",
@@ -7505,21 +7547,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7527,7 +7557,7 @@
       "chargeCost": 2,
       "effectText": "【展開時】間合→自オーラ：2【破棄時】自オーラ→間合：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_n_6.png"
+      "imagePath": "/images/cards/04_tokoyo_o_n_6.png"
     },
     {
       "id": "kanamegaeshi::re-s1-1::re",
@@ -7545,12 +7575,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7558,7 +7585,7 @@
       "chargeCost": null,
       "effectText": "捨て札か伏せ札からカードを2枚まで選ぶ。それらのカードを好きな順で山札の底に置く。ダスト→自オーラ：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_n_7.png"
+      "imagePath": "/images/cards/04_tokoyo_o_n_7.png"
     },
     {
       "id": "kuonnohana::re-s1-1::re",
@@ -7577,15 +7604,20 @@
         "reaction"
       ],
       "ranges": [
+        0,
+        1,
+        2,
         3,
         4,
         5,
         6,
         7,
-        8
+        8,
+        9,
+        10
       ],
-      "rangeMin": 3,
-      "rangeMax": 8,
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": 5,
@@ -7593,7 +7625,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】対応した《攻撃》を打ち消す。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_s_1.png"
+      "imagePath": "/images/cards/04_tokoyo_o_s_1.png"
     },
     {
       "id": "chitosenotori::re-s1-1::re",
@@ -7609,9 +7641,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -7619,7 +7654,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】山札を再構成する。(その際にダメージは受けない)",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_s_2.png"
+      "imagePath": "/images/cards/04_tokoyo_o_s_2.png"
     },
     {
       "id": "mukyuunokaze::re-s1-1::re",
@@ -7636,10 +7671,15 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
       ],
-      "rangeMin": 5,
-      "rangeMax": 5,
+      "rangeMin": 3,
+      "rangeMax": 8,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -7647,7 +7687,7 @@
       "chargeCost": null,
       "effectText": "対応不可【攻撃後】相手は手札から《攻撃》でないカード1枚を捨て札にする。それが行えない場合、相手は手札を公開する。----【再起】境地-あなたの集中力が2である。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_s_3.png"
+      "imagePath": "/images/cards/04_tokoyo_o_s_3.png"
     },
     {
       "id": "tokoyonotsuki::re-s1-1::re",
@@ -7673,7 +7713,7 @@
       "chargeCost": null,
       "effectText": "あなたの集中力は2になり、相手の集中力は0になり、相手を畏縮させる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_o_s_4.png"
+      "imagePath": "/images/cards/04_tokoyo_o_s_4.png"
     },
     {
       "id": "kanadenagashi::re-s1-1::re",
@@ -7689,9 +7729,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5
+      ],
+      "rangeMin": 5,
+      "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7699,7 +7741,7 @@
       "chargeCost": null,
       "effectText": "【常時】トコヨの切札が使用済ならば、この《攻撃》は対応不可を得る。【攻撃後】境地―あなたの集中力が2または他のメガミの切札が使用済ならば、このカードを山札の上か底に置く。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_a1_n_1.png"
+      "imagePath": "/images/cards/04_tokoyo_a1_n_1.png"
     },
     {
       "id": "gassou::re-s1-1::re",
@@ -7717,20 +7759,17 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 3,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "相オーラ→ダスト：1このカードを対応で使用したならば、さらに相オーラ→ダスト：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_a1_n_1.png"
+      "imagePath": "/images/cards/04_tokoyo_a1_n_1.png"
     },
     {
       "id": "nijuusousuidanyoumei::re-s1-1::re",
@@ -7746,13 +7785,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -7760,7 +7795,7 @@
       "chargeCost": null,
       "effectText": "【常時】境地―あなたの集中力が2ならば、このカードの消費は1小さくなる。このターン中、あなたは集中力を支払えない。【使用済】あなたが他のメガミのカードで対応した時、捨て札か伏せ札のカードを1枚選び、それを山札の底に置いてもよい。----【即再起】あなたが《攻撃》によりライフに1以上のダメージを受ける。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_a1_s_3.png"
+      "imagePath": "/images/cards/04_tokoyo_a1_s_3.png"
     },
     {
       "id": "osoregasume::re-s1-1::re",
@@ -7778,9 +7813,12 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7788,7 +7826,7 @@
       "chargeCost": null,
       "effectText": "【常時】相手の集中力が0ならば、この《攻撃》のダメージはあなたが選ぶ。【攻撃後】境地―あなたの集中力が2ならば、対応した切札でない《攻撃》は-X/-Yとなる。Xはこの《攻撃》が与えたオーラへのダメージ、Yはライフへのダメージに等しい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_a2_n_3.png"
+      "imagePath": "/images/cards/04_tokoyo_a2_n_3.png"
     },
     {
       "id": "yuukyuunoyuki::re-s1-1::re",
@@ -7806,10 +7844,11 @@
       "subtypes": [],
       "ranges": [
         3,
-        4
+        4,
+        5
       ],
       "rangeMin": 3,
-      "rangeMax": 4,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -7817,7 +7856,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】相手がオーラへのダメージを選んだならば、相フレア→自オーラ：1----【再起】相手の集中力が1である。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_a2_s_2.png"
+      "imagePath": "/images/cards/04_tokoyo_a2_s_2.png"
     },
     {
       "id": "adayorinoyaezakura::re-s1-1::re",
@@ -7833,11 +7872,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2
-      ],
-      "rangeMin": 2,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -7845,7 +7882,7 @@
       "chargeCost": null,
       "effectText": "あなたは基本動作《纏い》を5回行う。【使用済】あなたのカードの矢印効果があなたのオーラへと桜花結晶を動かすならば、その間だけオーラの上限を8として扱う。【使用済】あなたの開始フェイズの開始時にあなたのオーラが6以上ならば、攻撃『適正距離0-8、-/1』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/4_tokoyo_a2_s_3.png"
+      "imagePath": "/images/cards/04_tokoyo_a2_s_3.png"
     },
     {
       "id": "koushi::re-s1-1::re",
@@ -7861,9 +7898,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -7871,7 +7911,7 @@
       "chargeCost": null,
       "effectText": "設置",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_n_1.png"
+      "imagePath": "/images/cards/05_oboro_o_n_1.png"
     },
     {
       "id": "kagebishi::re-s1-1::re",
@@ -7888,12 +7928,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3,
-        4
+        2
       ],
       "rangeMin": 2,
-      "rangeMax": 4,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7901,7 +7939,7 @@
       "chargeCost": null,
       "effectText": "設置対応不可【攻撃後】このカードを伏せ札から使用したならば、相手の手札を見てその中から1枚を選び、それを伏せ札にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_n_2.png"
+      "imagePath": "/images/cards/05_oboro_o_n_2.png"
     },
     {
       "id": "bunshinnojutsu::re-s1-1::re",
@@ -7927,7 +7965,7 @@
       "chargeCost": null,
       "effectText": "伏せ札から《全力》でないカードを1枚選び、そのカードを使用する。その後、そのカードが捨て札にあるならば捨て札からもう1回使用する。《攻撃》カードが使用されたならばそれらの《攻撃》は対応不可を得る（2回ともに対応不可を得る）。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_n_3.png"
+      "imagePath": "/images/cards/05_oboro_o_n_3.png"
     },
     {
       "id": "zangekiranbu::re-s1-1::re",
@@ -7945,9 +7983,13 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -7955,7 +7997,7 @@
       "chargeCost": null,
       "effectText": "【常時】相手がこのターン中にオーラへのダメージを受けているならば、この《攻撃》は+1/+1となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_n_4.png"
+      "imagePath": "/images/cards/05_oboro_o_n_4.png"
     },
     {
       "id": "ninpo::re-s1-1::re",
@@ -7981,7 +8023,7 @@
       "chargeCost": null,
       "effectText": "設置ダスト→間合：1このカードを伏せ札から使用したならば、伏せ札から設置を持つカードを1枚まで選び、それを使用してもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_n_5.png"
+      "imagePath": "/images/cards/05_oboro_o_n_5.png"
     },
     {
       "id": "yuudou::re-s1-1::re",
@@ -7999,12 +8041,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8012,7 +8051,7 @@
       "chargeCost": null,
       "effectText": "設置以下から１つを選ぶ。・間合→相オーラ：1・相オーラ→相フレア：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_n_6.png"
+      "imagePath": "/images/cards/05_oboro_o_n_6.png"
     },
     {
       "id": "seitaikassei::re-s1-1::re",
@@ -8038,7 +8077,7 @@
       "chargeCost": 4,
       "effectText": "隙設置【破棄時】あなたの使用済の切札を1枚選び、それを未使用に戻す。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_n_7.png"
+      "imagePath": "/images/cards/05_oboro_o_n_7.png"
     },
     {
       "id": "seitaikassei::re-s1-2::re",
@@ -8064,7 +8103,7 @@
       "chargeCost": 4,
       "effectText": "隙設置【破棄時】あなたの使用済の切札を1枚選び、それを未使用に戻す。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_n_7_s1_2.png"
+      "imagePath": "/images/cards/05_oboro_o_n_7_s1_2.png"
     },
     {
       "id": "kumasuke::re-s1-1::re",
@@ -8084,13 +8123,10 @@
       ],
       "ranges": [
         3,
-        4,
-        5,
-        6,
-        7
+        4
       ],
       "rangeMin": 3,
-      "rangeMax": 7,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -8098,7 +8134,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】攻撃『適正距離3-4、2/2』をX回行う。Xはあなたの伏せ札の枚数に等しい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_s_1.png"
+      "imagePath": "/images/cards/05_oboro_o_s_1.png"
     },
     {
       "id": "tobikage::re-s1-1::re",
@@ -8116,13 +8152,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -8130,7 +8162,7 @@
       "chargeCost": null,
       "effectText": "伏せ札から《全力》でないカードを１枚まで選び、それを使用してもよい。この際、このカードが対応している《攻撃》があるならば、使用されたカードはそれに対応しているものと扱う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_s_2.png"
+      "imagePath": "/images/cards/05_oboro_o_s_2.png"
     },
     {
       "id": "urouo::re-s1-1::re",
@@ -8146,13 +8178,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -8160,7 +8188,7 @@
       "chargeCost": 3,
       "effectText": "【展開時】あなたは捨て札を好きな枚数だけ伏せ札にする。【展開中】あなたが伏せ札から使用するカードの矢印は両矢印（⇔）になる。【展開中/使用済】山札を再構成する直前に設置を持つ《攻撃》でないカードを追加で1枚伏せ札から使用できる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_s_3.png"
+      "imagePath": "/images/cards/05_oboro_o_s_3.png"
     },
     {
       "id": "mikazura::re-s1-1::re",
@@ -8176,9 +8204,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 0,
@@ -8186,7 +8220,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】ダスト→自フレア：1----【再起】あなたのフレアが0である。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_o_s_4.png"
+      "imagePath": "/images/cards/05_oboro_o_s_4.png"
     },
     {
       "id": "shuriken::re-s1-1::re",
@@ -8202,9 +8236,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -8212,7 +8250,7 @@
       "chargeCost": null,
       "effectText": "【常時】あなたの終了フェイズに両者の伏せ札が合計5枚以上あるならば、このカードを捨て札から手札に戻してもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a1_n_2.png"
+      "imagePath": "/images/cards/05_oboro_a1_n_2.png"
     },
     {
       "id": "fuiuchi::re-s1-1::re",
@@ -8232,11 +8270,11 @@
       ],
       "ranges": [
         1,
-        3,
-        5
+        2,
+        3
       ],
       "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMax": 3,
       "auraDamage": 4,
       "lifeDamage": 3,
       "flareCost": null,
@@ -8244,7 +8282,7 @@
       "chargeCost": null,
       "effectText": "対応不可（通常札）【常時】この《攻撃》は-X/-Xとなる。Xは相手の伏せ札の枚数に等しい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a1_n_4.png"
+      "imagePath": "/images/cards/05_oboro_a1_n_4.png"
     },
     {
       "id": "kamishironoe::re-s1-1::re",
@@ -8262,12 +8300,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 0,
@@ -8275,7 +8310,7 @@
       "chargeCost": null,
       "effectText": "ゲーム外→自オーラ：1ゲーム外→自フレア：1このカードを取り除き、追加札から「最後の結晶」を未使用で得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a1_s_4.png"
+      "imagePath": "/images/cards/05_oboro_a1_s_4.png"
     },
     {
       "id": "saigonokesshou::re-s1-1::re",
@@ -8301,7 +8336,7 @@
       "chargeCost": null,
       "effectText": "【常時】このカードはこの効果でのみ使用できる。あなたが初めて敗北するならば、代わりにあなたのライフ全てをダストに送り、このカードを使用してもよい（消費は支払う）。手札を1枚伏せ札にし、ダスト→自ライフ：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a1_s_4_ex1.png"
+      "imagePath": "/images/cards/05_oboro_a1_s_4_ex1.png"
     },
     {
       "id": "horokunai::re-s1-1::re",
@@ -8317,9 +8352,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        3,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -8327,7 +8366,7 @@
       "chargeCost": null,
       "effectText": "設置【攻撃後】パーツを1つ組み立てる。【常時】使用されたこのカードが捨て札になるならば、代わりに伏せ札にしてもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_n_1.png"
+      "imagePath": "/images/cards/05_oboro_a2_n_1.png"
     },
     {
       "id": "gigasuke::re-s1-1::re",
@@ -8343,9 +8382,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 16,
@@ -8353,7 +8395,7 @@
       "chargeCost": null,
       "effectText": "【常時】このカードの消費はあなたの伏せ札の枚数と組み立てられたパーツの数の合計だけ少なくなる。【攻撃後】攻撃『適正距離3-4、2/1』を3回行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_s_1.png"
+      "imagePath": "/images/cards/05_oboro_a2_s_1.png"
     },
     {
       "id": "oboromonjodenshikanshou::re-s1-1::re",
@@ -8381,7 +8423,7 @@
       "chargeCost": null,
       "effectText": "パーツを1つ組み立て、基本動作を1回まで行う。【使用済】山札を再構成する直前に、組み立てられているパーツが1つ以下になるように解体してもよい。そうした場合、パーツをX個組み立てる。Xは伏せ札の枚数の半分(切り上げ)に等しい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_s_3.png"
+      "imagePath": "/images/cards/05_oboro_a2_s_3.png"
     },
     {
       "id": "kasutamupatsue::re-s1-1::re",
@@ -8407,7 +8449,7 @@
       "chargeCost": null,
       "effectText": "----<壱>対応不可（《付与》）--------<弐>対応不可（《攻撃》）--------<参>対応不可（《行動》）--------<肆>対応不可（通常札）",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_cp_1.png"
+      "imagePath": "/images/cards/05_oboro_a2_cp_1.png"
     },
     {
       "id": "kasutamupatsubi::re-s1-1::re",
@@ -8423,12 +8465,9 @@
       "obtainFrom": "horokunai,oboromonjodenshikanshou",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8436,7 +8475,7 @@
       "chargeCost": null,
       "effectText": "----<壱>【常時】この《攻撃》は+0/+0となる。--------<弐>【常時】この《攻撃》は+0/+1となる。--------<参>【常時】この《攻撃》は+1/+0となる。--------<肆>【常時】この《攻撃》は+1/+1となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_cp_2.png"
+      "imagePath": "/images/cards/05_oboro_a2_cp_2.png"
     },
     {
       "id": "kasutamupatsushi::re-s1-1::re",
@@ -8452,12 +8491,9 @@
       "obtainFrom": "horokunai,oboromonjodenshikanshou",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        3,
-        6
-      ],
-      "rangeMin": 3,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8465,7 +8501,7 @@
       "chargeCost": null,
       "effectText": "----<壱>【攻撃後】ダスト→間合：1--------<弐>【攻撃後】ダスト⇔間合：1--------<参>【攻撃後】ダスト⇔間合：1--------<肆>【攻撃後】ダスト⇔間合：1 あなたは集中力を1得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_cp_3.png"
+      "imagePath": "/images/cards/05_oboro_a2_cp_3.png"
     },
     {
       "id": "kasutamupatsudi::re-s1-1::re",
@@ -8481,13 +8517,9 @@
       "obtainFrom": "horokunai,oboromonjodenshikanshou",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2
-      ],
-      "rangeMin": 0,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8495,7 +8527,7 @@
       "chargeCost": null,
       "effectText": "----<壱>【攻撃後】捨て札を1枚まで選び、それを伏せ札にする。--------<弐>【攻撃後】伏せ札からカードを1枚まで選び、それを山札の底に置く。--------<参>【攻撃後】伏せ札からカードを2枚まで選び、それらを好きな順で山札の底に置く。--------<肆>【攻撃後】捨て札か伏せ札からカードを2枚まで選び、それらを好きな順で山札の底に置く。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_cp_4.png"
+      "imagePath": "/images/cards/05_oboro_a2_cp_4.png"
     },
     {
       "id": "meinpatsuekkusu::re-s1-1::re",
@@ -8512,15 +8544,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        2,
         4,
-        5,
-        6
+        5
       ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -8528,7 +8556,7 @@
       "chargeCost": null,
       "effectText": "デジ設置",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_mp_1.png"
+      "imagePath": "/images/cards/05_oboro_a2_mp_1.png"
     },
     {
       "id": "meinpatsuwai::re-s1-1::re",
@@ -8545,13 +8573,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        4,
-        5,
+        3,
         6
       ],
-      "rangeMin": 0,
+      "rangeMin": 3,
       "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 1,
@@ -8560,7 +8585,7 @@
       "chargeCost": null,
       "effectText": "デジ設置",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_mp_2.png"
+      "imagePath": "/images/cards/05_oboro_a2_mp_2.png"
     },
     {
       "id": "meinpatsuzetto::re-s1-1::re",
@@ -8579,21 +8604,18 @@
       "ranges": [
         0,
         1,
-        2,
-        3,
-        4,
-        5
+        2
       ],
       "rangeMin": 0,
-      "rangeMax": 5,
+      "rangeMax": 2,
       "auraDamage": 1,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "デジ設置【攻撃後】相手がライフへのダメージを選んだならば、相手を畏縮させる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/5_oboro_a2_mp_3.png"
+      "imagePath": "/images/cards/05_oboro_a2_mp_3.png"
     },
     {
       "id": "shikomibari-fukumibari::re-s1-1::re",
@@ -8626,7 +8648,7 @@
       "chargeCost": null,
       "effectText": "通常札(閉)適正距離4-6、3/1(開)適正距離0-2、1/2",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_n_1.png"
+      "imagePath": "/images/cards/6_yuki_hi_o_n_1.png"
     },
     {
       "id": "shikomibi-nekodamashi::re-s1-1::re",
@@ -8642,9 +8664,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8652,7 +8680,7 @@
       "chargeCost": null,
       "effectText": "通常札(閉)適正距離4-6、1/1【攻撃後】傘の開閉を行ってもよい。(開)適正距離0-1、1/1【攻撃後】傘の開閉を行ってもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_n_2.png"
+      "imagePath": "/images/cards/06_yukihi_o_n_2.png"
     },
     {
       "id": "furiharai-taguriyose::re-s1-1::re",
@@ -8668,9 +8696,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 0,
+      "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8678,7 +8713,7 @@
       "chargeCost": null,
       "effectText": "通常札(閉)適正距離2-5、1/1【攻撃後】ダスト⇔間合：1(開)適正距離0-2、1/1【攻撃後】間合→ダスト：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_n_3.png"
+      "imagePath": "/images/cards/06_yukihi_o_n_3.png"
     },
     {
       "id": "furimawashi-tsukisashi::re-s1-1::re",
@@ -8696,9 +8731,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8706,7 +8748,7 @@
       "chargeCost": null,
       "effectText": "通常札(閉)適正距離4-6、5/-(開)適正距離0-2、-/2",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_n_4.png"
+      "imagePath": "/images/cards/06_yukihi_o_n_4.png"
     },
     {
       "id": "kasamawashi::re-s1-1::re",
@@ -8722,15 +8764,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        4,
-        5
-      ],
-      "rangeMin": 0,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8738,7 +8774,7 @@
       "chargeCost": null,
       "effectText": "傘の開閉を行う。その後、ダスト→自オーラ：1【常時】あなたが傘の開閉を行った時、このカードを手札から公開してもよい。そうした場合、ダスト→自オーラ：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_n_5.png"
+      "imagePath": "/images/cards/06_yukihi_o_n_5.png"
     },
     {
       "id": "hikiashi-mogurikomi::re-s1-1::re",
@@ -8756,13 +8792,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        0,
-        4,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8770,7 +8802,7 @@
       "chargeCost": null,
       "effectText": "通常札(閉)ダスト→間合：1(開)間合→ダスト：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_n_6.png"
+      "imagePath": "/images/cards/06_yukihi_o_n_6.png"
     },
     {
       "id": "enmusubi::re-s1-1::re",
@@ -8796,7 +8828,7 @@
       "chargeCost": 2,
       "effectText": "【展開時】間合→ダスト：1【破棄時】ダスト→間合：1【常時】あなたの傘が開いているならば、このカードの矢印(→)は逆になる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_n_7.png"
+      "imagePath": "/images/cards/06_yukihi_o_n_7.png"
     },
     {
       "id": "harariyuki::re-s1-1::re",
@@ -8812,9 +8844,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "rangeMin": 0,
+      "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -8822,7 +8860,7 @@
       "chargeCost": null,
       "effectText": "(閉)適正距離4-5、3/1【攻撃後】あなたは集中力を1得る。(開)適正距離0-2、0/0----【即再起】あなたが傘の開閉を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_s_1.png"
+      "imagePath": "/images/cards/06_yukihi_o_s_1.png"
     },
     {
       "id": "yuraribi::re-s1-1::re",
@@ -8838,9 +8876,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        4,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -8848,7 +8890,7 @@
       "chargeCost": null,
       "effectText": "(閉)適正距離4-6、0/0(開)適正距離0、4/5",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_s_2.png"
+      "imagePath": "/images/cards/06_yukihi_o_s_2.png"
     },
     {
       "id": "dororiura::re-s1-1::re",
@@ -8876,7 +8918,7 @@
       "chargeCost": 7,
       "effectText": "【展開中】あなたのユキヒの《攻撃》は傘を開いた状態と傘を閉じた状態両方の適正距離を持つ。",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_s_3.png"
+      "imagePath": "/images/cards/06_yukihi_o_s_3.png"
     },
     {
       "id": "kururimi::re-s1-1::re",
@@ -8904,7 +8946,7 @@
       "chargeCost": null,
       "effectText": "傘の開閉を行う。ダスト→自オーラ：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_o_s_4.png"
+      "imagePath": "/images/cards/06_yukihi_o_s_4.png"
     },
     {
       "id": "chikarazoe-odoshitsuke::re-s1-1::re",
@@ -8921,23 +8963,22 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        1,
         2,
         3,
         4,
-        5,
-        6,
-        7
+        5
       ],
-      "rangeMin": 2,
-      "rangeMax": 7,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "rangeMin": 1,
+      "rangeMax": 5,
+      "auraDamage": 0,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "(閉)適正距離3-5、2/1【常時】あなたの付与札に合計4つ以上の桜花結晶があるならば、この《攻撃》は+0/+1となる。(開)適正距離1-2、1/2【常時】あなたの付与札に合計4つ以上の桜花結晶があるならば、この《攻撃》は+1/+0となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_a1_n_2.png"
+      "imagePath": "/images/cards/06_yukihi_a1_n_2.png"
     },
     {
       "id": "yokoito-tateito::re-s1-1::re",
@@ -8954,23 +8995,26 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        0,
+        1,
         2,
         3,
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
-      "rangeMin": 2,
-      "rangeMax": 7,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "rangeMin": 0,
+      "rangeMax": 8,
+      "auraDamage": 1,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "(閉)適正距離2-8、1/1【攻撃後】このターンにあなたが次に行う他のメガミによる《攻撃》は距離拡大（遠1）と距離拡大（近1）を得る。このカードを山札の底に置く。(開)適正距離0-4、0/0【攻撃後】このターン中にあなたが他のカードを使用していないならば、あなたの捨て札にある他のメガミの《全カ》でないカード1枚を使用する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_a1_n_4.png"
+      "imagePath": "/images/cards/06_yukihi_a1_n_4.png"
     },
     {
       "id": "yokoito-tateito::re-s1-2::re",
@@ -8987,6 +9031,9 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        0,
+        1,
+        2,
         3,
         4,
         5,
@@ -8994,16 +9041,16 @@
         7,
         8
       ],
-      "rangeMin": 3,
+      "rangeMin": 0,
       "rangeMax": 8,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "auraDamage": 1,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "(閉)適正距離2-8、1/1【攻撃後】このターンにあなたが次に行う他のメガミによる《攻撃》は距離拡大（遠1）と距離拡大（近1）を得る。このカードを山札の底に置く。(開)適正距離0-4、0/0【攻撃後】このターン中にあなたが他のカードを使用していないならば、あなたの捨て札にある他のメガミの《全カ》でないカード1枚を使用する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_a1_n_4_s1_2.png"
+      "imagePath": "/images/cards/06_yukihi_a1_n_4_s1_2.png"
     },
     {
       "id": "hirariori::re-s1-1::re",
@@ -9029,7 +9076,7 @@
       "chargeCost": 1,
       "effectText": "(閉)【展開中】あなたが他のメガミの通常札をあなたの各ターンに初めて使用した時、その解決後にあなたは集中力を1得て、ダストからこのカードの上に桜花結晶を3つ置いてもよい。(開)【展開中】あなたの開始フェイズの開始時に攻撃『適正距離0-5、2/2』を行う",
       "sourceRef": null,
-      "imagePath": "/images/cards/6_yukihi_a1_s_2.png"
+      "imagePath": "/images/cards/06_yukihi_a1_s_2.png"
     },
     {
       "id": "ritsuron::re-s1-1::re",
@@ -9045,9 +9092,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 2,
+      "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -9055,7 +9109,7 @@
       "chargeCost": null,
       "effectText": "【常時】相手の山札に2枚以上のカードがあるならば、この《攻撃》はダメージを与える代わりに山札の上から2枚を伏せ札にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_n_1.png"
+      "imagePath": "/images/cards/07_shinra_o_n_1.png"
     },
     {
       "id": "hanron::re-s1-1::re",
@@ -9073,9 +9127,16 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 2,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": null,
       "flareCost": null,
@@ -9083,7 +9144,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】対応した切札でなく、オーラへのダメージが「-」でない《攻撃》のダメージを打ち消す。【攻撃後】相手はカードを1枚引く。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_n_2.png"
+      "imagePath": "/images/cards/07_shinra_o_n_2.png"
     },
     {
       "id": "kiben::re-s1-1::re",
@@ -9101,9 +9162,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 3,
+      "rangeMax": 8,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": null,
@@ -9111,7 +9179,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】計略を実行し、次の計略を準備する。[神算]相手の山札の上から3枚を伏せ札にする。[鬼謀]相手の捨て札にあるカードを1枚選び、それを使用してもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_n_3.png"
+      "imagePath": "/images/cards/07_shinra_o_n_3.png"
     },
     {
       "id": "inyou::re-s1-1::re",
@@ -9137,7 +9205,7 @@
       "chargeCost": null,
       "effectText": "相手の手札を見て、《攻撃》カードを1枚選んでもよい。そうした場合、そのカードを使用するか伏せ札にする。その後、そのカードが《全力》を持つならば現在のフェイズを終了する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_n_4.png"
+      "imagePath": "/images/cards/07_shinra_o_n_4.png"
     },
     {
       "id": "sendou::re-s1-1::re",
@@ -9165,7 +9233,7 @@
       "chargeCost": null,
       "effectText": "計略を実行し、次の計略を準備する。[神算]ダスト→間合：1[鬼謀]間合→相オーラ：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_n_5.png"
+      "imagePath": "/images/cards/07_shinra_o_n_5.png"
     },
     {
       "id": "sougo::re-s1-1::re",
@@ -9191,7 +9259,7 @@
       "chargeCost": 2,
       "effectText": "【破棄時】計略を実行し、次の計略を準備する。[神算]あなたは集中力を1得て、このカードを山札の一番上に置く。[鬼謀]相手の手札が1枚以下ならば、相手を畏縮させ、相手はカードを3枚引き、相手は手札を2枚捨て札にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_n_6.png"
+      "imagePath": "/images/cards/07_shinra_o_n_6.png"
     },
     {
       "id": "ronpa::re-s1-1::re",
@@ -9219,7 +9287,7 @@
       "chargeCost": 4,
       "effectText": "【展開時】相手の捨て札にあるカード1枚を選び、このカードの下に封印する。【破棄時】このカードに封印されたカードを相手の捨て札に戻す。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_n_7.png"
+      "imagePath": "/images/cards/07_shinra_o_n_7.png"
     },
     {
       "id": "kanzenronpa::re-s1-1::re",
@@ -9245,7 +9313,7 @@
       "chargeCost": null,
       "effectText": "相手の捨て札にあるカード1枚を選び、このカードの下に封印する。(ゲーム中に戻ることはない)",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_s_1.png"
+      "imagePath": "/images/cards/07_shinra_o_s_1.png"
     },
     {
       "id": "kaishikirikai::re-s1-1::re",
@@ -9271,7 +9339,7 @@
       "chargeCost": null,
       "effectText": "計略を実行し、次の計略を準備する。[神算]あなたの捨て札または使用済の切札から、《付与》カードを1枚選び、消費を支払わずにそれを使用する。そのカードが《全力》ならば現在のフェイズを終了する。[鬼謀]切札でない相手の付与札を1枚選ぶ。その上の桜花結晶全てをダストに送る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_s_2.png"
+      "imagePath": "/images/cards/07_shinra_o_s_2.png"
     },
     {
       "id": "tenchihanbaku::re-s1-1::re",
@@ -9289,16 +9357,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 0,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -9306,7 +9367,7 @@
       "chargeCost": 5,
       "effectText": "【展開中】あなたの《攻撃》のオーラへのダメージとライフへのダメージを入れ替える。（ダメージの入れ替えは、ダメージの増減より先に適用される）",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_s_3.png"
+      "imagePath": "/images/cards/07_shinra_o_s_3.png"
     },
     {
       "id": "shinrabanshou::re-s1-1::re",
@@ -9322,15 +9383,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 2,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 6,
@@ -9338,7 +9393,7 @@
       "chargeCost": 6,
       "effectText": "【展開時】ダスト→自ライフ：2【展開中】あなたの他の付与札が破棄された時、相手のライフに1ダメージを与える。【破棄時】あなたは敗北する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_o_s_4.png"
+      "imagePath": "/images/cards/07_shinra_o_s_4.png"
     },
     {
       "id": "shingon::re-s1-1::re",
@@ -9356,17 +9411,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -9374,7 +9421,7 @@
       "chargeCost": null,
       "effectText": "このカードを対応で使用したならば、計略を実行し、次の計略を準備する。[神算]相手の山札が3枚以上ならば、相手のライフに1ダメージを与える。[鬼謀]相手の山札が3枚以下ならば、相手のオーラに2ダメージを与える。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_a1_n_2.png"
+      "imagePath": "/images/cards/07_shinra_a1_n_2.png"
     },
     {
       "id": "shito::re-s1-1::re",
@@ -9392,17 +9439,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -9410,7 +9449,7 @@
       "chargeCost": 2,
       "effectText": "【展開時】集中力を1支払い、計略を準備してもよい。【展開時/破棄時】計略を実行し、次の計略を準備する。[神算]攻撃『適正距離1,3,5、2/2、不可避、【攻撃後】相手は相手の手札から1枚を選び、山札の底に置く』を行う。[鬼謀]攻撃『適正距離0,2,4、2/2、不可避、【攻撃後】相手の山札の上から1枚を捨て札にして、1枚を伏せ札にする』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_a1_n_7.png"
+      "imagePath": "/images/cards/07_shinra_a1_n_7.png"
     },
     {
       "id": "zenchikyouten::re-s1-1::re",
@@ -9428,9 +9467,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 0,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -9438,7 +9484,7 @@
       "chargeCost": null,
       "effectText": "対応不可【攻撃後】あなたは手札と伏せ札を好きな枚数だけ捨て札にする。その後、捨て札にあるカードから任意の数の計略を、任意の順で実行する。それら全てを解決し終えたら、次の計略を準備する。（神算を選んでいたら全て神算で実行する）",
       "sourceRef": null,
-      "imagePath": "/images/cards/7_shinra_a1_s_3.png"
+      "imagePath": "/images/cards/07_shinra_a1_s_3.png"
     },
     {
       "id": "enshingeki::re-s1-1::re",
@@ -9454,9 +9500,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 2,
+      "rangeMax": 6,
       "auraDamage": 5,
       "lifeDamage": 3,
       "flareCost": null,
@@ -9464,7 +9516,7 @@
       "chargeCost": null,
       "effectText": "遠心【攻撃後】現在のターンがあなたのターンならば、あなたと相手の手札を全て伏せ札にし、あなたの集中力は0になり、現在のフェイズを終了する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_1.png"
+      "imagePath": "/images/cards/08_hagane_o_n_1.png"
     },
     {
       "id": "safuujin::re-s1-1::re",
@@ -9480,9 +9532,17 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": 1,
       "lifeDamage": null,
       "flareCost": null,
@@ -9490,7 +9550,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】現在の間合がターン開始時の間合から2以上変化しているならば、相手の手札を1枚無作為に選び、それを捨て札にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_2.png"
+      "imagePath": "/images/cards/08_hagane_o_n_2.png"
     },
     {
       "id": "daichikudaki::re-s1-1::re",
@@ -9508,9 +9568,17 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -9518,7 +9586,7 @@
       "chargeCost": null,
       "effectText": "対応不可【攻撃後】相手の集中力は0になり、相手を畏縮させる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_3.png"
+      "imagePath": "/images/cards/08_hagane_o_n_3.png"
     },
     {
       "id": "daichikudaki::re-s1-2::re",
@@ -9543,14 +9611,10 @@
         3,
         4,
         5,
-        6,
-        7,
-        8,
-        9,
-        10
+        6
       ],
       "rangeMin": 0,
-      "rangeMax": 10,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -9558,7 +9622,7 @@
       "chargeCost": null,
       "effectText": "対応不可【攻撃後】相手の集中力は0になり、相手を畏縮させる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_3_s1_2.png"
+      "imagePath": "/images/cards/08_hagane_o_n_3_s1_2.png"
     },
     {
       "id": "chouhandou::re-s1-1::re",
@@ -9584,7 +9648,7 @@
       "chargeCost": null,
       "effectText": "現在の間合に応じて以下を行う。5以上…間合→自フレア：14以下…相フレア→間合：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_4.png"
+      "imagePath": "/images/cards/08_hagane_o_n_4.png"
     },
     {
       "id": "enburen::re-s1-1::re",
@@ -9610,7 +9674,7 @@
       "chargeCost": null,
       "effectText": "遠心相手のフレアが3以上ならば、相フレア→自オーラ：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_5.png"
+      "imagePath": "/images/cards/08_hagane_o_n_5.png"
     },
     {
       "id": "kanenarashi::re-s1-1::re",
@@ -9636,7 +9700,7 @@
       "chargeCost": null,
       "effectText": "遠心以下から１つを選ぶ。このターンにあなたが次に行う《攻撃》にそれを与える。・+2/+1・対応不可と距離拡大（遠1）",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_6.png"
+      "imagePath": "/images/cards/08_hagane_o_n_6.png"
     },
     {
       "id": "kanenarashi::re-s1-2::re",
@@ -9662,7 +9726,7 @@
       "chargeCost": null,
       "effectText": "遠心以下から１つを選ぶ。このターンにあなたが次に行う《攻撃》にそれを与える。・+2/+1・対応不可と距離拡大（遠1）",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_6_s1_2.png"
+      "imagePath": "/images/cards/08_hagane_o_n_6_s1_2.png"
     },
     {
       "id": "inryokuba::re-s1-1::re",
@@ -9688,7 +9752,7 @@
       "chargeCost": 2,
       "effectText": "全力化：【常時】このカードの持つ矢印（→）で動く桜花結晶は1つ多くなる。【展開時】間合→自オーラ：1【展開中】達人の間合は1小さくなる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_n_7.png"
+      "imagePath": "/images/cards/08_hagane_o_n_7.png"
     },
     {
       "id": "daitenkuukurasshu::re-s1-1::re",
@@ -9704,9 +9768,21 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -9714,7 +9790,7 @@
       "chargeCost": null,
       "effectText": "超克【常時】Xは現在の間合がターン開始時の間合からどれだけ変化しているかに等しい。YはXの半分（切り上げ）に等しい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_s_1.png"
+      "imagePath": "/images/cards/08_hagane_o_s_1.png"
     },
     {
       "id": "daihaganemegaroberu::re-s1-1::re",
@@ -9740,7 +9816,7 @@
       "chargeCost": null,
       "effectText": "あなたの他の切札が全て使用済ならば、ダスト→自ライフ：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_s_2.png"
+      "imagePath": "/images/cards/08_hagane_o_s_2.png"
     },
     {
       "id": "daijuuryokuatorakuto::re-s1-1::re",
@@ -9756,12 +9832,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -9769,7 +9842,7 @@
       "chargeCost": null,
       "effectText": "間合→自フレア：3----【再起】このターンにあなたが遠心を持つカードを使用しており、このカードを使用していない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_s_3.png"
+      "imagePath": "/images/cards/08_hagane_o_s_3.png"
     },
     {
       "id": "daisanmyakurisupekuto::re-s1-1::re",
@@ -9785,11 +9858,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -9797,7 +9868,7 @@
       "chargeCost": null,
       "effectText": "遠心以下を2回まで選ぶ。同じものを複数回選んでもよい。・あなたの山札を全て捨て札にする。・あなたの捨て札にある《全力》でないカードを1枚選び、それを使用する。この方法で使用した《付与》でないカードが捨て札になるならば、代わりに伏せ札にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_o_s_4.png"
+      "imagePath": "/images/cards/08_hagane_o_s_4.png"
     },
     {
       "id": "robi::re-s1-1::re",
@@ -9823,7 +9894,7 @@
       "chargeCost": null,
       "effectText": "現在の間合が3以上ならば、間合→自フレア：1間合→相フレア：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_a1_n_1.png"
+      "imagePath": "/images/cards/08_hagane_a1_n_1.png"
     },
     {
       "id": "senkaiki::re-s1-1::re",
@@ -9849,7 +9920,7 @@
       "chargeCost": null,
       "effectText": "現在の間合がターン開始時の間合から2以上変化しているならば、カードを1枚引き、あなたは集中力を1得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_a1_n_7.png"
+      "imagePath": "/images/cards/08_hagane_a1_n_7.png"
     },
     {
       "id": "dairenseimateriaru::re-s1-1::re",
@@ -9875,7 +9946,7 @@
       "chargeCost": null,
       "effectText": "終端このカードがあなたのカードならば、以下の効果を解決する。金床にカードがあるならばダストから金床に桜花結晶を1つ置く。金床にカードがないならば、手札から他のメガミの《攻撃》カードを1枚選び金床に置いてもよい。あなたの追加札から「錬成攻撃」を山札の底に1枚置く。----【再起】このターンにあなたが「錬成攻撃」を使用している。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_a1_s_1.png"
+      "imagePath": "/images/cards/08_hagane_a1_s_1.png"
     },
     {
       "id": "renseikougeki::re-s1-1::re",
@@ -9901,7 +9972,7 @@
       "chargeCost": null,
       "effectText": "【常時】このカードは名前、使用者とこの効果を除き金床にあるカードの複製になる。このカードは封印されず、手札にあるなら相手の効果で相手によって選ばれず、手札か伏せ札にないなら山札の再構成以外で山札や手札に戻らない。金床にある桜花結晶の個数に応じて以下の効果を得る。0以上…+1/+0となり、距離拡大（遠1）を得る。1以上…+1/+1となり、距離拡大（遠1）を得る。2以上…+1/+1となり、距離拡大（遠1）を得て、打ち消されない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/8_hagane_a1_s_1_ex1.png"
+      "imagePath": "/images/cards/08_hagane_a1_s_1_ex1.png"
     },
     {
       "id": "tobikunai::re-s1-1::re",
@@ -9917,9 +9988,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -9927,7 +10001,7 @@
       "chargeCost": null,
       "effectText": "",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_n_1.png"
+      "imagePath": "/images/cards/09_chikage_o_n_1.png"
     },
     {
       "id": "dokubari::re-s1-1::re",
@@ -9943,9 +10017,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -9953,7 +10029,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】毒袋から「麻痺毒」「幻覚毒」「弛緩毒」のいずれか1枚を選び、そのカードを相手の山札の一番上に置く。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_n_2.png"
+      "imagePath": "/images/cards/09_chikage_o_n_2.png"
     },
     {
       "id": "tonjutsu::re-s1-1::re",
@@ -9981,7 +10057,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】自オーラ→間合：1ダスト→間合：1【攻撃後】このターン中、相手は基本動作《前進》を行えない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_n_3.png"
+      "imagePath": "/images/cards/09_chikage_o_n_3.png"
     },
     {
       "id": "anki::re-s1-1::re",
@@ -10009,7 +10085,7 @@
       "chargeCost": null,
       "effectText": "全力化：【常時】この《攻撃》は+1/+2となる。全力化：【攻撃後】相手はあなたの毒袋を見てその中から1枚を選び、それを相手の手札に加える。【攻撃後】相手の手札に毒カードがあるならば、基本動作《纏い》を1回行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_n_4.png"
+      "imagePath": "/images/cards/09_chikage_o_n_4.png"
     },
     {
       "id": "dokugiri::re-s1-1::re",
@@ -10035,7 +10111,7 @@
       "chargeCost": null,
       "effectText": "毒袋から「麻痺毒」「幻覚毒」「弛緩毒」のいずれか1枚を選び、そのカードを相手の手札に加える。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_n_5.png"
+      "imagePath": "/images/cards/09_chikage_o_n_5.png"
     },
     {
       "id": "nukiashi::re-s1-1::re",
@@ -10061,7 +10137,7 @@
       "chargeCost": 4,
       "effectText": "隙【展開中】現在の間合は2減少する。(間合は0未満にならない)",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_n_6.png"
+      "imagePath": "/images/cards/09_chikage_o_n_6.png"
     },
     {
       "id": "deinei::re-s1-1::re",
@@ -10087,7 +10163,7 @@
       "chargeCost": 2,
       "effectText": "【展開中】相手は基本動作《後退》と《離脱》を行えない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_n_7.png"
+      "imagePath": "/images/cards/09_chikage_o_n_7.png"
     },
     {
       "id": "horobinomitamadoku::re-s1-1::re",
@@ -10113,7 +10189,7 @@
       "chargeCost": null,
       "effectText": "毒袋から「滅灯毒」を1枚選び、そのカードを相手の山札の一番上に置く。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_s_1.png"
+      "imagePath": "/images/cards/09_chikage_o_s_1.png"
     },
     {
       "id": "hankinomatoidoku::re-s1-1::re",
@@ -10139,7 +10215,7 @@
       "chargeCost": 3,
       "effectText": "【展開中】相手によるオーラへのダメージかライフへのダメージのどちらかが「-」である《攻撃》は打ち消される。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_s_2.png"
+      "imagePath": "/images/cards/09_chikage_o_s_2.png"
     },
     {
       "id": "hankinomatoidoku::re-s1-2::re",
@@ -10157,11 +10233,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -10169,7 +10243,7 @@
       "chargeCost": 3,
       "effectText": "【展開中】相手によるオーラへのダメージかライフへのダメージのどちらかが「-」である《攻撃》は打ち消される。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_s_2_s1_2.png"
+      "imagePath": "/images/cards/09_chikage_o_s_2_s1_2.png"
     },
     {
       "id": "rutennokasumidoku::re-s1-1::re",
@@ -10195,7 +10269,7 @@
       "chargeCost": null,
       "effectText": "【再起】相手の手札が2枚以上ある。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_s_3.png"
+      "imagePath": "/images/cards/09_chikage_o_s_3.png"
     },
     {
       "id": "yamikurachikagenoikirumichi::re-s1-1::re",
@@ -10223,7 +10297,7 @@
       "chargeCost": 4,
       "effectText": "【展開中】あなたが1以上のライフへのダメージを受けた時、このカードは未使用に戻し、このカードの上の桜花結晶は全てダストに送る。(破棄時効果は失敗する)【破棄時】あなたの他の切札が全て使用済ならば、あなたは勝利する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_s_4.png"
+      "imagePath": "/images/cards/09_chikage_o_s_4.png"
     },
     {
       "id": "mahidoku::re-s1-1::re",
@@ -10249,7 +10323,7 @@
       "chargeCost": null,
       "effectText": "【常時】このターン中にあなたが基本動作を行ったならば、このカードは使用できない。このカードを相手の毒袋に戻す。その後、このフェイズを終了する。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_p_1.png"
+      "imagePath": "/images/cards/09_chikage_o_p_1.png"
     },
     {
       "id": "genkakudoku::re-s1-1::re",
@@ -10275,7 +10349,7 @@
       "chargeCost": null,
       "effectText": "このカードを相手の毒袋に戻す。自フレア→ダスト：2",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_p_2.png"
+      "imagePath": "/images/cards/09_chikage_o_p_2.png"
     },
     {
       "id": "shikandoku::re-s1-1::re",
@@ -10301,7 +10375,7 @@
       "chargeCost": 3,
       "effectText": "【展開中】あなたは《攻撃》カードを使用できない。【破棄時】このカードを相手の毒袋に戻す。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_p_3.png"
+      "imagePath": "/images/cards/09_chikage_o_p_3.png"
     },
     {
       "id": "horobidoku::re-s1-1::re",
@@ -10327,7 +10401,7 @@
       "chargeCost": null,
       "effectText": "自オーラ→ダスト：3",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_o_p_4.png"
+      "imagePath": "/images/cards/09_chikage_o_p_4.png"
     },
     {
       "id": "shikakebangasa::re-s1-1::re",
@@ -10343,9 +10417,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -10353,7 +10429,7 @@
       "chargeCost": null,
       "effectText": "不可避【常時】相手の手札が2枚以上あるならば、この《攻撃》は距離拡大(近2)と距離拡大(遠2)を得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_a1_n_5.png"
+      "imagePath": "/images/cards/09_chikage_a1_n_5.png"
     },
     {
       "id": "funjin::re-s1-1::re",
@@ -10379,7 +10455,7 @@
       "chargeCost": null,
       "effectText": "相手の手札が2枚以上あるならば、あなたは集中力を1得る。間合⇔ダスト：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_a1_n_6.png"
+      "imagePath": "/images/cards/09_chikage_a1_n_6.png"
     },
     {
       "id": "zanshinokizunadoku::re-s1-1::re",
@@ -10405,7 +10481,7 @@
       "chargeCost": null,
       "effectText": "対応不可（通常札）【常時】Xは相手の手札にあるカードの枚数の2倍に等しい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/9_chikage_a1_s_4.png"
+      "imagePath": "/images/cards/09_chikage_a1_s_4.png"
     },
     {
       "id": "erekiteru::re-s1-1::re",
@@ -10431,7 +10507,7 @@
       "chargeCost": null,
       "effectText": "----<行行行対対>相手のライフに1ダメージを与える。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_n_1.png"
+      "imagePath": "/images/cards/10_kururu_o_n_1.png"
     },
     {
       "id": "akusera::re-s1-1::re",
@@ -10457,7 +10533,7 @@
       "chargeCost": null,
       "effectText": "----<行行付>あなたの手札から《全力》カードを1枚選び、そのカードを使用してもよい。(フェイズは終了しない)",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_n_2.png"
+      "imagePath": "/images/cards/10_kururu_o_n_2.png"
     },
     {
       "id": "kururun::re-s1-1::re",
@@ -10485,7 +10561,7 @@
       "chargeCost": null,
       "effectText": "【常時】このカードは対応でしか使用できない。以下から2つまでを選び、任意の順に行う。(同じものを2回選ぶことはできない)・カードを1枚引く。・伏せ札1枚を山札の底に置く。・相手は手札を1枚捨て札にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_n_3.png"
+      "imagePath": "/images/cards/10_kururu_o_n_3.png"
     },
     {
       "id": "torunedo::re-s1-1::re",
@@ -10513,7 +10589,7 @@
       "chargeCost": null,
       "effectText": "----<攻攻>相手のオーラに5ダメージを与える。----<付付>相手のライフに1ダメージを与える。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_n_4.png"
+      "imagePath": "/images/cards/10_kururu_o_n_4.png"
     },
     {
       "id": "rigeina::re-s1-1::re",
@@ -10541,7 +10617,7 @@
       "chargeCost": null,
       "effectText": "----<付対>捨て札、伏せ札、切札のいずれかから未使用でも《全力》でもない他のメガミのカードを１枚まで選び、コストを支払わずにそれを使用してもよい。その際、適正距離の全ての値、どちらかのダメージ、納のいずれかを1増減させてもよい。----【常時】このカードは伏せ札から手札にあるかのように通常の方法で使用できる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_n_5.png"
+      "imagePath": "/images/cards/10_kururu_o_n_5.png"
     },
     {
       "id": "mojuru::re-s1-1::re",
@@ -10567,7 +10643,7 @@
       "chargeCost": 3,
       "effectText": "【展開中】あなたが《行動》カードを使用した時、その解決後に基本動作を1回行ってもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_n_6.png"
+      "imagePath": "/images/cards/10_kururu_o_n_6.png"
     },
     {
       "id": "rifurekuta::re-s1-1::re",
@@ -10593,7 +10669,7 @@
       "chargeCost": null,
       "effectText": "----<攻対>【展開時】このカードの上に桜花結晶を4個ダストから置く。----【展開中】各ターンにおける相手の2回目の《攻撃》は打ち消される。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_n_7.png"
+      "imagePath": "/images/cards/10_kururu_o_n_7.png"
     },
     {
       "id": "dorendebiru::re-s1-1::re",
@@ -10621,7 +10697,7 @@
       "chargeCost": null,
       "effectText": "相オーラ→自オーラ：1【使用済】あなたの使用済の切札が未使用に戻った時、このカードを消費を支払わずに使用してもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_s_1.png"
+      "imagePath": "/images/cards/10_kururu_o_s_1.png"
     },
     {
       "id": "biggugoremu::re-s1-1::re",
@@ -10647,7 +10723,7 @@
       "chargeCost": null,
       "effectText": "----<対全全>【使用済】あなたの終了フェイズに相手のライフに1ダメージを与えてもよい。そうした場合、山札を再構成する。----【使用済】あなたが《全力》カードを使用した時、その解決後に基本動作を1回行ってもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_s_2.png"
+      "imagePath": "/images/cards/10_kururu_o_s_2.png"
     },
     {
       "id": "indasutoria::re-s1-1::re",
@@ -10673,7 +10749,7 @@
       "chargeCost": null,
       "effectText": "このカードがあなたのカードで、カードが封印されていないならば、手札または捨て札から《付与》でないカードを1枚選び、このカードの下に表向きで封印してもよい。あなたの追加札から「でゅーぷりぎあ」を山札の底に1枚置く(最大で合計3枚)。----【即再起】あなたが山札を再構成する（再構成の後に未使用に戻る）。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_s_3.png"
+      "imagePath": "/images/cards/10_kururu_o_s_3.png"
     },
     {
       "id": "kanshousouchikururushiki::re-s1-1::re",
@@ -10699,7 +10775,7 @@
       "chargeCost": null,
       "effectText": "----<攻攻行行行付付>相手の切札を見て、その中から1枚選び、それを使用済にしてもよい。----相手の使用済の切札を１枚まで選び、消費を支払わずにそれを使用してもよい。その後、このカードを取り除く。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_s_4.png"
+      "imagePath": "/images/cards/10_kururu_o_s_4.png"
     },
     {
       "id": "deyupurigia::re-s1-1::re",
@@ -10725,7 +10801,7 @@
       "chargeCost": null,
       "effectText": "",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_o_s_3_ex1.png"
+      "imagePath": "/images/cards/10_kururu_o_s_3_ex1.png"
     },
     {
       "id": "anaraizu::re-s1-1::re",
@@ -10741,12 +10817,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        6,
-        7
-      ],
-      "rangeMin": 6,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -10754,7 +10827,7 @@
       "chargeCost": null,
       "effectText": "----<付攻対>あなたの任意の伏せ札1枚または相手の無作為な伏せ札1枚を捨て札にする。そのカードが《攻撃》ならば相手のライフに1ダメージを与える。そうでなければ相手は手札を1枚伏せ札にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_a1_n_1.png"
+      "imagePath": "/images/cards/10_kururu_a1_n_1.png"
     },
     {
       "id": "daujingu::re-s1-1::re",
@@ -10780,7 +10853,7 @@
       "chargeCost": null,
       "effectText": "相手の山札の上から1枚を捨て札にする。その後、相手の捨て札を1枚選ぶ。----<X攻Y>選んだカードを使用する。Xは選んだカードのカードタイプに、Yはサブタイプに等しい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_a1_n_3.png"
+      "imagePath": "/images/cards/10_kururu_a1_n_3.png"
     },
     {
       "id": "rasutorisachi::re-s1-1::re",
@@ -10796,11 +10869,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1
-      ],
-      "rangeMin": 1,
-      "rangeMax": 1,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -10808,7 +10879,7 @@
       "chargeCost": null,
       "effectText": "----<攻>相手の伏せ札が0枚ならば相手の山札の上から1枚を伏せ札にする。相手は伏せ札から1枚を選ぶ。あなたはカード名を1つ宣言し、相手は選んだカードを捨て札にする。そのカード名が一致したらこのカードの上にゲーム外から桜花結晶を1つ置く。2つになったら世紀の大発見を行う。----【使用済】あなたが山札を再構成した時ならびに《全力》カードを使用した時、このターンの終了フェイズにこのカードをコストを支払わずに使用してもよい。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_a1_s_3.png"
+      "imagePath": "/images/cards/10_kururu_a1_s_3.png"
     },
     {
       "id": "gurangariba::re-s1-1::re",
@@ -10824,15 +10895,9 @@
       "obtainFrom": "rasutorisachi",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -10840,7 +10905,7 @@
       "chargeCost": null,
       "effectText": "【常時】Xはあなたのフレアに等しい。【使用済】あなたの切札の消費は0となる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_a1_s_3_ex1.png"
+      "imagePath": "/images/cards/10_kururu_a1_s_3_ex1.png"
     },
     {
       "id": "burasuta::re-s1-1::re",
@@ -10859,14 +10924,14 @@
       "ranges": [],
       "rangeMin": null,
       "rangeMax": null,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "auraDamage": 0,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "対応不可（通常札）----<付>【攻撃後】他のメガミのカードで組み立てたならば、攻撃『適正距離0-6、1/1』を行う。--------<行対>【攻撃後】他のメガミのカードで組み立てたならば、攻撃『適正距離0-6、1/1』を行う。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_a2_n_1.png"
+      "imagePath": "/images/cards/10_kururu_a2_n_1.png"
     },
     {
       "id": "rerugan::re-s1-1::re",
@@ -10892,7 +10957,7 @@
       "chargeCost": null,
       "effectText": "----<攻攻>【常時】この《攻撃》が行われた時、この《攻撃》は+2/+0となる。--------<全>終端【常時】この《攻撃》が行われた時、この《攻撃》は+0/+1となり、打ち消されない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_a2_n_2.png"
+      "imagePath": "/images/cards/10_kururu_a2_n_2.png"
     },
     {
       "id": "konekutodaibu::re-s1-1::re",
@@ -10918,7 +10983,7 @@
       "chargeCost": null,
       "effectText": "----<付行対>【使用時/使用済】他のメガミのカードで組み立てたならば、使用時とあなたの終了フェイズにダストまたはあなたのオーラからこのカードの上に桜花結晶を1つ置いてもよい。----【使用済】あなたがある機巧枠の効果を解決するに際し、このカードの上の桜花結晶を1つダストに送ってもよい。そうした場合、その機巧枠の中に書かれた数字全てを2倍にする。",
       "sourceRef": null,
-      "imagePath": "/images/cards/1_kururu_a2_s_4.png"
+      "imagePath": "/images/cards/10_kururu_a2_s_4.png"
     },
     {
       "id": "baningusuchimu::re-s1-1::re",
@@ -10935,12 +11000,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        1,
-        3,
-        5,
+        6,
         7
       ],
-      "rangeMin": 1,
+      "rangeMin": 6,
       "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": 1,
@@ -10991,9 +11054,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1
+      ],
+      "rangeMin": 1,
+      "rangeMax": 1,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -11017,9 +11082,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -11045,9 +11116,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 2,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -11125,9 +11203,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "rangeMin": 1,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -11179,18 +11262,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 3,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -11294,12 +11368,9 @@
       "obtainFrom": "juriazuburakkubokkusu",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -11323,12 +11394,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -11352,12 +11420,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -11381,9 +11446,18 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 3,
+      "rangeMax": 10,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -11514,9 +11588,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2
+      ],
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": null,
       "lifeDamage": 2,
       "flareCost": null,
@@ -11540,9 +11617,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2
+      ],
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -11592,13 +11672,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -11679,11 +11755,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3
+        1,
+        2
       ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 3,
@@ -11790,12 +11866,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5,
-        6,
-        7
+        1,
+        2,
+        3
       ],
-      "rangeMin": 5,
-      "rangeMax": 7,
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": 1,
@@ -11819,14 +11895,9 @@
       "obtainFrom": "fuumashouraikou",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 4,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -11852,12 +11923,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -11881,9 +11949,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -11987,9 +12058,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 5,
+      "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12013,11 +12088,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 4,
+      "rangeMax": 7,
       "auraDamage": 2,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -12039,11 +12119,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": null,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -12119,13 +12202,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 4,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -12151,14 +12230,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 0,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -12289,16 +12363,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3,
         4,
         5,
-        6,
-        7,
-        8
+        6
       ],
-      "rangeMin": 2,
-      "rangeMax": 8,
+      "rangeMin": 4,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12322,18 +12392,9 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 3,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -12357,18 +12418,9 @@
       "obtainFrom": "zankyousouchikururushiki",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9
-      ],
-      "rangeMin": 2,
-      "rangeMax": 9,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 6,
@@ -12394,11 +12446,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 0,
+      "rangeMax": 3,
       "auraDamage": null,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -12474,9 +12531,17 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 2,
+      "rangeMax": 8,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12501,11 +12566,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3
+        3,
+        4,
+        5
       ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12532,10 +12598,17 @@
         "full_power"
       ],
       "ranges": [
-        5
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
       ],
-      "rangeMin": 5,
-      "rangeMax": 5,
+      "rangeMin": 2,
+      "rangeMax": 9,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -12559,14 +12632,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 1,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -12618,13 +12686,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -12676,15 +12740,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -12760,15 +12818,9 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -12794,9 +12846,12 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12821,12 +12876,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        4,
-        5,
-        6
+        5
       ],
-      "rangeMin": 4,
-      "rangeMax": 6,
+      "rangeMin": 5,
+      "rangeMax": 5,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -12853,10 +12906,12 @@
         "full_power"
       ],
       "ranges": [
+        1,
+        2,
         3,
         4
       ],
-      "rangeMin": 3,
+      "rangeMin": 1,
       "rangeMax": 4,
       "auraDamage": 4,
       "lifeDamage": 3,
@@ -12909,9 +12964,13 @@
       "obtainFrom": "oukanoomamori",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": null,
@@ -12963,9 +13022,15 @@
       "obtainFrom": "ryoutenihanawo",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -12989,9 +13054,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 4,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13043,14 +13112,12 @@
       "subtypes": [],
       "ranges": [
         3,
-        4,
-        5,
-        6
+        4
       ],
       "rangeMin": 3,
-      "rangeMax": 6,
+      "rangeMax": 4,
       "auraDamage": 1,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -13072,12 +13139,9 @@
       "obtainFrom": "hitorimezamete",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13101,12 +13165,9 @@
       "obtainFrom": "hitorimezamete",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13130,9 +13191,13 @@
       "obtainFrom": "shirubewotadori",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": 2,
       "flareCost": 1,
@@ -13208,9 +13273,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 3,
+      "rangeMax": 6,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13235,12 +13305,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        3,
-        4,
-        5
+        2,
+        3
       ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -13264,9 +13333,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13290,14 +13362,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 3,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13375,12 +13442,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13404,9 +13468,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 3,
       "flareCost": 4,
@@ -13432,12 +13500,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -13462,11 +13527,14 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        4
+        3,
+        4,
+        5,
+        6
       ],
-      "rangeMin": 4,
-      "rangeMax": 4,
-      "auraDamage": null,
+      "rangeMin": 3,
+      "rangeMax": 6,
+      "auraDamage": 0,
       "lifeDamage": null,
       "flareCost": 0,
       "rechargeCondition": null,
@@ -13489,12 +13557,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -13546,9 +13611,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 2,
@@ -13598,9 +13666,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -13624,9 +13695,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13652,9 +13725,12 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 5,
       "lifeDamage": 3,
       "flareCost": null,
@@ -13678,15 +13754,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13766,12 +13836,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13797,12 +13864,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -13826,13 +13890,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -13856,9 +13916,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": 5,
@@ -13934,9 +14000,12 @@
       "obtainFrom": "yatsuhakagaminoadazakura,kanojonitottenosakurafuruyo",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13960,9 +14029,12 @@
       "obtainFrom": "yatsuhakagaminoadazakura,kanojonitottenosakurafuruyo",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13988,9 +14060,13 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 4,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14070,13 +14146,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14100,12 +14172,9 @@
       "obtainFrom": "yatsuhakagaminoadazakura",
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14129,12 +14198,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        5,
-        6
-      ],
-      "rangeMin": 5,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14269,8 +14335,8 @@
       ],
       "rangeMin": 3,
       "rangeMax": 5,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "auraDamage": 0,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -14293,11 +14359,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5,
-        6
+        4,
+        5
       ],
-      "rangeMin": 5,
-      "rangeMax": 6,
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14321,9 +14387,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6
+      ],
+      "rangeMin": 5,
+      "rangeMax": 6,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14455,9 +14524,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 3,
@@ -14481,9 +14554,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6
+      ],
+      "rangeMin": 5,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 2,
@@ -14507,12 +14583,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -14536,12 +14609,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -14565,15 +14635,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14732,9 +14796,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14761,11 +14828,14 @@
         "reaction"
       ],
       "ranges": [
+        1,
+        2,
         3,
-        4
+        4,
+        5
       ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14845,11 +14915,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        3
-      ],
-      "rangeMin": 3,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14928,14 +14996,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        4,
-        5,
-        6,
-        7,
-        8
+        3,
+        4
       ],
-      "rangeMin": 4,
-      "rangeMax": 8,
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -14959,12 +15024,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -14990,13 +15052,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -15021,13 +15079,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3,
-        4,
-        5
+        1,
+        2
       ],
-      "rangeMin": 2,
-      "rangeMax": 5,
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15051,9 +15107,11 @@
       "obtainFrom": "jintou,gourei,seiatsuzenshin,ootetatenashimon",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3
+      ],
+      "rangeMin": 3,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15132,14 +15190,14 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        3,
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "rangeMin": 4,
+      "rangeMax": 8,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15163,9 +15221,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15189,9 +15250,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15217,9 +15282,14 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15324,20 +15394,14 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        2,
         3,
         4,
         5,
         6,
-        7,
-        8,
-        9,
-        10
+        7
       ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -15363,13 +15427,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -15393,12 +15453,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -15476,10 +15533,15 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
-      "auraDamage": null,
+      "ranges": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 4,
+      "rangeMax": 7,
+      "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": 2,
       "rechargeCondition": null,
@@ -15554,9 +15616,21 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15564,7 +15638,7 @@
       "chargeCost": null,
       "effectText": "【常時】Xは現在の幕の値の半分（切り上げ）に等しい。【攻撃後】現在の幕の値が偶数ならば、間合⇔ダスト：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_n_1.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_n_1.png"
     },
     {
       "id": "kyakuhonka::re-s1-2::shinmaku",
@@ -15581,14 +15655,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        2,
         3,
-        4
+        4,
+        5
       ],
-      "rangeMin": 0,
-      "rangeMax": 4,
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15596,7 +15668,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】追加札から構想カードを1枚準備してもよい。【常時】あなたの終了フェイズにこのカードを捨て札から山札の底に置いてもよい。そうした場合、相手は集中力を1得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_n_2_s1_2.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_n_2_s1_2.png"
     },
     {
       "id": "enshutsuka::re-s1-2::shinmaku",
@@ -15612,9 +15684,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15622,7 +15697,7 @@
       "chargeCost": null,
       "effectText": "【常時】現在の幕の色が紫ならば、この《攻撃》は+0/+1となる。【攻撃後】あなたはこのターンに構想を進められない。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_n_3.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_n_3.png"
     },
     {
       "id": "dankou::re-s1-2::shinmaku",
@@ -15648,7 +15723,7 @@
       "chargeCost": null,
       "effectText": "基本動作《纏い》を1回行ってもよい。その後、《纏い》以外の基本動作を1回行ってもよい。全力化：追加札または達成済から構想カードを1枚準備してもよい。相手を畏縮させる。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_n_4.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_n_4.png"
     },
     {
       "id": "zankou::re-s1-2::shinmaku",
@@ -15674,7 +15749,7 @@
       "chargeCost": null,
       "effectText": "現在の幕の色が紫または緑ならば、相手の手札を見てその中から1枚を選び、それを山札の底に置く。相手は集中力を1得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_n_5_s6_2.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_n_5_s6_2.png"
     },
     {
       "id": "sokkyou::re-s1-2::shinmaku",
@@ -15702,7 +15777,7 @@
       "chargeCost": null,
       "effectText": "手札から他のメガミの全力でない《攻撃》カードを1枚使用してもよい。このカードが対応している《攻撃》があるならば、使用されたカードはそれに対応しているものと扱う。その後、現在の幕の色が緑かつそのカードが捨て札にあるならば、そのカードを手札に戻す。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_n_6.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_n_6.png"
     },
     {
       "id": "fuusatsu::re-s1-2::shinmaku",
@@ -15728,7 +15803,7 @@
       "chargeCost": 3,
       "effectText": "【展開時】カードの名前を1つ宣言する。【展開中】相手のターン中、相手は宣言された名前を持つ切札を使用できない。現在の幕の色が赤ならば、宣言された名前を持つ通常札も使用できない。【破棄時】あなたは集中力を1得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_n_7_s7.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_n_7_s7.png"
     },
     {
       "id": "tamayurafumi::re-s1-2::shinmaku",
@@ -15754,7 +15829,7 @@
       "chargeCost": null,
       "effectText": "追加札または達成済から構想カードを1枚準備する。達成済から準備したらこのカードを取り除く。【使用済】相手の開始フェイズの開始時に、あなたが直前のターンに構想を進めていないならば、このカードを未使用に戻す。そうした場合、相手は集中力を1得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_s_1_s8_2.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_s_1_s8_2.png"
     },
     {
       "id": "hokagekiraboshi::re-s1-2::shinmaku",
@@ -15780,7 +15855,7 @@
       "chargeCost": null,
       "effectText": "【常時】Xは現在の幕の値に等しい。現在の幕の色が緑、赤、紫のいずれかならば、その効果を得る。----【即再起】次の幕へ向かう。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_s_2_s7.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_s_2_s7.png"
     },
     {
       "id": "atarayochiyoni::re-s1-2::shinmaku",
@@ -15799,10 +15874,14 @@
         "reaction"
       ],
       "ranges": [
-        3
+        0,
+        1,
+        2,
+        3,
+        4
       ],
-      "rangeMin": 3,
-      "rangeMax": 3,
+      "rangeMin": 0,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 4,
@@ -15810,7 +15889,7 @@
       "chargeCost": null,
       "effectText": "【攻撃後】対応した切札でない《攻撃》を打ち消す。その《攻撃》が通常札ならば、そのカードを山札の上に置く。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_s_3_s7.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_s_3_s7.png"
     },
     {
       "id": "harakaranoamatsusora::re-s1-2::shinmaku",
@@ -15826,12 +15905,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -15839,7 +15915,7 @@
       "chargeCost": null,
       "effectText": "あなたの手札から通常札を1枚公開し、それを取り除いてもよい。そうした場合、眼前構築で選んでいないあなたの通常札1枚を公開し、それを手札に加える。このカードを取り除き、眼前構築で選んでいないあなたの切札1枚を未使用で得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_s_4.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_s_4.png"
     },
     {
       "id": "tate::re-s1-2::shinmaku",
@@ -15855,13 +15931,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 2,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -15869,7 +15941,7 @@
       "chargeCost": null,
       "effectText": "このターンに《攻撃》か対応が合計2回以上行われた。（達成回数：2）",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_1.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_1.png"
     },
     {
       "id": "ishiwokometatate::re-s1-2::shinmaku",
@@ -15885,14 +15957,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 1,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -15900,7 +15967,7 @@
       "chargeCost": null,
       "effectText": "未入力",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_1_w.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_1_w.png"
     },
     {
       "id": "sakurashibuki::re-s1-2::shinmaku",
@@ -15926,7 +15993,7 @@
       "chargeCost": null,
       "effectText": "このターンに5個以上の桜花結晶が一度に移動した。（達成回数：1）",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_2.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_2.png"
     },
     {
       "id": "ishiwokometasakurashibuki::re-s1-2::shinmaku",
@@ -15952,7 +16019,7 @@
       "chargeCost": null,
       "effectText": "未入力",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_2_w.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_2_w.png"
     },
     {
       "id": "kodou::re-s1-2::shinmaku",
@@ -15978,7 +16045,7 @@
       "chargeCost": null,
       "effectText": "このターンにライフが一度に2以上変化した。（達成回数：1）",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_3.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_3.png"
     },
     {
       "id": "ishiwokometakodou::re-s1-2::shinmaku",
@@ -16004,7 +16071,7 @@
       "chargeCost": null,
       "effectText": "未入力",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_3_w.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_3_w.png"
     },
     {
       "id": "meiten::re-s1-2::shinmaku",
@@ -16030,7 +16097,7 @@
       "chargeCost": null,
       "effectText": "このターンに矢印効果を解決した。（達成回数：2）",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_4.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_4.png"
     },
     {
       "id": "ishiwokometameiten::re-s1-2::shinmaku",
@@ -16046,17 +16113,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16064,7 +16123,7 @@
       "chargeCost": null,
       "effectText": "未入力",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_4_w.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_4_w.png"
     },
     {
       "id": "tsubudate::re-s1-2::shinmaku",
@@ -16090,7 +16149,7 @@
       "chargeCost": null,
       "effectText": "このターンに準備されたのでなく、このターンに《全力》カードが使用された。（達成回数：1）",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_5.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_5.png"
     },
     {
       "id": "ishiwokometatsubudate::re-s1-2::shinmaku",
@@ -16106,15 +16165,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16122,7 +16175,7 @@
       "chargeCost": null,
       "effectText": "未入力",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_5_w.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_5_w.png"
     },
     {
       "id": "ichidori::re-s1-2::shinmaku",
@@ -16138,12 +16191,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16151,7 +16201,7 @@
       "chargeCost": null,
       "effectText": "現在の間合がターン開始時の間合から5以上変化している。（達成回数：1）",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_6.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_6.png"
     },
     {
       "id": "ishiwokometaichidori::re-s1-2::shinmaku",
@@ -16167,13 +16217,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16181,7 +16227,7 @@
       "chargeCost": null,
       "effectText": "未入力",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_2_kanawe_o_p_6_w.png"
+      "imagePath": "/images/cards/na_20_kanawe_o_p_6_w.png"
     },
     {
       "id": "koujin::re-s1-2::shinmaku",
@@ -16198,14 +16244,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5
+        3
       ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMin": 3,
+      "rangeMax": 3,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16229,9 +16271,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16255,9 +16300,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16283,9 +16332,14 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 1,
+      "rangeMax": 4,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16337,21 +16391,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16455,11 +16497,19 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
+      "auraDamage": 0,
+      "lifeDamage": 0,
       "flareCost": 1,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -16481,12 +16531,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -16510,9 +16557,15 @@
       "obtainFrom": "tomoshibi",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 6,
       "lifeDamage": 4,
       "flareCost": 6,
@@ -16536,9 +16589,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2
+      ],
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16562,9 +16618,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16590,9 +16650,15 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": null,
@@ -16668,16 +16734,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 1,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16701,11 +16760,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16730,14 +16787,20 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        0,
         1,
         2,
         3,
         4,
-        5
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
       ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -16869,9 +16932,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": 3,
@@ -16879,7 +16945,7 @@
       "chargeCost": null,
       "effectText": "【使用済】あなたが剣舞により基本動作《纏い》を行うならば、代わりに基本動作《宿し》を行ってもよい。【使用済】あなたがこのターンに3回目の剣舞を行った時、このカードを使用してもよい。（消費は支払う）",
       "sourceRef": null,
-      "imagePath": null
+      "imagePath": "/images/cards/na_22_kiriko_o_s_4.png"
     },
     {
       "id": "gimannokiri::re-s1-2::shinmaku",
@@ -16895,21 +16961,9 @@
       "obtainFrom": null,
       "cardType": "variable",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16987,12 +17041,13 @@
       "subtypes": [],
       "ranges": [
         2,
-        3
+        3,
+        4
       ],
       "rangeMin": 2,
-      "rangeMax": 3,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "rangeMax": 4,
+      "auraDamage": 1,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -17015,13 +17070,13 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3
+        3,
+        4
       ],
-      "rangeMin": 2,
-      "rangeMax": 3,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -17043,13 +17098,9 @@
       "obtainFrom": "shinju",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 2,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -17074,13 +17125,15 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        1,
         2,
         3,
         4,
-        5
+        5,
+        6
       ],
-      "rangeMin": 2,
-      "rangeMax": 5,
+      "rangeMin": 1,
+      "rangeMax": 6,
       "auraDamage": 1,
       "lifeDamage": null,
       "flareCost": null,
@@ -17104,11 +17157,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": null,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -17130,9 +17185,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -17210,11 +17271,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        3
-      ],
-      "rangeMin": 3,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -17295,13 +17354,20 @@
         "reaction"
       ],
       "ranges": [
+        0,
+        1,
+        2,
+        3,
         4,
         5,
         6,
-        7
+        7,
+        8,
+        9,
+        10
       ],
-      "rangeMin": 4,
-      "rangeMax": 7,
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": 0,
@@ -17325,13 +17391,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 2,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -17355,14 +17417,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 2,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -17387,20 +17444,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
+        2,
+        3
       ],
-      "rangeMin": 5,
-      "rangeMax": 15,
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17424,9 +17472,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17452,9 +17503,13 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17480,9 +17535,14 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 3,
       "flareCost": null,
@@ -17615,14 +17675,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5
+        3
       ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMin": 3,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -17702,9 +17758,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 4,
+      "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17729,10 +17790,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        3
+        2,
+        3,
+        4
       ],
-      "rangeMin": 3,
-      "rangeMax": 3,
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17759,13 +17822,13 @@
         "reaction"
       ],
       "ranges": [
-        5,
-        6,
-        7,
-        8
+        2,
+        3,
+        4,
+        5
       ],
-      "rangeMin": 5,
-      "rangeMax": 8,
+      "rangeMin": 2,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17791,9 +17854,21 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rangeMin": 5,
+      "rangeMax": 15,
       "auraDamage": 5,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17843,11 +17918,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18005,9 +18078,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18031,11 +18110,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3
+      ],
+      "rangeMin": 3,
+      "rangeMax": 3,
       "auraDamage": null,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -18057,9 +18138,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 5,
+      "rangeMax": 8,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18137,12 +18223,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18168,13 +18251,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 4,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18198,9 +18277,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -18252,16 +18333,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 5,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -18313,13 +18387,9 @@
       "obtainFrom": "yarifurui,sosou,kaikon,urosousetsu",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18525,9 +18595,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18552,12 +18625,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        2
+        4,
+        5,
+        6
       ],
-      "rangeMin": 0,
-      "rangeMax": 2,
+      "rangeMin": 4,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18581,13 +18654,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18637,9 +18706,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 5,
+      "rangeMax": 10,
       "auraDamage": 4,
       "lifeDamage": 4,
       "flareCost": 7,
@@ -18665,13 +18741,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        0,
-        1,
-        2
-      ],
-      "rangeMin": 0,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -18695,9 +18767,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -18929,9 +19005,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2
+      ],
+      "rangeMin": 0,
+      "rangeMax": 2,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18955,9 +19035,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -19033,9 +19117,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2
+      ],
+      "rangeMin": 0,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -19308,6 +19396,96 @@
       "effectText": "相オーラ→ロスト：1相フレア→ロスト：1",
       "sourceRef": null,
       "imagePath": "/images/cards/na_26_innealra_o3_f_4_az.png"
+    },
+    {
+      "id": "shihatsugeki::re-s2-1::re",
+      "cardSlug": "shihatsugeki",
+      "variantSlug": "kiseki",
+      "slot": "N1",
+      "seasonCode": "re-s2-1",
+      "poolSeries": "re",
+      "name": "始発撃",
+      "reading": "しはつげき",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        8
+      ],
+      "rangeMin": 2,
+      "rangeMax": 8,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": null
+    },
+    {
+      "id": "tekihatsu::re-s2-1::re",
+      "cardSlug": "tekihatsu",
+      "variantSlug": "kiseki",
+      "slot": "N3",
+      "seasonCode": "re-s2-1",
+      "poolSeries": "re",
+      "name": "摘発",
+      "reading": "てきはつ",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
+      "cardType": "attack",
+      "subtypes": [
+        "reaction"
+      ],
+      "ranges": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9
+      ],
+      "rangeMin": 1,
+      "rangeMax": 9,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【攻撃後】乗車中ならば、切札でない《攻撃》を打ち消す。",
+      "sourceRef": null,
+      "imagePath": null
+    },
+    {
+      "id": "shuppatsusinkou::re-s2-1::re",
+      "cardSlug": "shuppatsusinkou",
+      "variantSlug": "kiseki",
+      "slot": "N5",
+      "seasonCode": "re-s2-1",
+      "poolSeries": "re",
+      "name": "出発進行",
+      "reading": "しゅっぱつしんこう",
+      "kind": "normal",
+      "isExtra": false,
+      "obtainFrom": null,
+      "cardType": "action",
+      "subtypes": [],
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "乗車する。",
+      "sourceRef": null,
+      "imagePath": null
     }
   ],
   "cardBans": [
@@ -19317,7 +19495,7 @@
       "format": "kigen",
       "banCondition": null,
       "reason": "起源戦暫定禁止カード（テスト用プレースホルダ）",
-      "sourceUrl": null
+      "sourceUrl": "https://blog.sekiseiro.com/posts/2026120701"
     },
     {
       "cardSlug": "karitori",
@@ -19325,7 +19503,7 @@
       "format": "koten",
       "banCondition": null,
       "reason": "古典戦暫定禁止カード（テスト用プレースホルダ）",
-      "sourceUrl": null
+      "sourceUrl": "https://blog.sekiseiro.com/posts/2026120701"
     }
   ],
   "tags": [
@@ -20787,9 +20965,9 @@
     },
     {
       "category": "unique",
-      "code": "kizamareshi_koromo",
+      "code": "kaiki",
       "parentCode": "unique",
-      "name": "刻まれし衣",
+      "name": "回帰",
       "description": null
     },
     {

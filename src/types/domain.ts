@@ -12,7 +12,7 @@ export type CardKind = 'normal' | 'trump' | 'other' | 'object'
 export type CardType = 'attack' | 'action' | 'grant' | 'variable' | 'other'
 export type TagCategory = 'condition' | 'effect' | 'after_attack' | 'property' | 'unique' | 'style'
 export type TimingKind = 'before_attack' | 'on_attack' | 'state'
-export type PostType = 'deck' | 'combo'
+export type PostType = 'deck' | 'sanjitsu'
 
 export interface Season {
   code: string
@@ -275,6 +275,22 @@ export interface MatchupVariation {
   deck: DeckSelection
 }
 
+export interface SanjitsuPairLink {
+  pairKey: string
+  variantA: string
+  variantB: string
+  postId: string | null
+}
+
+export interface SanjitsuSelectionData {
+  strengths: string
+  weaknesses: string
+  mustBanVariants: string[]
+  banCriteria: string
+  easyToBanVariants: string[]
+  pairLinks: SanjitsuPairLink[]
+}
+
 export interface BuildPost {
   id: string
   userId: string
@@ -288,6 +304,8 @@ export interface BuildPost {
   opponentVariants: string[]
   deck: DeckSelection | null
   variations: MatchupVariation[]
+  sanjitsu?: SanjitsuSelectionData | null
+  styleTags?: string[]
   createdAt: string
   ratingCount: number
   forkedFromId?: string

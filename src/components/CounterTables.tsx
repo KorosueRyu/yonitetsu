@@ -1,6 +1,6 @@
 import { AppLink } from '../router'
 import { KeywordText } from './KeywordText'
-import { cardKindLabel, cardTypeLabel } from '../engine/counterEngine'
+import { cardKindLabel, cardTypeLabel, formatMegamiDisplayName } from '../engine/counterEngine'
 import type { AttackCountersResult } from '../engine/counterEngine'
 import type { ReactionNegationRow, TimingKind } from '../types/domain'
 
@@ -56,10 +56,7 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
                       <img src={row.reaction.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                     )}
                     <span>
-                      {row.reaction.megami.name}
-                      {row.reaction.variant.variantType !== 'origin' && (
-                        <small> ({row.reaction.variant.title})</small>
-                      )}
+                      {formatMegamiDisplayName(row.reaction.megami.name, row.reaction.variant)}
                     </span>
                   </AppLink>
                 </td>
@@ -131,10 +128,7 @@ export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] })
                             <img src={row.card.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
                           )}
                           <span>
-                            {row.card.megami.name}
-                            {row.card.variant.variantType !== 'origin' && (
-                              <small> ({row.card.variant.title})</small>
-                            )}
+                            {formatMegamiDisplayName(row.card.megami.name, row.card.variant)}
                           </span>
                         </AppLink>
                       </td>

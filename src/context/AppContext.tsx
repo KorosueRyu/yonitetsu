@@ -15,15 +15,18 @@ import {
   INITIAL_POSTS,
   INITIAL_VS_VOTES,
 } from '../data/communitySeed'
-import { getCurrentSeasonCode, getResolvedCards } from '../engine/counterEngine'
+import {
+  formatMegamiDisplayName,
+  getCurrentSeasonCode,
+  getResolvedCards,
+  isVariantAvailable,
+} from '../engine/counterEngine'
 import type {
   AuthProvidersStatus,
   BbsTopic,
   BuildPost,
   CatalogData,
-  DeckSelection,
   FormatCode,
-  MatchupVariation,
   PopularDisplayItem,
   PopularItemRef,
   PostComment,
@@ -79,15 +82,6 @@ function loadJsonStorage<T>(key: string, fallback: T): T {
   }
 }
 
-export interface SimulatorHandoff {
-  format: FormatCode
-  seasonCode: string
-  selfVariants: string[]
-  opponentVariants: string[]
-  deck: DeckSelection
-  variations: MatchupVariation[]
-}
-
 interface AppContextValue {
   catalog: CatalogData
   format: FormatCode
@@ -113,6 +107,11 @@ interface AppContextValue {
   logout: () => Promise<void>
   posts: BuildPost[]
   addPost: (post: Omit<BuildPost, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>) => BuildPost | null
+  updatePost: (
+    postId: string,
+    patch: Partial<Omit<BuildPost, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>>
+  ) => BuildPost | null
+  attachDeckToSanjitsu: (sanjitsuPostId: string, variantA: string, variantB: string, deckPostId: string) => void
   comments: PostComment[]
   addComment: (postId: string, body: string) => boolean
   bookmarks: string[]
@@ -128,8 +127,6 @@ interface AppContextValue {
   recordQuickPair: (v1: string, v2: string) => void
   popularItems: PopularDisplayItem[]
   recordPageView: (itemType: 'card' | 'megami', slug: string) => void
-  simulatorHandoff: SimulatorHandoff | null
-  setSimulatorHandoff: (data: SimulatorHandoff | null) => void
   getCardAdoptionRate: (cardSlug: string, variantSlug: string) => { count: number; total: number; pct: number | null }
 }
 
@@ -153,7 +150,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       .catch(() => {
         // DB未設定またはローカル開発時はバンドル済みシードデータをそのまま使用
       })
-    fetch('/api/popular.php?limit=5')
+    fetch('/api/popular.php?limit=20')
       .then(async (res) => {
         if (!res.ok) return null
         return (await res.json()) as { ok?: boolean; source?: string; items?: PopularItemRef[] }
@@ -209,7 +206,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [csrfToken, setCsrfToken] = useState<string | null>(null)
   const [authModalOpen, setAuthModalOpen] = useState(false)
   const [authError, setAuthError] = useState<string | null>(null)
-  const [posts, setPosts] = useState<BuildPost[]>(() => loadJsonStorage<BuildPost[]>(LS_POSTS, INITIAL_POSTS))
+  const [posts, setPosts] = useState<BuildPost[]>(() =>
+    loadJsonStorage<BuildPost[]>(LS_POSTS, INITIAL_POSTS).map((p) =>
+      (p.postType as string) === 'combo' ? { ...p, postType: 'deck' } : p
+    )
+  )
   const [comments, setComments] = useState<PostComment[]>(() =>
     loadJsonStorage<PostComment[]>(LS_COMMENTS, INITIAL_COMMENTS)
   )
@@ -225,7 +226,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     loadJsonStorage<Record<string, number>>(LS_PAGE_VIEWS, {})
   )
   const lastViewRef = useRef<{ key: string; at: number } | null>(null)
-  const [simulatorHandoff, setSimulatorHandoff] = useState<SimulatorHandoff | null>(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -317,7 +317,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         // PHP API 未使用のローカル環境ではデモモードのまま動作
       })
 
-    fetch('/api/popular.php?limit=5')
+    fetch('/api/popular.php?limit=20')
       .then(async (res) => {
         if (!res.ok) return null
         return (await res.json()) as { ok?: boolean; source?: string; items?: PopularItemRef[] }
@@ -452,6 +452,56 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return next
       })
       return created
+    },
+    [user]
+  )
+
+  const updatePost = useCallback(
+    (
+      postId: string,
+      patch: Partial<Omit<BuildPost, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>>
+    ) => {
+      if (!user) return null
+      let updated: BuildPost | null = null
+      setPosts((prev) => {
+        const next = prev.map((p) => {
+          if (p.id !== postId || p.userId !== user.id) return p
+          updated = { ...p, ...patch }
+          return updated
+        })
+        if (updated) {
+          localStorage.setItem(LS_POSTS, JSON.stringify(next))
+        }
+        return next
+      })
+      return updated
+    },
+    [user]
+  )
+
+  const attachDeckToSanjitsu = useCallback(
+    (sanjitsuPostId: string, variantA: string, variantB: string, deckPostId: string) => {
+      if (!user) return
+      const pairKey = [variantA, variantB].sort().join('--')
+      setPosts((prev) => {
+        const next = prev.map((p) => {
+          if (p.id !== sanjitsuPostId || p.userId !== user.id || p.postType !== 'sanjitsu' || !p.sanjitsu) {
+            return p
+          }
+          const updatedLinks = p.sanjitsu.pairLinks.map((link) =>
+            link.pairKey === pairKey ? { ...link, postId: deckPostId } : link
+          )
+          return {
+            ...p,
+            sanjitsu: {
+              ...p.sanjitsu,
+              pairLinks: updatedLinks,
+            },
+          }
+        })
+        localStorage.setItem(LS_POSTS, JSON.stringify(next))
+        return next
+      })
     },
     [user]
   )
@@ -641,37 +691,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const resolvedCards = useMemo(
+    () => getResolvedCards(catalog, format, seasonCode),
+    [catalog, format, seasonCode]
+  )
+
   const popularItems = useMemo<PopularDisplayItem[]>(() => {
     const megamiBySlug = new Map(catalog.megami.map((m) => [m.slug, m]))
     const variantBySlug = new Map(catalog.variants.map((v) => [v.slug, v]))
-    const cardBySlug = new Map<string, (typeof catalog.cards)[number]>()
-    for (const c of catalog.cards) {
-      if (!cardBySlug.has(c.slug)) {
-        cardBySlug.set(c.slug, c)
+    const resolvedCardBySlug = new Map<string, ResolvedCard>()
+    for (const rc of resolvedCards) {
+      if (!resolvedCardBySlug.has(rc.card.slug)) {
+        resolvedCardBySlug.set(rc.card.slug, rc)
       }
     }
 
     const resolveItem = (ref: PopularItemRef): PopularDisplayItem | null => {
       if (ref.itemType === 'card') {
-        const card = cardBySlug.get(ref.slug)
-        if (!card) return null
-        const variant = variantBySlug.get(card.variantSlug)
-        const megami = variant ? megamiBySlug.get(variant.megamiSlug) : undefined
+        const rc = resolvedCardBySlug.get(ref.slug)
+        if (!rc) return null
+        const cardName = rc.version.name ?? rc.card.name
         return {
           ...ref,
-          to: `/card/${card.slug}`,
-          shortLabel: card.name,
-          sidebarLabel: megami ? `${card.name}（${megami.name}）` : card.name,
+          to: `/card/${rc.card.slug}`,
+          shortLabel: cardName,
+          sidebarLabel: `${cardName}（${formatMegamiDisplayName(rc.megami.name, rc.variant)}）`,
         }
       }
       const variant = variantBySlug.get(ref.slug)
-      if (!variant) return null
+      if (!variant || !isVariantAvailable(catalog, variant.slug, format, seasonCode)) return null
       const megami = megamiBySlug.get(variant.megamiSlug)
       if (!megami) return null
-      const label =
-        variant.variantType === 'origin'
-          ? megami.name
-          : `${megami.name}（${variant.title ?? variant.variantType}）`
+      const label = formatMegamiDisplayName(megami.name, variant)
       return {
         ...ref,
         to: `/megami/${variant.slug}`,
@@ -708,12 +759,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (result.length >= 5) break
     }
     return result
-  }, [catalog, localViewCounts, serverPopularItems])
-
-  const resolvedCards = useMemo(
-    () => getResolvedCards(catalog, format, seasonCode),
-    [catalog, format, seasonCode]
-  )
+  }, [catalog, format, seasonCode, resolvedCards, localViewCounts, serverPopularItems])
 
   const getCardAdoptionRate = useCallback(
     (cardSlug: string, variantSlug: string) => {
@@ -755,6 +801,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     logout,
     posts,
     addPost,
+    updatePost,
+    attachDeckToSanjitsu,
     comments,
     addComment,
     bookmarks,
@@ -770,8 +818,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     recordQuickPair,
     popularItems,
     recordPageView,
-    simulatorHandoff,
-    setSimulatorHandoff,
     getCardAdoptionRate,
   }
 
