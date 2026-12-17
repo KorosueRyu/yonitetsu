@@ -487,7 +487,6 @@ export function CardDetailPage({ slug }: { slug: string }) {
     catalog,
     format,
     seasonCode,
-    setSeasonCode,
     resolvedCards,
     posts,
     getCardAdoptionRate,
@@ -625,22 +624,6 @@ export function CardDetailPage({ slug }: { slug: string }) {
                 </AppLink>
               ))}
             </p>
-          </div>
-        </div>
-
-        <div className="subtab-bar">
-          <div className="tab-group">
-            <span className="tab-label">シーズン：</span>
-            {catalog.seasons.map((s) => (
-              <button
-                key={s.code}
-                type="button"
-                className={`tab-btn ${seasonCode === s.code ? 'active' : ''}`}
-                onClick={() => setSeasonCode(s.code)}
-              >
-                {s.name}
-              </button>
-            ))}
           </div>
         </div>
 
