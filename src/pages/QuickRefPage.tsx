@@ -63,7 +63,7 @@ export function QuickRefPage() {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    document.title = '対戦早見表｜ふるよに徹底攻略（よに徹）'
+    document.title = '対戦早見表｜ふるよに徹底攻略'
   }, [])
 
   useEffect(() => {

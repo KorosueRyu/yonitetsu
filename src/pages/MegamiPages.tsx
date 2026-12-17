@@ -35,7 +35,7 @@ export function MegamiListPage() {
   const [variantFilter, setVariantFilter] = useState<'' | 'origin' | 'another'>('')
 
   useEffect(() => {
-    document.title = 'メガミ図鑑一覧｜ふるよに徹底攻略（よに徹）'
+    document.title = 'メガミ図鑑一覧｜ふるよに徹底攻略'
   }, [])
 
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
@@ -210,7 +210,7 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
   const meta = FORMAT_META[targetFormat]
 
   useEffect(() => {
-    document.title = `${meta.name} 使用可能メガミ一覧｜ふるよに徹底攻略（よに徹）`
+    document.title = `${meta.name} 使用可能メガミ一覧｜ふるよに徹底攻略`
   }, [meta.name])
 
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
@@ -1045,7 +1045,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
             <ul className="compact-list">
               {relatedPosts.map((p) => (
                 <li key={p.id}>
-                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : 'デッキレシピ'}</span>{' '}
+                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : '構築案'}</span>{' '}
                   <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
                 </li>
               ))}
@@ -1122,7 +1122,7 @@ export function SetListPage() {
   const latestSeasonCode = getCurrentSeasonCode(catalog)
 
   useEffect(() => {
-    document.title = '収録セット一覧｜ふるよに徹底攻略（よに徹）'
+    document.title = '収録セット一覧｜ふるよに徹底攻略'
   }, [])
 
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
@@ -1236,8 +1236,8 @@ export function PrereleasePage() {
 
   useEffect(() => {
     document.title = hasPrerelease
-      ? 'プレリリース（未実装環境先行公開）｜ふるよに徹底攻略（よに徹）'
-      : 'ページが見つかりません｜ふるよに徹底攻略（よに徹）'
+      ? 'プレリリース（未実装環境先行公開）｜ふるよに徹底攻略'
+      : 'ページが見つかりません｜ふるよに徹底攻略'
   }, [hasPrerelease])
 
   if (!hasPrerelease) {

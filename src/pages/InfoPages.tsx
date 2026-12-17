@@ -9,7 +9,7 @@ export function VsMatrixPage({ focusSlug }: { focusSlug?: string }) {
   const { catalog, format, seasonCode, vsVotes, castVsVote, user, openAuthModal } = useApp()
 
   useEffect(() => {
-    document.title = '相性投票マトリクス｜ふるよに徹底攻略（よに徹）'
+    document.title = '相性投票マトリクス｜ふるよに徹底攻略'
   }, [])
 
   const availableVariants = useMemo(
@@ -291,7 +291,7 @@ export function QaListPage() {
   const cardMap = useMemo(() => new Map(catalog.cards.map((c) => [c.slug, c])), [catalog.cards])
 
   useEffect(() => {
-    document.title = '裁定Q&A｜ふるよに徹底攻略（よに徹）'
+    document.title = '裁定Q&A｜ふるよに徹底攻略'
   }, [])
 
   return (
@@ -324,7 +324,7 @@ export function QaListPage() {
 }
 export function NewsPage() {
   useEffect(() => {
-    document.title = '更新情報・ニュース｜ふるよに徹底攻略（よに徹）'
+    document.title = '更新情報・ニュース｜ふるよに徹底攻略'
   }, [])
 
   return (
@@ -396,7 +396,7 @@ export function StaticPage({ page }: { page: 'about' | 'terms' | 'privacy' | 'cr
   }
 
   useEffect(() => {
-    document.title = `${titles[page]}｜ふるよに徹底攻略（よに徹）`
+    document.title = `${titles[page]}｜ふるよに徹底攻略`
   }, [page])
 
   return (
@@ -406,7 +406,7 @@ export function StaticPage({ page }: { page: 'about' | 'terms' | 'privacy' | 'cr
         {page === 'about' && (
           <div className="prose-body mt-md">
             <p>
-              <strong>ふるよに徹底攻略（よに徹）</strong>は、ボードゲーム『桜降る代に決闘を』の非公式攻略・対策データベースです。強い切札に負けた初心者がカード名から即座に対策を調べられるよう、図鑑と自動生成対策表を中心軸としています。
+              <strong>ふるよに徹底攻略</strong>は、ボードゲーム『桜降る代に決闘を』の非公式攻略・対策データベースです。強い切札に負けた初心者がカード名から即座に対策を調べられるよう、図鑑と自動生成対策表を中心軸としています。
             </p>
             <p>
               現在掲載されているカード数値・解説の一部は開発検証用の暫定データです。本番データ投入前に公式カードリストと照合する運用としています。

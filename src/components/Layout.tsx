@@ -75,9 +75,8 @@ export function Layout({
         <div className="header-top container">
           <div className="brand-block">
             <AppLink to="/" className="brand-title">
-              ふるよに徹底攻略 <span className="brand-short">よに徹</span>
+              ふるよに徹底攻略
             </AppLink>
-            <span className="unofficial-pill">非公式ファンサイト</span>
           </div>
 
           <div className="header-controls">
@@ -161,10 +160,13 @@ export function Layout({
                 to="/build/new"
                 className={pathname === '/build/new' || pathname.startsWith('/tool/simulator') ? 'active' : ''}
               >
-                デッキ作成・投稿
+                構築作成・投稿
               </AppLink>
-              <AppLink to="/build/" className={pathname.startsWith('/build') && pathname !== '/build/new' ? 'active' : ''}>
-                投稿一覧
+              <AppLink to="/build/" className={pathname === '/build' || pathname === '/build/' ? 'active' : ''}>
+                構築案検索
+              </AppLink>
+              <AppLink to="/sanjitsu/" className={pathname.startsWith('/sanjitsu') ? 'active' : ''}>
+                三拾一捨検索
               </AppLink>
               {showPrerelease && (
                 <AppLink to="/prerelease/" className={pathname.startsWith('/prerelease') ? 'active' : ''}>
@@ -397,7 +399,10 @@ export function Layout({
                 return (
                   <li key={v.slug}>
                     <AppLink to={`/megami/${v.slug}`}>
-                      {formatMegamiDisplayName(m.name, v)}
+                      <span>{formatMegamiDisplayName(m.name, v, false)}</span>
+                      {v.variantType !== 'origin' && v.title && (
+                        <span className="side-sub">{v.title}</span>
+                      )}
                     </AppLink>
                   </li>
                 )
@@ -430,7 +435,13 @@ export function Layout({
                 <AppLink to="/quick/">対戦早見表</AppLink>
               </li>
               <li>
-                <AppLink to="/build/new">デッキ作成・投稿</AppLink>
+                <AppLink to="/build/new">構築作成・投稿</AppLink>
+              </li>
+              <li>
+                <AppLink to="/build/">構築案検索</AppLink>
+              </li>
+              <li>
+                <AppLink to="/sanjitsu/">三拾一捨検索</AppLink>
               </li>
             </ul>
           </section>
@@ -484,7 +495,7 @@ export function Layout({
         <div className="container footer-inner">
           <div className="footer-credits">
             <p className="footer-unofficial">
-              <strong>ふるよに徹底攻略（よに徹）</strong>は『桜降る代に決闘を』の<strong>非公式ファンサイト</strong>であり、公式とは関係ありません。掲載中のカード数値・解説の一部には開発検証用の暫定データが含まれます。
+              <strong>ふるよに徹底攻略</strong>は『桜降る代に決闘を』の<strong>非公式ファンサイト</strong>であり、公式とは関係ありません。掲載中のカード数値・解説の一部には開発検証用の暫定データが含まれます。
             </p>
             <ul className="credit-list">
               <li>

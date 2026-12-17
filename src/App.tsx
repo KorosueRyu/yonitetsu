@@ -64,7 +64,8 @@ function RouteView() {
 
   if (normalized === '/tool/simulator') return <BuildCreatePage />
 
-  if (normalized === '/build') return <BuildListPage />
+  if (normalized === '/build') return <BuildListPage fixedType="deck" />
+  if (normalized === '/sanjitsu') return <BuildListPage fixedType="sanjitsu" />
   if (normalized === '/build/new') return <BuildCreatePage />
   if (normalized.startsWith('/build/') && normalized.endsWith('/edit')) {
     const editId = decodeURIComponent(normalized.slice('/build/'.length, -'/edit'.length))

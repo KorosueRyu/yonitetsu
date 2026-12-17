@@ -53,7 +53,7 @@ export function CardListPage() {
   const [filtersOpen, setFiltersOpen] = useState(true)
 
   useEffect(() => {
-    document.title = 'カード図鑑・詳細検索｜ふるよに徹底攻略（よに徹）'
+    document.title = 'カード図鑑・詳細検索｜ふるよに徹底攻略'
   }, [])
 
   useEffect(() => {
@@ -893,7 +893,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
           <ul className="compact-list">
             {adoptingPosts.map((p) => (
               <li key={p.id}>
-                <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : 'デッキレシピ'}</span>{' '}
+                <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : '構築案'}</span>{' '}
                 <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
               </li>
             ))}

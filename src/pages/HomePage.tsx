@@ -11,7 +11,7 @@ export function HomePage() {
   const [query, setQuery] = useState('')
 
   useEffect(() => {
-    document.title = 'ふるよに徹底攻略（よに徹）｜桜降る代に決闘を 非公式攻略図鑑'
+    document.title = 'ふるよに徹底攻略｜桜降る代に決闘を 非公式攻略図鑑'
   }, [])
 
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
@@ -83,7 +83,7 @@ export function HomePage() {
       {/* 最上部 検索ヒーロー（ポケ徹風の簡潔・実用中心） */}
       <section className="panel hero-search-panel">
         <div className="hero-head">
-          <h1>ふるよに徹底攻略（よに徹）</h1>
+          <h1>ふるよに徹底攻略</h1>
           <p className="muted">
             『桜降る代に決闘を』のカード対策・対応表自動生成・眼前構築シミュレータ・対戦早見表（現在表示：
             <strong>{formatLabel(format)}</strong>）
@@ -289,7 +289,7 @@ export function HomePage() {
             <ul className="compact-list">
               {featuredPosts.map((p) => (
                 <li key={p.id}>
-                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : 'デッキレシピ'}</span>{' '}
+                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : '構築案'}</span>{' '}
                   <AppLink to={`/build/${p.id}`} className="strong-link">
                     {p.title}
                   </AppLink>

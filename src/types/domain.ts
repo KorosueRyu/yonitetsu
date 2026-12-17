@@ -305,6 +305,7 @@ export interface BuildPost {
   deck: DeckSelection | null
   variations: MatchupVariation[]
   sanjitsu?: SanjitsuSelectionData | null
+  styleTags?: string[]
   createdAt: string
   ratingCount: number
   forkedFromId?: string

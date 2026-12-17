@@ -7,10 +7,12 @@ import {
   formatLabel,
   formatMegamiDisplayName,
   formatRange,
+  isOriginVariant,
   isVariantAvailable,
 } from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
 import type {
+  CatalogData,
   DeckSelection,
   MatchupVariation,
   PostType,
@@ -19,8 +21,34 @@ import type {
 } from '../types/domain'
 
 export const POST_TYPE_LABELS: Record<PostType, string> = {
-  deck: 'デッキレシピ',
+  deck: '構築案',
   sanjitsu: '三拾一捨選出',
+}
+
+function resolveMegamiDeckPool(
+  catalog: CatalogData,
+  resolvedCards: ResolvedCard[],
+  variantSlug: string
+): ResolvedCard[] {
+  const v = catalog.variants.find((x) => x.slug === variantSlug)
+  if (!v) return []
+  const own = resolvedCards.filter((c) => c.variant.slug === v.slug && !c.card.isExtra)
+  if (isOriginVariant(v.variantType)) {
+    return [...own].sort((a, b) => a.card.slot.localeCompare(b.card.slot, undefined, { numeric: true }))
+  }
+  const originV = catalog.variants.find(
+    (ov) => ov.megamiSlug === v.megamiSlug && isOriginVariant(ov.variantType)
+  )
+  if (!originV) {
+    return [...own].sort((a, b) => a.card.slot.localeCompare(b.card.slot, undefined, { numeric: true }))
+  }
+  const usedSlots = new Set(own.map((c) => c.card.slot))
+  const inherited = resolvedCards.filter(
+    (c) => c.variant.slug === originV.slug && !c.card.isExtra && !usedSlots.has(c.card.slot)
+  )
+  return [...own, ...inherited].sort((a, b) =>
+    a.card.slot.localeCompare(b.card.slot, undefined, { numeric: true })
+  )
 }
 
 function buildSanjitsuPairs(s1: string, s2: string, s3: string): { pairKey: string; variantA: string; variantB: string }[] {
@@ -35,36 +63,99 @@ function buildSanjitsuPairs(s1: string, s2: string, s3: string): { pairKey: stri
   return pairs
 }
 
-export function BuildListPage() {
-  const { catalog, format, seasonCode, posts, user } = useApp()
+export function BuildListPage({ fixedType = 'deck' }: { fixedType?: PostType }) {
+  const { catalog, format, seasonCode, resolvedCards, posts, user } = useApp()
   const { params } = useRouter()
+  const isSanjitsu = fixedType === 'sanjitsu'
 
   const [query, setQuery] = useState(params.get('q') ?? '')
-  const [postType, setPostType] = useState<PostType | ''>((params.get('type') as PostType) ?? '')
-  const [variantFilter, setVariantFilter] = useState(params.get('v') ?? '')
+  const [self1, setSelf1] = useState(params.get('v') ?? params.get('s1') ?? '')
+  const [self2, setSelf2] = useState(params.get('s2') ?? '')
+  const [self3, setSelf3] = useState(params.get('s3') ?? '')
+  const [opp1, setOpp1] = useState(params.get('o1') ?? '')
+  const [opp2, setOpp2] = useState(params.get('o2') ?? '')
+  const [opp3, setOpp3] = useState(params.get('o3') ?? '')
+  const [selectedCardSlugs, setSelectedCardSlugs] = useState<string[]>([])
+  const [selectedStyleTags, setSelectedStyleTags] = useState<string[]>([])
 
   useEffect(() => {
-    document.title = 'デッキ作成・投稿（デッキレシピ・三拾一捨選出）｜ふるよに徹底攻略'
-  }, [])
+    document.title = isSanjitsu
+      ? '三拾一捨検索｜ふるよに徹底攻略'
+      : '構築案検索｜ふるよに徹底攻略'
+  }, [isSanjitsu])
 
   const availableVariants = useMemo(
     () => catalog.variants.filter((v) => isVariantAvailable(catalog, v.slug, format, seasonCode)),
     [catalog, format, seasonCode]
   )
+  const variantBySlug = useMemo(
+    () => new Map(catalog.variants.map((v) => [v.slug, v])),
+    [catalog.variants]
+  )
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
+  const styleTags = useMemo(
+    () => catalog.tags.filter((t) => t.category === 'style' && t.parentCode === 'style'),
+    [catalog.tags]
+  )
+  const styleTagMap = useMemo(() => new Map(styleTags.map((t) => [t.code, t.name])), [styleTags])
+
   const labelFor = (slug: string) => {
-    const v = catalog.variants.find((x) => x.slug === slug)
+    const v = variantBySlug.get(slug)
     const m = v ? megamiMap.get(v.megamiSlug) : undefined
     return v && m ? formatMegamiDisplayName(m.name, v) : slug
   }
+
+  const self1MegamiSlug = self1 ? variantBySlug.get(self1)?.megamiSlug : undefined
+  const self2MegamiSlug = self2 ? variantBySlug.get(self2)?.megamiSlug : undefined
+  const self3MegamiSlug = self3 ? variantBySlug.get(self3)?.megamiSlug : undefined
+  const opp1MegamiSlug = opp1 ? variantBySlug.get(opp1)?.megamiSlug : undefined
+  const opp2MegamiSlug = opp2 ? variantBySlug.get(opp2)?.megamiSlug : undefined
+  const opp3MegamiSlug = opp3 ? variantBySlug.get(opp3)?.megamiSlug : undefined
+
+  const selectedSelfSlugs = useMemo(
+    () => [...new Set((isSanjitsu ? [self1, self2, self3] : [self1, self2]).filter(Boolean))],
+    [isSanjitsu, self1, self2, self3]
+  )
+  const selectedOppSlugs = useMemo(
+    () => [...new Set((isSanjitsu ? [opp1, opp2, opp3] : [opp1, opp2]).filter(Boolean))],
+    [isSanjitsu, opp1, opp2, opp3]
+  )
+
+  // 構築案検索時、選択中メガミのカード候補を解決
+  const selectableCards = useMemo(() => {
+    if (isSanjitsu || selectedSelfSlugs.length === 0) return []
+    const map = new Map<string, ResolvedCard>()
+    for (const s of selectedSelfSlugs) {
+      for (const rc of resolveMegamiDeckPool(catalog, resolvedCards, s)) {
+        if (!map.has(rc.card.slug)) map.set(rc.card.slug, rc)
+      }
+    }
+    return [...map.values()]
+  }, [isSanjitsu, selectedSelfSlugs, catalog, resolvedCards])
+
+  useEffect(() => {
+    if (isSanjitsu) {
+      setSelectedCardSlugs([])
+      return
+    }
+    const valid = new Set(selectableCards.map((c) => c.card.slug))
+    setSelectedCardSlugs((prev) => prev.filter((s) => valid.has(s)))
+  }, [isSanjitsu, selectableCards])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return posts.filter((p) => {
       if (p.format !== format) return false
-      if (postType && p.postType !== postType) return false
-      if (variantFilter && !p.selfVariants.includes(variantFilter) && !p.opponentVariants.includes(variantFilter)) {
-        return false
+      if (p.postType !== fixedType) return false
+      if (selectedSelfSlugs.some((s) => !p.selfVariants.includes(s))) return false
+      if (selectedOppSlugs.some((s) => !p.opponentVariants.includes(s))) return false
+      if (!isSanjitsu && selectedCardSlugs.length > 0) {
+        const deckCards = new Set([...(p.deck?.normals ?? []), ...(p.deck?.trumps ?? [])])
+        if (selectedCardSlugs.some((c) => !deckCards.has(c))) return false
+      }
+      if (selectedStyleTags.length > 0) {
+        const postStyles = p.styleTags ?? []
+        if (selectedStyleTags.some((t) => !postStyles.includes(t))) return false
       }
       if (q) {
         const hay = `${p.title} ${p.body} ${p.authorName}`.toLowerCase()
@@ -72,21 +163,50 @@ export function BuildListPage() {
       }
       return true
     })
-  }, [posts, format, postType, variantFilter, query])
+  }, [
+    posts,
+    format,
+    fixedType,
+    isSanjitsu,
+    selectedSelfSlugs,
+    selectedOppSlugs,
+    selectedCardSlugs,
+    selectedStyleTags,
+    query,
+  ])
+
+  const clearFilters = () => {
+    setQuery('')
+    setSelf1('')
+    setSelf2('')
+    setSelf3('')
+    setOpp1('')
+    setOpp2('')
+    setOpp3('')
+    setSelectedCardSlugs([])
+    setSelectedStyleTags([])
+  }
 
   return (
-    <Layout breadcrumbs={[{ label: 'デッキ・三拾一捨投稿' }]}>
+    <Layout breadcrumbs={[{ label: isSanjitsu ? '三拾一捨検索' : '構築案検索' }]}>
       <section className="panel">
         <div className="panel-header">
           <div>
-            <h1>デッキ作成・投稿一覧（{formatLabel(format)}）</h1>
+            <h1>
+              {isSanjitsu ? '三拾一捨検索' : '構築案検索'}（{formatLabel(format)}）
+            </h1>
             <p className="muted">
-              2柱の眼前構築（デッキレシピ）と3柱の三拾一捨選出を閲覧・作成できます。共有URL発行やPNG画像出力はログイン不要です。
+              {isSanjitsu
+                ? '選出3柱・仮想敵3柱・プレイスタイルから三拾一捨選出を検索できます。'
+                : '選出2柱・仮想敵2柱・採用カード・プレイスタイルから構築案を検索できます。'}
             </p>
           </div>
           <div className="inline-actions">
-            <AppLink to="/build/new" className="btn btn-primary">
-              ＋ デッキ作成・新規投稿
+            <AppLink
+              to={isSanjitsu ? '/build/new?type=sanjitsu' : '/build/new'}
+              className="btn btn-primary"
+            >
+              {isSanjitsu ? '＋ 三拾一捨選出を投稿' : '＋ 構築案を作成・投稿'}
             </AppLink>
           </div>
         </div>
@@ -102,32 +222,182 @@ export function BuildListPage() {
             />
           </label>
           <label>
-            種別
-            <select value={postType} onChange={(e) => setPostType(e.target.value as PostType | '')}>
-              <option value="">すべて</option>
-              <option value="deck">デッキレシピ</option>
-              <option value="sanjitsu">三拾一捨選出</option>
-            </select>
-          </label>
-          <label>
-            メガミ
-            <select value={variantFilter} onChange={(e) => setVariantFilter(e.target.value)}>
-              <option value="">すべて</option>
+            選出メガミ1
+            <select value={self1} onChange={(e) => setSelf1(e.target.value)}>
+              <option value="">指定なし</option>
               {availableVariants.map((v) => (
-                <option key={v.slug} value={v.slug}>
+                <option
+                  key={v.slug}
+                  value={v.slug}
+                  disabled={Boolean(
+                    (self2MegamiSlug && v.megamiSlug === self2MegamiSlug) ||
+                      (isSanjitsu && self3MegamiSlug && v.megamiSlug === self3MegamiSlug)
+                  )}
+                >
                   {labelFor(v.slug)}
                 </option>
               ))}
             </select>
           </label>
+          <label>
+            選出メガミ2
+            <select value={self2} onChange={(e) => setSelf2(e.target.value)}>
+              <option value="">指定なし</option>
+              {availableVariants.map((v) => (
+                <option
+                  key={v.slug}
+                  value={v.slug}
+                  disabled={Boolean(
+                    (self1MegamiSlug && v.megamiSlug === self1MegamiSlug) ||
+                      (isSanjitsu && self3MegamiSlug && v.megamiSlug === self3MegamiSlug)
+                  )}
+                >
+                  {labelFor(v.slug)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {isSanjitsu && (
+            <label>
+              選出メガミ3
+              <select value={self3} onChange={(e) => setSelf3(e.target.value)}>
+                <option value="">指定なし</option>
+                {availableVariants.map((v) => (
+                  <option
+                    key={v.slug}
+                    value={v.slug}
+                    disabled={Boolean(
+                      (self1MegamiSlug && v.megamiSlug === self1MegamiSlug) ||
+                        (self2MegamiSlug && v.megamiSlug === self2MegamiSlug)
+                    )}
+                  >
+                    {labelFor(v.slug)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+
+        <div className="filter-grid mt-sm">
+          <label>
+            仮想敵1
+            <select value={opp1} onChange={(e) => setOpp1(e.target.value)}>
+              <option value="">指定なし</option>
+              {availableVariants.map((v) => (
+                <option
+                  key={v.slug}
+                  value={v.slug}
+                  disabled={Boolean(
+                    (opp2MegamiSlug && v.megamiSlug === opp2MegamiSlug) ||
+                      (isSanjitsu && opp3MegamiSlug && v.megamiSlug === opp3MegamiSlug)
+                  )}
+                >
+                  {labelFor(v.slug)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            仮想敵2
+            <select value={opp2} onChange={(e) => setOpp2(e.target.value)}>
+              <option value="">指定なし</option>
+              {availableVariants.map((v) => (
+                <option
+                  key={v.slug}
+                  value={v.slug}
+                  disabled={Boolean(
+                    (opp1MegamiSlug && v.megamiSlug === opp1MegamiSlug) ||
+                      (isSanjitsu && opp3MegamiSlug && v.megamiSlug === opp3MegamiSlug)
+                  )}
+                >
+                  {labelFor(v.slug)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {isSanjitsu && (
+            <label>
+              仮想敵3
+              <select value={opp3} onChange={(e) => setOpp3(e.target.value)}>
+                <option value="">指定なし</option>
+                {availableVariants.map((v) => (
+                  <option
+                    key={v.slug}
+                    value={v.slug}
+                    disabled={Boolean(
+                      (opp1MegamiSlug && v.megamiSlug === opp1MegamiSlug) ||
+                        (opp2MegamiSlug && v.megamiSlug === opp2MegamiSlug)
+                    )}
+                  >
+                    {labelFor(v.slug)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+
+        {!isSanjitsu && (
+          <div className="mt-md">
+            <strong>採用カードで絞り込む</strong>
+            {selectableCards.length === 0 ? (
+              <p className="muted mt-xs">※選出メガミを1柱以上選択すると、含まれるカードの指定検索ができます。</p>
+            ) : (
+              <div className="tag-check-grid mt-sm">
+                {selectableCards.map((c) => (
+                  <label key={c.card.slug} className="tag-check-pill">
+                    <input
+                      type="checkbox"
+                      checked={selectedCardSlugs.includes(c.card.slug)}
+                      onChange={() =>
+                        setSelectedCardSlugs((prev) =>
+                          prev.includes(c.card.slug)
+                            ? prev.filter((x) => x !== c.card.slug)
+                            : [...prev, c.card.slug]
+                        )
+                      }
+                    />
+                    [{c.card.kind === 'trump' ? '切札' : '通常'}] {c.card.name}
+                  </label>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="mt-md">
+          <strong>プレイスタイル</strong>
+          <div className="tag-check-grid mt-sm">
+            {styleTags.map((t) => (
+              <label key={t.code} className="tag-check-pill">
+                <input
+                  type="checkbox"
+                  checked={selectedStyleTags.includes(t.code)}
+                  onChange={() =>
+                    setSelectedStyleTags((prev) =>
+                      prev.includes(t.code) ? prev.filter((x) => x !== t.code) : [...prev, t.code]
+                    )
+                  }
+                />
+                {t.name}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div className="inline-actions mt-sm">
+          <button type="button" className="btn btn-sm" onClick={clearFilters}>
+            検索条件をクリア
+          </button>
         </div>
       </section>
 
       <section className="panel">
         <div className="panel-header">
-          <h2>投稿一覧（{filtered.length}件）</h2>
+          <h2>検索結果（{filtered.length}件）</h2>
           {!user && (
-            <span className="muted">※閲覧・構築シミュレータはログイン不要です（サイトへの投稿・評価は要ログイン）</span>
+            <span className="muted">※閲覧・構築シミュレータはログイン不要です（投稿・評価は要ログイン）</span>
           )}
         </div>
 
@@ -139,6 +409,11 @@ export function BuildListPage() {
               <article key={p.id} className="post-card">
                 <div className="post-card-top">
                   <span className="mini-tag">{POST_TYPE_LABELS[p.postType]}</span>
+                  {(p.styleTags ?? []).map((code) => (
+                    <span key={code} className="mini-tag">
+                      {styleTagMap.get(code) ?? code}
+                    </span>
+                  ))}
                   <span className="mono muted">{p.createdAt}</span>
                   <span className="mono muted">★ {p.ratingCount}</span>
                 </div>
@@ -236,6 +511,14 @@ export function BuildDetailPage({ id }: { id: string }) {
             <div className="inline-actions">
               <span className="mini-tag">{POST_TYPE_LABELS[post.postType]}</span>
               <span className="mini-tag">{formatLabel(post.format)}</span>
+              {(post.styleTags ?? []).map((code) => {
+                const tagName = catalog.tags.find((t) => t.code === code)?.name ?? code
+                return (
+                  <span key={code} className="mini-tag">
+                    {tagName}
+                  </span>
+                )
+              })}
               <span className="mono muted">{post.seasonCode}</span>
             </div>
             <h1 className="mt-sm">{post.title}</h1>
@@ -370,15 +653,15 @@ export function BuildDetailPage({ id }: { id: string }) {
 
           <section className="panel">
             <div className="panel-header">
-              <h2>2柱組み合わせごとのデッキレシピ</h2>
-              <span className="muted">ここからそのまま各ペアのデッキレシピを追加投稿できます</span>
+              <h2>2柱組み合わせごとの構築案</h2>
+              <span className="muted">ここからそのまま各ペアの構築案を追加投稿できます</span>
             </div>
             <div className="table-wrap mt-sm">
               <table className="data-table">
                 <thead>
                   <tr>
                     <th>2柱ペア</th>
-                    <th>添付デッキレシピ</th>
+                    <th>添付構築案</th>
                     <th>操作</th>
                   </tr>
                 </thead>
@@ -406,7 +689,7 @@ export function BuildDetailPage({ id }: { id: string }) {
                             to={`/build/new?s1=${encodeURIComponent(pair.variantA)}&s2=${encodeURIComponent(pair.variantB)}&fromSanjitsu=${encodeURIComponent(post.id)}`}
                             className="btn btn-sm btn-primary"
                           >
-                            {linkedPost ? '別レシピを追加投稿' : 'デッキレシピを追加投稿'}
+                            {linkedPost ? '別構築案を追加投稿' : '構築案を追加投稿'}
                           </AppLink>
                         </td>
                       </tr>
@@ -560,36 +843,42 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
   )
   const [self1, setSelf1] = useState(
     editPost?.selfVariants[0] ??
-      params.get('s1') ??
-      forkSource?.selfVariants[0] ??
-      availableVariants[0]?.slug ??
-      'yurina'
+    params.get('s1') ??
+    forkSource?.selfVariants[0] ??
+    availableVariants[0]?.slug ??
+    'yurina'
   )
   const [self2, setSelf2] = useState(
     editPost?.selfVariants[1] ??
-      params.get('s2') ??
-      forkSource?.selfVariants[1] ??
-      availableVariants[2]?.slug ??
-      'saine'
+    params.get('s2') ??
+    forkSource?.selfVariants[1] ??
+    availableVariants[2]?.slug ??
+    'saine'
   )
   const [self3, setSelf3] = useState(
     editPost?.selfVariants[2] ??
-      params.get('s3') ??
-      forkSource?.selfVariants[2] ??
-      availableVariants[4]?.slug ??
-      'himika'
+    params.get('s3') ??
+    forkSource?.selfVariants[2] ??
+    availableVariants[4]?.slug ??
+    'himika'
   )
   const [opp1, setOpp1] = useState(
     editPost?.opponentVariants[0] ??
-      params.get('o1') ??
-      forkSource?.opponentVariants[0] ??
-      ''
+    params.get('o1') ??
+    forkSource?.opponentVariants[0] ??
+    ''
   )
   const [opp2, setOpp2] = useState(
     editPost?.opponentVariants[1] ??
-      params.get('o2') ??
-      forkSource?.opponentVariants[1] ??
-      ''
+    params.get('o2') ??
+    forkSource?.opponentVariants[1] ??
+    ''
+  )
+  const [opp3, setOpp3] = useState(
+    editPost?.opponentVariants[2] ??
+    params.get('o3') ??
+    forkSource?.opponentVariants[2] ??
+    ''
   )
 
   const initialNormals =
@@ -614,6 +903,13 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
   const [activeVarId, setActiveVarId] = useState<string>(initialVariations[0].id)
   const [newVarLabel, setNewVarLabel] = useState('')
   const [body, setBody] = useState(editPost?.body ?? forkSource?.body ?? '')
+  const [selectedStyleTags, setSelectedStyleTags] = useState<string[]>(
+    editPost?.styleTags ?? forkSource?.styleTags ?? []
+  )
+  const styleTags = useMemo(
+    () => catalog.tags.filter((t) => t.category === 'style' && t.parentCode === 'style'),
+    [catalog.tags]
+  )
 
   // 三拾一捨選出用フィールド
   const [strengths, setStrengths] = useState(editPost?.sanjitsu?.strengths ?? forkSource?.sanjitsu?.strengths ?? '')
@@ -641,9 +937,9 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
 
   useEffect(() => {
     if (editPost) {
-      document.title = `投稿を編集：${editPost.title}｜ふるよに徹底攻略（よに徹）`
+      document.title = `投稿を編集：${editPost.title}｜ふるよに徹底攻略`
     } else {
-      document.title = 'デッキ作成・新規投稿｜ふるよに徹底攻略（よに徹）'
+      document.title = 'デッキ作成・新規投稿｜ふるよに徹底攻略'
     }
   }, [editPost])
 
@@ -683,10 +979,52 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
   const activeVar = variations.find((v) => v.id === activeVarId) ?? variations[0]
   const currentDeck = activeVar.deck
 
+  const variantBySlug = useMemo(
+    () => new Map(catalog.variants.map((v) => [v.slug, v])),
+    [catalog.variants]
+  )
+
+  const self1Pool = useMemo(
+    () => resolveMegamiDeckPool(catalog, resolvedCards, self1),
+    [catalog, resolvedCards, self1]
+  )
+  const self2Pool = useMemo(
+    () => resolveMegamiDeckPool(catalog, resolvedCards, self2),
+    [catalog, resolvedCards, self2]
+  )
+
+  const self1Normals = self1Pool.filter((c) => c.card.kind === 'normal')
+  const self1Trumps = self1Pool.filter((c) => c.card.kind === 'trump')
+  const self2Normals = self2Pool.filter((c) => c.card.kind === 'normal')
+  const self2Trumps = self2Pool.filter((c) => c.card.kind === 'trump')
+
   const selfPairSlugs = [self1, self2].filter(Boolean)
-  const poolCards = resolvedCards.filter((c) => selfPairSlugs.includes(c.variant.slug))
-  const normalPool = poolCards.filter((c) => c.card.kind === 'normal')
-  const trumpPool = poolCards.filter((c) => c.card.kind === 'trump')
+  const poolCards = [...self1Pool, ...self2Pool]
+
+  const self1MegamiSlug = variantBySlug.get(self1)?.megamiSlug
+  const self2MegamiSlug = variantBySlug.get(self2)?.megamiSlug
+  const self3MegamiSlug = variantBySlug.get(self3)?.megamiSlug
+  const opp1MegamiSlug = opp1 ? variantBySlug.get(opp1)?.megamiSlug : undefined
+  const opp2MegamiSlug = opp2 ? variantBySlug.get(opp2)?.megamiSlug : undefined
+  const opp3MegamiSlug = opp3 ? variantBySlug.get(opp3)?.megamiSlug : undefined
+
+  const handleSelf1Change = (nextSlug: string) => {
+    setSelf1(nextSlug)
+    const nextMegami = variantBySlug.get(nextSlug)?.megamiSlug
+    if (nextMegami && nextMegami === self2MegamiSlug) {
+      const alt = availableVariants.find((v) => v.megamiSlug !== nextMegami)
+      if (alt) setSelf2(alt.slug)
+    }
+  }
+
+  const handleSelf2Change = (nextSlug: string) => {
+    setSelf2(nextSlug)
+    const nextMegami = variantBySlug.get(nextSlug)?.megamiSlug
+    if (nextMegami && nextMegami === self1MegamiSlug) {
+      const alt = availableVariants.find((v) => v.megamiSlug !== nextMegami)
+      if (alt) setSelf1(alt.slug)
+    }
+  }
 
   const updateDeck = (next: DeckSelection) => {
     setVariations((prev) => prev.map((v) => (v.id === activeVar.id ? { ...v, deck: next } : v)))
@@ -848,7 +1186,7 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
         title,
         body,
         selfVariants: [...new Set([self1, self2, self3].filter(Boolean))],
-        opponentVariants: [],
+        opponentVariants: [...new Set([opp1, opp2, opp3].filter(Boolean))],
         deck: null,
         variations: [],
         sanjitsu: {
@@ -859,6 +1197,7 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
           easyToBanVariants,
           pairLinks,
         },
+        styleTags: selectedStyleTags,
         forkedFromId: forkSource?.id,
       }
       const saved = editPost ? updatePost(editPost.id, payload) : addPost(payload)
@@ -875,10 +1214,11 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
       title,
       body,
       selfVariants: selfPairSlugs,
-      opponentVariants: [opp1, opp2].filter(Boolean),
+      opponentVariants: [...new Set([opp1, opp2].filter(Boolean))],
       deck: currentDeck.normals.length > 0 || currentDeck.trumps.length > 0 ? currentDeck : null,
       variations: variations.length > 1 ? variations : [],
       sanjitsu: null,
+      styleTags: selectedStyleTags,
       forkedFromId: forkSource?.id,
     }
     const saved = editPost ? updatePost(editPost.id, payload) : addPost(payload)
@@ -934,7 +1274,7 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                 className={`tab-btn ${postType === 'deck' ? 'active' : ''}`}
                 onClick={() => setPostType('deck')}
               >
-                デッキレシピ（2柱眼前構築）
+                構築案（2柱眼前構築）
               </button>
               <button
                 type="button"
@@ -954,9 +1294,13 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
             <div className="filter-grid">
               <label>
                 自メガミ1
-                <select value={self1} onChange={(e) => setSelf1(e.target.value)}>
+                <select value={self1} onChange={(e) => handleSelf1Change(e.target.value)}>
                   {availableVariants.map((v) => (
-                    <option key={v.slug} value={v.slug}>
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(self2MegamiSlug && v.megamiSlug === self2MegamiSlug)}
+                    >
                       {labelFor(v.slug)}
                     </option>
                   ))}
@@ -964,9 +1308,13 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
               </label>
               <label>
                 自メガミ2
-                <select value={self2} onChange={(e) => setSelf2(e.target.value)}>
+                <select value={self2} onChange={(e) => handleSelf2Change(e.target.value)}>
                   {availableVariants.map((v) => (
-                    <option key={v.slug} value={v.slug}>
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(self1MegamiSlug && v.megamiSlug === self1MegamiSlug)}
+                    >
                       {labelFor(v.slug)}
                     </option>
                   ))}
@@ -977,7 +1325,11 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                 <select value={opp1} onChange={(e) => setOpp1(e.target.value)}>
                   <option value="">なし</option>
                   {availableVariants.map((v) => (
-                    <option key={v.slug} value={v.slug}>
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(opp2MegamiSlug && v.megamiSlug === opp2MegamiSlug)}
+                    >
                       {labelFor(v.slug)}
                     </option>
                   ))}
@@ -988,7 +1340,11 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                 <select value={opp2} onChange={(e) => setOpp2(e.target.value)}>
                   <option value="">なし</option>
                   {availableVariants.map((v) => (
-                    <option key={v.slug} value={v.slug}>
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(opp1MegamiSlug && v.megamiSlug === opp1MegamiSlug)}
+                    >
                       {labelFor(v.slug)}
                     </option>
                   ))}
@@ -1044,101 +1400,107 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
             </div>
           </section>
 
-          <section className="grid-2">
-            <div className="panel">
-              <h2>通常札プール（{normalPool.length}枚から7枚選択）</h2>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>選択</th>
-                      <th>カード名</th>
-                      <th>間合</th>
-                      <th>ダメージ</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {normalPool.map((c) => {
-                      const selected = currentDeck.normals.includes(c.card.slug)
-                      return (
-                        <tr
-                          key={c.card.slug}
-                          className={selected ? 'row-selected' : ''}
-                          onClick={() => toggleCard(c)}
-                          style={{ cursor: c.isBanned ? 'not-allowed' : 'pointer' }}
-                        >
-                          <td>
-                            <input
-                              type="checkbox"
-                              checked={selected}
-                              disabled={c.isBanned}
-                              onChange={() => {}}
-                              aria-label={`${c.card.name}を選択`}
-                            />
-                          </td>
-                          <td>
-                            <strong>{c.card.name}</strong>{' '}
-                            <small className="muted">({c.megami.name})</small>
-                            {c.isBanned && <span className="mini-tag ban-tag">禁止</span>}
-                          </td>
-                          <td className="mono">{formatRange(c.version)}</td>
-                          <td className="mono">{formatDamage(c.version)}</td>
+          {[
+            { title: `1柱目：${labelFor(self1)}`, normals: self1Normals, trumps: self1Trumps },
+            { title: `2柱目：${labelFor(self2)}`, normals: self2Normals, trumps: self2Trumps },
+          ].map((megamiGroup) => (
+            <section key={megamiGroup.title} className="panel">
+              <h2>{megamiGroup.title}</h2>
+              <div className="grid-2 mt-sm">
+                <div>
+                  <h3>通常札（{megamiGroup.normals.length}枚）</h3>
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>選択</th>
+                          <th>カード名</th>
+                          <th>間合</th>
+                          <th>ダメージ</th>
                         </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+                      </thead>
+                      <tbody>
+                        {megamiGroup.normals.map((c) => {
+                          const selected = currentDeck.normals.includes(c.card.slug)
+                          return (
+                            <tr
+                              key={c.card.slug}
+                              className={selected ? 'row-selected' : ''}
+                              onClick={() => toggleCard(c)}
+                              style={{ cursor: c.isBanned ? 'not-allowed' : 'pointer' }}
+                            >
+                              <td>
+                                <input
+                                  type="checkbox"
+                                  checked={selected}
+                                  disabled={c.isBanned}
+                                  onChange={() => { }}
+                                  aria-label={`${c.card.name}を選択`}
+                                />
+                              </td>
+                              <td>
+                                <strong>{c.card.name}</strong>
+                                {c.isBanned && <span className="mini-tag ban-tag">禁止</span>}
+                              </td>
+                              <td className="mono">{formatRange(c.version)}</td>
+                              <td className="mono">{formatDamage(c.version)}</td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
 
-            <div className="panel">
-              <h2>切札プール（{trumpPool.length}枚から3枚選択）</h2>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>選択</th>
-                      <th>カード名</th>
-                      <th>消費</th>
-                      <th>間合 / ダメージ</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {trumpPool.map((c) => {
-                      const selected = currentDeck.trumps.includes(c.card.slug)
-                      return (
-                        <tr
-                          key={c.card.slug}
-                          className={selected ? 'row-selected' : ''}
-                          onClick={() => toggleCard(c)}
-                          style={{ cursor: c.isBanned ? 'not-allowed' : 'pointer' }}
-                        >
-                          <td>
-                            <input
-                              type="checkbox"
-                              checked={selected}
-                              disabled={c.isBanned}
-                              onChange={() => {}}
-                              aria-label={`${c.card.name}を選択`}
-                            />
-                          </td>
-                          <td>
-                            <strong>{c.card.name}</strong>{' '}
-                            <small className="muted">({c.megami.name})</small>
-                            {c.isBanned && <span className="mini-tag ban-tag">禁止</span>}
-                          </td>
-                          <td className="mono">{c.version.flareCost ?? '-'}</td>
-                          <td className="mono">
-                            {formatRange(c.version)} / {formatDamage(c.version)}
-                          </td>
+                <div>
+                  <h3>切札（{megamiGroup.trumps.length}枚）</h3>
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>選択</th>
+                          <th>カード名</th>
+                          <th>消費</th>
+                          <th>間合 / ダメージ</th>
                         </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
+                      </thead>
+                      <tbody>
+                        {megamiGroup.trumps.map((c) => {
+                          const selected = currentDeck.trumps.includes(c.card.slug)
+                          return (
+                            <tr
+                              key={c.card.slug}
+                              className={selected ? 'row-selected' : ''}
+                              onClick={() => toggleCard(c)}
+                              style={{ cursor: c.isBanned ? 'not-allowed' : 'pointer' }}
+                            >
+                              <td>
+                                <input
+                                  type="checkbox"
+                                  checked={selected}
+                                  disabled={c.isBanned}
+                                  onChange={() => { }}
+                                  aria-label={`${c.card.name}を選択`}
+                                />
+                              </td>
+                              <td>
+                                <strong>{c.card.name}</strong>
+                                {c.isBanned && <span className="mini-tag ban-tag">禁止</span>}
+                              </td>
+                              <td className="mono">{c.version.flareCost ?? '-'}</td>
+                              <td className="mono">
+                                {formatRange(c.version)} / {formatDamage(c.version)}
+                              </td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          ))}
 
           <canvas ref={canvasRef} style={{ display: 'none' }} />
           {pngUrl && (
@@ -1157,7 +1519,7 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
           )}
 
           <section className="panel">
-            <h2>デッキレシピとして公開投稿</h2>
+            <h2>構築案として公開投稿</h2>
             {!user && (
               <div className="notice-box info-box mt-sm">
                 <p>
@@ -1182,6 +1544,28 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                 />
               </label>
 
+              <div className="mt-md">
+                <strong>プレイスタイル（任意・複数選択可）</strong>
+                <div className="tag-check-grid mt-sm">
+                  {styleTags.map((t) => (
+                    <label key={t.code} className="tag-check-pill">
+                      <input
+                        type="checkbox"
+                        checked={selectedStyleTags.includes(t.code)}
+                        onChange={() =>
+                          setSelectedStyleTags((prev) =>
+                            prev.includes(t.code)
+                              ? prev.filter((x) => x !== t.code)
+                              : [...prev, t.code]
+                          )
+                        }
+                      />
+                      {t.name}
+                    </label>
+                  ))}
+                </div>
+              </div>
+
               <label className="mt-md block-label">
                 本文（考察・マリガン・立ち回り等）
                 <textarea
@@ -1197,8 +1581,8 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                 {editPost
                   ? '変更を保存する'
                   : user
-                    ? 'デッキレシピを公開する'
-                    : 'デッキレシピを公開する（要ログイン）'}
+                    ? '構築案を公開する'
+                    : '構築案を公開する（要ログイン）'}
               </button>
             </form>
           </section>
@@ -1222,7 +1606,14 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                 メガミ1
                 <select value={self1} onChange={(e) => setSelf1(e.target.value)}>
                   {availableVariants.map((v) => (
-                    <option key={v.slug} value={v.slug}>
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(
+                        (self2MegamiSlug && v.megamiSlug === self2MegamiSlug) ||
+                          (self3MegamiSlug && v.megamiSlug === self3MegamiSlug)
+                      )}
+                    >
                       {labelFor(v.slug)}
                     </option>
                   ))}
@@ -1232,7 +1623,14 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                 メガミ2
                 <select value={self2} onChange={(e) => setSelf2(e.target.value)}>
                   {availableVariants.map((v) => (
-                    <option key={v.slug} value={v.slug}>
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(
+                        (self1MegamiSlug && v.megamiSlug === self1MegamiSlug) ||
+                          (self3MegamiSlug && v.megamiSlug === self3MegamiSlug)
+                      )}
+                    >
                       {labelFor(v.slug)}
                     </option>
                   ))}
@@ -1242,7 +1640,71 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                 メガミ3
                 <select value={self3} onChange={(e) => setSelf3(e.target.value)}>
                   {availableVariants.map((v) => (
-                    <option key={v.slug} value={v.slug}>
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(
+                        (self1MegamiSlug && v.megamiSlug === self1MegamiSlug) ||
+                          (self2MegamiSlug && v.megamiSlug === self2MegamiSlug)
+                      )}
+                    >
+                      {labelFor(v.slug)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div className="filter-grid mt-sm">
+              <label>
+                仮想敵1（任意）
+                <select value={opp1} onChange={(e) => setOpp1(e.target.value)}>
+                  <option value="">なし</option>
+                  {availableVariants.map((v) => (
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(
+                        (opp2MegamiSlug && v.megamiSlug === opp2MegamiSlug) ||
+                          (opp3MegamiSlug && v.megamiSlug === opp3MegamiSlug)
+                      )}
+                    >
+                      {labelFor(v.slug)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                仮想敵2（任意）
+                <select value={opp2} onChange={(e) => setOpp2(e.target.value)}>
+                  <option value="">なし</option>
+                  {availableVariants.map((v) => (
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(
+                        (opp1MegamiSlug && v.megamiSlug === opp1MegamiSlug) ||
+                          (opp3MegamiSlug && v.megamiSlug === opp3MegamiSlug)
+                      )}
+                    >
+                      {labelFor(v.slug)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                仮想敵3（任意）
+                <select value={opp3} onChange={(e) => setOpp3(e.target.value)}>
+                  <option value="">なし</option>
+                  {availableVariants.map((v) => (
+                    <option
+                      key={v.slug}
+                      value={v.slug}
+                      disabled={Boolean(
+                        (opp1MegamiSlug && v.megamiSlug === opp1MegamiSlug) ||
+                          (opp2MegamiSlug && v.megamiSlug === opp2MegamiSlug)
+                      )}
+                    >
                       {labelFor(v.slug)}
                     </option>
                   ))}
@@ -1336,13 +1798,13 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
             </label>
 
             <div className="mt-md">
-              <strong>各種2柱組み合わせへのデッキレシピリンク添付（任意）</strong>
+              <strong>各種2柱組み合わせへの構築案リンク添付（任意）</strong>
               <div className="table-wrap mt-sm">
                 <table className="data-table">
                   <thead>
                     <tr>
                       <th>2柱ペア</th>
-                      <th>添付する既存デッキレシピ</th>
+                      <th>添付する既存構築案</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1383,6 +1845,28 @@ export function BuildCreatePage({ editPostId }: { editPostId?: string }) {
                     })}
                   </tbody>
                 </table>
+              </div>
+            </div>
+
+            <div className="mt-md">
+              <strong>プレイスタイル（任意・複数選択可）</strong>
+              <div className="tag-check-grid mt-sm">
+                {styleTags.map((t) => (
+                  <label key={t.code} className="tag-check-pill">
+                    <input
+                      type="checkbox"
+                      checked={selectedStyleTags.includes(t.code)}
+                      onChange={() =>
+                        setSelectedStyleTags((prev) =>
+                          prev.includes(t.code)
+                            ? prev.filter((x) => x !== t.code)
+                            : [...prev, t.code]
+                        )
+                      }
+                    />
+                    {t.name}
+                  </label>
+                ))}
               </div>
             </div>
 

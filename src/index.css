@@ -253,14 +253,19 @@ p {
 }
 
 .header-search input {
-  width: 100%;
-  min-width: 160px;
+  flex: 1 1 auto;
+  min-width: 140px;
   padding: 4px 8px;
   font-size: 0.84rem;
   border: 1px solid var(--border-strong);
   border-radius: 4px;
   background: var(--surface);
   color: var(--text);
+}
+
+.header-search button {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Body 2-column (yakkun style) */
