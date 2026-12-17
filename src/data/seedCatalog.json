@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:18:41.885Z",
+  "generatedAt": "2026-12-17T04:59:54.589Z",
   "seasons": [
     {
       "code": "re-s1-1",
@@ -15,7 +15,7 @@
       "startsOn": "2026-04-01",
       "isCurrent": true,
       "isUnreleased": false,
-      "updateUrl": null
+      "updateUrl": "https://blog.sekiseiro.com/posts/2026110601"
     },
     {
       "code": "re-s2-1",
@@ -1612,7 +1612,7 @@
       "variantSlug": "himika",
       "slot": "S4",
       "name": "ヴァーミリオンフィールド",
-      "reading": "?ぁーみりおんふぃーるど",
+      "reading": "ゔぁーみりおんふぃーるど",
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null
@@ -3042,7 +3042,7 @@
       "variantSlug": "thallya-a1",
       "slot": "TF3",
       "name": "Form:DEVA",
-      "reading": "ふぉるむでー?ぁ",
+      "reading": "ふぉるむでーゔぁ",
       "kind": "other",
       "isExtra": true,
       "obtainFrom": "juriazuburakkubokkusu,burakkubokkusuneo"
@@ -3312,7 +3312,7 @@
       "variantSlug": "utsuro",
       "slot": "S1",
       "name": "灰滅",
-      "reading": "?ぃみらにえ",
+      "reading": "ゔぃみらにえ",
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null
@@ -5141,7 +5141,7 @@
       "slug": "suidachikuchuumoriryoujutsu",
       "variantSlug": "akina",
       "slot": "S3",
-      "name": "衰?逐肘守料術",
+      "name": "衰垜逐肘守料術",
       "reading": "すいだちくちゅうもりりょうじゅつ",
       "kind": "trump",
       "isExtra": false,
@@ -6315,7 +6315,7 @@
       "rangeMin": 2,
       "rangeMax": 5,
       "auraDamage": 3,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -6337,11 +6337,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
       "auraDamage": 2,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -6363,16 +6368,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 0,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -6399,10 +6397,14 @@
         "full_power"
       ],
       "ranges": [
+        0,
+        1,
+        2,
+        3,
         4,
         5
       ],
-      "rangeMin": 4,
+      "rangeMin": 0,
       "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": 2,
@@ -6459,11 +6461,11 @@
         "reaction"
       ],
       "ranges": [
-        2,
-        3
+        4,
+        5
       ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -6489,9 +6491,12 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -6649,21 +6654,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 8,
@@ -6690,14 +6683,20 @@
         "reaction"
       ],
       "ranges": [
+        0,
         1,
         2,
         3,
         4,
-        5
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
       ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -6723,9 +6722,15 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 5,
       "lifeDamage": 5,
       "flareCost": 5,
@@ -6755,7 +6760,7 @@
       "rangeMin": null,
       "rangeMax": null,
       "auraDamage": 3,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -6803,12 +6808,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -6832,9 +6834,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -6858,21 +6863,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -6899,6 +6892,10 @@
         "reaction"
       ],
       "ranges": [
+        0,
+        1,
+        2,
+        3,
         4,
         5,
         6,
@@ -6907,7 +6904,7 @@
         9,
         10
       ],
-      "rangeMin": 4,
+      "rangeMin": 0,
       "rangeMax": 10,
       "auraDamage": 2,
       "lifeDamage": null,
@@ -6933,12 +6930,16 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        4,
+        5,
         6,
         7,
-        8
+        8,
+        9,
+        10
       ],
-      "rangeMin": 6,
-      "rangeMax": 8,
+      "rangeMin": 4,
+      "rangeMax": 10,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -6963,12 +6964,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5,
         6,
         7,
         8
       ],
-      "rangeMin": 5,
+      "rangeMin": 6,
       "rangeMax": 8,
       "auraDamage": 2,
       "lifeDamage": 1,
@@ -6994,14 +6994,16 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        2,
+        3,
+        4,
         5,
         6,
         7,
-        8,
-        9
+        8
       ],
-      "rangeMin": 5,
-      "rangeMax": 9,
+      "rangeMin": 2,
+      "rangeMax": 8,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -7025,9 +7027,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 5,
+      "rangeMax": 8,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -7053,9 +7060,15 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rangeMin": 5,
+      "rangeMax": 9,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7105,16 +7118,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 5,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7138,13 +7144,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2
-      ],
-      "rangeMin": 0,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7168,9 +7170,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 5,
+      "rangeMax": 10,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": 0,
@@ -7194,9 +7203,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2
+      ],
+      "rangeMin": 0,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 5,
@@ -7220,13 +7233,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -7244,7 +7253,7 @@
       "seasonCode": "re-s1-1",
       "poolSeries": "re",
       "name": "ヴァーミリオンフィールド",
-      "reading": "?ぁーみりおんふぃーるど",
+      "reading": "ゔぁーみりおんふぃーるど",
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null,
@@ -7277,17 +7286,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
         1,
         2,
-        3,
-        4,
-        5,
-        6,
-        7
+        3
       ],
-      "rangeMin": 0,
-      "rangeMax": 7,
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7311,11 +7315,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7341,9 +7343,18 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 0,
+      "rangeMax": 7,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -7368,11 +7379,9 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3,
         4
       ],
-      "rangeMin": 2,
+      "rangeMin": 4,
       "rangeMax": 4,
       "auraDamage": null,
       "lifeDamage": 1,
@@ -7401,7 +7410,7 @@
       "rangeMin": null,
       "rangeMax": null,
       "auraDamage": 1,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -7425,9 +7434,13 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7505,21 +7518,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7545,12 +7546,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -7577,15 +7575,20 @@
         "reaction"
       ],
       "ranges": [
+        0,
+        1,
+        2,
         3,
         4,
         5,
         6,
         7,
-        8
+        8,
+        9,
+        10
       ],
-      "rangeMin": 3,
-      "rangeMax": 8,
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": 5,
@@ -7609,9 +7612,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -7636,10 +7642,15 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
       ],
-      "rangeMin": 5,
-      "rangeMax": 5,
+      "rangeMin": 3,
+      "rangeMax": 8,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -7689,9 +7700,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5
+      ],
+      "rangeMin": 5,
+      "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7717,14 +7730,11 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 3,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -7746,13 +7756,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -7778,9 +7784,12 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7806,10 +7815,11 @@
       "subtypes": [],
       "ranges": [
         3,
-        4
+        4,
+        5
       ],
       "rangeMin": 3,
-      "rangeMax": 4,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -7833,11 +7843,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2
-      ],
-      "rangeMin": 2,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -7861,9 +7869,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -7888,12 +7899,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3,
-        4
+        2
       ],
       "rangeMin": 2,
-      "rangeMax": 4,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -7945,9 +7954,13 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -7999,12 +8012,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8084,13 +8094,10 @@
       ],
       "ranges": [
         3,
-        4,
-        5,
-        6,
-        7
+        4
       ],
       "rangeMin": 3,
-      "rangeMax": 7,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -8116,13 +8123,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -8146,13 +8149,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -8176,9 +8175,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 0,
@@ -8202,9 +8207,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -8232,11 +8241,11 @@
       ],
       "ranges": [
         1,
-        3,
-        5
+        2,
+        3
       ],
       "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMax": 3,
       "auraDamage": 4,
       "lifeDamage": 3,
       "flareCost": null,
@@ -8262,12 +8271,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 0,
@@ -8317,9 +8323,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        3,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -8343,9 +8353,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 16,
@@ -8423,12 +8436,9 @@
       "obtainFrom": "horokunai,oboromonjodenshikanshou",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8452,12 +8462,9 @@
       "obtainFrom": "horokunai,oboromonjodenshikanshou",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        3,
-        6
-      ],
-      "rangeMin": 3,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8481,13 +8488,9 @@
       "obtainFrom": "horokunai,oboromonjodenshikanshou",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2
-      ],
-      "rangeMin": 0,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8512,15 +8515,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        2,
         4,
-        5,
-        6
+        5
       ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -8545,13 +8544,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        4,
-        5,
+        3,
         6
       ],
-      "rangeMin": 0,
+      "rangeMin": 3,
       "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 1,
@@ -8579,15 +8575,12 @@
       "ranges": [
         0,
         1,
-        2,
-        3,
-        4,
-        5
+        2
       ],
       "rangeMin": 0,
-      "rangeMax": 5,
+      "rangeMax": 2,
       "auraDamage": 1,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -8642,9 +8635,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8668,9 +8667,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 0,
+      "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8696,9 +8702,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8722,15 +8735,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        4,
-        5
-      ],
-      "rangeMin": 0,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8756,13 +8763,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        0,
-        4,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -8812,9 +8815,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "rangeMin": 0,
+      "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -8838,9 +8847,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        4,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -8921,17 +8934,16 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        1,
         2,
         3,
         4,
-        5,
-        6,
-        7
+        5
       ],
-      "rangeMin": 2,
-      "rangeMax": 7,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "rangeMin": 1,
+      "rangeMax": 5,
+      "auraDamage": 0,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -8954,17 +8966,20 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        0,
+        1,
         2,
         3,
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
-      "rangeMin": 2,
-      "rangeMax": 7,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "rangeMin": 0,
+      "rangeMax": 8,
+      "auraDamage": 1,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -8987,6 +9002,9 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        0,
+        1,
+        2,
         3,
         4,
         5,
@@ -8994,10 +9012,10 @@
         7,
         8
       ],
-      "rangeMin": 3,
+      "rangeMin": 0,
       "rangeMax": 8,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "auraDamage": 1,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -9045,9 +9063,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 2,
+      "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -9073,9 +9098,16 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 2,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": null,
       "flareCost": null,
@@ -9101,9 +9133,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 3,
+      "rangeMax": 8,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": null,
@@ -9289,16 +9328,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 0,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -9322,15 +9354,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 2,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 6,
@@ -9356,17 +9382,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -9392,17 +9410,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -9428,9 +9438,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 0,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -9454,9 +9471,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 2,
+      "rangeMax": 6,
       "auraDamage": 5,
       "lifeDamage": 3,
       "flareCost": null,
@@ -9480,9 +9503,17 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": 1,
       "lifeDamage": null,
       "flareCost": null,
@@ -9508,9 +9539,17 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -9543,14 +9582,10 @@
         3,
         4,
         5,
-        6,
-        7,
-        8,
-        9,
-        10
+        6
       ],
       "rangeMin": 0,
-      "rangeMax": 10,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -9704,9 +9739,21 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -9756,12 +9803,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -9785,11 +9829,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -9917,9 +9959,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -9943,9 +9988,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -10157,11 +10204,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -10741,12 +10786,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        6,
-        7
-      ],
-      "rangeMin": 6,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -10796,11 +10838,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1
-      ],
-      "rangeMin": 1,
-      "rangeMax": 1,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -10824,15 +10864,9 @@
       "obtainFrom": "rasutorisachi",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -10859,8 +10893,8 @@
       "ranges": [],
       "rangeMin": null,
       "rangeMax": null,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "auraDamage": 0,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -10935,12 +10969,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        1,
-        3,
-        5,
+        6,
         7
       ],
-      "rangeMin": 1,
+      "rangeMin": 6,
       "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": 1,
@@ -10991,9 +11023,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1
+      ],
+      "rangeMin": 1,
+      "rangeMax": 1,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -11017,9 +11051,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -11045,9 +11085,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 2,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -11125,9 +11172,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "rangeMin": 1,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -11179,18 +11231,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 3,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -11294,12 +11337,9 @@
       "obtainFrom": "juriazuburakkubokkusu",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -11323,12 +11363,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -11352,12 +11389,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -11381,9 +11415,18 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 3,
+      "rangeMax": 10,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -11427,7 +11470,7 @@
       "seasonCode": "re-s1-1",
       "poolSeries": "re",
       "name": "Form:DEVA",
-      "reading": "ふぉるむでー?ぁ",
+      "reading": "ふぉるむでーゔぁ",
       "kind": "other",
       "isExtra": true,
       "obtainFrom": "juriazuburakkubokkusu,burakkubokkusuneo",
@@ -11514,9 +11557,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2
+      ],
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": null,
       "lifeDamage": 2,
       "flareCost": null,
@@ -11540,9 +11586,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2
+      ],
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -11592,13 +11641,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -11679,11 +11724,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3
+        1,
+        2
       ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 3,
@@ -11790,12 +11835,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5,
-        6,
-        7
+        1,
+        2,
+        3
       ],
-      "rangeMin": 5,
-      "rangeMax": 7,
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": 1,
@@ -11819,14 +11864,9 @@
       "obtainFrom": "fuumashouraikou",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 4,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -11852,12 +11892,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -11881,9 +11918,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -11987,9 +12027,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 5,
+      "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12013,11 +12057,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 4,
+      "rangeMax": 7,
       "auraDamage": 2,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -12039,11 +12088,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": null,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -12119,13 +12171,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 4,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -12151,14 +12199,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 0,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -12176,7 +12219,7 @@
       "seasonCode": "re-s1-2",
       "poolSeries": "re",
       "name": "灰滅",
-      "reading": "?ぃみらにえ",
+      "reading": "ゔぃみらにえ",
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null,
@@ -12289,16 +12332,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3,
         4,
         5,
-        6,
-        7,
-        8
+        6
       ],
-      "rangeMin": 2,
-      "rangeMax": 8,
+      "rangeMin": 4,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12322,18 +12361,9 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 3,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -12357,18 +12387,9 @@
       "obtainFrom": "zankyousouchikururushiki",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9
-      ],
-      "rangeMin": 2,
-      "rangeMax": 9,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 6,
@@ -12394,11 +12415,16 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 0,
+      "rangeMax": 3,
       "auraDamage": null,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -12474,9 +12500,17 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 2,
+      "rangeMax": 8,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12501,11 +12535,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3
+        3,
+        4,
+        5
       ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12532,10 +12567,17 @@
         "full_power"
       ],
       "ranges": [
-        5
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
       ],
-      "rangeMin": 5,
-      "rangeMax": 5,
+      "rangeMin": 2,
+      "rangeMax": 9,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -12559,14 +12601,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 1,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -12618,13 +12655,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -12676,15 +12709,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -12760,15 +12787,9 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -12794,9 +12815,12 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -12821,12 +12845,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        4,
-        5,
-        6
+        5
       ],
-      "rangeMin": 4,
-      "rangeMax": 6,
+      "rangeMin": 5,
+      "rangeMax": 5,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -12853,10 +12875,12 @@
         "full_power"
       ],
       "ranges": [
+        1,
+        2,
         3,
         4
       ],
-      "rangeMin": 3,
+      "rangeMin": 1,
       "rangeMax": 4,
       "auraDamage": 4,
       "lifeDamage": 3,
@@ -12909,9 +12933,13 @@
       "obtainFrom": "oukanoomamori",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": null,
@@ -12963,9 +12991,15 @@
       "obtainFrom": "ryoutenihanawo",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -12989,9 +13023,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 4,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13043,14 +13081,12 @@
       "subtypes": [],
       "ranges": [
         3,
-        4,
-        5,
-        6
+        4
       ],
       "rangeMin": 3,
-      "rangeMax": 6,
+      "rangeMax": 4,
       "auraDamage": 1,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -13072,12 +13108,9 @@
       "obtainFrom": "hitorimezamete",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13101,12 +13134,9 @@
       "obtainFrom": "hitorimezamete",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13130,9 +13160,13 @@
       "obtainFrom": "shirubewotadori",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": null,
       "lifeDamage": 2,
       "flareCost": 1,
@@ -13208,9 +13242,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 3,
+      "rangeMax": 6,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13235,12 +13274,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        3,
-        4,
-        5
+        2,
+        3
       ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": null,
@@ -13264,9 +13302,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13290,14 +13331,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 3,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13375,12 +13411,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13404,9 +13437,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 3,
       "flareCost": 4,
@@ -13432,12 +13469,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -13462,11 +13496,14 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        4
+        3,
+        4,
+        5,
+        6
       ],
-      "rangeMin": 4,
-      "rangeMax": 4,
-      "auraDamage": null,
+      "rangeMin": 3,
+      "rangeMax": 6,
+      "auraDamage": 0,
       "lifeDamage": null,
       "flareCost": 0,
       "rechargeCondition": null,
@@ -13489,12 +13526,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -13546,9 +13580,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 2,
@@ -13598,9 +13635,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": null,
@@ -13624,9 +13664,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13652,9 +13694,12 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 5,
       "lifeDamage": 3,
       "flareCost": null,
@@ -13678,15 +13723,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13766,12 +13805,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -13797,12 +13833,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -13826,13 +13859,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -13856,9 +13885,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": 5,
@@ -13934,9 +13969,12 @@
       "obtainFrom": "yatsuhakagaminoadazakura,kanojonitottenosakurafuruyo",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13960,9 +13998,12 @@
       "obtainFrom": "yatsuhakagaminoadazakura,kanojonitottenosakurafuruyo",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -13988,9 +14029,13 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 4,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14070,13 +14115,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14100,12 +14141,9 @@
       "obtainFrom": "yatsuhakagaminoadazakura",
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14129,12 +14167,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        5,
-        6
-      ],
-      "rangeMin": 5,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14269,8 +14304,8 @@
       ],
       "rangeMin": 3,
       "rangeMax": 5,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "auraDamage": 0,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -14293,11 +14328,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5,
-        6
+        4,
+        5
       ],
-      "rangeMin": 5,
-      "rangeMax": 6,
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14321,9 +14356,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6
+      ],
+      "rangeMin": 5,
+      "rangeMax": 6,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14455,9 +14493,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 3,
@@ -14481,9 +14523,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6
+      ],
+      "rangeMin": 5,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 2,
       "flareCost": 2,
@@ -14507,12 +14552,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -14536,12 +14578,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -14565,15 +14604,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14732,9 +14765,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14761,11 +14797,14 @@
         "reaction"
       ],
       "ranges": [
+        1,
+        2,
         3,
-        4
+        4,
+        5
       ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -14845,11 +14884,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        3
-      ],
-      "rangeMin": 3,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -14928,14 +14965,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        4,
-        5,
-        6,
-        7,
-        8
+        3,
+        4
       ],
-      "rangeMin": 4,
-      "rangeMax": 8,
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -14959,12 +14993,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -14990,13 +15021,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -15021,13 +15048,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3,
-        4,
-        5
+        1,
+        2
       ],
-      "rangeMin": 2,
-      "rangeMax": 5,
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15051,9 +15076,11 @@
       "obtainFrom": "jintou,gourei,seiatsuzenshin,ootetatenashimon",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3
+      ],
+      "rangeMin": 3,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15132,14 +15159,14 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        3,
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "rangeMin": 4,
+      "rangeMax": 8,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15163,9 +15190,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15189,9 +15219,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15217,9 +15251,14 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15324,20 +15363,14 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        2,
         3,
         4,
         5,
         6,
-        7,
-        8,
-        9,
-        10
+        7
       ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -15363,13 +15396,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -15393,12 +15422,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 4,
@@ -15476,10 +15502,15 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
-      "auraDamage": null,
+      "ranges": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 4,
+      "rangeMax": 7,
+      "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": 2,
       "rechargeCondition": null,
@@ -15554,9 +15585,21 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15581,14 +15624,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        2,
         3,
-        4
+        4,
+        5
       ],
-      "rangeMin": 0,
-      "rangeMax": 4,
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15612,9 +15653,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -15799,10 +15843,14 @@
         "reaction"
       ],
       "ranges": [
-        3
+        0,
+        1,
+        2,
+        3,
+        4
       ],
-      "rangeMin": 3,
-      "rangeMax": 3,
+      "rangeMin": 0,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 4,
@@ -15826,12 +15874,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        3,
-        4
-      ],
-      "rangeMin": 3,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
@@ -15855,13 +15900,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 2,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -15885,14 +15926,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 1,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16046,17 +16082,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16106,15 +16134,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "rangeMin": 3,
-      "rangeMax": 7,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16138,12 +16160,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        1,
-        2
-      ],
-      "rangeMin": 1,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16167,13 +16186,9 @@
       "obtainFrom": "kyakuhonka,dankou,tamayurafumi",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 3,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16198,14 +16213,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5
+        3
       ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMin": 3,
+      "rangeMax": 3,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16229,9 +16240,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16255,9 +16269,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16283,9 +16301,14 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 1,
+      "rangeMax": 4,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16337,21 +16360,9 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16455,11 +16466,19 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
+      "auraDamage": 0,
+      "lifeDamage": 0,
       "flareCost": 1,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -16481,12 +16500,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3
-      ],
-      "rangeMin": 2,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -16510,9 +16526,15 @@
       "obtainFrom": "tomoshibi",
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 6,
       "lifeDamage": 4,
       "flareCost": 6,
@@ -16536,9 +16558,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2
+      ],
+      "rangeMin": 1,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16562,9 +16587,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -16590,9 +16619,15 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": null,
@@ -16668,16 +16703,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 1,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16701,11 +16729,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16730,14 +16756,20 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        0,
         1,
         2,
         3,
         4,
-        5
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
       ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -16869,9 +16901,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": 3,
@@ -16895,21 +16930,9 @@
       "obtainFrom": null,
       "cardType": "variable",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 0,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -16987,12 +17010,13 @@
       "subtypes": [],
       "ranges": [
         2,
-        3
+        3,
+        4
       ],
       "rangeMin": 2,
-      "rangeMax": 3,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "rangeMax": 4,
+      "auraDamage": 1,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -17015,13 +17039,13 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        2,
-        3
+        3,
+        4
       ],
-      "rangeMin": 2,
-      "rangeMax": 3,
-      "auraDamage": null,
-      "lifeDamage": null,
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -17043,13 +17067,9 @@
       "obtainFrom": "shinju",
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 2,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -17074,13 +17094,15 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        1,
         2,
         3,
         4,
-        5
+        5,
+        6
       ],
-      "rangeMin": 2,
-      "rangeMax": 5,
+      "rangeMin": 1,
+      "rangeMax": 6,
       "auraDamage": 1,
       "lifeDamage": null,
       "flareCost": null,
@@ -17104,11 +17126,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": null,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -17130,9 +17154,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -17210,11 +17240,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        3
-      ],
-      "rangeMin": 3,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -17295,13 +17323,20 @@
         "reaction"
       ],
       "ranges": [
+        0,
+        1,
+        2,
+        3,
         4,
         5,
         6,
-        7
+        7,
+        8,
+        9,
+        10
       ],
-      "rangeMin": 4,
-      "rangeMax": 7,
+      "rangeMin": 0,
+      "rangeMax": 10,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": 0,
@@ -17318,20 +17353,16 @@
       "slot": "S3",
       "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
-      "name": "衰?逐肘守料術",
+      "name": "衰垜逐肘守料術",
       "reading": "すいだちくちゅうもりりょうじゅつ",
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4
-      ],
-      "rangeMin": 2,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 1,
@@ -17355,14 +17386,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 2,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -17387,20 +17413,11 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
+        2,
+        3
       ],
-      "rangeMin": 5,
-      "rangeMax": 15,
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17424,9 +17441,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17452,9 +17472,13 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17480,9 +17504,14 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 3,
       "flareCost": null,
@@ -17615,14 +17644,10 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5
+        3
       ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "rangeMin": 3,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -17702,9 +17727,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 4,
+      "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17729,10 +17759,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        3
+        2,
+        3,
+        4
       ],
-      "rangeMin": 3,
-      "rangeMax": 3,
+      "rangeMin": 2,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17759,13 +17791,13 @@
         "reaction"
       ],
       "ranges": [
-        5,
-        6,
-        7,
-        8
+        2,
+        3,
+        4,
+        5
       ],
-      "rangeMin": 5,
-      "rangeMax": 8,
+      "rangeMin": 2,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17791,9 +17823,21 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rangeMin": 5,
+      "rangeMax": 15,
       "auraDamage": 5,
       "lifeDamage": 1,
       "flareCost": null,
@@ -17843,11 +17887,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        4
-      ],
-      "rangeMin": 4,
-      "rangeMax": 4,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18005,9 +18047,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18031,11 +18079,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3
+      ],
+      "rangeMin": 3,
+      "rangeMax": 3,
       "auraDamage": null,
-      "lifeDamage": null,
+      "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
@@ -18057,9 +18107,14 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 5,
+      "rangeMax": 8,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18137,12 +18192,9 @@
       "obtainFrom": null,
       "cardType": "grant",
       "subtypes": [],
-      "ranges": [
-        4,
-        5
-      ],
-      "rangeMin": 4,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18168,13 +18220,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 4,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18198,9 +18246,11 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4
+      ],
+      "rangeMin": 4,
+      "rangeMax": 4,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -18252,16 +18302,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "rangeMin": 5,
-      "rangeMax": 10,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 3,
@@ -18313,13 +18356,9 @@
       "obtainFrom": "yarifurui,sosou,kaikon,urosousetsu",
       "cardType": "other",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18525,9 +18564,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18552,12 +18594,12 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0,
-        1,
-        2
+        4,
+        5,
+        6
       ],
-      "rangeMin": 0,
-      "rangeMax": 2,
+      "rangeMin": 4,
+      "rangeMax": 6,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18581,13 +18623,9 @@
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3
-      ],
-      "rangeMin": 1,
-      "rangeMax": 3,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
@@ -18637,9 +18675,16 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 5,
+      "rangeMax": 10,
       "auraDamage": 4,
       "lifeDamage": 4,
       "flareCost": 7,
@@ -18665,13 +18710,9 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [
-        0,
-        1,
-        2
-      ],
-      "rangeMin": 0,
-      "rangeMax": 2,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
@@ -18695,9 +18736,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": 1,
@@ -18929,9 +18974,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2
+      ],
+      "rangeMin": 0,
+      "rangeMax": 2,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
@@ -18955,9 +19004,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
@@ -19033,9 +19086,13 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2
+      ],
+      "rangeMin": 0,
+      "rangeMax": 2,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -19317,7 +19374,7 @@
       "format": "kigen",
       "banCondition": null,
       "reason": "起源戦暫定禁止カード（テスト用プレースホルダ）",
-      "sourceUrl": null
+      "sourceUrl": "https://blog.sekiseiro.com/posts/2026120701"
     },
     {
       "cardSlug": "karitori",
@@ -19325,7 +19382,7 @@
       "format": "koten",
       "banCondition": null,
       "reason": "古典戦暫定禁止カード（テスト用プレースホルダ）",
-      "sourceUrl": null
+      "sourceUrl": "https://blog.sekiseiro.com/posts/2026120701"
     }
   ],
   "tags": [
@@ -20787,9 +20844,9 @@
     },
     {
       "category": "unique",
-      "code": "kizamareshi_koromo",
+      "code": "kaiki",
       "parentCode": "unique",
-      "name": "刻まれし衣",
+      "name": "回帰",
       "description": null
     },
     {

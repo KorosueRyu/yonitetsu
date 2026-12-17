@@ -529,19 +529,15 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
   const {
     catalog,
     format,
+    seasonCode,
     posts,
     vsVotes,
   } = useApp()
 
   const latestSeasonCode = getCurrentSeasonCode(catalog)
-  const [cardSeasonCode, setCardSeasonCode] = useState(latestSeasonCode)
 
   const variant = catalog.variants.find((v) => v.slug === slug)
   const megami = variant ? catalog.megami.find((m) => m.slug === variant.megamiSlug) : undefined
-
-  useEffect(() => {
-    setCardSeasonCode(latestSeasonCode)
-  }, [slug, latestSeasonCode])
 
   useEffect(() => {
     if (megami && variant) {
@@ -584,8 +580,9 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
 
   const latestCards = resolveVariantCardList(catalog, variant, format, latestSeasonCode)
 
-  // カードリストのみ選択中シーズンで切り替え
-  const cardListItems = resolveVariantCardList(catalog, variant, format, cardSeasonCode)
+  // カードリストはヘッダーで選択中のシーズン（プレリリース時は公開予定シーズン）を表示
+  const cardListSeasonCode = isPrerelease ? variant.releasedSeasonCode! : seasonCode
+  const cardListItems = resolveVariantCardList(catalog, variant, format, cardListSeasonCode)
 
   const relatedPosts = posts.filter(
     (p) => p.format === format && (p.selfVariants.includes(variant.slug) || p.opponentVariants.includes(variant.slug))
@@ -804,27 +801,12 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
         )}
       </section>
 
-      {/* 3. カード一覧（通常札・切札・その他 / シーズン選択はカードリストのみ反映） */}
+      {/* 3. カード一覧（通常札・切札・その他） */}
       <section className="panel">
         <div className="panel-header">
           <div>
             <h2>カード一覧</h2>
           </div>
-          <label className="inline-season-select">
-            <span>表示シーズン：</span>
-            <select
-              value={cardSeasonCode}
-              onChange={(e) => setCardSeasonCode(e.target.value)}
-              aria-label="カード一覧の表示シーズン"
-              className="select-compact"
-            >
-              {catalog.seasons.map((s) => (
-                <option key={s.code} value={s.code}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </label>
         </div>
 
         <MegamiRangeChart items={cardListItems} />

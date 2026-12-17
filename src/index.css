@@ -823,19 +823,29 @@ textarea {
 .range-cell {
   border: 1px solid var(--border);
   border-radius: 3px;
-  padding: 4px 2px;
+  padding: 6px 2px;
   text-align: center;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
-.range-num { font-size: 0.78rem; }
-.range-sym { font-size: 0.92rem; font-weight: 700; }
+.range-num {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
 
-.status-locked { background: var(--err-bg); color: var(--err-text); border-color: var(--err-text); }
-.status-evadable { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-text); }
-.status-expanded_only { background: var(--info-bg); color: var(--info-text); border-color: var(--info-text); }
+.status-hit {
+  background: var(--err-text);
+  color: var(--err-bg);
+  border-color: var(--err-text);
+}
+
+:root[data-theme='dark'] .status-hit {
+  color: var(--surface);
+}
+
 .status-out { background: var(--surface); color: var(--text-muted); }
 
 .range-legend {
@@ -1479,15 +1489,11 @@ textarea {
   }
 
   .range-cell {
-    padding: 3px 1px;
+    padding: 4px 1px;
   }
 
   .range-num {
-    font-size: 0.7rem;
-  }
-
-  .range-sym {
-    font-size: 0.82rem;
+    font-size: 0.95rem;
   }
 
   .btn,
