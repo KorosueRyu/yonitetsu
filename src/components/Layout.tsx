@@ -156,17 +156,17 @@ export function Layout({
               <AppLink to="/quick/" className={pathname.startsWith('/quick') ? 'active' : ''}>
                 対戦早見表
               </AppLink>
+              <AppLink to="/build/" className={pathname === '/build' || pathname === '/build/' ? 'active' : ''}>
+                構築案
+              </AppLink>
+              <AppLink to="/sanjitsu/" className={pathname.startsWith('/sanjitsu') ? 'active' : ''}>
+                三拾一捨選出案
+              </AppLink>
               <AppLink
                 to="/build/new"
                 className={pathname === '/build/new' || pathname.startsWith('/tool/simulator') ? 'active' : ''}
               >
-                構築作成・投稿
-              </AppLink>
-              <AppLink to="/build/" className={pathname === '/build' || pathname === '/build/' ? 'active' : ''}>
-                構築案検索
-              </AppLink>
-              <AppLink to="/sanjitsu/" className={pathname.startsWith('/sanjitsu') ? 'active' : ''}>
-                三拾一捨検索
+                投稿
               </AppLink>
               {showPrerelease && (
                 <AppLink to="/prerelease/" className={pathname.startsWith('/prerelease') ? 'active' : ''}>
