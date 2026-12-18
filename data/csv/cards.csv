@@ -53,9 +53,9 @@ sukinagashi,tokoyo,N1,re-s1-1,re,梳流し,すきながし,normal,,,attack,,4,-,
 haneusagi,tokoyo,N2,re-s1-1,re,跳ね兎,はねうさぎ,normal,,,attack,,,1,0,,,,現在の間合が3以下ならば、ダスト→間合：2,/images/cards/04_tokoyo_o_n_2.png
 miyabiuchi,tokoyo,N3,re-s1-1,re,雅打ち,みやびうち,normal,,,attack,reaction,"2,3,4",2,1,,,,【攻撃後】境地-あなたの集中力が2ならば、対応した切札でない《攻撃》を打ち消す。,/images/cards/04_tokoyo_o_n_3.png
 shibu,tokoyo,N4,re-s1-1,re,詩舞,しぶ,normal,,,action,reaction,,,,,,,集中力を1得て、以下から1つを選ぶ。・自フレア→自オーラ：1・自オーラ→間合：1,/images/cards/04_tokoyo_o_n_4.png
-harebutai,tokoyo,N5,re-s1-1,re,晴舞台,はれぶたい,normal,,,grant,,,,,,,2,終端【展開時】あなたの集中力は2になる。【破棄時】攻撃『適正距離3-6、-/1』を行う。,/images/cards/04_tokoyo_o_n_5.png
+kanamegaeshi,tokoyo,N5,re-s1-1,re,要返し,かなめがえし,normal,,,action,full_power,,,,,,,捨て札か伏せ札からカードを2枚まで選ぶ。それらのカードを好きな順で山札の底に置く。ダスト→自オーラ：2,/images/cards/04_tokoyo_o_n_5.png
 kazabutai,tokoyo,N6,re-s1-1,re,風舞台,かざぶたい,normal,,,grant,,,,,,,2,【展開時】間合→自オーラ：2【破棄時】自オーラ→間合：2,/images/cards/04_tokoyo_o_n_6.png
-kanamegaeshi,tokoyo,N7,re-s1-1,re,要返し,かなめがえし,normal,,,action,full_power,,,,,,,捨て札か伏せ札からカードを2枚まで選ぶ。それらのカードを好きな順で山札の底に置く。ダスト→自オーラ：2,/images/cards/04_tokoyo_o_n_7.png
+harebutai,tokoyo,N7,re-s1-1,re,晴舞台,はれぶたい,normal,,,grant,,,,,,,2,終端【展開時】あなたの集中力は2になる。【破棄時】攻撃『適正距離3-6、-/1』を行う。,/images/cards/04_tokoyo_o_n_7.png
 kuonnohana,tokoyo,S1,re-s1-1,re,久遠ノ花,くおんのはな,trump,,,attack,reaction,"0,1,2,3,4,5,6,7,8,9,10",-,1,5,,,【攻撃後】対応した《攻撃》を打ち消す。,/images/cards/04_tokoyo_o_s_1.png
 chitosenotori,tokoyo,S2,re-s1-1,re,千歳ノ鳥,ちとせのとり,trump,,,attack,,"3,4",3,1,2,,,【攻撃後】山札を再構成する。(その際にダメージは受けない),/images/cards/04_tokoyo_o_s_2.png
 mukyuunokaze,tokoyo,S3,re-s1-1,re,無窮ノ風,むきゅうのかぜ,trump,,,attack,,"3,4,5,6,7,8",1,1,1,,,対応不可【攻撃後】相手は手札から《攻撃》でないカード1枚を捨て札にする。それが行えない場合、相手は手札を公開する。----【再起】境地-あなたの集中力が2である。,/images/cards/04_tokoyo_o_s_3.png
@@ -238,10 +238,10 @@ sakuranohane,honoka,N4,re-s1-2,shinmaku,桜の翅,さくらのはね,normal,,,ac
 oukanoomamori,honoka,N5,re-s1-2,shinmaku,桜花のお守り,おうかのおまもり,normal,,,action,reaction,,,,,,,あなたは手札を１枚選び、それを伏せ札にしてもよい。そうした場合、対応した切札でない《攻撃》を打ち消す。開花-この「桜花のお守り」を追加札の「仄かなる輝き」と交換してもよい。そうした場合、その「仄かなる輝き」を山札の底に置いてもよい。,/images/cards/na_14_honoka_o_n_5.png
 shiki,honoka,N6,re-s1-2,shinmaku,指揮,しき,normal,,,grant,,,,,,,3,【展開中】あなたの終了フェイズに攻撃「適正距離1-5、1/1、対応不可」を行う。,/images/cards/na_14_honoka_o_n_6_s4.png
 oikaze,honoka,N7,re-s1-2,shinmaku,追い風,おいかぜ,normal,,,grant,,,,,,,3,【展開中】あなたの《攻撃》は距離拡大(遠1)を得る。,/images/cards/na_14_honoka_o_n_7.png
-shikihamatamegurikuru,honoka,S1,re-s1-2,shinmaku,四季はまた廻り来る,しきはまためぐりくる,trump,,,action,reaction,,,,1,,,あなたの伏せ札からカードを1枚選び、山札の底に置いてもよい。カードを1枚引いてもよい。手札を1枚伏せ札にする。そうした場合、基本動作《纏い》を1回行う。【使用済】あなたのカードが追加札から別の領域へと移動した時、このカードを追加札に移してもよい。その後、このカードを未使用で追加札から得る。,/images/cards/na_14_honoka_o_s_1.png
-mantennohanamichide,honoka,S2,re-s1-2,shinmaku,満天の花道で,まんてんのはなみちで,trump,,,grant,,,,,2,,5,【展開中】この付与札の上の桜花結晶がダストへと送られるならば、それは代わりにあなたのオーラへと移動する。あなたのオーラが5以上ならば、代わりにあなたのフレアへ移動する。,/images/cards/na_14_honoka_o_s_2.png
-muneniomoiwo,honoka,S3,re-s1-2,shinmaku,胸に想いを,むねにおもいを,trump,,,action,,,,,5,,,開花-この「胸に想いを」を追加札の「両手に華を」に交換し、未使用に戻す。,/images/cards/na_14_honoka_o_s_3_s4.png
-konohatanonanomotoni,honoka,S4,re-s1-2,shinmaku,この旗の名の下に,このはたのなのもとに,trump,,,attack,,,3,2,4,,,【常時】このカードを使用するに際し、あなたの付与札を1つ選んでもよい。この《攻撃》のダメージにより移動する桜花結晶はダストやフレアでなく選ばれた付与札に可能ならば動かす。(付与札が存在しないなど不可能な場合は通常通りに桜花結晶を動かす),/images/cards/na_14_honoka_o_s_4.png
+muneniomoiwo,honoka,S1,re-s1-2,shinmaku,胸に想いを,むねにおもいを,trump,,,action,,,,,5,,,開花-この「胸に想いを」を追加札の「両手に華を」に交換し、未使用に戻す。,/images/cards/na_14_honoka_o_s_1.png
+konohatanonanomotoni,honoka,S2,re-s1-2,shinmaku,この旗の名の下に,このはたのなのもとに,trump,,,attack,,,3,2,4,,,【常時】このカードを使用するに際し、あなたの付与札を1つ選んでもよい。この《攻撃》のダメージにより移動する桜花結晶はダストやフレアでなく選ばれた付与札に可能ならば動かす。(付与札が存在しないなど不可能な場合は通常通りに桜花結晶を動かす),/images/cards/na_14_honoka_o_s_2.png
+shikihamatamegurikuru,honoka,S3,re-s1-2,shinmaku,四季はまた廻り来る,しきはまためぐりくる,trump,,,action,reaction,,,,1,,,あなたの伏せ札からカードを1枚選び、山札の底に置いてもよい。カードを1枚引いてもよい。手札を1枚伏せ札にする。そうした場合、基本動作《纏い》を1回行う。【使用済】あなたのカードが追加札から別の領域へと移動した時、このカードを追加札に移してもよい。その後、このカードを未使用で追加札から得る。,/images/cards/na_14_honoka_o_s_3_s4.png
+mantennohanamichide,honoka,S4,re-s1-2,shinmaku,満天の花道で,まんてんのはなみちで,trump,,,grant,,,,,2,,5,【展開中】この付与札の上の桜花結晶がダストへと送られるならば、それは代わりにあなたのオーラへと移動する。あなたのオーラが5以上ならば、代わりにあなたのフレアへ移動する。,/images/cards/na_14_honoka_o_s_4.png
 shugoreishiki,honoka,N1_EX1,re-s1-2,shinmaku,守護霊式,しゅごれいしき,normal,1,seireishiki,attack,reaction,"2,3",2,1,,,,【攻撃後】ダスト→自オーラ：1【攻撃後】開花-この「守護霊式」を追加札の「突撃霊式」と交換してもよい。そうした場合、その「突撃霊式」を山札の底に置いてもよい。,/images/cards/na_14_honoka_o_n_1_ex1.png
 totsugekireishiki,honoka,N1_EX2,re-s1-2,shinmaku,突撃霊式,とつげきれいしき,normal,1,shugoreishiki,attack,,5,3,2,,,,対応不可（通常札）【攻撃後】開花-この「突撃霊式」を追加札の「神霊ヲウカ」と交換してもよい。そうした場合、その「神霊ヲウカ」を山札の底に置いてもよい。交換したならば、ダスト→自ライフ：1,/images/cards/na_14_honoka_o_n_1_ex2_s9_5.png
 shinreiwouka,honoka,N1_EX3,re-s1-2,shinmaku,神霊ヲウカ,しんれいをうか,normal,1,shinreiwouka,attack,full_power,"1,2,3,4",4,3,,,,対応不可【攻撃後】ダスト→自オーラ：2,/images/cards/na_14_honoka_o_n_1_ex3.png
@@ -302,7 +302,7 @@ kaishou,hatsumi,N4,re-s1-2,shinmaku,海嘯,かいしょう,normal,,,action,react
 junbibantan,hatsumi,N5,re-s1-2,shinmaku,準備万端,じゅんびばんたん,normal,,,action,full_power,,,,,,,ダスト→自オーラ：3カードを1枚引いてもよい。逆風ならばこのターンの間、手札の上限が1増加する。,/images/cards/na_17_hatsumi_o_n_5_s7_2.png
 rashinban,hatsumi,N6,re-s1-2,shinmaku,羅針盤,らしんばん,normal,,,grant,,,,,,,3,【展開中】あなたの《攻撃》に適正距離5を追加し、相手の《攻撃》から適正距離5を取り除く。この効果が重複したら相殺する。（距離拡大、距離縮小より先に適用する）【破棄時】ダスト→自オーラ：1,/images/cards/na_17_hatsumi_o_n_6.png
 namiyobi,hatsumi,N7,re-s1-2,shinmaku,波呼び,なみよび,normal,,,grant,,,,,,,1,【展開中】あなたのターンかつ順風である場合のみ、このカードの上の桜花結晶は移動する。【展開中/破棄時】あなたの開始フェイズの開始時と破棄時に伏せ札を1枚選び、山札の上に置いてもよい。【破棄時】基本動作を1回まで行い、攻撃『適正距離2-7、1/-』を行う。,/images/cards/na_17_hatsumi_o_n_7_s8.png
-isanakaiiki,hatsumi,S1,re-s1-2,shinmaku,イサナ海域,いさなかいいき,trump,,,attack,,"3,4,5",2,1,3,,,【常時】順風ならば、この《攻撃》は+1/+2となる。【攻撃後】逆風ならば、ダスト→間合：2を行い、このカードを未使用に戻す。,/images/cards/na_17_hatsumi_o_s_1_s1_2.png
+isanakaiiki,hatsumi,S1,re-s1-2,shinmaku,イサナ海域,いさなかいいき,trump,,,attack,,"3,4,5",2,1,3,,,【常時】順風ならば、この《攻撃》は+1/+2となる。【攻撃後】逆風ならば、ダスト→間合：2を行い、このカードを未使用に戻す。,/images/cards/na_17_hatsumi_o_s_1_s10_2.png
 oyogibihouka,hatsumi,S2,re-s1-2,shinmaku,オヨギビ砲火,およぎびほうか,trump,,,attack,,"5,6",2,2,2,,,【常時】このカードが未使用に戻った時、基本動作を1回行ってもよい。----【即再起】相手のターンに現在の間合がターン開始時の間合から2以上近付く。,/images/cards/na_17_hatsumi_o_s_2.png
 karaharitoudai,hatsumi,S3,re-s1-2,shinmaku,カラハリ灯台,からはりとうだい,trump,,,action,,,,,1,,,逆風でないならば、あなたは畏縮する。【使用済】達人の間合は1大きくなる。【使用済】相手のターンに相手が《攻撃》でないカードを手札から使用したならば、それを解決する代わりに捨て札に置き、このカードを未使用に戻す。,/images/cards/na_17_hatsumi_o_s_3.png
 miobikikouro,hatsumi,S4,re-s1-2,shinmaku,ミオビキ航路,みおびきこうろ,trump,,,action,,,,,2,,,逆風ならば、相手を畏縮させ、相手の山札の上から1枚を公開する。それが《攻撃》カードならば捨て札にする。【使用済】あなたの開始フェイズの開始時に逆風ならば、このカードを消費を支払わずに使用してもよい。,/images/cards/na_17_hatsumi_o_s_4.png
@@ -320,7 +320,7 @@ seiatsuzenshin,mizuki,N6,re-s1-2,shinmaku,制圧前進,せいあつぜんしん,
 ikusaba,mizuki,N7,re-s1-2,shinmaku,戦場,いくさば,normal,,,grant,,,,,,,3,【展開中】不動―あなたがこのターンで初めて切札でない《攻撃》を行った時、このターン中に現在の間合が変化していないならば、その《攻撃》は+1/+1となる。（このカードはコダマのカードとして扱う）,/images/cards/na_18_mizuki_o_n_7.png
 tenshuhachiryoukaku,mizuki,S1,re-s1-2,shinmaku,天主八龍閣,てんしゅはちりょうかく,trump,,,grant,reaction,,,,5,,3,終端【展開時】対応した《攻撃》を打ち消す。【展開中】あなたの他のメガミまたは兵員の《攻撃》は+0/+1となる。,/images/cards/na_18_mizuki_o_s_1.png
 miehizamaruyagura,mizuki,S2,re-s1-2,shinmaku,三重膝丸櫓,みえひざまるやぐら,trump,,,attack,,"3,4",3,1,2,,,【常時】あなたがこのターン中に攻撃しているならば、このカードは使用できない。----【即再起】あなたが終端を持つカードを使用する。（解決より前に再起する）,/images/cards/na_18_mizuki_o_s_2.png
-ootetatenashimon,mizuki,S3,re-s1-2,shinmaku,大手楯無門,おおてたてなしもん,trump,,,action,,,,,3,,,終端手札のカードを1枚まで選び、それと追加札の「闘神」を兵舎に徴兵済で置く。【使用済】あなたが兵舎から使用した《攻撃》カードによる《攻撃》は+1/+0となる。,/images/cards/na_18_mizuki_o_s_3_s1_2.png
+ootetatenashimon,mizuki,S3,re-s1-2,shinmaku,大手楯無門,おおてたてなしもん,trump,,,action,,,,,3,,,終端手札のカードを1枚まで選び、それと追加札の「闘神」を兵舎に徴兵済で置く。【使用済】あなたが兵舎から使用した《攻撃》カードによる《攻撃》は+1/+0となる。,/images/cards/na_18_mizuki_o_s_3_s10_2.png
 yamashiromizukinotokinokoe,mizuki,S4,re-s1-2,shinmaku,山城水津城の鬨の声,やましろみずきのときのこえ,trump,,,grant,full_power,,,,5,,5,【展開中】元々終端を持つあなたの通常札と兵員は終端を失う。【展開中】元々が《全力》であるあなたの通常札は《全力》を失い、終端を得る。,/images/cards/na_18_mizuki_o_s_4.png
 toushin,mizuki,S3_EX1,re-s1-2,shinmaku,闘神,とうしん,normal,1,ootetatenashimon,attack,,"1,2",2,1,,,,【常時】不動―このターン中に現在の間合が変化していないならば、この《攻撃》は+0/+1となる。【攻撃後】このカードを追加札に戻す。（このカードはコダマのカードとして扱う）,/images/cards/na_18_mizuki_o_s_3_ex1.png
 yarihei,mizuki,T1,re-s1-2,shinmaku,槍兵,やりへい,other,1,"jintou,gourei,seiatsuzenshin,ootetatenashimon",attack,,3,1,1,,,,兵員（兵舎、使用中、付与札以外の領域に移動するならば、代わりに兵舎に戻る）----終端【常時】あなたが直前のターンに対応しているならば、この《攻撃》は+1/+0となる。,/images/cards/na_18_mizuki_o_t_1.png
@@ -342,7 +342,7 @@ hitomakunoha,megumi-a1,S3,re-s1-1,re,一幕の葉,ひとまくのは,trump,,,att
 kanatayorinotenohira,megumi-a1,S4,re-s1-1,re,彼方よりの掌,かなたよりのてのひら,trump,,,action,,,,,2,,,,/images/cards/19_megumi_a1_s_4.png
 kasouju,megumi-a1,S_A_1,re-s1-1,re,仮想樹,かそうじゅ,other,1,kanatayorinotenohira,other,,,,,,,,未入力,/images/cards/19_megumi_a1_s_a_1.png
 kuusou,kanawe,N1,re-s1-2,shinmaku,空想,くうそう,normal,,,attack,,"0,1,2,3,4,5,6,7,8,9,10",X,1,,,,【常時】Xは現在の幕の値の半分（切り上げ）に等しい。【攻撃後】現在の幕の値が偶数ならば、間合⇔ダスト：1,/images/cards/na_20_kanawe_o_n_1.png
-kyakuhonka,kanawe,N2,re-s1-2,shinmaku,脚本化,きゃくほんか,normal,,,attack,,"3,4,5",1,1,,,,【攻撃後】追加札から構想カードを1枚準備してもよい。【常時】あなたの終了フェイズにこのカードを捨て札から山札の底に置いてもよい。そうした場合、相手は集中力を1得る。,/images/cards/na_20_kanawe_o_n_2_s1_2.png
+kyakuhonka,kanawe,N2,re-s1-2,shinmaku,脚本化,きゃくほんか,normal,,,attack,,"3,4,5",1,1,,,,【攻撃後】追加札から構想カードを1枚準備してもよい。【常時】あなたの終了フェイズにこのカードを捨て札から山札の底に置いてもよい。そうした場合、相手は集中力を1得る。,/images/cards/na_20_kanawe_o_n_2_s10_2.png
 enshutsuka,kanawe,N3,re-s1-2,shinmaku,演出化,えんしゅつか,normal,,,attack,,"2,3",2,1,,,,【常時】現在の幕の色が紫ならば、この《攻撃》は+0/+1となる。【攻撃後】あなたはこのターンに構想を進められない。,/images/cards/na_20_kanawe_o_n_3.png
 dankou,kanawe,N4,re-s1-2,shinmaku,断行,だんこう,normal,,,action,,,,,,,,基本動作《纏い》を1回行ってもよい。その後、《纏い》以外の基本動作を1回行ってもよい。全力化：追加札または達成済から構想カードを1枚準備してもよい。相手を畏縮させる。,/images/cards/na_20_kanawe_o_n_4.png
 zankou,kanawe,N5,re-s1-2,shinmaku,残光,ざんこう,normal,,,action,,,,,,,,現在の幕の色が紫または緑ならば、相手の手札を見てその中から1枚を選び、それを山札の底に置く。相手は集中力を1得る。,/images/cards/na_20_kanawe_o_n_5_s6_2.png
@@ -371,7 +371,7 @@ kiriharai,kamuwi,N4,re-s1-2,shinmaku,斬り払い,きりはらい,normal,,,attac
 togenui,kamuwi,N5,re-s1-2,shinmaku,棘縫い,とげぬい,normal,,,action,,,,,,,,現在の間合に応じて以下を行う。5以上…間合→ダスト：22以上4以下…このターンにあなたが次に行う他のメガミによる切札でない《攻撃》は+1/+0となり、対応不可（通常札）を得る。1以下…ダスト→間合：2,/images/cards/na_21_kamuwi_o_n_5.png
 kesshouranryuu,kamuwi,N6,re-s1-2,shinmaku,血晶乱流,けっしょうらんりゅう,normal,,,action,full_power,,,,,,,以下から異なる2つを選び、上から順に行う。・攻撃『適正距離5-9、4/1』を行う。・現在の間合が5以上ならば、間合→ダスト：2・攻撃『適正距離2-4、2/2』を行う。・ダスト→自オーラ：2,/images/cards/na_21_kamuwi_o_n_6.png
 chishibuki,kamuwi,N7,re-s1-2,shinmaku,血飛沫,ちしぶき,normal,,,grant,,,,,,,2,(+1)【展開時】攻撃『適正距離3、2/2、不可避』を行う。----隙【展開中】相手のオーラへと桜花結晶が移動するならば、それは代わりにダストへと移動する。そうした場合、このカードの上から桜花結晶を1つダストに送る。,/images/cards/na_21_kamuwi_o_n_7.png
-tomoshibi,kamuwi,S1,re-s1-2,shinmaku,灯,ともしび,trump,,,action,,,,,5,,,(+4)あなたのフレアにある桜花結晶全てをダストに送る。追加札から「暁」を未使用で得る。,/images/cards/na_21_kamuwi_o_s_1_s1_2.png
+tomoshibi,kamuwi,S1,re-s1-2,shinmaku,灯,ともしび,trump,,,action,,,,,5,,,(+4)あなたのフレアにある桜花結晶全てをダストに送る。追加札から「暁」を未使用で得る。,/images/cards/na_21_kamuwi_o_s_1_s10_2.png
 hakamichi,kamuwi,S2,re-s1-2,shinmaku,阡,はかみち,trump,,,grant,,,,,3,,4,(+2)【展開時】攻撃『適正距離3-4、3/3、対応不可（通常札）』を行い、あなたのライフに1ダメージを与える。----【常時】このカードの上に桜花結晶が置かれているならば、あなたは勝利できない。,/images/cards/na_21_kamuwi_o_s_2_s7_2.png
 katashiro,kamuwi,S3,re-s1-2,shinmaku,尸,かたしろ,trump,,,attack,reaction,"0,1,2,3,4,5,6",0,0,1,,,【攻撃後】このターン中、このカードが対応した《攻撃》を行ったメガミのカードを相手が次に使用するならば、追加コストとして手札からそのメガミのカード1枚を捨て札にしなくてはならない。----【即再起】あなたの禁忌ゲージが6の倍数になる。,/images/cards/na_21_kamuwi_o_s_3.png
 kotowari,kamuwi,S4,re-s1-2,shinmaku,理,ことわり,trump,,,action,,,,,3,,,以下を3回まで選ぶ。同じものを複数回選んでもよい。・間合→ダスト：1・あなたのライフが8以下ならば、あなたの禁忌ゲージを1上げる。そうした場合、自オーラ→自ライフ：1,/images/cards/na_21_kamuwi_o_s_4_s8_2.png
@@ -381,7 +381,7 @@ tsudouchi,renri,N2,re-s1-2,shinmaku,都度討ち,つどうち,normal,,,attack,,"
 kuronuri,renri,N3,re-s1-2,shinmaku,玄塗り,くろぬり,normal,,,attack,reaction,"1,2,3,4,5",1,2,,,,偽証（偽証は対応では行えない）【攻撃後】このターン中にダストから桜花結晶が移動しているならば、対応した《攻撃》に以下を行う。その《攻撃》はオーラへのダメージが3以上ならば-1/+0、そうでないならば+0/-1となる。,/images/cards/na_22_renri_o_n_3.png
 aoritate,renri,N4,re-s1-2,shinmaku,煽り殺陣,あおりたて,normal,,,action,,,,,,,,相手を畏縮させる。このターン中に相手が反証に失敗しているならば、あなたの捨て札にある偽証を持つカード1枚を選び、手札に戻してもよい。,/images/cards/na_22_renri_o_n_4.png
 kumogui,renri,N5,re-s1-2,shinmaku,雲喰い,くもぐい,normal,,,action,,,,,,,,偽証あなたの捨て札と付与札に通常札が合計3枚以上あるならば、相手は手札を1枚伏せ札にする。伏せ札にしようとした上で行えないならば、相手を畏縮させる。【常時】この偽証に反証されてこのカードが本物だったならば、相手は焦燥を1回でなく2回受ける。,/images/cards/na_22_renri_o_n_5.png
-uotsuri,renri,N6,re-s1-2,shinmaku,魚吊り,うおつり,normal,,,action,,,,,,,,偽証間合→自フレア：1,/images/cards/na_22_renri_o_n_6_s1_2.png
+uotsuri,renri,N6,re-s1-2,shinmaku,魚吊り,うおつり,normal,,,action,,,,,,,,偽証間合→自フレア：1,/images/cards/na_22_renri_o_n_6_s10_2.png
 hikigatari,renri,N7,re-s1-2,shinmaku,惹き騙り,ひきがたり,normal,,,grant,,,,,,,3,【展開時/破棄時】現在の間合が2以上ならば、間合→ダスト：1,/images/cards/na_22_renri_o_n_7.png
 rururarari,renri,S1,re-s1-2,shinmaku,ルルララリ,るるららり,trump,,,attack,,"0,1,2,3,4,5,6,7,8,9,10",1,2,4,,,【常時】この《攻撃》がダメージを与えるに際してこのターン中に相手が反証に失敗しているならば、相手は片方を選ぶのではなく両方のダメージを受ける。【使用済】あなたの終了フェイズに相手のオーラに1ダメージを与え、このカードを未使用に戻す。,/images/cards/na_22_renri_o_s_1.png
 ranararomirerira,renri,S2,re-s1-2,shinmaku,ラナラロミレリラ,らならろみれりら,trump,,,action,reaction,,,,4,,,【常時】このカードは対応でしか使用できない。相手の手札を見て、《全力》でない他のメガミのカード1枚を選んでもよい。そうした場合、そのカードを使用するか伏せ札にする。使用されたカードはこのカードが対応している《攻撃》に対応しているものと扱う。,/images/cards/na_22_renri_o_s_2.png
@@ -396,7 +396,7 @@ itsuwarinobuki,renri-a1,N6_EX1,re-s1-2,shinmaku,偽りの武器,いつわりの�
 yaibanohonshitsu,renri-a1,N6_EX2,re-s1-2,shinmaku,刃の本質,やいばのほんしつ,normal,1,shinju,attack,,"3,4",3,1,,,,偽証回帰【常時】奉納―「ロルレロラルロ」の上に桜花結晶があるならば、この《攻撃》は+0/+1となる。【常時】このカードを回帰した時、相手の集中力は0になる。（このカードはザンカのカードとして扱う）,/images/cards/na_22_renri_a1_n_6_ex2.png
 saishonosakurasuzu,renri-a1,N6_EX3,re-s1-2,shinmaku,最初の桜鈴,さいしょのさくらすず,normal,1,shinju,action,,,,,,,,偽証回帰基本動作を1回行う。このカードが反証されていないならば、さらにもう1回行う。光輝―ダストが5以下ならば伏せ札からカードを1枚選び、山札の一番下に置く。【常時】このカードが回帰した時、ダスト→自ライフ：1（このカードはヲウカのカードとして扱う）,/images/cards/na_22_renri_a1_n_6_ex3.png
 sorobandama,akina,N1,re-s1-2,shinmaku,算盤玉,そろばんだま,normal,,,attack,,"1,2,3,4,5,6",1,-,,,,【攻撃後】以下から1つを選ぶ。・あなたは集中力を１得る。・回収を行う。・自フレア⇔自フロー：1,/images/cards/na_23_akina_o_n_1.png
-doukatsu,akina,N2,re-s1-2,shinmaku,恫喝,どうかつ,normal,,,attack,,4,-,0,,,,投資券【常時】あなたの資本が相手の資本より大きいならば、この《攻撃》は+0/+1となる。【攻撃後】あなたの資本が相手の資本以下ならば、このカードを伏せ札にする。,/images/cards/na_23_akina_o_n_2_s1_2.png
+doukatsu,akina,N2,re-s1-2,shinmaku,恫喝,どうかつ,normal,,,attack,,4,-,0,,,,投資券【常時】あなたの資本が相手の資本より大きいならば、この《攻撃》は+0/+1となる。【攻撃後】あなたの資本が相手の資本以下ならば、このカードを伏せ札にする。,/images/cards/na_23_akina_o_n_2_s10_2.png
 koueki,akina,N3,re-s1-2,shinmaku,交易,こうえき,normal,,,attack,,"1,2,3,4,5",2,-,,,,終端【攻撃後】あなたの資本が相手の資本より3以上大きいならば、捨て札にある他のメガミのカード１枚までを選び、手札に戻す。【攻撃後】あなたの資本が相手の資本より大きいならば、基本動作を1回行ってもよい。,/images/cards/na_23_akina_o_n_3.png
 touki,akina,N4,re-s1-2,shinmaku,投機,とうき,normal,,,action,,,,,,,,以下から1つを選ぶ。・自オーラ→自フロー：2・ダスト→自オーラ：2,/images/cards/na_23_akina_o_n_4.png
 sanpou,akina,N5,re-s1-2,shinmaku,算法,さんぽう,normal,,,action,reaction,,,,,,,このターン中、《攻撃》は全ての適正距離が1減少する。（例えば3-4は2-3となる）,/images/cards/na_23_akina_o_n_5_s1.png
@@ -428,7 +428,7 @@ mihatenuhate,misora,S1,re-s1-2,shinmaku,ミハテヌハテ,みはてぬはて,tr
 tsukumonokumo,misora,S2,re-s1-2,shinmaku,ツクモノクモ,つくものくも,trump,,,grant,,,,,1,,1,【展開中】照準があるならば、現在の問合は照準に等しくなる。【展開中】あなたは基本動作《前進》と《離脱》を行えない。,/images/cards/na_25_misora_o_s_2.png
 kakagerukage,misora,S3,re-s1-2,shinmaku,カカゲルカゲ,かかげるかげ,trump,,,grant,reaction,,,,2,,3,【展開時】対応した通常札による《攻撃》の適正距離があなたの照準を含むならば、対応した《攻撃》を打ち消し、そのカードをこのカードの下に封印する。【破棄時】このカードに封印されたカードを相手の捨て札に戻す。,/images/cards/na_25_misora_o_s_3.png
 misoranosora,misora,S4,re-s1-2,shinmaku,ミソラノソラ,みそらのそら,trump,,,grant,full_power,,,,5,,2,【展開中】現在の間合は5増加する。【破棄時】相ライフ→間合：1、相オーラ→間合：1、相フレア→間合：1【使用済】このカードは使用できない。,/images/cards/na_25_misora_o_s_4.png
-yarifurui,innealra,N1,re-s1-2,shinmaku,槍振るい,やりふるい,normal,,,attack,,"1,2,3,4,5",1,1,,,,【攻撃後】共鳴する。,/images/cards/na_26_innealra_o_n_1_s1_2.png
+yarifurui,innealra,N1,re-s1-2,shinmaku,槍振るい,やりふるい,normal,,,attack,,"1,2,3,4,5",1,1,,,,【攻撃後】共鳴する。,/images/cards/na_26_innealra_o_n_1_s10_2.png
 juso,innealra,N2,re-s1-2,shinmaku,呪詛,じゅそ,normal,,,attack,,3,-,0,,,,【常時】あなたがこのターン中に共鳴しているならば、この《攻撃》は+0/+1となる。【常時】あなたがこのターン中に他のメガミのカードを使用しているならば、この《攻撃》は距離拡大（遠2）を得る。,/images/cards/na_26_innealra_o1_n_2.png
 sosou,innealra,N3,re-s1-2,shinmaku,祖槍,そそう,normal,,,attack,,"5,6,7,8",2,1,,,,【攻撃後】以下から1つを選ぶ。この《攻撃》が対応されたならば、代わりに相手が選ぶ。・共鳴する。・過去の運命をまだ見ぬ運命へと動かす。,/images/cards/na_26_innealra_o1_n_3.png
 kaikon,innealra,N4,re-s1-2,shinmaku,悔恨,かいこん,normal,,,action,,,,,,,,相手を畏縮させる。共鳴する。,/images/cards/na_26_innealra_o1_n_4.png
@@ -453,7 +453,7 @@ touwaku,innealra-o2,N4,re-s1-2,shinmaku,当惑,とうわく,normal,,,action,,,,,
 morokiishi,innealra-o2,N6,re-s1-2,shinmaku,脆き意志,もろきいし,normal,,,grant,,,,,,,4,【展開中】基本動作《纏い》以外で相手のオーラへと桜花結晶が移動するならば、それは代わりにこのカードの上へと移動する。【展開中】相手が基本動作《纏い》を行った時、その解決後にこのカードの上から桜花結晶を1つダストに送る。,/images/cards/na_26_innealra_o2_n_6.png
 supieruureeru,innealra-o2,S1,re-s1-2,shinmaku,スピエル・ウレエル,すぴえるうれえる,trump,,,attack,,"5,6,7,8,9,10",4,4,7,,,,/images/cards/na_26_innealra_o2_s_1.png
 sunahaidodouzuredo,innealra-o2,S2,re-s1-2,shinmaku,スナハイド・ドウズレド,すなはいどどうずれど,trump,,,grant,reaction,,,,5,,1,【展開中】相手の《攻撃》は-1/+0となる。【展開中】相手の《攻撃》の解決後に、相手のオーラに1ダメージを与える。,/images/cards/na_26_innealra_o2_s_2.png
-shikirisuhorisu,innealra-o2,S3,re-s1-2,shinmaku,シキリス・ホリス,しきりすほりす,trump,,,attack,,"1,2,3",1,1,1,,,【常時】この《攻撃》のオーラへのダメージにより移動する桜花結晶はダストでなく間合に動かす。----【再起】あなたがこのターン中に2回以上共鳴している。,/images/cards/na_26_innealra_o2_s_3_s1_2.png
+shikirisuhorisu,innealra-o2,S3,re-s1-2,shinmaku,シキリス・ホリス,しきりすほりす,trump,,,attack,,"1,2,3",1,1,1,,,【常時】この《攻撃》のオーラへのダメージにより移動する桜花結晶はダストでなく間合に動かす。----【再起】あなたがこのターン中に2回以上共鳴している。,/images/cards/na_26_innealra_o2_s_3_s10_2.png
 tomadoi,innealra-o2,F1,re-s1-2,shinmaku,とまどい,とまどい,other,1,"yarifurui,meisou,touwaku,urosousetsu",other,,,,,,,,相オーラ→相フレア：1相手のオーラが5以上ならば、この矢印で動く桜花結晶は1つ多くなる。,/images/cards/na_26_innealra_o2_f_1.png
 azanaerutomadoi,innealra-o2,F1_AZ,re-s1-2,shinmaku,糾えるとまどい,あざなえるとまどい,other,1,"yarifurui,meisou,touwaku,urosousetsu,inirunoruniruazanaeru",other,,,,,,,,相オーラ→自フレア：2,/images/cards/na_26_innealra_o2_f_1_az.png
 utsuroi,innealra-o2,F2,re-s1-2,shinmaku,うつろい,うつろい,other,1,"yarifurui,meisou,touwaku,urosousetsu",other,,,,,,,,現在の間合に応じて以下を行う。5以上…間合→ダスト：23以下…ダスト→間合：2,/images/cards/na_26_innealra_o2_f_2.png
@@ -465,11 +465,11 @@ azanaeruaganai,innealra-o2,F4_AZ,re-s1-2,shinmaku,糾えるあがない,あざ�
 hoshizoratsutsumi,innealra-o3,N2,re-s1-2,shinmaku,星空包み,ほしぞらつつみ,normal,,,attack,,"0,1,2",1,1,,,,【常時】あなたがこのターン中に共鳴しているならば、この《攻撃》は+1/+0となる。【常時】あなたがこのターン中に他のメガミのカードを使用しているならば、この《攻撃》のダメージにより移動する桜花結晶はダストやフレアでなくロストに動かす。,/images/cards/na_26_innealra_o3_n_2.png
 kesou,innealra-o3,N3,re-s1-2,shinmaku,怪槍,けそう,normal,,,attack,,"1,2,3",2,1,,,,【攻撃後】以下から1つを選ぶ。この《攻撃》が対応されたならば、代わりに相手が選ぶ。・共鳴する。・過去の運命をまだ見ぬ運命へと動かす。,/images/cards/na_26_innealra_o3_n_3.png
 teikan,innealra-o3,N4,re-s1-2,shinmaku,諦観,ていかん,normal,,,action,,,,,,,,基本動作《宿し》か《前進》を1回まで行う。共鳴する。,/images/cards/na_26_innealra_o3_n_4.png
-hakanakiishi,innealra-o3,N6,re-s1-2,shinmaku,儚き意志,はかなきいし,normal,,,grant,,,,,,,2,【展開時/破棄時】過去の運命をまだ見ぬ運命へと動かしてもよい。【常時】この付与札の上の桜花結晶がダストへと送られるならば、代わりにロストへと移動する。,/images/cards/na_26_innealra_o3_n_6_s1_2.png
+hakanakiishi,innealra-o3,N6,re-s1-2,shinmaku,儚き意志,はかなきいし,normal,,,grant,,,,,,,2,【展開時/破棄時】過去の運命をまだ見ぬ運命へと動かしてもよい。【常時】この付与札の上の桜花結晶がダストへと送られるならば、代わりにロストへと移動する。,/images/cards/na_26_innealra_o3_n_6_s10_2.png
 supierunagaraeru,innealra-o3,S1,re-s1-2,shinmaku,スピエル・ナガラエル,すぴえるながらえる,trump,,,attack,,"0,1,2",2,1,2,,,【常時】このカードの消費の支払いにより移動する桜花結晶はダストでなくロストに動かす。----【再起】あなたがこのターン中に2回以上共鳴している。,/images/cards/na_26_innealra_o3_s_1.png
 airiasuaruasu,innealra-o3,S2,re-s1-2,shinmaku,アイリアス・アルアス,あいりあすあるあす,trump,,,grant,reaction,,,,2,,1,【常時】このカードの消費の支払いにより移動する桜花結晶はダストでなくロストに動かす。【常時】使用するに際し、間合から桜花結晶を納めてもよい。,/images/cards/na_26_innealra_o3_s_2.png
-kurenyaannya,innealra-o3,S3,re-s1-2,shinmaku,クレーニャ・アンニャ,くれーにゃあんにゃ,trump,,,action,reaction,,,,0,,,過去の運命をまだ見ぬ運命へと動かしてもよい。自オーラ⇔ロスト：1【使用済】各ターンの開始フェイズの開始時に攻撃『適正距離0-10、1/1、【常時】この《攻撃》のダメージにより移動する桜花結晶はダストやフレアでなくロストに動かす』を行う。その後、このカードを取り除く。,/images/cards/na_26_innealra_o3_s_3_s1_2.png
-akogare,innealra-o3,F1,re-s1-2,shinmaku,あこがれ,あこがれ,other,1,"yarifurui,kesou,teikan,urosousetsu",other,,,,,,,,ロスト→ダスト：3攻撃『適正距離0-3、X/1』を行う。Xはこの矢印（→）で移動した桜花結晶の数に等しい。,/images/cards/na_26_innealra_o3_f_1_s1_2.png
+kurenyaannya,innealra-o3,S3,re-s1-2,shinmaku,クレーニャ・アンニャ,くれーにゃあんにゃ,trump,,,action,reaction,,,,0,,,過去の運命をまだ見ぬ運命へと動かしてもよい。自オーラ⇔ロスト：1【使用済】各ターンの開始フェイズの開始時に攻撃『適正距離0-10、1/1、【常時】この《攻撃》のダメージにより移動する桜花結晶はダストやフレアでなくロストに動かす』を行う。その後、このカードを取り除く。,/images/cards/na_26_innealra_o3_s_3_s10_2.png
+akogare,innealra-o3,F1,re-s1-2,shinmaku,あこがれ,あこがれ,other,1,"yarifurui,kesou,teikan,urosousetsu",other,,,,,,,,ロスト→ダスト：3攻撃『適正距離0-3、X/1』を行う。Xはこの矢印（→）で移動した桜花結晶の数に等しい。,/images/cards/na_26_innealra_o3_f_1_s10_2.png
 azanaeruakogare,innealra-o3,F1_AZ,re-s1-2,shinmaku,糾えるあこがれ,あざなえるあこがれ,other,1,"yarifurui,kesou,teikan,urosousetsu,inirunoruniruazanaeru",other,,,,,,,,攻撃『適正距離0-X、3/5、対応不可、【常時】Xはロストに等しい』を行う。ロスト→ダスト：∞,/images/cards/na_26_innealra_o3_f_1_az.png
 unadare,innealra-o3,F2,re-s1-2,shinmaku,うなだれ,うなだれ,other,1,"yarifurui,kesou,teikan,urosousetsu",other,,,,,,,,ルールによる共鳴ならば以下を行う。あなたは集中力を1得て、自オーラ→ロスト：1そうでないならば以下を行う。相手を畏縮させ、ロスト→ダスト：1,/images/cards/na_26_innealra_o3_f_2.png
 azanaeruunadare,innealra-o3,F2_AZ,re-s1-2,shinmaku,糾えるうなだれ,あざなえるうなだれ,other,1,"yarifurui,kesou,teikan,urosousetsu,inirunoruniruazanaeru",other,,,,,,,,相ライフ→ロスト：1,/images/cards/na_26_innealra_o3_f_2_az.png

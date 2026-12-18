@@ -139,6 +139,68 @@ export function CardListPage() {
     sortBy,
   ])
 
+  const [tagFilterQuery, setTagFilterQuery] = useState('')
+
+  const tagGroups = useMemo(() => {
+    const parents = catalog.tags.filter((t) => !t.parentCode)
+    const childrenByParent = new Map<string, typeof catalog.tags>()
+    for (const t of catalog.tags) {
+      if (!t.parentCode) continue
+      const list = childrenByParent.get(t.parentCode)
+      if (list) list.push(t)
+      else childrenByParent.set(t.parentCode, [t])
+    }
+
+    const groups: Array<{
+      code: string
+      name: string
+      tags: typeof catalog.tags
+    }> = []
+
+    for (const p of parents) {
+      const children = childrenByParent.get(p.code) ?? []
+      if (children.length === 0) continue
+      groups.push({ code: p.code, name: p.name, tags: children })
+    }
+    return groups
+  }, [catalog.tags])
+
+  const [openTagGroups, setOpenTagGroups] = useState<Record<string, boolean>>(() => {
+    const init: Record<string, boolean> = {}
+    if (selectedTags.length > 0) {
+      const selectedSet = new Set(selectedTags)
+      for (const t of catalog.tags) {
+        if (selectedSet.has(t.code)) {
+          init[t.parentCode ?? t.code] = true
+        }
+      }
+    }
+    return init
+  })
+
+  const toggleTagGroup = (groupCode: string) => {
+    setOpenTagGroups((prev) => ({ ...prev, [groupCode]: !prev[groupCode] }))
+  }
+
+  const setAllTagGroups = (open: boolean) => {
+    const next: Record<string, boolean> = {}
+    for (const g of tagGroups) next[g.code] = open
+    setOpenTagGroups(next)
+  }
+
+  const toggleTagGroupSelection = (codes: string[]) => {
+    setSelectedTags((prev) => {
+      const allSelected = codes.length > 0 && codes.every((c) => prev.includes(c))
+      if (allSelected) {
+        const removeSet = new Set(codes)
+        return prev.filter((c) => !removeSet.has(c))
+      }
+      const next = new Set(prev)
+      for (const c of codes) next.add(c)
+      return Array.from(next)
+    })
+  }
+
   const toggleTag = (code: string) => {
     setSelectedTags((prev) =>
       prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]
@@ -375,18 +437,96 @@ export function CardListPage() {
 
             {/* 効果・対策タグフィルタ（AND検索） */}
             <div className="tag-filter-section mt-sm">
-              <span className="muted">効果・対応能力・条件タグ（AND検索）：</span>
-              <div className="tag-check-grid">
-                {catalog.tags.map((t) => (
-                  <label key={t.code} className="tag-check-pill" title={t.description ?? ''}>
-                    <input
-                      type="checkbox"
-                      checked={selectedTags.includes(t.code)}
-                      onChange={() => toggleTag(t.code)}
-                    />
-                    {t.name}
-                  </label>
-                ))}
+              <div className="tag-filter-toolbar">
+                <span className="muted">効果・対応能力・条件タグ（AND検索）：</span>
+                <input
+                  type="text"
+                  className="tag-filter-search"
+                  value={tagFilterQuery}
+                  onChange={(e) => setTagFilterQuery(e.target.value)}
+                  placeholder="タグ名で絞り込み..."
+                />
+                <button
+                  type="button"
+                  className="btn-link btn-xs"
+                  onClick={() => setAllTagGroups(true)}
+                >
+                  すべて開く
+                </button>
+                <button
+                  type="button"
+                  className="btn-link btn-xs"
+                  onClick={() => setAllTagGroups(false)}
+                >
+                  すべて閉じる
+                </button>
+              </div>
+              <div className="tag-group-list">
+                {tagGroups.map((group) => {
+                  const q = tagFilterQuery.trim().toLowerCase()
+                  const visibleTags = q
+                    ? group.tags.filter(
+                        (t) =>
+                          t.name.toLowerCase().includes(q) ||
+                          t.code.toLowerCase().includes(q),
+                      )
+                    : group.tags
+                  if (q && visibleTags.length === 0) return null
+
+                  const selectedInGroup = group.tags.filter((t) =>
+                    selectedTags.includes(t.code),
+                  ).length
+                  const visibleCodes = visibleTags.map((t) => t.code)
+                  const allVisibleSelected =
+                    visibleCodes.length > 0 &&
+                    visibleCodes.every((c) => selectedTags.includes(c))
+                  const isOpen = q ? true : Boolean(openTagGroups[group.code])
+
+                  return (
+                    <div key={group.code} className="tag-group-box">
+                      <div className="tag-group-header-row">
+                        <button
+                          type="button"
+                          className="tag-group-header"
+                          onClick={() => toggleTagGroup(group.code)}
+                          aria-expanded={isOpen}
+                        >
+                          <span className="tag-group-arrow">{isOpen ? '▼' : '▶'}</span>
+                          <span className="tag-group-title">{group.name}</span>
+                          <span className="tag-group-count">({visibleTags.length})</span>
+                          {selectedInGroup > 0 && (
+                            <span className="tag-group-badge">選択中: {selectedInGroup}</span>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-link btn-xs tag-group-select-all"
+                          onClick={() => toggleTagGroupSelection(visibleCodes)}
+                        >
+                          {allVisibleSelected ? '全解除' : '全選択'}
+                        </button>
+                      </div>
+                      {isOpen && (
+                        <div className="tag-check-grid">
+                          {visibleTags.map((t) => (
+                            <label
+                              key={t.code}
+                              className="tag-check-pill"
+                              title={t.description ?? ''}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={selectedTags.includes(t.code)}
+                                onChange={() => toggleTag(t.code)}
+                              />
+                              {t.name}
+                            </label>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             </div>
 

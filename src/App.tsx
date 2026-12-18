@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { useApp } from './context/AppContext'
 import { AppProvider } from './context/AppContext'
 import { hasPrereleaseContent } from './engine/counterEngine'
@@ -18,6 +18,10 @@ import {
 import { FormatPage, MegamiDetailPage, MegamiListPage, PrereleasePage, SetListPage } from './pages/MegamiPages'
 import { QuickRefPage } from './pages/QuickRefPage'
 import { useRouter } from './router'
+
+const DevTaggerPage = import.meta.env.DEV
+  ? lazy(() => import('./pages/DevTaggerPage').then((m) => ({ default: m.DevTaggerPage })))
+  : null
 
 function RouteView() {
   const { catalog, recordPageView } = useApp()
@@ -102,6 +106,14 @@ function RouteView() {
   if (normalized === '/privacy') return <StaticPage page="privacy" />
   if (normalized === '/credits') return <StaticPage page="credits" />
   if (normalized === '/contact') return <StaticPage page="contact" />
+
+  if (import.meta.env.DEV && DevTaggerPage && normalized === '/dev/tagger') {
+    return (
+      <Suspense fallback={<div style={{ padding: 24 }}>Loading Dev Tagger...</div>}>
+        <DevTaggerPage />
+      </Suspense>
+    )
+  }
 
   return <NotFoundPage />
 }
