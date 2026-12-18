@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS cards (
   pool_series ENUM('re', 'shinmaku') NOT NULL DEFAULT 're',
   name VARCHAR(128) NOT NULL,
   reading VARCHAR(128) NULL,
-  kind ENUM('normal', 'trump', 'other') NOT NULL,
+  kind ENUM('normal', 'trump', 'other', 'object') NOT NULL,
   is_extra BOOLEAN NOT NULL DEFAULT FALSE,
   obtain_from VARCHAR(128) NULL,
   card_type ENUM('attack', 'action', 'grant', 'variable', 'other') NOT NULL,

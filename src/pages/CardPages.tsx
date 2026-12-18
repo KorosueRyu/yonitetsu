@@ -243,8 +243,14 @@ export function CardListPage() {
   if (cardType) activeChips.push({ label: cardTypeLabel(cardType), onClear: () => setCardType('') })
   if (subtype) activeChips.push({ label: subtypeLabel(subtype), onClear: () => setSubtype('') })
   if (modeFilter) {
+    const modeLabels: Record<string, string> = {
+      closed: '閉',
+      open: '開',
+      normal: '通常',
+      full_power: '全力化',
+    }
     activeChips.push({
-      label: `状態: ${modeFilter === 'closed' ? '閉' : modeFilter === 'open' ? '開' : modeFilter}`,
+      label: `状態: ${modeLabels[modeFilter] ?? modeFilter}`,
       onClear: () => setModeFilter(''),
     })
   }
@@ -367,11 +373,13 @@ export function CardListPage() {
               </label>
 
               <label>
-                状態（傘など）
+                状態（傘・全力化など）
                 <select value={modeFilter} onChange={(e) => setModeFilter(e.target.value)}>
                   <option value="">すべて</option>
                   <option value="closed">閉状態</option>
                   <option value="open">開状態</option>
+                  <option value="normal">通常使用</option>
+                  <option value="full_power">全力化使用</option>
                 </select>
               </label>
 

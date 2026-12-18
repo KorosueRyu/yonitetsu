@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
-import type { Card, CardVersion, MegamiVariant, TagCategory, TagDef, TimingKind } from '../types/domain'
+import type { Card, CardType, CardVersion, MegamiVariant, TagCategory, TagDef, TimingKind } from '../types/domain'
 
 interface CsvTagRow {
   card_slug: string
@@ -162,6 +162,20 @@ export function DevTaggerPage() {
   const [cardSearch, setCardSearch] = useState('')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [activeMode, setActiveMode] = useState('')
+  const [localVersionOverrides, setLocalVersionOverrides] = useState<Record<string, CardVersion>>({})
+  const [cardEditOpen, setCardEditOpen] = useState(true)
+  const [editCardType, setEditCardType] = useState<CardType>('attack')
+  const [editSubtypes, setEditSubtypes] = useState<string[]>([])
+  const [editRangesStr, setEditRangesStr] = useState('')
+  const [editAuraStr, setEditAuraStr] = useState('')
+  const [editLifeStr, setEditLifeStr] = useState('')
+  const [editFlareStr, setEditFlareStr] = useState('')
+  const [editRechargeStr, setEditRechargeStr] = useState('')
+  const [editChargeStr, setEditChargeStr] = useState('')
+  const [editIsExtra, setEditIsExtra] = useState(false)
+  const [editEffectText, setEditEffectText] = useState('')
+  const [cardSaveStatus, setCardSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
+  const [cardSaveError, setCardSaveError] = useState<string | null>(null)
 
   // Tag picker state
   const [tagDefs, setTagDefs] = useState<TagDef[]>(() => catalog.tags)
@@ -287,7 +301,9 @@ export function DevTaggerPage() {
   // Build sorted list of all CardVersions
   const allItems = useMemo<CardItem[]>(() => {
     return [...catalog.cardVersions]
-      .map((version) => {
+      .map((baseVersion) => {
+        const key = makeVersionKey(baseVersion.cardSlug, baseVersion.seasonCode, baseVersion.poolSeries)
+        const version = localVersionOverrides[key] ?? baseVersion
         const card = cardBySlug.get(version.cardSlug)
         const vSlug = version.variantSlug ?? card?.variantSlug ?? ''
         const variant = variantBySlug.get(vSlug)
@@ -295,7 +311,7 @@ export function DevTaggerPage() {
           version,
           card,
           variant,
-          key: makeVersionKey(version.cardSlug, version.seasonCode, version.poolSeries),
+          key,
         }
       })
       .sort((a, b) => {
@@ -309,7 +325,7 @@ export function DevTaggerPage() {
         const sB = b.version.slot ?? b.card?.slot ?? ''
         return sA.localeCompare(sB)
       })
-  }, [catalog.cardVersions, cardBySlug, variantBySlug, megamiOrderBySlug])
+  }, [catalog.cardVersions, localVersionOverrides, cardBySlug, variantBySlug, megamiOrderBySlug])
 
   // Group CSV rows by card version key
   const rowsByKey = useMemo(() => {
@@ -353,6 +369,11 @@ export function DevTaggerPage() {
       return
     }
     const modes = currentItem.version.modes ?? []
+    const hideCommon = modes.some((m) => m.mode === 'normal')
+    if (hideCommon && (activeMode === '' || !modes.some((m) => m.mode === activeMode))) {
+      setActiveMode(modes[0].mode)
+      return
+    }
     if (activeMode !== '' && !modes.some((m) => m.mode === activeMode)) {
       setActiveMode('')
     }
@@ -379,6 +400,172 @@ export function DevTaggerPage() {
       },
     }
   }, [currentItem, activeMode])
+
+  useEffect(() => {
+    if (!effectiveCurrentItem) return
+    const v = effectiveCurrentItem.version
+    setEditCardType(v.cardType)
+    setEditSubtypes(v.subtypes ?? [])
+    setEditRangesStr((v.ranges ?? []).join(','))
+    setEditAuraStr(v.auraDamage !== null && v.auraDamage !== undefined ? String(v.auraDamage) : '')
+    setEditLifeStr(v.lifeDamage !== null && v.lifeDamage !== undefined ? String(v.lifeDamage) : '')
+    setEditFlareStr(v.flareCost !== null && v.flareCost !== undefined ? String(v.flareCost) : '')
+    setEditRechargeStr(v.rechargeCondition ?? '')
+    setEditChargeStr(v.chargeCost !== null && v.chargeCost !== undefined ? String(v.chargeCost) : '')
+    setEditIsExtra(Boolean(v.isExtra ?? effectiveCurrentItem.card?.isExtra))
+    setEditEffectText(v.effectText ?? '')
+    setCardSaveStatus('idle')
+    setCardSaveError(null)
+  }, [effectiveCurrentItem, activeMode])
+
+  const parsedEditRanges = useMemo(() => {
+    const nums = new Set<number>()
+    for (const part of editRangesStr.split(/[,|、\s]+/)) {
+      const p = part.trim()
+      if (!p) continue
+      const rm = p.match(/^(-?\d+)\s*[-〜~]\s*(-?\d+)$/)
+      if (rm) {
+        const a = Number(rm[1])
+        const b = Number(rm[2])
+        for (let n = Math.min(a, b); n <= Math.max(a, b); n++) nums.add(n)
+      } else if (/^-?\d+$/.test(p)) {
+        nums.add(Number(p))
+      }
+    }
+    return [...nums].sort((a, b) => a - b)
+  }, [editRangesStr])
+
+  const toggleEditRangeNum = useCallback(
+    (n: number) => {
+      const next = new Set(parsedEditRanges)
+      if (next.has(n)) next.delete(n)
+      else next.add(n)
+      setEditRangesStr([...next].sort((a, b) => a - b).join(','))
+    },
+    [parsedEditRanges],
+  )
+
+  const toggleEditSubtype = useCallback((sub: string) => {
+    setEditSubtypes((prev) => (prev.includes(sub) ? prev.filter((s) => s !== sub) : [...prev, sub]))
+  }, [])
+
+  const saveCardFields = useCallback(async () => {
+    if (!currentItem) return
+    const v = currentItem.version
+    setCardSaveStatus('saving')
+    setCardSaveError(null)
+    const toNullInt = (s: string) => {
+      const t = s.trim()
+      if (t === '' || !/^-?\d+$/.test(t)) return null
+      return Number(t)
+    }
+    const rangesCsv = parsedEditRanges.join(',')
+    const subtypesCsv = editSubtypes.join('|')
+    try {
+      if (activeMode) {
+        const res = await fetch('/__dev/tagger/save-mode', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            card_slug: v.cardSlug,
+            season_code: v.seasonCode,
+            pool_series: v.poolSeries,
+            mode: activeMode,
+            card_type: editCardType,
+            subtypes: subtypesCsv,
+            ranges: rangesCsv,
+            aura_damage: editAuraStr.trim(),
+            life_damage: editLifeStr.trim(),
+            charge_cost: editChargeStr.trim(),
+            effect_text: editEffectText,
+          }),
+        })
+        if (!res.ok) throw new Error(await res.text())
+        setLocalVersionOverrides((prev) => ({
+          ...prev,
+          [currentItem.key]: {
+            ...v,
+            modes: (v.modes ?? []).map((m) =>
+              m.mode === activeMode
+                ? {
+                    ...m,
+                    cardType: editCardType,
+                    subtypes: editSubtypes,
+                    ranges: parsedEditRanges,
+                    rangeMin: parsedEditRanges.length > 0 ? parsedEditRanges[0] : null,
+                    rangeMax:
+                      parsedEditRanges.length > 0
+                        ? parsedEditRanges[parsedEditRanges.length - 1]
+                        : null,
+                    auraDamage: toNullInt(editAuraStr),
+                    lifeDamage: toNullInt(editLifeStr),
+                    chargeCost: toNullInt(editChargeStr),
+                    effectText: editEffectText,
+                  }
+                : m,
+            ),
+          },
+        }))
+      } else {
+        const res = await fetch('/__dev/tagger/save-card', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slug: v.cardSlug,
+            season_code: v.seasonCode,
+            pool_series: v.poolSeries,
+            is_extra: editIsExtra ? '1' : '',
+            card_type: editCardType,
+            subtypes: subtypesCsv,
+            ranges: rangesCsv,
+            aura_damage: editAuraStr.trim(),
+            life_damage: editLifeStr.trim(),
+            flare_cost: editFlareStr.trim(),
+            recharge_condition: editRechargeStr.trim(),
+            charge_cost: editChargeStr.trim(),
+            effect_text: editEffectText,
+          }),
+        })
+        if (!res.ok) throw new Error(await res.text())
+        setLocalVersionOverrides((prev) => ({
+          ...prev,
+          [currentItem.key]: {
+            ...v,
+            isExtra: editIsExtra,
+            cardType: editCardType,
+            subtypes: editSubtypes,
+            ranges: parsedEditRanges,
+            rangeMin: parsedEditRanges.length > 0 ? parsedEditRanges[0] : null,
+            rangeMax:
+              parsedEditRanges.length > 0 ? parsedEditRanges[parsedEditRanges.length - 1] : null,
+            auraDamage: toNullInt(editAuraStr),
+            lifeDamage: toNullInt(editLifeStr),
+            flareCost: toNullInt(editFlareStr),
+            rechargeCondition: editRechargeStr.trim() || null,
+            chargeCost: toNullInt(editChargeStr),
+            effectText: editEffectText,
+          },
+        }))
+      }
+      setCardSaveStatus('saved')
+    } catch (err) {
+      setCardSaveStatus('error')
+      setCardSaveError(String(err))
+    }
+  }, [
+    currentItem,
+    activeMode,
+    parsedEditRanges,
+    editSubtypes,
+    editCardType,
+    editAuraStr,
+    editLifeStr,
+    editFlareStr,
+    editRechargeStr,
+    editChargeStr,
+    editIsExtra,
+    editEffectText,
+  ])
 
   // Tag taxonomy helpers
   const parentCodesWithChildren = useMemo(() => {
@@ -880,7 +1067,7 @@ export function DevTaggerPage() {
                     src={currentItem.version.imagePath}
                     alt={currentItem.version.name ?? currentItem.version.cardSlug}
                     style={{
-                      width: 140,
+                      width: 240,
                       height: 'auto',
                       borderRadius: 6,
                       border: '1px solid var(--border)',
@@ -993,7 +1180,9 @@ export function DevTaggerPage() {
                 >
                   <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>タグ対象状態：</span>
                   {[
-                    { code: '', label: '共通' },
+                    ...((currentItem.version.modes ?? []).some((m) => m.mode === 'normal')
+                      ? []
+                      : [{ code: '', label: '共通' }]),
                     ...(currentItem.version.modes ?? []).map((m) => ({
                       code: m.mode,
                       label: `${m.modeLabel}状態`,
@@ -1038,6 +1227,253 @@ export function DevTaggerPage() {
               >
                 {effectiveCurrentItem?.version.effectText || '（効果テキストなし）'}
               </div>
+            </div>
+
+            {/* Card Status Editor (cards.csv / card_version_modes.csv) */}
+            <div
+              style={{
+                padding: 14,
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+                borderRadius: 8,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 8,
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setCardEditOpen((o) => !o)}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    padding: 0,
+                    cursor: 'pointer',
+                    fontSize: 14,
+                    fontWeight: 700,
+                    color: 'var(--text)',
+                  }}
+                >
+                  {cardEditOpen ? '▼' : '▶'} カード情報登録（
+                  {activeMode ? `${activeMode}状態 / card_version_modes.csv` : 'cards.csv'}）
+                </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  {cardSaveStatus === 'saved' && (
+                    <span style={{ fontSize: 12, color: 'var(--ok-text, #16a34a)' }}>保存済み</span>
+                  )}
+                  {cardSaveStatus === 'error' && (
+                    <span style={{ fontSize: 12, color: 'var(--err-text, #dc2626)' }}>
+                      エラー: {cardSaveError}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={saveCardFields}
+                    disabled={cardSaveStatus === 'saving'}
+                    style={{
+                      padding: '4px 12px',
+                      borderRadius: 4,
+                      border: 'none',
+                      background: 'var(--primary)',
+                      color: '#fff',
+                      fontSize: 12,
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {cardSaveStatus === 'saving' ? '保存中...' : 'カード情報をCSV保存'}
+                  </button>
+                </div>
+              </div>
+
+              {cardEditOpen && (
+                <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
+                      gap: 8,
+                    }}
+                  >
+                    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+                      カードタイプ
+                      <select
+                        value={editCardType}
+                        onChange={(e) => setEditCardType(e.target.value as CardType)}
+                        style={{ padding: '4px 6px', borderRadius: 4, border: '1px solid var(--border)' }}
+                      >
+                        <option value="attack">攻撃 (attack)</option>
+                        <option value="action">行動 (action)</option>
+                        <option value="grant">付与 (grant)</option>
+                        <option value="variable">不定 (variable)</option>
+                        <option value="other">その他 (other)</option>
+                      </select>
+                    </label>
+
+                    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+                      オーラダメージ
+                      <input
+                        type="text"
+                        value={editAuraStr}
+                        onChange={(e) => setEditAuraStr(e.target.value)}
+                        placeholder="例: 3 (空= -)"
+                        style={{ padding: '4px 6px', borderRadius: 4, border: '1px solid var(--border)' }}
+                      />
+                    </label>
+
+                    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+                      ライフダメージ
+                      <input
+                        type="text"
+                        value={editLifeStr}
+                        onChange={(e) => setEditLifeStr(e.target.value)}
+                        placeholder="例: 1 (空= -)"
+                        style={{ padding: '4px 6px', borderRadius: 4, border: '1px solid var(--border)' }}
+                      />
+                    </label>
+
+                    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+                      納 (charge_cost)
+                      <input
+                        type="text"
+                        value={editChargeStr}
+                        onChange={(e) => setEditChargeStr(e.target.value)}
+                        placeholder="例: 2"
+                        style={{ padding: '4px 6px', borderRadius: 4, border: '1px solid var(--border)' }}
+                      />
+                    </label>
+
+                    {!activeMode && (
+                      <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+                        消費フレア
+                        <input
+                          type="text"
+                          value={editFlareStr}
+                          onChange={(e) => setEditFlareStr(e.target.value)}
+                          placeholder="例: 3"
+                          style={{ padding: '4px 6px', borderRadius: 4, border: '1px solid var(--border)' }}
+                        />
+                      </label>
+                    )}
+                  </div>
+
+                  <div>
+                    <div style={{ fontSize: 12, marginBottom: 4 }}>適正距離（クリックまたはカンマ/ハイフン入力）</div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center' }}>
+                      {Array.from({ length: 11 }, (_, n) => {
+                        const active = parsedEditRanges.includes(n)
+                        return (
+                          <button
+                            key={n}
+                            type="button"
+                            onClick={() => toggleEditRangeNum(n)}
+                            style={{
+                              width: 28,
+                              height: 26,
+                              borderRadius: 4,
+                              border: active ? '1px solid var(--primary)' : '1px solid var(--border)',
+                              background: active ? 'var(--primary)' : 'var(--surface-alt)',
+                              color: active ? '#fff' : 'var(--text)',
+                              fontSize: 12,
+                              fontWeight: 600,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {n}
+                          </button>
+                        )
+                      })}
+                      <input
+                        type="text"
+                        value={editRangesStr}
+                        onChange={(e) => setEditRangesStr(e.target.value)}
+                        placeholder="例: 3,4 や 0-2"
+                        style={{
+                          flex: 1,
+                          minWidth: 120,
+                          padding: '4px 8px',
+                          borderRadius: 4,
+                          border: '1px solid var(--border)',
+                          fontSize: 12,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', fontSize: 12 }}>
+                    <span>サブタイプ：</span>
+                    {[
+                      { code: 'full_power', label: '全力' },
+                      { code: 'reaction', label: '対応' },
+                      { code: 'setup', label: '設置' },
+                      { code: 'unblockable', label: '対応不可' },
+                      { code: 'terminal', label: '終端' },
+                      { code: 'variable', label: '不定' },
+                    ].map((st) => (
+                      <label key={st.code} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                        <input
+                          type="checkbox"
+                          checked={editSubtypes.includes(st.code)}
+                          onChange={() => toggleEditSubtype(st.code)}
+                        />
+                        {st.label}
+                      </label>
+                    ))}
+                    {!activeMode && (
+                      <label
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
+                          marginLeft: 'auto',
+                          fontWeight: 600,
+                        }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={editIsExtra}
+                          onChange={(e) => setEditIsExtra(e.target.checked)}
+                        />
+                        追加札 (is_extra)
+                      </label>
+                    )}
+                  </div>
+
+                  {!activeMode && currentItem.card?.kind === 'trump' && (
+                    <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+                      再起条件 (recharge_condition)
+                      <input
+                        type="text"
+                        value={editRechargeStr}
+                        onChange={(e) => setEditRechargeStr(e.target.value)}
+                        style={{ padding: '4px 6px', borderRadius: 4, border: '1px solid var(--border)' }}
+                      />
+                    </label>
+                  )}
+
+                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+                    効果テキスト
+                    <textarea
+                      rows={3}
+                      value={editEffectText}
+                      onChange={(e) => setEditEffectText(e.target.value)}
+                      style={{
+                        padding: '6px 8px',
+                        borderRadius: 4,
+                        border: '1px solid var(--border)',
+                        fontSize: 13,
+                        lineHeight: 1.5,
+                        resize: 'vertical',
+                      }}
+                    />
+                  </label>
+                </div>
+              )}
             </div>
 
             {/* Assigned Tags Editor */}

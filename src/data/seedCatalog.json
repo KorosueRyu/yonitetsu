@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T05:40:36.393Z",
+  "generatedAt": "2026-12-18T09:27:25.306Z",
   "seasons": [
     {
       "code": "re-s1-1",
@@ -1439,18 +1439,8 @@
     },
     {
       "slug": "gassou",
-      "variantSlug": "saine-a1",
-      "slot": "N1",
-      "appearances": [
-        {
-          "variantSlug": "saine-a1",
-          "slot": "N1"
-        },
-        {
-          "variantSlug": "tokoyo-a1",
-          "slot": "N4"
-        }
-      ],
+      "variantSlug": "tokoyo-a1",
+      "slot": "N4",
       "name": "合奏",
       "reading": "がっそう",
       "kind": "normal",
@@ -3028,9 +3018,19 @@
       "obtainFrom": null
     },
     {
-      "slug": "forumuasura",
+      "slug": "forumukinnari",
       "variantSlug": "thallya-a1",
       "slot": "TF1",
+      "name": "Form:KINNARI",
+      "reading": "ふぉるむきんなりー",
+      "kind": "other",
+      "isExtra": true,
+      "obtainFrom": "juriazuburakkubokkusu,burakkubokkusuneo"
+    },
+    {
+      "slug": "forumuasura",
+      "variantSlug": "thallya-a1",
+      "slot": "TF3",
       "name": "Form:ASURA",
       "reading": "ふぉるむあすら",
       "kind": "other",
@@ -3040,19 +3040,9 @@
     {
       "slug": "forumudea",
       "variantSlug": "thallya-a1",
-      "slot": "TF3",
+      "slot": "TF4",
       "name": "Form:DEVA",
       "reading": "ふぉるむでー?ぁ",
-      "kind": "other",
-      "isExtra": true,
-      "obtainFrom": "juriazuburakkubokkusu,burakkubokkusuneo"
-    },
-    {
-      "slug": "forumukinnari",
-      "variantSlug": "thallya-a1",
-      "slot": "TF4",
-      "name": "Form:KINNARI",
-      "reading": "ふぉるむきんなりー",
       "kind": "other",
       "isExtra": true,
       "obtainFrom": "juriazuburakkubokkusu,burakkubokkusuneo"
@@ -5896,6 +5886,546 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null
+    },
+    {
+      "slug": "shoonsho-obj",
+      "variantSlug": "saine",
+      "slot": "N6_OBJ",
+      "name": "衝音晶（生成攻撃）",
+      "reading": "しょうおんしょうせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shoonsho"
+    },
+    {
+      "slug": "bunshinnojutsu-obj",
+      "variantSlug": "oboro",
+      "slot": "N3_OBJ",
+      "name": "分身の術（生成攻撃）",
+      "reading": "ぶんしんのじゅつせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "bunshinnojutsu"
+    },
+    {
+      "slug": "akki-obj",
+      "variantSlug": "yurina",
+      "slot": "N6_OBJ",
+      "name": "圧気（生成攻撃）",
+      "reading": "あっきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "akki"
+    },
+    {
+      "slug": "kanshakudama-obj",
+      "variantSlug": "yurina-a1",
+      "slot": "N6_OBJ",
+      "name": "癇癪玉（生成攻撃）",
+      "reading": "かんしゃくだませいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kanshakudama"
+    },
+    {
+      "slug": "aun-obj",
+      "variantSlug": "yurina-a2",
+      "slot": "N7_OBJ",
+      "name": "阿吽（生成攻撃）",
+      "reading": "あうんせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "aun"
+    },
+    {
+      "slug": "happo-buri-obj",
+      "variantSlug": "saine",
+      "slot": "N1_OBJ",
+      "name": "八方振り（生成攻撃）",
+      "reading": "はっぽうぶりせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "happo-buri"
+    },
+    {
+      "slug": "ritsudoukogeki-obj1",
+      "variantSlug": "saine",
+      "slot": "S1_OBJ",
+      "name": "律動弧戟（生成攻撃1）",
+      "reading": "りつどうこげきせいせいこうげき1",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ritsudoukogeki"
+    },
+    {
+      "slug": "ritsudoukogeki-obj2",
+      "variantSlug": "saine",
+      "slot": "S1_OBJ",
+      "name": "律動弧戟（生成攻撃2）",
+      "reading": "りつどうこげきせいせいこうげき2",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ritsudoukogeki"
+    },
+    {
+      "slug": "ritsudoukogeki-obj3",
+      "variantSlug": "saine",
+      "slot": "S1_OBJ",
+      "name": "律動弧戟（生成攻撃3）",
+      "reading": "りつどうこげきせいせいこうげき3",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ritsudoukogeki"
+    },
+    {
+      "slug": "harebutai-obj",
+      "variantSlug": "tokoyo",
+      "slot": "N7_OBJ",
+      "name": "晴舞台（生成攻撃）",
+      "reading": "はれぶたいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "harebutai"
+    },
+    {
+      "slug": "adayorinoyaezakura-obj",
+      "variantSlug": "tokoyo-a2",
+      "slot": "S3_OBJ",
+      "name": "徒寄ノ八重桜（生成攻撃）",
+      "reading": "あだよりのやえざくらせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "adayorinoyaezakura"
+    },
+    {
+      "slug": "kumasuke-obj",
+      "variantSlug": "oboro",
+      "slot": "S1_OBJ",
+      "name": "熊介（生成攻撃）",
+      "reading": "くますけせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kumasuke"
+    },
+    {
+      "slug": "gigasuke-obj",
+      "variantSlug": "oboro-a2",
+      "slot": "S1_OBJ",
+      "name": "ギガ介（生成攻撃）",
+      "reading": "ぎがすけせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "gigasuke"
+    },
+    {
+      "slug": "burasuta-obj1",
+      "variantSlug": "kururu-a2",
+      "slot": "N1_OBJ",
+      "name": "ぶらすたー（生成攻撃：緑）",
+      "reading": "ぶらすたーせいせいこうげきみどり",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "burasuta"
+    },
+    {
+      "slug": "burasuta-obj2",
+      "variantSlug": "kururu-a2",
+      "slot": "N1_OBJ",
+      "name": "ぶらすたー（生成攻撃：赤赤）",
+      "reading": "ぶらすたーせいせいこうげきあかあか",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "burasuta"
+    },
+    {
+      "slug": "forumuyakusha-obj",
+      "variantSlug": "thallya",
+      "slot": "TF1_OBJ",
+      "name": "Form:YAKSHA（生成攻撃）",
+      "reading": "ふぉるむやくしゃせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "forumuyakusha"
+    },
+    {
+      "slug": "forumukinnari-obj",
+      "variantSlug": "thallya-a1",
+      "slot": "TF1_OBJ",
+      "name": "Form:KINNARI（生成攻撃）",
+      "reading": "ふぉるむきんなりーせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "forumukinnari"
+    },
+    {
+      "slug": "forumuasura-obj",
+      "variantSlug": "thallya-a1",
+      "slot": "TF3_OBJ",
+      "name": "Form:ASURA（生成攻撃）",
+      "reading": "ふぉるむあすらせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "forumuasura"
+    },
+    {
+      "slug": "tenraishoukanjin-obj",
+      "variantSlug": "raira",
+      "slot": "S2_OBJ",
+      "name": "天雷召喚陣（生成攻撃）",
+      "reading": "てんらいしょうかんじんせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "tenraishoukanjin"
+    },
+    {
+      "slug": "ooarashi-obj",
+      "variantSlug": "raira-a1",
+      "slot": "N6_OBJ",
+      "name": "大嵐（生成攻撃）",
+      "reading": "おおあらしせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ooarashi"
+    },
+    {
+      "slug": "arashinochikara-obj",
+      "variantSlug": "raira-a1",
+      "slot": "S_A_1_OBJ",
+      "name": "【嵐の力】（生成攻撃）",
+      "reading": "あらしのちからせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "arashinochikara"
+    },
+    {
+      "slug": "warewonakushiteseijakuwoyuku-obj1",
+      "variantSlug": "utsuro-a1",
+      "slot": "S1_EX3_OBJ",
+      "name": "我ヲ亡クシテ静寂ヲ往ク（生成攻撃1）",
+      "reading": "われをなくしてせいじゃくをゆくせいせいこうげき1",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "warewonakushiteseijakuwoyuku"
+    },
+    {
+      "slug": "warewonakushiteseijakuwoyuku-obj2",
+      "variantSlug": "utsuro-a1",
+      "slot": "S1_EX3_OBJ",
+      "name": "我ヲ亡クシテ静寂ヲ往ク（生成攻撃2）",
+      "reading": "われをなくしてせいじゃくをゆくせいせいこうげき2",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "warewonakushiteseijakuwoyuku"
+    },
+    {
+      "slug": "warewonakushiteseijakuwoyuku-obj3",
+      "variantSlug": "utsuro-a1",
+      "slot": "S1_EX3_OBJ",
+      "name": "我ヲ亡クシテ静寂ヲ往ク（生成攻撃3）",
+      "reading": "われをなくしてせいじゃくをゆくせいせいこうげき3",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "warewonakushiteseijakuwoyuku"
+    },
+    {
+      "slug": "shiki-obj",
+      "variantSlug": "honoka",
+      "slot": "N6_OBJ",
+      "name": "指揮（生成攻撃）",
+      "reading": "しきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shiki"
+    },
+    {
+      "slug": "soshitearatanamakuakewo-obj",
+      "variantSlug": "honoka",
+      "slot": "S1_EX2_OBJ",
+      "name": "そして新たな幕開けを（生成攻撃）",
+      "reading": "そしてあらたなまくあけをせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "soshitearatanamakuakewo"
+    },
+    {
+      "slug": "zettaireido-obj",
+      "variantSlug": "korunu",
+      "slot": "N5_OBJ",
+      "name": "絶対零度（生成攻撃）",
+      "reading": "ぜったいれいどせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "zettaireido"
+    },
+    {
+      "slug": "tsurarabusuma-obj",
+      "variantSlug": "korunu-a1",
+      "slot": "N6_OBJ",
+      "name": "氷柱衾（生成攻撃）",
+      "reading": "つららぶすませいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "tsurarabusuma"
+    },
+    {
+      "slug": "futabakagaminotatarigami-obj",
+      "variantSlug": "yatsuha",
+      "slot": "S1_OBJ",
+      "name": "双葉鏡の祟り神（生成攻撃）",
+      "reading": "ふたばかがみのたたりがみせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "futabakagaminotatarigami"
+    },
+    {
+      "slug": "geneirenkei-obj",
+      "variantSlug": "yatsuha-a1",
+      "slot": "N4_EX1_OBJ",
+      "name": "幻影連携（生成攻撃）",
+      "reading": "げんえいれんけいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "geneirenkei"
+    },
+    {
+      "slug": "namiyobi-obj",
+      "variantSlug": "hatsumi",
+      "slot": "N7_OBJ",
+      "name": "波呼び（生成攻撃）",
+      "reading": "なみよびせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "namiyobi"
+    },
+    {
+      "slug": "senrai-obj",
+      "variantSlug": "hatsumi-a1",
+      "slot": "N4_OBJ",
+      "name": "潜雷（生成攻撃）",
+      "reading": "せんらいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "senrai"
+    },
+    {
+      "slug": "housenka-obj",
+      "variantSlug": "megumi",
+      "slot": "N6_OBJ",
+      "name": "鳳仙花（生成攻撃）",
+      "reading": "ほうせんかせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "housenka"
+    },
+    {
+      "slug": "kanouseinoeda-obj",
+      "variantSlug": "megumi",
+      "slot": "S2_OBJ",
+      "name": "可能性の枝（生成攻撃）",
+      "reading": "かのうせいのえだせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kanouseinoeda"
+    },
+    {
+      "slug": "ketsumatsunokajitsu-obj",
+      "variantSlug": "megumi",
+      "slot": "S3_OBJ",
+      "name": "結末の果実（生成攻撃）",
+      "reading": "けつまつのかじつせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ketsumatsunokajitsu"
+    },
+    {
+      "slug": "kasougeki-obj",
+      "variantSlug": "megumi-a1",
+      "slot": "N2_OBJ",
+      "name": "仮想撃（生成攻撃）",
+      "reading": "かそうげきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kasougeki"
+    },
+    {
+      "slug": "kasouju-obj1",
+      "variantSlug": "megumi-a1",
+      "slot": "S_A_1_OBJ",
+      "name": "仮想樹（生成攻撃2-1）",
+      "reading": "かそうじゅせいせいこうげき2-1",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kasouju"
+    },
+    {
+      "slug": "kasouju-obj2",
+      "variantSlug": "megumi-a1",
+      "slot": "S_A_1_OBJ",
+      "name": "仮想樹（生成攻撃2-2）",
+      "reading": "かそうじゅせいせいこうげき2-2",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kasouju"
+    },
+    {
+      "slug": "shikenranjin-obj",
+      "variantSlug": "kamuwi",
+      "slot": "N3_OBJ",
+      "name": "四剣乱刃（生成攻撃）",
+      "reading": "しけんらんじんせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shikenranjin"
+    },
+    {
+      "slug": "kesshouranryuu-obj1",
+      "variantSlug": "kamuwi",
+      "slot": "N6_OBJ",
+      "name": "血晶乱流（生成攻撃1）",
+      "reading": "けっしょうらんりゅうせいせいこうげき1",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kesshouranryuu"
+    },
+    {
+      "slug": "kesshouranryuu-obj2",
+      "variantSlug": "kamuwi",
+      "slot": "N6_OBJ",
+      "name": "血晶乱流（生成攻撃2）",
+      "reading": "けっしょうらんりゅうせいせいこうげき2",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kesshouranryuu"
+    },
+    {
+      "slug": "chishibuki-obj",
+      "variantSlug": "kamuwi",
+      "slot": "N7_OBJ",
+      "name": "血飛沫（生成攻撃）",
+      "reading": "ちしぶきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "chishibuki"
+    },
+    {
+      "slug": "hakamichi-obj",
+      "variantSlug": "kamuwi",
+      "slot": "S2_OBJ",
+      "name": "阡（生成攻撃）",
+      "reading": "はかみちせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "hakamichi"
+    },
+    {
+      "slug": "chokusetsukinyuu-obj",
+      "variantSlug": "akina",
+      "slot": "N7_OBJ",
+      "name": "直接金融（生成攻撃）",
+      "reading": "ちょくせつきんゆうせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "chokusetsukinyuu"
+    },
+    {
+      "slug": "kaihoumeishikikiritorihou-obj",
+      "variantSlug": "akina",
+      "slot": "S1_OBJ",
+      "name": "開方冥式切取法（生成攻撃）",
+      "reading": "かいほうめいしききりとりほうせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kaihoumeishikikiritorihou"
+    },
+    {
+      "slug": "kizamiyaiba-obj",
+      "variantSlug": "sisui",
+      "slot": "N2_OBJ",
+      "name": "刻み刃（生成攻撃）",
+      "reading": "きざみやいばせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kizamiyaiba"
+    },
+    {
+      "slug": "hadomagiri-obj",
+      "variantSlug": "sisui",
+      "slot": "S1_OBJ",
+      "name": "ハドマギリ（生成攻撃）",
+      "reading": "はどまぎりせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "hadomagiri"
+    },
+    {
+      "slug": "tsuibigeki-obj",
+      "variantSlug": "misora",
+      "slot": "N6_OBJ",
+      "name": "追尾撃（生成攻撃）",
+      "reading": "ついびげきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "tsuibigeki"
+    },
+    {
+      "slug": "chirimagai-obj",
+      "variantSlug": "innealra-o2",
+      "slot": "F3_OBJ",
+      "name": "ちりまがい（生成攻撃）",
+      "reading": "ちりまがいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "chirimagai"
+    },
+    {
+      "slug": "azanaeruchirimagai-obj",
+      "variantSlug": "innealra-o2",
+      "slot": "F3_AZ_OBJ",
+      "name": "糾えるちりまがい（生成攻撃）",
+      "reading": "あざなえるちりまがいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "azanaeruchirimagai"
+    },
+    {
+      "slug": "akogare-obj",
+      "variantSlug": "innealra-o3",
+      "slot": "F1_OBJ",
+      "name": "あこがれ（生成攻撃）",
+      "reading": "あこがれせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "akogare"
+    },
+    {
+      "slug": "azanaeruakogare-obj",
+      "variantSlug": "innealra-o3",
+      "slot": "F1_AZ_OBJ",
+      "name": "糾えるあこがれ（生成攻撃）",
+      "reading": "あざなえるあこがれせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "azanaeruakogare"
+    },
+    {
+      "slug": "kurenyaannya-obj",
+      "variantSlug": "innealra-o3",
+      "slot": "S3_OBJ",
+      "name": "クレーニャ・アンニャ（生成攻撃）",
+      "reading": "くれーにゃあんにゃせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kurenyaannya"
+    },
+    {
+      "slug": "hirariori-obj",
+      "variantSlug": "yukihi-a1",
+      "slot": "S2_OBJ",
+      "name": "ひらりおり（生成攻撃）",
+      "reading": "ひらりおりせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "hirariori"
     }
   ],
   "cardVersions": [
@@ -6801,8 +7331,8 @@
     {
       "id": "gassou::re-s1-1::re",
       "cardSlug": "gassou",
-      "variantSlug": "saine-a1",
-      "slot": "N1",
+      "variantSlug": "tokoyo-a1",
+      "slot": "N4",
       "seasonCode": "re-s1-1",
       "poolSeries": "re",
       "name": "合奏",
@@ -6824,7 +7354,7 @@
       "chargeCost": null,
       "effectText": "相オーラ→ダスト：1このカードを対応で使用したならば、さらに相オーラ→ダスト：1",
       "sourceRef": null,
-      "imagePath": "/images/cards/02_saine_a1_n_1.png",
+      "imagePath": "/images/cards/04_tokoyo_a1_n_1.png",
       "counterText": null
     },
     {
@@ -10710,7 +11240,54 @@
       "effectText": "全力化：【常時】この《攻撃》は+1/+2となる。全力化：【攻撃後】相手はあなたの毒袋を見てその中から1枚を選び、それを相手の手札に加える。【攻撃後】相手の手札に毒カードがあるならば、基本動作《纏い》を1回行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/09_chikage_o_n_4.png",
-      "counterText": null
+      "counterText": null,
+      "modes": [
+        {
+          "mode": "normal",
+          "modeLabel": "通常",
+          "sortOrder": 1,
+          "cardType": "attack",
+          "subtypes": [
+            "reaction"
+          ],
+          "ranges": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "rangeMin": 1,
+          "rangeMax": 5,
+          "auraDamage": 1,
+          "lifeDamage": 1,
+          "chargeCost": null,
+          "effectText": "【攻撃後】相手の手札に毒カードがあるならば、基本動作《纏い》を1回行う。"
+        },
+        {
+          "mode": "full_power",
+          "modeLabel": "全力化",
+          "sortOrder": 2,
+          "cardType": "attack",
+          "subtypes": [
+            "full_power",
+            "reaction"
+          ],
+          "ranges": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "rangeMin": 1,
+          "rangeMax": 5,
+          "auraDamage": 2,
+          "lifeDamage": 3,
+          "chargeCost": null,
+          "effectText": "（全力化：+1/+2）【攻撃後】相手はあなたの毒袋を見てその中から1枚を選び、それを相手の手札に加える。【攻撃後】相手の手札に毒カードがあるならば、基本動作《纏い》を1回行う。"
+        }
+      ]
     },
     {
       "id": "dokugiri::re-s1-1::re",
@@ -11761,7 +12338,53 @@
       "effectText": "燃焼全力化：【常時】この《攻撃》は距離拡大（近1）と距離拡大（遠1）を得て、+2/+2となる。【攻撃後】全力化していないならば、あなたの燃焼済の造花結晶を2つ回復する。",
       "sourceRef": null,
       "imagePath": "/images/cards/11_thallya_o_n_4.png",
-      "counterText": null
+      "counterText": null,
+      "modes": [
+        {
+          "mode": "normal",
+          "modeLabel": "通常",
+          "sortOrder": 1,
+          "cardType": "attack",
+          "subtypes": null,
+          "ranges": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "rangeMin": 3,
+          "rangeMax": 7,
+          "auraDamage": 1,
+          "lifeDamage": 1,
+          "chargeCost": null,
+          "effectText": "燃焼【攻撃後】あなたの燃焼済の造花結晶を2つ回復する。"
+        },
+        {
+          "mode": "full_power",
+          "modeLabel": "全力化",
+          "sortOrder": 2,
+          "cardType": "attack",
+          "subtypes": [
+            "full_power"
+          ],
+          "ranges": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "rangeMin": 2,
+          "rangeMax": 8,
+          "auraDamage": 3,
+          "lifeDamage": 3,
+          "chargeCost": null,
+          "effectText": "燃焼（全力化：距離拡大(近1)(遠1)、+2/+2）"
+        }
+      ]
     },
     {
       "id": "deyuaruakushon::re-s1-1::re",
@@ -12144,10 +12767,37 @@
       "counterText": null
     },
     {
+      "id": "forumukinnari::re-s1-1::re",
+      "cardSlug": "forumukinnari",
+      "variantSlug": "thallya-a1",
+      "slot": "TF1",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "Form:KINNARI",
+      "reading": "ふぉるむきんなりー",
+      "kind": "other",
+      "isExtra": true,
+      "obtainFrom": "juriazuburakkubokkusu,burakkubokkusuneo",
+      "cardType": "other",
+      "subtypes": [],
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【変形時】相手は山札をすべて伏せ札にする。【常時：Zeta-Voice】相手が山札を再構成したとき、その解決後に攻撃『適正距離2,4,6、2/2』を行ってもよい。",
+      "sourceRef": null,
+      "imagePath": "/images/cards/11_thallya_a1_tf_1.png",
+      "counterText": null
+    },
+    {
       "id": "forumuasura::re-s1-1::re",
       "cardSlug": "forumuasura",
       "variantSlug": "thallya-a1",
-      "slot": "TF1",
+      "slot": "TF3",
       "seasonCode": "re-s1-1",
       "poolSeries": "re",
       "name": "Form:ASURA",
@@ -12167,14 +12817,14 @@
       "chargeCost": null,
       "effectText": "【変形時】相手は伏せ札から1枚を選び、それを捨て札にする。これをもう1回繰り返す。【追加基本動作：Sigma-Drive】攻撃『適正距離3,5、3/2【攻撃後】あなたは畏縮する。』を行う。この基本動作は1ターンに1回だけ行える。",
       "sourceRef": null,
-      "imagePath": "/images/cards/11_thallya_a1_tf_1.png",
+      "imagePath": "/images/cards/11_thallya_a1_tf_3.png",
       "counterText": null
     },
     {
       "id": "forumudea::re-s1-1::re",
       "cardSlug": "forumudea",
       "variantSlug": "thallya-a1",
-      "slot": "TF3",
+      "slot": "TF4",
       "seasonCode": "re-s1-1",
       "poolSeries": "re",
       "name": "Form:DEVA",
@@ -12193,33 +12843,6 @@
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "【変形時】あなたの燃焼済の造花結晶を2つ回復し、基本動作《纏い》を2回行う。【常時：Phi-Cycle】相手の捨て札の枚数が0でない2の倍数になるたびに、あなたは集中力を1得る。",
-      "sourceRef": null,
-      "imagePath": "/images/cards/11_thallya_a1_tf_3.png",
-      "counterText": null
-    },
-    {
-      "id": "forumukinnari::re-s1-1::re",
-      "cardSlug": "forumukinnari",
-      "variantSlug": "thallya-a1",
-      "slot": "TF4",
-      "seasonCode": "re-s1-1",
-      "poolSeries": "re",
-      "name": "Form:KINNARI",
-      "reading": "ふぉるむきんなりー",
-      "kind": "other",
-      "isExtra": true,
-      "obtainFrom": "juriazuburakkubokkusu,burakkubokkusuneo",
-      "cardType": "other",
-      "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
-      "auraDamage": null,
-      "lifeDamage": null,
-      "flareCost": null,
-      "rechargeCondition": null,
-      "chargeCost": null,
-      "effectText": "【変形時】相手は山札をすべて伏せ札にする。【常時：Zeta-Voice】相手が山札を再構成したとき、その解決後に攻撃『適正距離2,4,6、2/2』を行ってもよい。",
       "sourceRef": null,
       "imagePath": "/images/cards/11_thallya_a1_tf_4.png",
       "counterText": null
@@ -14145,7 +14768,42 @@
       "effectText": "全力化：攻撃『適正距離2-5、1/2』を行い、相手はオーラの空きがなくなるまで凍結する。基本動作《纏い》を1回行う。相手が3つ以上凍結しているならばさらにもう1回行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/15_korunu_o_n_5.png",
-      "counterText": null
+      "counterText": null,
+      "modes": [
+        {
+          "mode": "normal",
+          "modeLabel": "通常",
+          "sortOrder": 1,
+          "cardType": "action",
+          "subtypes": [
+            "reaction"
+          ],
+          "ranges": [],
+          "rangeMin": null,
+          "rangeMax": null,
+          "auraDamage": null,
+          "lifeDamage": null,
+          "chargeCost": null,
+          "effectText": "基本動作《纏い》を1回行う。相手が3つ以上凍結しているならばさらにもう1回行う。"
+        },
+        {
+          "mode": "full_power",
+          "modeLabel": "全力化",
+          "sortOrder": 2,
+          "cardType": "action",
+          "subtypes": [
+            "full_power",
+            "reaction"
+          ],
+          "ranges": [],
+          "rangeMin": null,
+          "rangeMax": null,
+          "auraDamage": null,
+          "lifeDamage": null,
+          "chargeCost": null,
+          "effectText": "攻撃『適正距離2-5、1/2』を行い、相手はオーラの空きがなくなるまで凍結する。基本動作《纏い》を1回行う。相手が3つ以上凍結しているならばさらにもう1回行う。"
+        }
+      ]
     },
     {
       "id": "kajikami::re-s1-1::re",
@@ -15151,7 +15809,45 @@
       "effectText": "【常時】順風ならば、この《攻撃》は+1/+1となる。全力化：【常時】この《攻撃》は対応不可（通常札）を得るとともに、そのダメージにより移動する桜花結晶はダストやフレアでなく間合に動かす。",
       "sourceRef": null,
       "imagePath": "/images/cards/na_17_hatsumi_o_n_2.png",
-      "counterText": null
+      "counterText": null,
+      "modes": [
+        {
+          "mode": "normal",
+          "modeLabel": "通常",
+          "sortOrder": 1,
+          "cardType": "attack",
+          "subtypes": null,
+          "ranges": [
+            4,
+            5
+          ],
+          "rangeMin": 4,
+          "rangeMax": 5,
+          "auraDamage": 2,
+          "lifeDamage": 1,
+          "chargeCost": null,
+          "effectText": "【常時】順風ならば、この《攻撃》は+1/+1となる。"
+        },
+        {
+          "mode": "full_power",
+          "modeLabel": "全力化",
+          "sortOrder": 2,
+          "cardType": "attack",
+          "subtypes": [
+            "full_power"
+          ],
+          "ranges": [
+            4,
+            5
+          ],
+          "rangeMin": 4,
+          "rangeMax": 5,
+          "auraDamage": 2,
+          "lifeDamage": 1,
+          "chargeCost": null,
+          "effectText": "【常時】順風ならば、この《攻撃》は+1/+1となる。全力化：【常時】この《攻撃》は対応不可（通常札）を得るとともに、そのダメージにより移動する桜花結晶はダストやフレアでなく間合に動かす。"
+        }
+      ]
     },
     {
       "id": "kyousan::re-s1-2::shinmaku",
@@ -15605,7 +16301,45 @@
       "effectText": "【常時】あなたが直前のターンに対応しているならば、この《攻撃》は+2/+1となる。全力化：【常時】この《攻撃》は+1/+1となる。",
       "sourceRef": null,
       "imagePath": "/images/cards/na_18_mizuki_o_n_2_s6.png",
-      "counterText": null
+      "counterText": null,
+      "modes": [
+        {
+          "mode": "normal",
+          "modeLabel": "通常",
+          "sortOrder": 1,
+          "cardType": "attack",
+          "subtypes": null,
+          "ranges": [
+            2,
+            3
+          ],
+          "rangeMin": 2,
+          "rangeMax": 3,
+          "auraDamage": 1,
+          "lifeDamage": 1,
+          "chargeCost": null,
+          "effectText": "【常時】あなたが直前のターンに対応しているならば、この《攻撃》は+2/+1となる。"
+        },
+        {
+          "mode": "full_power",
+          "modeLabel": "全力化",
+          "sortOrder": 2,
+          "cardType": "attack",
+          "subtypes": [
+            "full_power"
+          ],
+          "ranges": [
+            2,
+            3
+          ],
+          "rangeMin": 2,
+          "rangeMax": 3,
+          "auraDamage": 2,
+          "lifeDamage": 2,
+          "chargeCost": null,
+          "effectText": "（全力化：+1/+1）【常時】あなたが直前のターンに対応しているならば、この《攻撃》は+2/+1となる。"
+        }
+      ]
     },
     {
       "id": "uchiotoshi::re-s1-2::shinmaku",
@@ -16551,7 +17285,39 @@
       "effectText": "基本動作《纏い》を1回行ってもよい。その後、《纏い》以外の基本動作を1回行ってもよい。全力化：追加札または達成済から構想カードを1枚準備してもよい。相手を畏縮させる。",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_n_4.png",
-      "counterText": null
+      "counterText": null,
+      "modes": [
+        {
+          "mode": "normal",
+          "modeLabel": "通常",
+          "sortOrder": 1,
+          "cardType": "action",
+          "subtypes": null,
+          "ranges": [],
+          "rangeMin": null,
+          "rangeMax": null,
+          "auraDamage": null,
+          "lifeDamage": null,
+          "chargeCost": null,
+          "effectText": "基本動作《纏い》を1回行ってもよい。その後、《纏い》以外の基本動作を1回行ってもよい。"
+        },
+        {
+          "mode": "full_power",
+          "modeLabel": "全力化",
+          "sortOrder": 2,
+          "cardType": "action",
+          "subtypes": [
+            "full_power"
+          ],
+          "ranges": [],
+          "rangeMin": null,
+          "rangeMax": null,
+          "auraDamage": null,
+          "lifeDamage": null,
+          "chargeCost": null,
+          "effectText": "基本動作《纏い》を1回行ってもよい。その後、《纏い》以外の基本動作を1回行ってもよい。全力化：追加札または達成済から構想カードを1枚準備してもよい。相手を畏縮させる。"
+        }
+      ]
     },
     {
       "id": "zankou::re-s1-2::shinmaku",
@@ -17164,7 +17930,47 @@
       "effectText": "(+1)全力化：【攻撃後】攻撃『適正距離2-4、1/1』を3回行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/na_21_kamuwi_o_n_3.png",
-      "counterText": null
+      "counterText": null,
+      "modes": [
+        {
+          "mode": "normal",
+          "modeLabel": "通常",
+          "sortOrder": 1,
+          "cardType": "attack",
+          "subtypes": null,
+          "ranges": [
+            2,
+            3,
+            4
+          ],
+          "rangeMin": 2,
+          "rangeMax": 4,
+          "auraDamage": 2,
+          "lifeDamage": 1,
+          "chargeCost": null,
+          "effectText": "(+1)"
+        },
+        {
+          "mode": "full_power",
+          "modeLabel": "全力化",
+          "sortOrder": 2,
+          "cardType": "attack",
+          "subtypes": [
+            "full_power"
+          ],
+          "ranges": [
+            2,
+            3,
+            4
+          ],
+          "rangeMin": 2,
+          "rangeMax": 4,
+          "auraDamage": 2,
+          "lifeDamage": 1,
+          "chargeCost": null,
+          "effectText": "(+1)全力化：【攻撃後】攻撃『適正距離2-4、1/1』を3回行う。"
+        }
+      ]
     },
     {
       "id": "kiriharai::re-s1-2::shinmaku",
@@ -20449,6 +21255,1748 @@
       "sourceRef": null,
       "imagePath": null,
       "counterText": null
+    },
+    {
+      "id": "shoonsho-obj::re-s1-1::re",
+      "cardSlug": "shoonsho-obj",
+      "variantSlug": "saine",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "衝音晶（生成攻撃）",
+      "reading": "しょうおんしょうせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shoonsho",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": 1,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/02_saine_o_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "bunshinnojutsu-obj::re-s1-1::re",
+      "cardSlug": "bunshinnojutsu-obj",
+      "variantSlug": "oboro",
+      "slot": "N3_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "分身の術（生成攻撃）",
+      "reading": "ぶんしんのじゅつせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "bunshinnojutsu",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/05_oboro_o_n_3.png",
+      "counterText": null
+    },
+    {
+      "id": "akki-obj::re-s1-1::re",
+      "cardSlug": "akki-obj",
+      "variantSlug": "yurina",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "圧気（生成攻撃）",
+      "reading": "あっきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "akki",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "auraDamage": 3,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/01_yurina_o_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "kanshakudama-obj::re-s1-1::re",
+      "cardSlug": "kanshakudama-obj",
+      "variantSlug": "yurina-a1",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "癇癪玉（生成攻撃）",
+      "reading": "かんしゃくだませいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kanshakudama",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 0,
+      "rangeMax": 4,
+      "auraDamage": 1,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/01_yurina_a1_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "aun-obj::re-s1-1::re",
+      "cardSlug": "aun-obj",
+      "variantSlug": "yurina-a2",
+      "slot": "N7_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "阿吽（生成攻撃）",
+      "reading": "あうんせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "aun",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/01_yurina_a2_n_7.png",
+      "counterText": null
+    },
+    {
+      "id": "happo-buri-obj::re-s1-1::re",
+      "cardSlug": "happo-buri-obj",
+      "variantSlug": "saine",
+      "slot": "N1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "八方振り（生成攻撃）",
+      "reading": "はっぽうぶりせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "happo-buri",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/02_saine_o_n_1.png",
+      "counterText": null
+    },
+    {
+      "id": "ritsudoukogeki-obj1::re-s1-1::re",
+      "cardSlug": "ritsudoukogeki-obj1",
+      "variantSlug": "saine",
+      "slot": "S1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "律動弧戟（生成攻撃1）",
+      "reading": "りつどうこげきせいせいこうげき1",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ritsudoukogeki",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/02_saine_o_s_1.png",
+      "counterText": null
+    },
+    {
+      "id": "ritsudoukogeki-obj2::re-s1-1::re",
+      "cardSlug": "ritsudoukogeki-obj2",
+      "variantSlug": "saine",
+      "slot": "S1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "律動弧戟（生成攻撃2）",
+      "reading": "りつどうこげきせいせいこうげき2",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ritsudoukogeki",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        4,
+        5
+      ],
+      "rangeMin": 4,
+      "rangeMax": 5,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/02_saine_o_s_1.png",
+      "counterText": null
+    },
+    {
+      "id": "ritsudoukogeki-obj3::re-s1-1::re",
+      "cardSlug": "ritsudoukogeki-obj3",
+      "variantSlug": "saine",
+      "slot": "S1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "律動弧戟（生成攻撃3）",
+      "reading": "りつどうこげきせいせいこうげき3",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ritsudoukogeki",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/02_saine_o_s_1.png",
+      "counterText": null
+    },
+    {
+      "id": "harebutai-obj::re-s1-1::re",
+      "cardSlug": "harebutai-obj",
+      "variantSlug": "tokoyo",
+      "slot": "N7_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "晴舞台（生成攻撃）",
+      "reading": "はれぶたいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "harebutai",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 3,
+      "rangeMax": 6,
+      "auraDamage": null,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/04_tokoyo_o_n_7.png",
+      "counterText": null
+    },
+    {
+      "id": "adayorinoyaezakura-obj::re-s1-1::re",
+      "cardSlug": "adayorinoyaezakura-obj",
+      "variantSlug": "tokoyo-a2",
+      "slot": "S3_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "徒寄ノ八重桜（生成攻撃）",
+      "reading": "あだよりのやえざくらせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "adayorinoyaezakura",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rangeMin": 0,
+      "rangeMax": 8,
+      "auraDamage": null,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/04_tokoyo_a2_s_3.png",
+      "counterText": null
+    },
+    {
+      "id": "kumasuke-obj::re-s1-1::re",
+      "cardSlug": "kumasuke-obj",
+      "variantSlug": "oboro",
+      "slot": "S1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "熊介（生成攻撃）",
+      "reading": "くますけせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kumasuke",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/05_oboro_o_s_1.png",
+      "counterText": null
+    },
+    {
+      "id": "gigasuke-obj::re-s1-1::re",
+      "cardSlug": "gigasuke-obj",
+      "variantSlug": "oboro-a2",
+      "slot": "S1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "ギガ介（生成攻撃）",
+      "reading": "ぎがすけせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "gigasuke",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/05_oboro_a2_s_1.png",
+      "counterText": null
+    },
+    {
+      "id": "burasuta-obj1::re-s1-1::re",
+      "cardSlug": "burasuta-obj1",
+      "variantSlug": "kururu-a2",
+      "slot": "N1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "ぶらすたー（生成攻撃：緑）",
+      "reading": "ぶらすたーせいせいこうげきみどり",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "burasuta",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/10_kururu_a2_n_1.png",
+      "counterText": null
+    },
+    {
+      "id": "burasuta-obj2::re-s1-1::re",
+      "cardSlug": "burasuta-obj2",
+      "variantSlug": "kururu-a2",
+      "slot": "N1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "ぶらすたー（生成攻撃：赤赤）",
+      "reading": "ぶらすたーせいせいこうげきあかあか",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "burasuta",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 0,
+      "rangeMax": 6,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/10_kururu_a2_n_1.png",
+      "counterText": null
+    },
+    {
+      "id": "forumuyakusha-obj::re-s1-1::re",
+      "cardSlug": "forumuyakusha-obj",
+      "variantSlug": "thallya",
+      "slot": "TF1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "Form:YAKSHA（生成攻撃）",
+      "reading": "ふぉるむやくしゃせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "forumuyakusha",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "rangeMin": 2,
+      "rangeMax": 8,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/11_thallya_o_tf_1.png",
+      "counterText": null
+    },
+    {
+      "id": "forumukinnari-obj::re-s1-1::re",
+      "cardSlug": "forumukinnari-obj",
+      "variantSlug": "thallya-a1",
+      "slot": "TF1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "Form:KINNARI（生成攻撃）",
+      "reading": "ふぉるむきんなりーせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "forumukinnari",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        4,
+        6
+      ],
+      "rangeMin": 2,
+      "rangeMax": 6,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/11_thallya_a1_tf_1.png",
+      "counterText": null
+    },
+    {
+      "id": "forumuasura-obj::re-s1-1::re",
+      "cardSlug": "forumuasura-obj",
+      "variantSlug": "thallya-a1",
+      "slot": "TF3_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "Form:ASURA（生成攻撃）",
+      "reading": "ふぉるむあすらせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "forumuasura",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "この基本動作は1ターンに1回だけ行える。",
+      "sourceRef": null,
+      "imagePath": "/images/cards/11_thallya_a1_tf_3.png",
+      "counterText": null
+    },
+    {
+      "id": "tenraishoukanjin-obj::re-s1-1::re",
+      "cardSlug": "tenraishoukanjin-obj",
+      "variantSlug": "raira",
+      "slot": "S2_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "天雷召喚陣（生成攻撃）",
+      "reading": "てんらいしょうかんじんせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "tenraishoukanjin",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/12_raira_o_s_2.png",
+      "counterText": null
+    },
+    {
+      "id": "ooarashi-obj::re-s1-1::re",
+      "cardSlug": "ooarashi-obj",
+      "variantSlug": "raira-a1",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "大嵐（生成攻撃）",
+      "reading": "おおあらしせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ooarashi",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 0,
+      "rangeMax": 4,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/12_raira_a1_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "arashinochikara-obj::re-s1-1::re",
+      "cardSlug": "arashinochikara-obj",
+      "variantSlug": "raira-a1",
+      "slot": "S_A_1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "【嵐の力】（生成攻撃）",
+      "reading": "あらしのちからせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "arashinochikara",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 0,
+      "rangeMax": 4,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/12_raira_a1_s_a_1.png",
+      "counterText": null
+    },
+    {
+      "id": "warewonakushiteseijakuwoyuku-obj1::re-s1-2::re",
+      "cardSlug": "warewonakushiteseijakuwoyuku-obj1",
+      "variantSlug": "utsuro-a1",
+      "slot": "S1_EX3_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "re",
+      "name": "我ヲ亡クシテ静寂ヲ往ク（生成攻撃1）",
+      "reading": "われをなくしてせいじゃくをゆくせいせいこうげき1",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "warewonakushiteseijakuwoyuku",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 4,
+      "rangeMax": 10,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/13_utsuro_a1_s_1_ex3.png",
+      "counterText": null
+    },
+    {
+      "id": "warewonakushiteseijakuwoyuku-obj2::re-s1-2::re",
+      "cardSlug": "warewonakushiteseijakuwoyuku-obj2",
+      "variantSlug": "utsuro-a1",
+      "slot": "S1_EX3_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "re",
+      "name": "我ヲ亡クシテ静寂ヲ往ク（生成攻撃2）",
+      "reading": "われをなくしてせいじゃくをゆくせいせいこうげき2",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "warewonakushiteseijakuwoyuku",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 5,
+      "rangeMax": 10,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/13_utsuro_a1_s_1_ex3.png",
+      "counterText": null
+    },
+    {
+      "id": "warewonakushiteseijakuwoyuku-obj3::re-s1-2::re",
+      "cardSlug": "warewonakushiteseijakuwoyuku-obj3",
+      "variantSlug": "utsuro-a1",
+      "slot": "S1_EX3_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "re",
+      "name": "我ヲ亡クシテ静寂ヲ往ク（生成攻撃3）",
+      "reading": "われをなくしてせいじゃくをゆくせいせいこうげき3",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "warewonakushiteseijakuwoyuku",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 6,
+      "rangeMax": 10,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/13_utsuro_a1_s_1_ex3.png",
+      "counterText": null
+    },
+    {
+      "id": "shiki-obj::re-s1-2::shinmaku",
+      "cardSlug": "shiki-obj",
+      "variantSlug": "honoka",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "指揮（生成攻撃）",
+      "reading": "しきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shiki",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_14_honoka_o_n_6_s4.png",
+      "counterText": null
+    },
+    {
+      "id": "soshitearatanamakuakewo-obj::re-s1-2::shinmaku",
+      "cardSlug": "soshitearatanamakuakewo-obj",
+      "variantSlug": "honoka",
+      "slot": "S1_EX2_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "そして新たな幕開けを（生成攻撃）",
+      "reading": "そしてあらたなまくあけをせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "soshitearatanamakuakewo",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_14_honoka_o_s_1_ex2.png",
+      "counterText": null
+    },
+    {
+      "id": "zettaireido-obj::re-s1-1::re",
+      "cardSlug": "zettaireido-obj",
+      "variantSlug": "korunu",
+      "slot": "N5_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "絶対零度（生成攻撃）",
+      "reading": "ぜったいれいどせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "zettaireido",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
+      "auraDamage": 1,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/15_korunu_o_n_5.png",
+      "counterText": null
+    },
+    {
+      "id": "tsurarabusuma-obj::re-s1-1::re",
+      "cardSlug": "tsurarabusuma-obj",
+      "variantSlug": "korunu-a1",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "氷柱衾（生成攻撃）",
+      "reading": "つららぶすませいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "tsurarabusuma",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/15_korunu_a1_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "futabakagaminotatarigami-obj::re-s1-2::shinmaku",
+      "cardSlug": "futabakagaminotatarigami-obj",
+      "variantSlug": "yatsuha",
+      "slot": "S1_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "双葉鏡の祟り神（生成攻撃）",
+      "reading": "ふたばかがみのたたりがみせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "futabakagaminotatarigami",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_16_yatsuha_o_s_1.png",
+      "counterText": null
+    },
+    {
+      "id": "geneirenkei-obj::re-s1-2::shinmaku",
+      "cardSlug": "geneirenkei-obj",
+      "variantSlug": "yatsuha-a1",
+      "slot": "N4_EX1_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "幻影連携（生成攻撃）",
+      "reading": "げんえいれんけいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "geneirenkei",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_16_yatsuha_a1_n_4_ex1.png",
+      "counterText": null
+    },
+    {
+      "id": "namiyobi-obj::re-s1-2::shinmaku",
+      "cardSlug": "namiyobi-obj",
+      "variantSlug": "hatsumi",
+      "slot": "N7_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "波呼び（生成攻撃）",
+      "reading": "なみよびせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "namiyobi",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 2,
+      "rangeMax": 7,
+      "auraDamage": 1,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_17_hatsumi_o_n_7_s8.png",
+      "counterText": null
+    },
+    {
+      "id": "senrai-obj::re-s1-2::shinmaku",
+      "cardSlug": "senrai-obj",
+      "variantSlug": "hatsumi-a1",
+      "slot": "N4_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "潜雷（生成攻撃）",
+      "reading": "せんらいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "senrai",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 1,
+      "rangeMax": 7,
+      "auraDamage": null,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_17_hatsumi_a1_n_4.png",
+      "counterText": null
+    },
+    {
+      "id": "housenka-obj::re-s1-1::re",
+      "cardSlug": "housenka-obj",
+      "variantSlug": "megumi",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "鳳仙花（生成攻撃）",
+      "reading": "ほうせんかせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "housenka",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/19_megumi_o_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "kanouseinoeda-obj::re-s1-1::re",
+      "cardSlug": "kanouseinoeda-obj",
+      "variantSlug": "megumi",
+      "slot": "S2_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "可能性の枝（生成攻撃）",
+      "reading": "かのうせいのえだせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kanouseinoeda",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 1,
+      "rangeMax": 6,
+      "auraDamage": 0,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/19_megumi_o_s_2.png",
+      "counterText": null
+    },
+    {
+      "id": "ketsumatsunokajitsu-obj::re-s1-1::re",
+      "cardSlug": "ketsumatsunokajitsu-obj",
+      "variantSlug": "megumi",
+      "slot": "S3_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "結末の果実（生成攻撃）",
+      "reading": "けつまつのかじつせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "ketsumatsunokajitsu",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        5
+      ],
+      "rangeMin": 5,
+      "rangeMax": 5,
+      "auraDamage": 5,
+      "lifeDamage": 5,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/19_megumi_o_s_3.png",
+      "counterText": null
+    },
+    {
+      "id": "kasougeki-obj::re-s1-1::re",
+      "cardSlug": "kasougeki-obj",
+      "variantSlug": "megumi-a1",
+      "slot": "N2_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "仮想撃（生成攻撃）",
+      "reading": "かそうげきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kasougeki",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        5,
+        6
+      ],
+      "rangeMin": 5,
+      "rangeMax": 6,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/19_megumi_a1_n_2.png",
+      "counterText": null
+    },
+    {
+      "id": "kasouju-obj1::re-s1-1::re",
+      "cardSlug": "kasouju-obj1",
+      "variantSlug": "megumi-a1",
+      "slot": "S_A_1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "仮想樹（生成攻撃2-1）",
+      "reading": "かそうじゅせいせいこうげき2-1",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kasouju",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 3,
+      "rangeMax": 6,
+      "auraDamage": 3,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/19_megumi_a1_s_a_1.png",
+      "counterText": null
+    },
+    {
+      "id": "kasouju-obj2::re-s1-1::re",
+      "cardSlug": "kasouju-obj2",
+      "variantSlug": "megumi-a1",
+      "slot": "S_A_1_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "仮想樹（生成攻撃2-2）",
+      "reading": "かそうじゅせいせいこうげき2-2",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kasouju",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 0,
+      "rangeMax": 3,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/19_megumi_a1_s_a_1.png",
+      "counterText": null
+    },
+    {
+      "id": "shikenranjin-obj::re-s1-2::shinmaku",
+      "cardSlug": "shikenranjin-obj",
+      "variantSlug": "kamuwi",
+      "slot": "N3_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "四剣乱刃（生成攻撃）",
+      "reading": "しけんらんじんせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shikenranjin",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_21_kamuwi_o_n_3.png",
+      "counterText": null
+    },
+    {
+      "id": "kesshouranryuu-obj1::re-s1-2::shinmaku",
+      "cardSlug": "kesshouranryuu-obj1",
+      "variantSlug": "kamuwi",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "血晶乱流（生成攻撃1）",
+      "reading": "けっしょうらんりゅうせいせいこうげき1",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kesshouranryuu",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "rangeMin": 5,
+      "rangeMax": 9,
+      "auraDamage": 4,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_21_kamuwi_o_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "kesshouranryuu-obj2::re-s1-2::shinmaku",
+      "cardSlug": "kesshouranryuu-obj2",
+      "variantSlug": "kamuwi",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "血晶乱流（生成攻撃2）",
+      "reading": "けっしょうらんりゅうせいせいこうげき2",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kesshouranryuu",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_21_kamuwi_o_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "chishibuki-obj::re-s1-2::shinmaku",
+      "cardSlug": "chishibuki-obj",
+      "variantSlug": "kamuwi",
+      "slot": "N7_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "血飛沫（生成攻撃）",
+      "reading": "ちしぶきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "chishibuki",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3
+      ],
+      "rangeMin": 3,
+      "rangeMax": 3,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_21_kamuwi_o_n_7.png",
+      "counterText": null
+    },
+    {
+      "id": "hakamichi-obj::re-s1-2::shinmaku",
+      "cardSlug": "hakamichi-obj",
+      "variantSlug": "kamuwi",
+      "slot": "S2_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "阡（生成攻撃）",
+      "reading": "はかみちせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "hakamichi",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
+      "auraDamage": 3,
+      "lifeDamage": 3,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_21_kamuwi_o_s_2_s7_2.png",
+      "counterText": null
+    },
+    {
+      "id": "chokusetsukinyuu-obj::re-s1-2::shinmaku",
+      "cardSlug": "chokusetsukinyuu-obj",
+      "variantSlug": "akina",
+      "slot": "N7_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "直接金融（生成攻撃）",
+      "reading": "ちょくせつきんゆうせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "chokusetsukinyuu",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
+      "auraDamage": 1,
+      "lifeDamage": 0,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_23_akina_o_n_7_s9.png",
+      "counterText": null
+    },
+    {
+      "id": "kaihoumeishikikiritorihou-obj::re-s1-2::shinmaku",
+      "cardSlug": "kaihoumeishikikiritorihou-obj",
+      "variantSlug": "akina",
+      "slot": "S1_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "開方冥式切取法（生成攻撃）",
+      "reading": "かいほうめいしききりとりほうせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kaihoumeishikikiritorihou",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": null,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【常時】この《攻撃》が対応されたならば、この攻撃は打ち消される。【常時】この《攻撃》のダメージは変化しない",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_23_akina_o_s_1.png",
+      "counterText": null
+    },
+    {
+      "id": "kizamiyaiba-obj::re-s1-2::shinmaku",
+      "cardSlug": "kizamiyaiba-obj",
+      "variantSlug": "sisui",
+      "slot": "N2_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "刻み刃（生成攻撃）",
+      "reading": "きざみやいばせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kizamiyaiba",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        3
+      ],
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "auraDamage": 1,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_24_shisui_o_n_2.png",
+      "counterText": null
+    },
+    {
+      "id": "hadomagiri-obj::re-s1-2::shinmaku",
+      "cardSlug": "hadomagiri-obj",
+      "variantSlug": "sisui",
+      "slot": "S1_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "ハドマギリ（生成攻撃）",
+      "reading": "はどまぎりせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "hadomagiri",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rangeMin": 1,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【常時】この《攻撃》は+0/+Xとなる。Xはあなたがこのターン中にダメージを受けた回数の半分（切り上げ）に等しい",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_24_shisui_o_s_1_s8_2.png",
+      "counterText": null
+    },
+    {
+      "id": "tsuibigeki-obj::re-s1-2::shinmaku",
+      "cardSlug": "tsuibigeki-obj",
+      "variantSlug": "misora",
+      "slot": "N6_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "追尾撃（生成攻撃）",
+      "reading": "ついびげきせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "tsuibigeki",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
+      "auraDamage": null,
+      "lifeDamage": null,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "選択した通常札を使用する。",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_25_misora_o_n_6.png",
+      "counterText": null
+    },
+    {
+      "id": "chirimagai-obj::re-s1-2::shinmaku",
+      "cardSlug": "chirimagai-obj",
+      "variantSlug": "innealra-o2",
+      "slot": "F3_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "ちりまがい（生成攻撃）",
+      "reading": "ちりまがいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "chirimagai",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 3,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_26_innealra_o2_f_3.png",
+      "counterText": null
+    },
+    {
+      "id": "azanaeruchirimagai-obj::re-s1-2::shinmaku",
+      "cardSlug": "azanaeruchirimagai-obj",
+      "variantSlug": "innealra-o2",
+      "slot": "F3_AZ_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "糾えるちりまがい（生成攻撃）",
+      "reading": "あざなえるちりまがいせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "azanaeruchirimagai",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 2,
+      "rangeMax": 5,
+      "auraDamage": 3,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_26_innealra_o2_f_3_az.png",
+      "counterText": null
+    },
+    {
+      "id": "akogare-obj::re-s1-2::shinmaku",
+      "cardSlug": "akogare-obj",
+      "variantSlug": "innealra-o3",
+      "slot": "F1_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "あこがれ（生成攻撃）",
+      "reading": "あこがれせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "akogare",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 0,
+      "rangeMax": 3,
+      "auraDamage": null,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_26_innealra_o3_f_1_s10_2.png",
+      "counterText": null
+    },
+    {
+      "id": "azanaeruakogare-obj::re-s1-2::shinmaku",
+      "cardSlug": "azanaeruakogare-obj",
+      "variantSlug": "innealra-o3",
+      "slot": "F1_AZ_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "糾えるあこがれ（生成攻撃）",
+      "reading": "あざなえるあこがれせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "azanaeruakogare",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0
+      ],
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "auraDamage": 3,
+      "lifeDamage": 5,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "適正距離0-X、対応不可、【常時】Xはロストに等しい",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_26_innealra_o3_f_1_az.png",
+      "counterText": null
+    },
+    {
+      "id": "kurenyaannya-obj::re-s1-2::shinmaku",
+      "cardSlug": "kurenyaannya-obj",
+      "variantSlug": "innealra-o3",
+      "slot": "S3_OBJ",
+      "seasonCode": "re-s1-2",
+      "poolSeries": "shinmaku",
+      "name": "クレーニャ・アンニャ（生成攻撃）",
+      "reading": "くれーにゃあんにゃせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "kurenyaannya",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 0,
+      "rangeMax": 10,
+      "auraDamage": 1,
+      "lifeDamage": 1,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "【常時】この《攻撃》のダメージにより移動する桜花結晶はダストやフレアでなくロストに動かす",
+      "sourceRef": null,
+      "imagePath": "/images/cards/na_26_innealra_o3_s_3_s10_2.png",
+      "counterText": null
+    },
+    {
+      "id": "hirariori-obj::re-s1-1::re",
+      "cardSlug": "hirariori-obj",
+      "variantSlug": "yukihi-a1",
+      "slot": "S2_OBJ",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "ひらりおり（生成攻撃）",
+      "reading": "ひらりおりせいせいこうげき",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "hirariori",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rangeMin": 0,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "",
+      "sourceRef": null,
+      "imagePath": "/images/cards/06_yukihi_a1_s_2.png",
+      "counterText": null
     }
   ],
   "cardBans": [
@@ -20559,6 +23107,14 @@
       "variantSlugs": []
     },
     {
+      "category": "property",
+      "code": "non_megami_card",
+      "parentCode": "type",
+      "name": "メガミ情報を持たない",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
       "category": "effect",
       "code": "eff",
       "parentCode": null,
@@ -20659,6 +23215,38 @@
       "code": "on_discard",
       "parentCode": "eff",
       "name": "破棄時",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "effect",
+      "code": "reprise_it",
+      "parentCode": "eff",
+      "name": "再起",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "effect",
+      "code": "instant_reprise",
+      "parentCode": "eff",
+      "name": "即再起",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "effect",
+      "code": "grant_reprise",
+      "parentCode": "eff",
+      "name": "未使用に戻す",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "effect",
+      "code": "reuse",
+      "parentCode": "eff",
+      "name": "再使用",
       "description": null,
       "variantSlugs": []
     },
@@ -20803,6 +23391,14 @@
       "code": "generate_attack",
       "parentCode": "eff",
       "name": "攻撃生成",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "effect",
+      "code": "grand_extend",
+      "parentCode": "eff",
+      "name": "付与延長",
       "description": null,
       "variantSlugs": []
     },
@@ -21144,17 +23740,17 @@
     },
     {
       "category": "effect",
-      "code": "current_range_set",
+      "code": "current_range_minus",
       "parentCode": "range",
-      "name": "現在間合（指定）",
+      "name": "現在間合－",
       "description": null,
       "variantSlugs": []
     },
     {
       "category": "effect",
-      "code": "current_range_minus",
+      "code": "current_range_set",
       "parentCode": "range",
-      "name": "現在間合－",
+      "name": "現在間合（指定）",
       "description": null,
       "variantSlugs": []
     },
@@ -21275,22 +23871,6 @@
       "code": "shift_range",
       "parentCode": "def",
       "name": "ステップ対応",
-      "description": "間合を離れる・近づくことで適正間合外への回避を狙う対応能力",
-      "variantSlugs": []
-    },
-    {
-      "category": "effect",
-      "code": "recover_aura",
-      "parentCode": "def",
-      "name": "オーラ回復",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "effect",
-      "code": "recover_life",
-      "parentCode": "def",
-      "name": "ライフ回復",
       "description": null,
       "variantSlugs": []
     },
@@ -21322,7 +23902,7 @@
       "category": "effect",
       "code": "block_recovery",
       "parentCode": "disrupt",
-      "name": "回復阻害",
+      "name": "オーラ獲得阻害",
       "description": null,
       "variantSlugs": []
     },
@@ -21451,78 +24031,6 @@
       "code": "not_negate",
       "parentCode": "unblockable",
       "name": "打ち消されない",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "effect",
-      "code": "reprise",
-      "parentCode": null,
-      "name": "再起",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "effect",
-      "code": "reprise_it",
-      "parentCode": "reprise",
-      "name": "再起",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "effect",
-      "code": "instant_reprise",
-      "parentCode": "reprise",
-      "name": "即再起",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "effect",
-      "code": "grant_reprise",
-      "parentCode": "reprise",
-      "name": "未使用に戻す",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "effect",
-      "code": "reuse",
-      "parentCode": "reprise",
-      "name": "再使用",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "property",
-      "code": "megami",
-      "parentCode": null,
-      "name": "メガミ情報",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "property",
-      "code": "non_megami_card",
-      "parentCode": "megami",
-      "name": "非メガミカード",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "property",
-      "code": "other_megami",
-      "parentCode": "megami",
-      "name": "他のメガミ",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "property",
-      "code": "specific_megami",
-      "parentCode": "megami",
-      "name": "特定のメガミ",
       "description": null,
       "variantSlugs": []
     },
@@ -21851,6 +24359,22 @@
       "code": "ref_reaction",
       "parentCode": "ref",
       "name": "対応済参照",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "condition",
+      "code": "other_megami",
+      "parentCode": "ref",
+      "name": "他のメガミ",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "condition",
+      "code": "specific_megami",
+      "parentCode": "ref",
+      "name": "特定のメガミ",
       "description": null,
       "variantSlugs": []
     },
@@ -23318,12 +25842,6 @@
     },
     {
       "cardVersionId": "shibu::re-s1-1::re",
-      "tagCode": "recover_aura",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shibu::re-s1-1::re",
       "tagCode": "arrow",
       "params": {},
       "timing": null
@@ -23925,17 +26443,6 @@
     },
     {
       "cardVersionId": "yuudou::re-s1-1::re",
-      "tagCode": "move_resource",
-      "params": {
-        "from": "opp_aura",
-        "to": "opp_flare",
-        "amount": 1,
-        "summary": "相手オーラ→相手フレア"
-      },
-      "timing": "state"
-    },
-    {
-      "cardVersionId": "yuudou::re-s1-1::re",
       "tagCode": "normal_card",
       "params": {},
       "timing": null
@@ -24191,12 +26698,6 @@
     },
     {
       "cardVersionId": "daihaganemegaroberu::re-s1-1::re",
-      "tagCode": "recover_life",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "daihaganemegaroberu::re-s1-1::re",
       "tagCode": "arrow",
       "params": {},
       "timing": null
@@ -24359,7 +26860,7 @@
     },
     {
       "cardVersionId": "bunshinnojutsu::re-s1-1::re",
-      "tagCode": "recover_aura",
+      "tagCode": "self_aura_plus",
       "params": {},
       "timing": null
     },
@@ -24720,12 +27221,6 @@
     {
       "cardVersionId": "ukihune-yadoshi::re-s1-1::re",
       "tagCode": "kesshi",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "ukihune-yadoshi::re-s1-1::re",
-      "tagCode": "recover_aura",
       "params": {},
       "timing": null
     },
@@ -25254,12 +27749,6 @@
     {
       "cardVersionId": "gassou::re-s1-1::re",
       "tagCode": "specific_megami",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "gassou::re-s1-1::re",
-      "tagCode": "recover_aura",
       "params": {},
       "timing": null
     },
@@ -26099,7 +28588,7 @@
     },
     {
       "cardVersionId": "kazabutai::re-s1-1::re",
-      "tagCode": "recover_aura",
+      "tagCode": "self_aura_plus",
       "params": {},
       "timing": null
     },
@@ -26124,12 +28613,6 @@
     {
       "cardVersionId": "kazabutai::re-s1-1::re",
       "tagCode": "on_discard",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "kazabutai::re-s1-1::re",
-      "tagCode": "self_aura_plus",
       "params": {},
       "timing": null
     },
@@ -26759,7 +29242,7 @@
     },
     {
       "cardVersionId": "kamishironoe::re-s1-1::re",
-      "tagCode": "recover_life",
+      "tagCode": "self_life_plus",
       "params": {},
       "timing": null
     },
@@ -26844,12 +29327,6 @@
     {
       "cardVersionId": "saigonokesshou::re-s1-1::re",
       "tagCode": "self_life_plus",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "saigonokesshou::re-s1-1::re",
-      "tagCode": "recover_life",
       "params": {},
       "timing": null
     },
@@ -27048,18 +29525,6 @@
     {
       "cardVersionId": "meinpatsuekkusu::re-s1-1::re",
       "tagCode": "digi_setup",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "meinpatsuekkusu::re-s1-1::re",
-      "tagCode": "generate_attack",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "meinpatsuwai::re-s1-1::re",
-      "tagCode": "generate_attack",
       "params": {},
       "timing": null
     },
@@ -27329,12 +29794,6 @@
     },
     {
       "cardVersionId": "kasamawashi::re-s1-1::re",
-      "tagCode": "recover_aura",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "kasamawashi::re-s1-1::re",
       "tagCode": "normal_card",
       "params": {},
       "timing": null
@@ -27432,18 +29891,6 @@
     {
       "cardVersionId": "enmusubi::re-s1-1::re",
       "tagCode": "range_minus",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "range_lock_near",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "range_lock_far",
       "params": {},
       "timing": null
     },
@@ -27587,18 +30034,6 @@
     },
     {
       "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
-      "tagCode": "grant_to_next_attack",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
-      "tagCode": "grant_life_damage",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
       "tagCode": "henbou",
       "params": {},
       "timing": null
@@ -27617,43 +30052,7 @@
     },
     {
       "cardVersionId": "yokoito-tateito::re-s1-1::re",
-      "tagCode": "expand_range_far",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-1::re",
-      "tagCode": "expand_range_near",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-1::re",
-      "tagCode": "other_megami",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-1::re",
       "tagCode": "henbou",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-1::re",
-      "tagCode": "recover_deck",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-1::re",
-      "tagCode": "deck_bottom_control",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-1::re",
-      "tagCode": "ref_discard",
       "params": {},
       "timing": null
     },
@@ -27671,49 +30070,7 @@
     },
     {
       "cardVersionId": "yokoito-tateito::re-s1-2::re",
-      "tagCode": "expand_range_far",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-2::re",
-      "tagCode": "expand_range_near",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-2::re",
-      "tagCode": "other_megami",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-2::re",
       "tagCode": "henbou",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-2::re",
-      "tagCode": "umbrella_toggle",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-2::re",
-      "tagCode": "ref_discard",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-2::re",
-      "tagCode": "deck_bottom_control",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yokoito-tateito::re-s1-2::re",
-      "tagCode": "recover_deck",
       "params": {},
       "timing": null
     },
@@ -27732,48 +30089,6 @@
     {
       "cardVersionId": "hirariori::re-s1-1::re",
       "tagCode": "while_deployed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hirariori::re-s1-1::re",
-      "tagCode": "attack_card",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hirariori::re-s1-1::re",
-      "tagCode": "other_megami",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hirariori::re-s1-1::re",
-      "tagCode": "dmg_2_2",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hirariori::re-s1-1::re",
-      "tagCode": "start_phase",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hirariori::re-s1-1::re",
-      "tagCode": "self_conc_plus",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hirariori::re-s1-1::re",
-      "tagCode": "clock",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hirariori::re-s1-1::re",
-      "tagCode": "beatdown",
       "params": {},
       "timing": null
     },
@@ -28260,12 +30575,6 @@
     {
       "cardVersionId": "shinrabanshou::re-s1-1::re",
       "tagCode": "fixed_life_damage",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shinrabanshou::re-s1-1::re",
-      "tagCode": "recover_life",
       "params": {},
       "timing": null
     },
@@ -28992,60 +31301,140 @@
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "normal_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "normal_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "attack_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "attack_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "reaction_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "reaction_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "always_active",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "always_active",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "matoi",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "matoi",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "make_full_power",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "make_full_power",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "grant_to_next_attack",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "grant_to_next_attack",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "grant_life_damage",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "grant_life_damage",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "poison",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "poison",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "anki::re-s1-1::re",
       "tagCode": "ref_poison",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "ref_poison",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
@@ -29795,7 +32184,7 @@
     },
     {
       "cardVersionId": "biggugoremu::re-s1-1::re",
-      "tagCode": "recover_life",
+      "tagCode": "self_life_plus",
       "params": {},
       "timing": null
     },
@@ -30330,60 +32719,140 @@
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "normal_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "normal_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "attack_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "attack_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "always_active",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "always_active",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "expand_range_far",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "expand_range_far",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "expand_range_near",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "expand_range_near",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "nenshou",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "nenshou",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "make_full_power",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "make_full_power",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "grant_to_next_attack",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "grant_to_next_attack",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "grant_life_damage",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "grant_life_damage",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suchimukanon::re-s1-1::re",
       "tagCode": "recover_artificial_petal",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "recover_artificial_petal",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
@@ -33378,54 +35847,126 @@
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "normal_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "normal_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "action_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "action_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "reaction_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "reaction_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "freeze",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "freeze",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "matoi",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "matoi",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "attack_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "attack_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "make_full_power",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "make_full_power",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "generate_attack",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "generate_attack",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "zettaireido::re-s1-1::re",
       "tagCode": "ref_freeze",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "ref_freeze",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
@@ -33659,7 +36200,7 @@
     },
     {
       "cardVersionId": "tsurarabusuma::re-s1-1::re",
-      "tagCode": "recover_aura",
+      "tagCode": "self_aura_plus",
       "params": {},
       "timing": null
     },
@@ -34980,66 +37521,154 @@
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "normal_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "normal_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "attack_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "always_active",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "always_active",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "reaction_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "reaction_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "make_full_power",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "make_full_power",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "unblockable_normal",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "unblockable_normal",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "grant_to_next_attack",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "grant_to_next_attack",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "grant_life_damage",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "grant_life_damage",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "koukai",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "koukai",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "move_resource",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "move_resource",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "suiryuu::re-s1-2::shinmaku",
       "tagCode": "watch_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
@@ -35417,7 +38046,7 @@
     },
     {
       "cardVersionId": "mantennohanamichide::re-s1-2::shinmaku",
-      "tagCode": "recover_aura",
+      "tagCode": "self_aura_plus",
       "params": {},
       "timing": null
     },
@@ -35808,48 +38437,112 @@
     {
       "cardVersionId": "hankou::re-s1-2::shinmaku",
       "tagCode": "normal_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "normal_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "hankou::re-s1-2::shinmaku",
       "tagCode": "attack_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "hankou::re-s1-2::shinmaku",
       "tagCode": "always_active",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "always_active",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "hankou::re-s1-2::shinmaku",
       "tagCode": "make_full_power",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "make_full_power",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "hankou::re-s1-2::shinmaku",
       "tagCode": "grant_to_next_attack",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "grant_to_next_attack",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "hankou::re-s1-2::shinmaku",
       "tagCode": "grant_life_damage",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "grant_life_damage",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "hankou::re-s1-2::shinmaku",
       "tagCode": "ref_reaction",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "ref_reaction",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "hankou::re-s1-2::shinmaku",
       "tagCode": "watch_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
@@ -37344,54 +40037,126 @@
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "normal_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "normal_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "action_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "action_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "opp_cower",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "opp_cower",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "any_basic_action",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "any_basic_action",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "kousou",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "kousou",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "make_full_power",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "make_full_power",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "extra_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "extra_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "control",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "control",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "dankou::re-s1-2::shinmaku",
       "tagCode": "clock",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "clock",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
@@ -37902,36 +40667,84 @@
     {
       "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
       "tagCode": "normal_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
+      "tagCode": "normal_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
       "tagCode": "attack_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
       "tagCode": "make_full_power",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
+      "tagCode": "make_full_power",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
       "tagCode": "generate_attack",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
+      "tagCode": "generate_attack",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
       "tagCode": "watch_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
       "tagCode": "kinki",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
+      "tagCode": "kinki",
+      "mode": "full_power",
       "params": {},
       "timing": null
     },
@@ -42451,62 +45264,6 @@
       "timing": null
     },
     {
-      "cardVersionId": "shikomibari-fukumibari::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibari-fukumibari::re-s1-1::re",
-      "tagCode": "clock",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibari-fukumibari::re-s1-1::re",
-      "tagCode": "beatdown",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibi-nekodamashi::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibi-nekodamashi::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibi-nekodamashi::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibi-nekodamashi::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibi-nekodamashi::re-s1-1::re",
-      "tagCode": "umbrella_toggle",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
       "cardVersionId": "shikomibi-nekodamashi::re-s1-1::re",
       "tagCode": "salvage",
       "mode": "closed",
@@ -42578,27 +45335,6 @@
     },
     {
       "cardVersionId": "furimawashi-tsukisashi::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furimawashi-tsukisashi::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furimawashi-tsukisashi::re-s1-1::re",
-      "tagCode": "full_power",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furimawashi-tsukisashi::re-s1-1::re",
       "tagCode": "no_aura_choice",
       "mode": "open",
       "params": {},
@@ -42613,103 +45349,12 @@
     },
     {
       "cardVersionId": "furimawashi-tsukisashi::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furimawashi-tsukisashi::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furimawashi-tsukisashi::re-s1-1::re",
-      "tagCode": "full_power",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furimawashi-tsukisashi::re-s1-1::re",
       "tagCode": "no_life_choice",
       "mode": "closed",
       "params": {},
       "timing": null
     },
     {
-      "cardVersionId": "furiharai-taguriyose::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furiharai-taguriyose::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furiharai-taguriyose::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "furiharai-taguriyose::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibari-fukumibari::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibari-fukumibari::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "shikomibari-fukumibari::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
-      "tagCode": "action_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
-      "tagCode": "reaction_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
       "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
       "tagCode": "arrow",
       "mode": "closed",
@@ -42732,27 +45377,6 @@
     },
     {
       "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
-      "tagCode": "action_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
-      "tagCode": "reaction_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
       "tagCode": "arrow",
       "mode": "open",
       "params": {},
@@ -42769,96 +45393,12 @@
       "cardVersionId": "hikiashi-mogurikomi::re-s1-1::re",
       "tagCode": "range_minus",
       "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "normal_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "grant_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "always_active",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "on_deploy",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "on_discard",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "arrow",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "dust_minus",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "dust_plus",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "move_resource",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "enmusubi::re-s1-1::re",
-      "tagCode": "range_minus",
-      "mode": "closed",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "enmusubi::re-s1-1::re",
       "tagCode": "henbou",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "harariyuki::re-s1-1::re",
-      "tagCode": "trump_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "harariyuki::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "closed",
       "params": {},
       "timing": null
     },
@@ -42884,34 +45424,6 @@
       "timing": null
     },
     {
-      "cardVersionId": "harariyuki::re-s1-1::re",
-      "tagCode": "trump_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "harariyuki::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yuraribi::re-s1-1::re",
-      "tagCode": "trump_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yuraribi::re-s1-1::re",
-      "tagCode": "attack_card",
-      "mode": "closed",
-      "params": {},
-      "timing": null
-    },
-    {
       "cardVersionId": "yuraribi::re-s1-1::re",
       "tagCode": "watch_card",
       "params": {},
@@ -42926,20 +45438,6 @@
     {
       "cardVersionId": "yuraribi::re-s1-1::re",
       "tagCode": "range_lock_near",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yuraribi::re-s1-1::re",
-      "tagCode": "trump_card",
-      "mode": "open",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "yuraribi::re-s1-1::re",
-      "tagCode": "attack_card",
       "mode": "open",
       "params": {},
       "timing": null
@@ -42961,6 +45459,913 @@
     {
       "cardVersionId": "dororiura::re-s1-1::re",
       "tagCode": "while_deployed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikomibari-fukumibari::re-s1-1::re",
+      "tagCode": "clock",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikomibari-fukumibari::re-s1-1::re",
+      "tagCode": "beatdown",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikomibi-nekodamashi::re-s1-1::re",
+      "tagCode": "umbrella_toggle",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "enmusubi::re-s1-1::re",
+      "tagCode": "range_lock_far",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "enmusubi::re-s1-1::re",
+      "tagCode": "range_lock_near",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "grant_life_damage",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "expand_range_near",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "expand_range_far",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "grant_to_next_attack",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
+      "tagCode": "aura_less_than_life",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
+      "tagCode": "grant_life_damage",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
+      "tagCode": "grant_to_next_attack",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-1::re",
+      "tagCode": "deck_bottom_control",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-1::re",
+      "tagCode": "recover_deck",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-1::re",
+      "tagCode": "other_megami",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-1::re",
+      "tagCode": "expand_range_near",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-1::re",
+      "tagCode": "expand_range_far",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-1::re",
+      "tagCode": "interact_discard",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "umbrella_toggle",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "interact_discard",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "expand_range_far",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "expand_range_near",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "other_megami",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "recover_deck",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "deck_bottom_control",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori::re-s1-1::re",
+      "tagCode": "other_megami",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori::re-s1-1::re",
+      "tagCode": "self_conc_plus",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori::re-s1-1::re",
+      "tagCode": "grand_extend",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori::re-s1-1::re",
+      "tagCode": "generate_attack",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori::re-s1-1::re",
+      "tagCode": "start_phase",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "konohatanonanomotoni::re-s1-2::shinmaku",
+      "tagCode": "grand_extend",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "akki-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "akki-obj::re-s1-1::re",
+      "tagCode": "no_life_choice",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanshakudama-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanshakudama-obj::re-s1-1::re",
+      "tagCode": "opp_cower",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanshakudama-obj::re-s1-1::re",
+      "tagCode": "unblockable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanshakudama-obj::re-s1-1::re",
+      "tagCode": "no_life_choice",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "happo-buri-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shoonsho-obj::re-s1-1::re",
+      "tagCode": "no_life_choice",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shoonsho-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shoonsho-obj::re-s1-1::re",
+      "tagCode": "unblockable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ritsudoukogeki-obj1::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ritsudoukogeki-obj2::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ritsudoukogeki-obj3::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ritsudoukogeki-obj3::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "harebutai-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "harebutai-obj::re-s1-1::re",
+      "tagCode": "no_aura_choice",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "adayorinoyaezakura-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "adayorinoyaezakura-obj::re-s1-1::re",
+      "tagCode": "no_aura_choice",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "bunshinnojutsu-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kumasuke-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kumasuke-obj::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "gigasuke-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "gigasuke-obj::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori-obj::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "burasuta-obj2::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "forumuyakusha-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "forumuyakusha-obj::re-s1-1::re",
+      "tagCode": "kidou",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tenraishoukanjin-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ooarashi-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ooarashi-obj::re-s1-1::re",
+      "tagCode": "unblockable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ooarashi-obj::re-s1-1::re",
+      "tagCode": "end_phase",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ooarashi::re-s1-1::re",
+      "tagCode": "reduce_life_damage",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "warewonakushiteseijakuwoyuku-obj1::re-s1-2::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "warewonakushiteseijakuwoyuku-obj2::re-s1-2::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "warewonakushiteseijakuwoyuku-obj3::re-s1-2::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shiki-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shiki-obj::re-s1-2::shinmaku",
+      "tagCode": "unblockable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "soshitearatanamakuakewo-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "soshitearatanamakuakewo-obj::re-s1-2::shinmaku",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "soshitearatanamakuakewo-obj::re-s1-2::shinmaku",
+      "tagCode": "unblockable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido-obj::re-s1-1::re",
+      "tagCode": "aura_less_than_life",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tsurarabusuma-obj::re-s1-1::re",
+      "tagCode": "unblockable_normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "futabakagaminotatarigami-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tsurarabusuma-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tsurarabusuma-obj::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "geneirenkei-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "senrai-obj::re-s1-2::shinmaku",
+      "tagCode": "unblockable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "housenka-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "housenka-obj::re-s1-1::re",
+      "tagCode": "main_phase",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanouseinoeda-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanouseinoeda-obj::re-s1-1::re",
+      "tagCode": "aura_less_than_life",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanouseinoeda-obj::re-s1-1::re",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanouseinoeda-obj::re-s1-1::re",
+      "tagCode": "ref_seed_crystal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ketsumatsunokajitsu-obj::re-s1-1::re",
+      "tagCode": "unavoidable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ketsumatsunokajitsu-obj::re-s1-1::re",
+      "tagCode": "not_negate",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ketsumatsunokajitsu-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ketsumatsunokajitsu-obj::re-s1-1::re",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kasougeki-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kasougeki-obj::re-s1-1::re",
+      "tagCode": "dmg_3_1",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kasouju-obj1::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kasouju-obj1::re-s1-1::re",
+      "tagCode": "dmg_3_1",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikenranjin-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chishibuki-obj::re-s1-2::shinmaku",
+      "tagCode": "unavoidable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chishibuki-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chishibuki-obj::re-s1-2::shinmaku",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hakamichi-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hakamichi-obj::re-s1-2::shinmaku",
+      "tagCode": "unblockable_normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chokusetsukinyuu-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kaihoumeishikikiritorihou-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kaihoumeishikikiritorihou-obj::re-s1-2::shinmaku",
+      "tagCode": "no_aura_choice",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kizamiyaiba-obj::re-s1-2::shinmaku",
+      "tagCode": "fixed_life_damage",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kizamiyaiba-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kizamiyaiba-obj::re-s1-2::shinmaku",
+      "tagCode": "aura_less_than_life",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hadomagiri-obj::re-s1-2::shinmaku",
+      "tagCode": "unblockable_normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hadomagiri-obj::re-s1-2::shinmaku",
+      "tagCode": "grant_life_damage",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hadomagiri-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hadomagiri-obj::re-s1-2::shinmaku",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tsuibigeki-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tsuibigeki-obj::re-s1-2::shinmaku",
+      "tagCode": "normal_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "azanaeruchirimagai-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "azanaeruchirimagai-obj::re-s1-2::shinmaku",
+      "tagCode": "dmg_3_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chirimagai-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chirimagai-obj::re-s1-2::shinmaku",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "azanaeruakogare-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "azanaeruakogare-obj::re-s1-2::shinmaku",
+      "tagCode": "aura_less_than_life",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "azanaeruakogare-obj::re-s1-2::shinmaku",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "azanaeruakogare-obj::re-s1-2::shinmaku",
+      "tagCode": "unblockable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "akogare-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kurenyaannya-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kurenyaannya-obj::re-s1-2::shinmaku",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "aun-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "burasuta-obj1::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "arashinochikara-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "namiyobi-obj::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "namiyobi-obj::re-s1-2::shinmaku",
+      "tagCode": "no_life_choice",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kasouju-obj2::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kesshouranryuu-obj1::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kesshouranryuu-obj2::re-s1-2::shinmaku",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "forumukinnari-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "forumukinnari-obj::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "forumuasura-obj::re-s1-1::re",
+      "tagCode": "attack_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "forumuasura-obj::re-s1-1::re",
+      "tagCode": "dmg_3_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "forumuasura-obj::re-s1-1::re",
+      "tagCode": "self_cower",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "anki::re-s1-1::re",
+      "tagCode": "full_power",
+      "mode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suchimukanon::re-s1-1::re",
+      "tagCode": "full_power",
+      "mode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "full_power",
+      "mode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "suiryuu::re-s1-2::shinmaku",
+      "tagCode": "full_power",
+      "mode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hankou::re-s1-2::shinmaku",
+      "tagCode": "full_power",
+      "mode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dankou::re-s1-2::shinmaku",
+      "tagCode": "full_power",
+      "mode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shikenranjin::re-s1-2::shinmaku",
+      "tagCode": "full_power",
+      "mode": "full_power",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "warewonakushiteseijakuwoyuku-obj1::re-s1-2::re",
+      "tagCode": "dmg_3_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kesshouranryuu-obj2::re-s1-2::shinmaku",
+      "tagCode": "dmg_2_2",
       "params": {},
       "timing": null
     }

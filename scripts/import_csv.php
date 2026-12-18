@@ -216,6 +216,11 @@ $cardCols = $pdo->query('SHOW COLUMNS FROM cards')->fetchAll(PDO::FETCH_COLUMN);
 if (!in_array('ranges', $cardCols, true)) {
     $pdo->exec('ALTER TABLE cards ADD COLUMN ranges JSON NULL AFTER subtypes');
 }
+$kindCol = $pdo->query("SHOW COLUMNS FROM cards LIKE 'kind'")->fetch();
+$kindType = (string)($kindCol['Type'] ?? '');
+if (strpos($kindType, 'object') === false) {
+    $pdo->exec("ALTER TABLE cards MODIFY COLUMN kind ENUM('normal', 'trump', 'other', 'object') NOT NULL");
+}
 
 $pdo->exec("CREATE TABLE IF NOT EXISTS card_version_modes (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
