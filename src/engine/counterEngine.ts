@@ -367,8 +367,10 @@ export function generateAttackCounters(
       continue
     }
 
+    const spec = catalog.reactionSpecs?.find((s) => s.cardVersionId === cand.version.id)
     const isReaction =
       cand.version.subtypes.includes('reaction') ||
+      Boolean(spec) ||
       cand.tags.some((t) =>
         ['negate_attack', 'shift_range', 'reduce_damage'].includes(t.tagCode)
       )
@@ -382,7 +384,9 @@ export function generateAttackCounters(
     const shiftTag = cand.tags.find((t) => t.tagCode === 'shift_range')
     const reduceTag = cand.tags.find((t) => t.tagCode === 'reduce_damage')
 
-    const baseCond = formatConditionTags(cand.tags)
+    const baseCondRaw = formatConditionTags(cand.tags)
+    const baseCond =
+      baseCondRaw === 'なし' && spec?.conditionNote ? spec.conditionNote : baseCondRaw
     const trumpNote = cand.version.flareCost !== null ? `消費フレア${cand.version.flareCost}` : null
     const conditionsText =
       baseCond === 'なし'
@@ -407,9 +411,12 @@ export function generateAttackCounters(
       continue
     }
 
-    if (shiftTag && effectiveMin !== null && effectiveMax !== null) {
-      const dir = (shiftTag.params.direction as 'away' | 'toward' | 'both') ?? 'away'
-      const width = Number(shiftTag.params.width ?? 1)
+    if ((shiftTag || spec?.stepDirection) && effectiveMin !== null && effectiveMax !== null) {
+      const dir =
+        spec?.stepDirection ??
+        (shiftTag?.params.direction as 'away' | 'toward' | 'both') ??
+        'away'
+      const width = spec?.stepWidth ?? Number(shiftTag?.params.width ?? 1)
       const shiftRes = describeRangeShiftOutcome(effectiveMin, effectiveMax, dir, width)
       if (shiftRes.evadable || override) {
         rows.push({
@@ -424,9 +431,23 @@ export function generateAttackCounters(
       continue
     }
 
-    if (reduceTag) {
-      const target = String(reduceTag.params.target ?? 'both')
-      const amount = Number(reduceTag.params.amount ?? 1)
+    const hasSpecReduce =
+      spec && (spec.reduceAura !== null || spec.reduceLife !== null)
+    if (reduceTag || hasSpecReduce) {
+      let target = String(reduceTag?.params.target ?? 'both')
+      let amount = Number(reduceTag?.params.amount ?? 1)
+      if (hasSpecReduce && spec) {
+        if (spec.reduceAura !== null && spec.reduceLife !== null) {
+          target = 'both'
+          amount = Math.min(spec.reduceAura, spec.reduceLife)
+        } else if (spec.reduceAura !== null) {
+          target = 'aura'
+          amount = spec.reduceAura
+        } else if (spec.reduceLife !== null) {
+          target = 'life'
+          amount = spec.reduceLife
+        }
+      }
       const text = describeReduceOutcome(attack.version, target, amount)
       rows.push({
         reaction: cand,
@@ -525,6 +546,51 @@ export function generateReactionNegations(
       const p = tag.params
       const summary = typeof p.summary === 'string' ? p.summary : ''
 
+      if (
+        [
+          'unblockable',
+          'unblockable_normal',
+          'unblockable_trump',
+          'unblockable_attack',
+          'unblockable_action',
+          'unblockable_grant',
+        ].includes(tag.tagCode)
+      ) {
+        pushRow(
+          cand,
+          tag.timing ?? 'before_attack',
+          summary || '対応不可により対応札を使用不能にする',
+          '対応全般'
+        )
+      }
+
+      if ((tag.tagCode === 'expand_range_far' || tag.tagCode === 'expand_range_near') && (hasShift || hasRangeReq)) {
+        pushRow(
+          cand,
+          tag.timing ?? 'on_attack',
+          summary || '距離拡大により間合回避をすり抜ける',
+          hasShift ? '間合移動（ステップ対応）' : '間合条件'
+        )
+      }
+
+      if ((tag.tagCode === 'opp_flare_minus' || tag.tagCode === 'destroy_flare') && hasFlareReq) {
+        pushRow(
+          cand,
+          timing,
+          summary || '相手のフレアを減らして発動条件を下回る',
+          '必要フレア条件'
+        )
+      }
+
+      if (tag.tagCode === 'opp_aura_plus' && hasAuraMax) {
+        pushRow(
+          cand,
+          tag.timing ?? 'state',
+          summary || '相手のオーラを増やして条件（八相等）を外す',
+          'オーラ上限条件（八相）'
+        )
+      }
+
       if (tag.tagCode === 'grant_to_next_attack') {
         const grant = String(p.grant ?? '')
         if (grant === 'unblockable') {
@@ -565,9 +631,9 @@ export function generateReactionNegations(
         }
       }
 
-      if (tag.tagCode === 'modify_concentration') {
-        const target = String(p.target ?? '')
-        const delta = Number(p.delta ?? 0)
+      if (tag.tagCode === 'modify_concentration' || tag.tagCode === 'opp_cower') {
+        const target = String(p.target ?? 'opp')
+        const delta = p.delta !== undefined ? Number(p.delta) : -1
         if ((hasConcReq || hasStateReq) && target === 'opp' && delta < 0) {
           pushRow(
             cand,
@@ -578,7 +644,7 @@ export function generateReactionNegations(
         }
       }
 
-      if (tag.tagCode === 'hand_interference' && hasHandReq) {
+      if ((tag.tagCode === 'hand_interference' || tag.tagCode === 'destroy_hand') && hasHandReq) {
         pushRow(
           cand,
           tag.timing ?? 'before_attack',
@@ -763,41 +829,65 @@ export function evaluateBoardState(reaction: ResolvedCard, board: BoardState): B
   }
 }
 
+export function getEffectiveTagsForMode(
+  tags: CardVersionTag[],
+  mode?: string | null
+): CardVersionTag[] {
+  if (!mode) return tags
+  return tags.filter((t) => !t.mode || t.mode === mode)
+}
+
+export function resolveCardForMode(resolved: ResolvedCard, modeCode: string): ResolvedCard {
+  const m = resolved.version.modes?.find((x) => x.mode === modeCode)
+  if (!m) return resolved
+  return {
+    ...resolved,
+    version: {
+      ...resolved.version,
+      cardType: m.cardType ?? resolved.version.cardType,
+      subtypes: m.subtypes ?? resolved.version.subtypes,
+      ranges: m.ranges,
+      rangeMin: m.rangeMin,
+      rangeMax: m.rangeMax,
+      auraDamage: m.auraDamage,
+      lifeDamage: m.lifeDamage,
+      chargeCost: m.chargeCost ?? resolved.version.chargeCost,
+      effectText: m.effectText || resolved.version.effectText,
+      modes: undefined,
+    },
+    tags: getEffectiveTagsForMode(resolved.tags, modeCode),
+  }
+}
+
 export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): ResolvedCard[] {
   const q = filter.query?.trim().toLowerCase() ?? ''
   const rangeMinFilter = filter.rangeMin ?? null
   const rangeMaxFilter = filter.rangeMax ?? rangeMinFilter
 
-  const filtered = cards.filter((item) => {
-    const v = item.version
-    if (q) {
-      const hay = [
-        item.card.name,
-        item.card.reading ?? '',
-        item.megami.name,
-        item.variant.title ?? '',
-        v.effectText,
-      ]
-        .join(' ')
-        .toLowerCase()
-      if (!hay.includes(q)) return false
+  const matchesSlice = (
+    item: ResolvedCard,
+    slice: {
+      cardType: CardVersion['cardType']
+      subtypes: string[]
+      ranges: number[]
+      rangeMin: number | null
+      rangeMax: number | null
+      auraDamage: number | null
+      lifeDamage: number | null
+      effectText: string
+      tags: CardVersionTag[]
     }
-
-    if (filter.variantSlug && !cardHasVariant(item.card, filter.variantSlug)) return false
-    if (!filter.includeObjects && filter.kind !== 'object' && item.card.kind === 'object') {
-      return false
-    }
-    if (filter.kind && item.card.kind !== filter.kind) return false
-    if (filter.cardType && v.cardType !== filter.cardType) return false
+  ): boolean => {
+    if (filter.cardType && slice.cardType !== filter.cardType) return false
     if (filter.subtype) {
       const hasSubtype =
-        v.subtypes.includes(filter.subtype) ||
-        item.tags.some((t) => t.tagCode === filter.subtype)
+        slice.subtypes.includes(filter.subtype) ||
+        slice.tags.some((t) => t.tagCode === filter.subtype)
       if (!hasSubtype) return false
     }
 
     if (rangeMinFilter !== null && rangeMaxFilter !== null) {
-      const vRanges = getVersionRanges(v)
+      const vRanges = getVersionRanges(slice)
       if (vRanges.length === 0) return false
       const rSet = new Set(vRanges)
       const lo = Math.min(rangeMinFilter, rangeMaxFilter)
@@ -818,35 +908,110 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
     }
 
     if (filter.minAuraDamage !== null && filter.minAuraDamage !== undefined) {
-      if (v.auraDamage === null || v.auraDamage < filter.minAuraDamage) return false
+      if (slice.auraDamage === null || slice.auraDamage < filter.minAuraDamage) return false
     }
     if (filter.minLifeDamage !== null && filter.minLifeDamage !== undefined) {
-      if (v.lifeDamage === null || v.lifeDamage < filter.minLifeDamage) return false
-    }
-    if (filter.maxFlareCost !== null && filter.maxFlareCost !== undefined) {
-      if (v.flareCost !== null && v.flareCost > filter.maxFlareCost) return false
+      if (slice.lifeDamage === null || slice.lifeDamage < filter.minLifeDamage) return false
     }
 
     if (filter.tagCodes && filter.tagCodes.length > 0) {
-      const owned = new Set(item.tags.map((t) => t.tagCode))
+      const owned = new Set(slice.tags.map((t) => t.tagCode))
       for (const reqTag of filter.tagCodes) {
         if (!owned.has(reqTag)) return false
       }
     }
 
+    if (q) {
+      const hay = [
+        item.card.name,
+        item.card.reading ?? '',
+        item.megami.name,
+        item.variant.title ?? '',
+        item.version.effectText,
+        slice.effectText,
+      ]
+        .join(' ')
+        .toLowerCase()
+      if (!hay.includes(q)) return false
+    }
+
     return true
+  }
+
+  const filtered = cards.filter((item) => {
+    const v = item.version
+    if (filter.variantSlug && !cardHasVariant(item.card, filter.variantSlug)) return false
+    if (!filter.includeObjects && filter.kind !== 'object' && item.card.kind === 'object') {
+      return false
+    }
+    if (filter.kind && item.card.kind !== filter.kind) return false
+    if (filter.maxFlareCost !== null && filter.maxFlareCost !== undefined) {
+      if (v.flareCost !== null && v.flareCost > filter.maxFlareCost) return false
+    }
+
+    const modes = v.modes ?? []
+    if (modes.length > 0) {
+      const targetModes = filter.mode ? modes.filter((m) => m.mode === filter.mode) : modes
+      if (targetModes.length === 0) return false
+      return targetModes.some((m) =>
+        matchesSlice(item, {
+          cardType: m.cardType ?? v.cardType,
+          subtypes: m.subtypes ?? v.subtypes,
+          ranges: m.ranges,
+          rangeMin: m.rangeMin,
+          rangeMax: m.rangeMax,
+          auraDamage: m.auraDamage,
+          lifeDamage: m.lifeDamage,
+          effectText: m.effectText,
+          tags: getEffectiveTagsForMode(item.tags, m.mode),
+        })
+      )
+    }
+
+    if (filter.mode) return false
+    return matchesSlice(item, {
+      cardType: v.cardType,
+      subtypes: v.subtypes,
+      ranges: v.ranges,
+      rangeMin: v.rangeMin,
+      rangeMax: v.rangeMax,
+      auraDamage: v.auraDamage,
+      lifeDamage: v.lifeDamage,
+      effectText: v.effectText,
+      tags: item.tags,
+    })
   })
+
+  const getMetric = (v: CardVersion, kind: 'rangeMin' | 'auraDamage' | 'lifeDamage'): number => {
+    const modes = v.modes ?? []
+    if (modes.length === 0) {
+      if (kind === 'rangeMin') return v.rangeMin ?? 99
+      if (kind === 'auraDamage') return v.auraDamage ?? -1
+      return v.lifeDamage ?? -1
+    }
+    const targetModes = filter.mode ? modes.filter((m) => m.mode === filter.mode) : modes
+    if (kind === 'rangeMin') {
+      const vals = targetModes.map((m) => m.rangeMin).filter((x): x is number => x !== null)
+      return vals.length > 0 ? Math.min(...vals) : 99
+    }
+    if (kind === 'auraDamage') {
+      const vals = targetModes.map((m) => m.auraDamage).filter((x): x is number => x !== null)
+      return vals.length > 0 ? Math.max(...vals) : -1
+    }
+    const vals = targetModes.map((m) => m.lifeDamage).filter((x): x is number => x !== null)
+    return vals.length > 0 ? Math.max(...vals) : -1
+  }
 
   const sortBy = filter.sortBy ?? 'name'
   filtered.sort((a, b) => {
     if (sortBy === 'rangeMin') {
-      return (a.version.rangeMin ?? 99) - (b.version.rangeMin ?? 99)
+      return getMetric(a.version, 'rangeMin') - getMetric(b.version, 'rangeMin')
     }
     if (sortBy === 'auraDamage') {
-      return (b.version.auraDamage ?? -1) - (a.version.auraDamage ?? -1)
+      return getMetric(b.version, 'auraDamage') - getMetric(a.version, 'auraDamage')
     }
     if (sortBy === 'lifeDamage') {
-      return (b.version.lifeDamage ?? -1) - (a.version.lifeDamage ?? -1)
+      return getMetric(b.version, 'lifeDamage') - getMetric(a.version, 'lifeDamage')
     }
     if (sortBy === 'flareCost') {
       return (a.version.flareCost ?? 99) - (b.version.flareCost ?? 99)
@@ -860,8 +1025,7 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
   return filtered
 }
 
-export function formatRange(v: CardVersion): string {
-  const list = getVersionRanges(v)
+function formatRangeList(list: number[]): string {
   if (list.length === 0) return '-'
   const parts: string[] = []
   let start = list[0]
@@ -879,7 +1043,32 @@ export function formatRange(v: CardVersion): string {
   return parts.join(', ')
 }
 
+export function formatRange(v: CardVersion): string {
+  if (v.modes && v.modes.length > 0) {
+    const parts = v.modes
+      .map((m) => {
+        const r = formatRangeList(getVersionRanges(m))
+        return r === '-' ? null : `${m.modeLabel}:${r}`
+      })
+      .filter((x): x is string => x !== null)
+    return parts.length > 0 ? parts.join(' / ') : '-'
+  }
+  return formatRangeList(getVersionRanges(v))
+}
+
 export function formatDamage(v: CardVersion): string {
+  if (v.modes && v.modes.length > 0) {
+    const parts = v.modes
+      .map((m) => {
+        const ct = m.cardType ?? v.cardType
+        if (ct !== 'attack') return null
+        const a = m.auraDamage !== null ? String(m.auraDamage) : '-'
+        const l = m.lifeDamage !== null ? String(m.lifeDamage) : '-'
+        return `${m.modeLabel}:${a}/${l}`
+      })
+      .filter((x): x is string => x !== null)
+    return parts.length > 0 ? parts.join(' / ') : '-'
+  }
   if (v.cardType !== 'attack') return '-'
   const a = v.auraDamage !== null ? String(v.auraDamage) : '-'
   const l = v.lifeDamage !== null ? String(v.lifeDamage) : '-'

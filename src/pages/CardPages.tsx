@@ -19,6 +19,7 @@ import {
   getResolvedCards,
   isVariantAvailable,
   parseObtainFrom,
+  resolveCardForMode,
   searchCards,
   subtypeLabel,
 } from '../engine/counterEngine'
@@ -49,6 +50,7 @@ export function CardListPage() {
   const [sortBy, setSortBy] = useState<NonNullable<CardSearchFilter['sortBy']>>(
     (params.get('sort') as NonNullable<CardSearchFilter['sortBy']>) ?? 'name'
   )
+  const [modeFilter, setModeFilter] = useState(params.get('mode') ?? '')
   const [includeObjects, setIncludeObjects] = useState(params.get('obj') === '1')
   const [filtersOpen, setFiltersOpen] = useState(true)
 
@@ -72,6 +74,7 @@ export function CardListPage() {
     if (minLifeStr) p.set('life', minLifeStr)
     if (maxFlareStr) p.set('flare', maxFlareStr)
     if (selectedTags.length > 0) p.set('tags', selectedTags.join(','))
+    if (modeFilter) p.set('mode', modeFilter)
     if (includeObjects) p.set('obj', '1')
     if (sortBy !== 'name') p.set('sort', sortBy)
     const qs = p.toString()
@@ -92,6 +95,7 @@ export function CardListPage() {
     minLifeStr,
     maxFlareStr,
     selectedTags,
+    modeFilter,
     includeObjects,
     sortBy,
   ])
@@ -118,6 +122,7 @@ export function CardListPage() {
       minLifeDamage: minLifeStr !== '' ? Number(minLifeStr) : null,
       maxFlareCost: maxFlareStr !== '' ? Number(maxFlareStr) : null,
       tagCodes: selectedTags,
+      mode: modeFilter || undefined,
       includeObjects,
       sortBy,
     })
@@ -135,6 +140,7 @@ export function CardListPage() {
     minLifeStr,
     maxFlareStr,
     selectedTags,
+    modeFilter,
     includeObjects,
     sortBy,
   ])
@@ -142,10 +148,15 @@ export function CardListPage() {
   const [tagFilterQuery, setTagFilterQuery] = useState('')
 
   const tagGroups = useMemo(() => {
+    const isTagAvailable = (t: (typeof catalog.tags)[number]) => {
+      if (!t.variantSlugs || t.variantSlugs.length === 0) return true
+      return t.variantSlugs.some((vs) => isVariantAvailable(catalog, vs, format, seasonCode))
+    }
+
     const parents = catalog.tags.filter((t) => !t.parentCode)
     const childrenByParent = new Map<string, typeof catalog.tags>()
     for (const t of catalog.tags) {
-      if (!t.parentCode) continue
+      if (!t.parentCode || !isTagAvailable(t)) continue
       const list = childrenByParent.get(t.parentCode)
       if (list) list.push(t)
       else childrenByParent.set(t.parentCode, [t])
@@ -163,7 +174,7 @@ export function CardListPage() {
       groups.push({ code: p.code, name: p.name, tags: children })
     }
     return groups
-  }, [catalog.tags])
+  }, [catalog, format, seasonCode])
 
   const [openTagGroups, setOpenTagGroups] = useState<Record<string, boolean>>(() => {
     const init: Record<string, boolean> = {}
@@ -220,6 +231,7 @@ export function CardListPage() {
     setMinLifeStr('')
     setMaxFlareStr('')
     setSelectedTags([])
+    setModeFilter('')
     setIncludeObjects(false)
     setSortBy('name')
   }
@@ -230,6 +242,18 @@ export function CardListPage() {
   if (kind) activeChips.push({ label: cardKindLabel(kind), onClear: () => setKind('') })
   if (cardType) activeChips.push({ label: cardTypeLabel(cardType), onClear: () => setCardType('') })
   if (subtype) activeChips.push({ label: subtypeLabel(subtype), onClear: () => setSubtype('') })
+  if (modeFilter) {
+    const modeLabels: Record<string, string> = {
+      closed: '閉',
+      open: '開',
+      normal: '通常',
+      full_power: '全力化',
+    }
+    activeChips.push({
+      label: `状態: ${modeLabels[modeFilter] ?? modeFilter}`,
+      onClear: () => setModeFilter(''),
+    })
+  }
   if (rangeMinStr !== '') {
     activeChips.push({
       label: `間合(${rangeMode}): ${rangeMinStr}${rangeMaxStr ? `〜${rangeMaxStr}` : ''}`,
@@ -345,6 +369,17 @@ export function CardListPage() {
                   <option value="reaction">対応</option>
                   <option value="full_power">全力</option>
                   <option value="variable">不定</option>
+                </select>
+              </label>
+
+              <label>
+                状態（傘・全力化など）
+                <select value={modeFilter} onChange={(e) => setModeFilter(e.target.value)}>
+                  <option value="">すべて</option>
+                  <option value="closed">閉状態</option>
+                  <option value="open">開状態</option>
+                  <option value="normal">通常使用</option>
+                  <option value="full_power">全力化使用</option>
                 </select>
               </label>
 
@@ -634,6 +669,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
 
   const [selfFilter1, setSelfFilter1] = useState('')
   const [selfFilter2, setSelfFilter2] = useState('')
+  const [selectedMode, setSelectedMode] = useState('')
 
   const card = catalog.cards.find((c) => c.slug === slug)
   const variant = card ? catalog.variants.find((v) => v.slug === card.variantSlug) : undefined
@@ -672,17 +708,27 @@ export function CardDetailPage({ slug }: { slug: string }) {
     (e) => e.cardSlug === card.slug && e.seasonCode === seasonCode && e.status === 'published'
   )
 
+  const modes = resolved.version.modes ?? []
+  const activeModeCode =
+    modes.length > 0
+      ? modes.some((m) => m.mode === selectedMode)
+        ? selectedMode
+        : modes[0].mode
+      : ''
+  const activeResolved =
+    activeModeCode ? resolveCardForMode(resolved, activeModeCode) : resolved
+
   const isReaction =
-    resolved.version.subtypes.includes('reaction') ||
-    resolved.tags.some((t) =>
+    activeResolved.version.subtypes.includes('reaction') ||
+    activeResolved.tags.some((t) =>
       ['negate_attack', 'shift_range', 'reduce_damage'].includes(t.tagCode)
     )
 
   const filterSlugs = [selfFilter1, selfFilter2].filter(Boolean)
-  const attackCounters = generateAttackCounters(catalog, resolved, resolvedCards, {
+  const attackCounters = generateAttackCounters(catalog, activeResolved, resolvedCards, {
     filterVariantSlugs: filterSlugs,
   })
-  const reactionNegations = generateReactionNegations(resolved, resolvedCards)
+  const reactionNegations = generateReactionNegations(activeResolved, resolvedCards)
 
   const availableVariants = catalog.variants.filter((v) =>
     isVariantAvailable(catalog, v.slug, format, seasonCode)
@@ -888,12 +934,70 @@ export function CardDetailPage({ slug }: { slug: string }) {
           </aside>
         </div>
 
-        {resolved.version.cardType === 'attack' && (
+        {modes.length > 0 && (
           <div className="mt-md">
+            <h3>状態別ステータス</h3>
+            <div className="table-wrap mt-xs">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>状態</th>
+                    <th>タイプ</th>
+                    <th>適正間合</th>
+                    <th>ダメージ / 納</th>
+                    <th>効果</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {modes.map((m) => {
+                    const mVersion = resolveCardForMode(resolved, m.mode).version
+                    return (
+                      <tr key={m.mode}>
+                        <td>
+                          <strong>{m.modeLabel}</strong>
+                        </td>
+                        <td>{cardTypeLabel(mVersion.cardType)}</td>
+                        <td className="mono">{formatRange(mVersion)}</td>
+                        <td className="mono">
+                          {mVersion.cardType === 'attack'
+                            ? formatDamage(mVersion)
+                            : mVersion.chargeCost !== null
+                              ? `納${mVersion.chargeCost}`
+                              : '-'}
+                        </td>
+                        <td>
+                          <KeywordText text={m.effectText} />
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {activeResolved.version.cardType === 'attack' && (
+          <div className="mt-md">
+            {modes.length > 0 && (
+              <div className="tab-row mb-sm">
+                <span className="muted">間合マップ・対策表示：</span>
+                {modes.map((m) => (
+                  <button
+                    key={m.mode}
+                    type="button"
+                    className={`pill-btn ${activeModeCode === m.mode ? 'active' : ''}`}
+                    onClick={() => setSelectedMode(m.mode)}
+                  >
+                    {m.modeLabel}状態
+                  </button>
+                ))}
+              </div>
+            )}
             <RangeMapBar
-              rangeMin={resolved.version.rangeMin}
-              rangeMax={resolved.version.rangeMax}
-              ranges={resolved.version.ranges}
+              rangeMin={activeResolved.version.rangeMin}
+              rangeMax={activeResolved.version.rangeMax}
+              ranges={activeResolved.version.ranges}
             />
           </div>
         )}
@@ -920,7 +1024,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
           <h2>対策</h2>
         </div>
 
-        {resolved.version.cardType === 'attack' && (
+        {activeResolved.version.cardType === 'attack' && (
           <div className="mb-md">
             <div className="panel-header">
               <h3>この攻撃を打ち消せる・回避できる対応札</h3>
@@ -992,12 +1096,19 @@ export function CardDetailPage({ slug }: { slug: string }) {
           </div>
         )}
 
-        {editorial?.counterText ? (
+        {card.counterText || editorial?.counterText ? (
           <div className="editorial-note mt-md">
             <h3>立ち回り・受け判断の補足</h3>
-            <p>
-              <KeywordText text={editorial.counterText} />
-            </p>
+            {card.counterText && (
+              <p>
+                <KeywordText text={card.counterText} />
+              </p>
+            )}
+            {editorial?.counterText && editorial.counterText !== card.counterText && (
+              <p>
+                <KeywordText text={editorial.counterText} />
+              </p>
+            )}
           </div>
         ) : (
           <p className="muted mt-sm">※補足コメントは準備中です。</p>

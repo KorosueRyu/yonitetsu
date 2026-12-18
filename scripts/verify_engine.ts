@@ -8,6 +8,7 @@ import {
   generateReactionNegations,
   getResolvedCards,
   isVariantAvailable,
+  resolveCardForMode,
   searchCards,
 } from '../src/engine/counterEngine.ts'
 import type { CatalogData } from '../src/types/domain.ts'
@@ -110,5 +111,38 @@ assert.ok(!exact34.some((c) => c.card.slug === 'happo-buri'))
 
 const contains4 = searchCards(kanzenCards, { rangeMode: 'contains', rangeMin: 4, rangeMax: 4 })
 assert.ok(contains4.some((c) => c.card.slug === 'happo-buri'))
+
+// 傘カード（開閉モード）検証: しこみばり/ふくみばり（閉:4-6 3/1, 開:0-2 1/2）
+const shikomiOpenHit = searchCards(kanzenCards, {
+  rangeMode: 'contains',
+  rangeMin: 0,
+  rangeMax: 2,
+  minLifeDamage: 2,
+})
+assert.ok(shikomiOpenHit.some((c) => c.card.slug === 'shikomibari-fukumibari'))
+
+const shikomiCrossMismatch = searchCards(kanzenCards, {
+  rangeMode: 'contains',
+  rangeMin: 0,
+  rangeMax: 2,
+  minAuraDamage: 3,
+})
+assert.ok(!shikomiCrossMismatch.some((c) => c.card.slug === 'shikomibari-fukumibari'))
+
+const shikomiClosedOnly = searchCards(kanzenCards, {
+  mode: 'closed',
+  rangeMode: 'contains',
+  rangeMin: 4,
+  rangeMax: 6,
+  minAuraDamage: 3,
+})
+assert.ok(shikomiClosedOnly.some((c) => c.card.slug === 'shikomibari-fukumibari'))
+
+const shikomiCard = kanzenCards.find((c) => c.card.slug === 'shikomibari-fukumibari')
+assert.ok(shikomiCard)
+const shikomiOpen = resolveCardForMode(shikomiCard, 'open')
+assert.equal(shikomiOpen.version.auraDamage, 1)
+assert.equal(shikomiOpen.version.lifeDamage, 2)
+assert.deepEqual(shikomiOpen.version.ranges, [0, 1, 2])
 
 console.log('All counter engine verification assertions passed!')

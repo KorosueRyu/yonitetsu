@@ -55,7 +55,7 @@ try {
         'SELECT CONCAT(c.slug, "::", s.code, "::", c.pool_series) AS id,
                 c.slug AS cardSlug, v.slug AS variantSlug, c.slot, s.code AS seasonCode, c.pool_series AS poolSeries,
                 c.name, c.reading, c.kind, c.is_extra AS isExtra, c.obtain_from AS obtainFrom,
-                c.card_type AS cardType, c.subtypes, c.range_min AS rangeMin, c.range_max AS rangeMax,
+                c.card_type AS cardType, c.subtypes, c.ranges, c.range_min AS rangeMin, c.range_max AS rangeMax,
                 c.aura_damage AS auraDamage, c.life_damage AS lifeDamage, c.flare_cost AS flareCost,
                 c.recharge_condition AS rechargeCondition, c.charge_cost AS chargeCost,
                 c.effect_text AS effectText, c.source_ref AS sourceRef, c.image_path AS imagePath,
@@ -66,12 +66,44 @@ try {
          ORDER BY v.id ASC, c.slot ASC, s.starts_on ASC'
     )->fetchAll();
 
+    $modesByVersion = [];
+    try {
+        $modeRows = $pdo->query(
+            'SELECT CONCAT(c.slug, "::", s.code, "::", c.pool_series) AS versionId,
+                    m.mode, m.mode_label AS modeLabel, m.sort_order AS sortOrder,
+                    m.card_type AS cardType, m.subtypes, m.ranges, m.range_min AS rangeMin, m.range_max AS rangeMax,
+                    m.aura_damage AS auraDamage, m.life_damage AS lifeDamage, m.charge_cost AS chargeCost,
+                    m.effect_text AS effectText
+             FROM card_version_modes m
+             JOIN cards c ON c.id = m.card_version_id
+             JOIN seasons s ON s.id = c.season_id
+             ORDER BY m.sort_order ASC, m.id ASC'
+        )->fetchAll();
+        foreach ($modeRows as $mr) {
+            $vid = $mr['versionId'];
+            unset($mr['versionId']);
+            $mr['sortOrder'] = (int)$mr['sortOrder'];
+            $mr['subtypes'] = $mr['subtypes'] !== null ? (json_decode((string)$mr['subtypes'], true) ?: []) : null;
+            $mr['ranges'] = $mr['ranges'] !== null ? (json_decode((string)$mr['ranges'], true) ?: []) : [];
+            foreach (['rangeMin', 'rangeMax', 'auraDamage', 'lifeDamage', 'chargeCost'] as $intCol) {
+                $mr[$intCol] = $mr[$intCol] !== null ? (int)$mr[$intCol] : null;
+            }
+            $modesByVersion[$vid][] = $mr;
+        }
+    } catch (Throwable $e) {
+        // card_version_modes テーブル未作成時は空配列で継続
+    }
+
     $cardMap = [];
     foreach ($cardVersions as &$cv) {
         $cv['subtypes'] = json_decode((string)$cv['subtypes'], true) ?: [];
+        $cv['ranges'] = $cv['ranges'] !== null ? (json_decode((string)$cv['ranges'], true) ?: []) : [];
         $cv['isExtra'] = (bool)$cv['isExtra'];
         foreach (['rangeMin', 'rangeMax', 'auraDamage', 'lifeDamage', 'flareCost', 'chargeCost'] as $intCol) {
             $cv[$intCol] = $cv[$intCol] !== null ? (int)$cv[$intCol] : null;
+        }
+        if (isset($modesByVersion[$cv['id']])) {
+            $cv['modes'] = $modesByVersion[$cv['id']];
         }
         unset($cv['seasonStartsOn']);
         $cardMap[$cv['cardSlug']] = [
@@ -98,13 +130,14 @@ try {
 
     $cardVersionTags = $pdo->query(
         'SELECT CONCAT(c.slug, "::", s.code, "::", c.pool_series) AS cardVersionId,
-                t.code AS tagCode, cvt.params, cvt.timing
+                t.code AS tagCode, cvt.mode, cvt.params, cvt.timing
          FROM card_version_tags cvt
          JOIN cards c ON c.id = cvt.card_version_id
          JOIN seasons s ON s.id = c.season_id
          JOIN tags t ON t.id = cvt.tag_id'
     )->fetchAll();
     foreach ($cardVersionTags as &$cvt) {
+        $cvt['mode'] = ($cvt['mode'] ?? '') !== '' ? $cvt['mode'] : null;
         $cvt['params'] = $cvt['params'] ? (json_decode((string)$cvt['params'], true) ?: new stdClass()) : new stdClass();
     }
     unset($cvt);

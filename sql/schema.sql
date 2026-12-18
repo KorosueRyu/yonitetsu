@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS cards (
   pool_series ENUM('re', 'shinmaku') NOT NULL DEFAULT 're',
   name VARCHAR(128) NOT NULL,
   reading VARCHAR(128) NULL,
-  kind ENUM('normal', 'trump', 'other') NOT NULL,
+  kind ENUM('normal', 'trump', 'other', 'object') NOT NULL,
   is_extra BOOLEAN NOT NULL DEFAULT FALSE,
   obtain_from VARCHAR(128) NULL,
   card_type ENUM('attack', 'action', 'grant', 'variable', 'other') NOT NULL,
@@ -86,6 +86,26 @@ CREATE TABLE IF NOT EXISTS cards (
   INDEX idx_cards_season_pool (season_id, pool_series),
   CONSTRAINT fk_cards_variant FOREIGN KEY (variant_id) REFERENCES megami_variants(id) ON DELETE CASCADE,
   CONSTRAINT fk_cards_season FOREIGN KEY (season_id) REFERENCES seasons(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS card_version_modes (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  card_version_id BIGINT UNSIGNED NOT NULL,
+  mode VARCHAR(32) NOT NULL,
+  mode_label VARCHAR(64) NOT NULL,
+  sort_order TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  card_type ENUM('attack', 'action', 'grant', 'variable', 'other') NULL,
+  subtypes JSON NULL,
+  ranges JSON NULL,
+  range_min TINYINT NULL,
+  range_max TINYINT NULL,
+  aura_damage TINYINT NULL,
+  life_damage TINYINT NULL,
+  charge_cost TINYINT NULL,
+  effect_text TEXT NOT NULL,
+  UNIQUE KEY uq_cvm_version_mode (card_version_id, mode),
+  INDEX idx_cvm_version (card_version_id),
+  CONSTRAINT fk_cvm_version FOREIGN KEY (card_version_id) REFERENCES cards(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS card_bans (
@@ -113,10 +133,12 @@ CREATE TABLE IF NOT EXISTS card_version_tags (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   card_version_id BIGINT UNSIGNED NOT NULL,
   tag_id BIGINT UNSIGNED NOT NULL,
+  mode VARCHAR(32) NOT NULL DEFAULT '',
   params JSON NULL,
   timing ENUM('before_attack', 'on_attack', 'state') NULL,
   INDEX idx_cvt_tag_version (tag_id, card_version_id),
   INDEX idx_cvt_version (card_version_id),
+  INDEX idx_cvt_version_mode (card_version_id, mode),
   CONSTRAINT fk_cvt_version FOREIGN KEY (card_version_id) REFERENCES cards(id) ON DELETE CASCADE,
   CONSTRAINT fk_cvt_tag FOREIGN KEY (tag_id) REFERENCES tags(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
