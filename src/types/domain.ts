@@ -63,6 +63,22 @@ export interface Card {
   kind: CardKind
   isExtra?: boolean
   obtainFrom?: string | null
+  counterText?: string | null
+}
+
+export interface CardVersionMode {
+  mode: string
+  modeLabel: string
+  sortOrder: number
+  cardType: CardType | null
+  subtypes: string[] | null
+  ranges: number[]
+  rangeMin: number | null
+  rangeMax: number | null
+  auraDamage: number | null
+  lifeDamage: number | null
+  chargeCost: number | null
+  effectText: string
 }
 
 export interface CardVersion {
@@ -90,6 +106,7 @@ export interface CardVersion {
   effectText: string
   sourceRef: string | null
   imagePath: string | null
+  modes?: CardVersionMode[]
 }
 
 export interface CardBan {
@@ -107,13 +124,24 @@ export interface TagDef {
   parentCode?: string | null
   name: string
   description: string | null
+  variantSlugs?: string[]
 }
 
 export interface CardVersionTag {
   cardVersionId: string
   tagCode: string
+  mode?: string | null
   params: Record<string, unknown>
   timing: TimingKind | null
+}
+
+export interface ReactionSpec {
+  cardVersionId: string
+  stepDirection: 'away' | 'toward' | 'both' | null
+  stepWidth: number | null
+  reduceAura: number | null
+  reduceLife: number | null
+  conditionNote: string | null
 }
 
 export interface CounterOverride {
@@ -170,6 +198,7 @@ export interface CatalogData {
   cardBans: CardBan[]
   tags: TagDef[]
   cardVersionTags: CardVersionTag[]
+  reactionSpecs?: ReactionSpec[]
   counterOverrides: CounterOverride[]
   megamiEditorials: MegamiEditorial[]
   cardEditorials: CardEditorial[]
@@ -245,6 +274,7 @@ export interface CardSearchFilter {
   minLifeDamage?: number | null
   maxFlareCost?: number | null
   tagCodes?: string[]
+  mode?: string
   includeObjects?: boolean
   sortBy?: 'name' | 'rangeMin' | 'auraDamage' | 'lifeDamage' | 'flareCost'
 }

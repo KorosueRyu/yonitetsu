@@ -254,9 +254,48 @@ const cardVersions = readCsv('cards.csv').map((r) => {
     effectText: r.effect_text.trim(),
     sourceRef: (r.source_ref || '').trim() || null,
     imagePath: r.image_path.trim() || null,
+    counterText: (r.counter_text || '').trim() || null,
   }
 })
 const versionSet = new Set(cardVersions.map((v) => v.id))
+
+const cardVersionModesPath = path.join(CSV_DIR, 'card_version_modes.csv')
+const modesByVersion = new Map()
+if (fs.existsSync(cardVersionModesPath)) {
+  for (const r of readCsv('card_version_modes.csv')) {
+    const versionId = `${r.card_slug.trim()}::${r.season_code.trim()}::${r.pool_series.trim()}`
+    if (!versionSet.has(versionId)) {
+      throw new Error(`Unknown card_version in card_version_modes.csv: ${versionId} (line ${r.__line})`)
+    }
+    const ranges = parseRanges(r.ranges, r.range_min, r.range_max)
+    const ctRaw = (r.card_type || '').trim()
+    const stRaw = (r.subtypes || '').trim()
+    const modeObj = {
+      mode: r.mode.trim(),
+      modeLabel: r.mode_label.trim(),
+      sortOrder: toNullInt(r.sort_order) ?? 0,
+      cardType: ctRaw !== '' ? normalizeCardType(ctRaw) : null,
+      subtypes: stRaw !== '' ? normalizeSubtypes(stRaw) : null,
+      ranges,
+      rangeMin: ranges.length > 0 ? ranges[0] : null,
+      rangeMax: ranges.length > 0 ? ranges[ranges.length - 1] : null,
+      auraDamage: toNullInt(r.aura_damage),
+      lifeDamage: toNullInt(r.life_damage),
+      chargeCost: toNullInt(r.charge_cost),
+      effectText: (r.effect_text || '').trim(),
+    }
+    const arr = modesByVersion.get(versionId)
+    if (arr) arr.push(modeObj)
+    else modesByVersion.set(versionId, [modeObj])
+  }
+  for (const cv of cardVersions) {
+    const modes = modesByVersion.get(cv.id)
+    if (modes && modes.length > 0) {
+      modes.sort((a, b) => a.sortOrder - b.sortOrder)
+      cv.modes = modes
+    }
+  }
+}
 
 const seasonOrder = new Map(
   [...seasons].sort((a, b) => a.startsOn.localeCompare(b.startsOn)).map((s, idx) => [s.code, idx])
@@ -288,6 +327,7 @@ const cards = [...cardMap.values()].map((cv) => {
     kind: cv.kind,
     isExtra: cv.isExtra,
     obtainFrom: cv.obtainFrom,
+    ...(cv.counterText ? { counterText: cv.counterText } : {}),
   }
 })
 const cardSet = new Set(cards.map((c) => c.slug))
@@ -301,13 +341,22 @@ const cardBans = readCsv('card_bans.csv').map((r) => ({
   sourceUrl: (r.source_url || '').trim() || null,
 }))
 
-const tags = readCsv('tags.csv').map((r) => ({
-  category: r.category.trim(),
-  code: r.code.trim(),
-  parentCode: (r.parent_code || '').trim() || null,
-  name: r.name.trim(),
-  description: r.description.trim() || null,
-}))
+const tags = readCsv('tags.csv').map((r) => {
+  const variantSlugs = toPipeList(r.variant_slugs)
+  for (const vs of variantSlugs) {
+    if (!variantSet.has(vs)) {
+      throw new Error(`Unknown variant_slug in tags.csv: ${vs} (tag: ${r.code})`)
+    }
+  }
+  return {
+    category: r.category.trim(),
+    code: r.code.trim(),
+    parentCode: (r.parent_code || '').trim() || null,
+    name: r.name.trim(),
+    description: r.description.trim() || null,
+    variantSlugs,
+  }
+})
 const tagSet = new Set(tags.map((t) => t.code))
 for (const t of tags) {
   if (t.parentCode && !tagSet.has(t.parentCode)) {
@@ -320,13 +369,36 @@ const cardVersionTags = readCsv('card_version_tags.csv').map((r) => {
   const tagCode = r.tag_code.trim()
   if (!versionSet.has(versionId)) throw new Error(`Unknown card_version in tags: ${versionId} (line ${r.__line})`)
   if (!tagSet.has(tagCode)) throw new Error(`Unknown tag_code: ${tagCode} (line ${r.__line})`)
+  const modeVal = (r.mode || '').trim()
   return {
     cardVersionId: versionId,
     tagCode,
+    ...(modeVal ? { mode: modeVal } : {}),
     params: toJsonOr(r.params_json, {}),
     timing: r.timing.trim() || null,
   }
 })
+
+const reactionSpecsPath = path.join(CSV_DIR, 'reaction_specs.csv')
+const reactionSpecs = fs.existsSync(reactionSpecsPath)
+  ? readCsv('reaction_specs.csv').map((r) => {
+      const cardVersionId = `${r.card_slug.trim()}::${r.season_code.trim()}::${r.pool_series.trim()}`
+      if (!versionSet.has(cardVersionId)) {
+        throw new Error(`Unknown card_version in reaction_specs.csv: ${cardVersionId} (line ${r.__line})`)
+      }
+      const dirRaw = (r.step_direction || '').trim()
+      const stepDirection =
+        dirRaw === 'away' || dirRaw === 'toward' || dirRaw === 'both' ? dirRaw : null
+      return {
+        cardVersionId,
+        stepDirection,
+        stepWidth: toNullInt(r.step_width),
+        reduceAura: toNullInt(r.reduce_aura),
+        reduceLife: toNullInt(r.reduce_life),
+        conditionNote: (r.condition_note || '').trim() || null,
+      }
+    })
+  : []
 
 const counterOverrides = readCsv('counter_overrides.csv').map((r) => {
   const attackVersionId = `${r.attack_card_slug.trim()}::${r.attack_season_code.trim()}::${r.attack_pool_series.trim()}`
@@ -440,6 +512,7 @@ const output = {
   cardBans,
   tags,
   cardVersionTags,
+  reactionSpecs,
   counterOverrides,
   megamiEditorials,
   cardEditorials,

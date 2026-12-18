@@ -217,6 +217,31 @@ if (!in_array('ranges', $cardCols, true)) {
     $pdo->exec('ALTER TABLE cards ADD COLUMN ranges JSON NULL AFTER subtypes');
 }
 
+$pdo->exec("CREATE TABLE IF NOT EXISTS card_version_modes (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  card_version_id BIGINT UNSIGNED NOT NULL,
+  mode VARCHAR(32) NOT NULL,
+  mode_label VARCHAR(64) NOT NULL,
+  sort_order TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  card_type ENUM('attack', 'action', 'grant', 'variable', 'other') NULL,
+  subtypes JSON NULL,
+  ranges JSON NULL,
+  range_min TINYINT NULL,
+  range_max TINYINT NULL,
+  aura_damage TINYINT NULL,
+  life_damage TINYINT NULL,
+  charge_cost TINYINT NULL,
+  effect_text TEXT NOT NULL,
+  UNIQUE KEY uq_cvm_version_mode (card_version_id, mode),
+  INDEX idx_cvm_version (card_version_id),
+  CONSTRAINT fk_cvm_version FOREIGN KEY (card_version_id) REFERENCES cards(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+$cvtCols = $pdo->query('SHOW COLUMNS FROM card_version_tags')->fetchAll(PDO::FETCH_COLUMN);
+if (!in_array('mode', $cvtCols, true)) {
+    $pdo->exec("ALTER TABLE card_version_tags ADD COLUMN mode VARCHAR(32) NOT NULL DEFAULT '' AFTER tag_id, ADD INDEX idx_cvt_version_mode (card_version_id, mode)");
+}
+
 $pdo->beginTransaction();
 
 try {
@@ -348,6 +373,45 @@ try {
         $versionIds["{$cv['card_slug']}::{$cv['season_code']}::{$cv['pool_series']}"] = (int)$cv['id'];
     }
 
+    // 5. card_version_modes (クリーン再投入)
+    $pdo->exec('DELETE FROM card_version_modes');
+    $modesPath = "{$csvDir}/card_version_modes.csv";
+    if (is_file($modesPath)) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO card_version_modes (
+                card_version_id, mode, mode_label, sort_order, card_type, subtypes,
+                ranges, range_min, range_max, aura_damage, life_damage, charge_cost, effect_text
+             ) VALUES (
+                :cv_id, :mode, :mode_label, :sort_order, :card_type, :subtypes,
+                :ranges, :range_min, :range_max, :aura_damage, :life_damage, :charge_cost, :effect_text
+             )'
+        );
+        foreach (read_csv_assoc($modesPath) as $r) {
+            $key = trim($r['card_slug']) . '::' . trim($r['season_code']) . '::' . trim($r['pool_series']);
+            if (!isset($versionIds[$key])) {
+                continue;
+            }
+            $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
+            $ctRaw = trim($r['card_type'] ?? '');
+            $stRaw = trim($r['subtypes'] ?? '');
+            $stmt->execute([
+                ':cv_id' => $versionIds[$key],
+                ':mode' => trim($r['mode']),
+                ':mode_label' => trim($r['mode_label']),
+                ':sort_order' => (int)($r['sort_order'] ?? 0),
+                ':card_type' => $ctRaw !== '' ? normalize_card_type($ctRaw) : null,
+                ':subtypes' => $stRaw !== '' ? normalize_subtypes($stRaw) : null,
+                ':ranges' => json_encode($ranges, JSON_UNESCAPED_UNICODE),
+                ':range_min' => count($ranges) > 0 ? $ranges[0] : null,
+                ':range_max' => count($ranges) > 0 ? $ranges[count($ranges) - 1] : null,
+                ':aura_damage' => null_int($r['aura_damage'] ?? ''),
+                ':life_damage' => null_int($r['life_damage'] ?? ''),
+                ':charge_cost' => null_int($r['charge_cost'] ?? ''),
+                ':effect_text' => trim($r['effect_text'] ?? ''),
+            ]);
+        }
+    }
+
     // 6. card_bans
     $stmt = $pdo->prepare(
         'INSERT INTO card_bans (card_slug, season_id, format, reason)
@@ -385,16 +449,16 @@ try {
     // 9. card_version_tags (クリーン再投入)
     $pdo->exec('DELETE FROM card_version_tags');
     $stmt = $pdo->prepare(
-        'INSERT INTO card_version_tags (card_version_id, tag_id, params, timing)
-         VALUES (:cv_id, :tag_id, :params, :timing)'
+        'INSERT INTO card_version_tags (card_version_id, tag_id, mode, params, timing)
+         VALUES (:cv_id, :tag_id, :mode, :params, :timing)'
     );
     foreach (read_csv_assoc("{$csvDir}/card_version_tags.csv") as $r) {
         $key = trim($r['card_slug']) . '::' . trim($r['season_code']) . '::' . trim($r['pool_series']);
         $params = null_str($r['params_json'] ?? '');
-        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':cv_id' => $versionIds[$key],
             ':tag_id' => $tagIds[trim($r['tag_code'])],
+            ':mode' => trim($r['mode'] ?? ''),
             ':params' => $params,
             ':timing' => null_str($r['timing'] ?? ''),
         ]);

@@ -140,9 +140,10 @@ export function devTaggerPlugin() {
               parent_code: parentCode,
               name,
               description,
+              variant_slugs: String(body.variant_slugs ?? '').trim(),
             }
             const allTags = [...existingTags, newTag]
-            const header = 'category,code,parent_code,name,description'
+            const header = 'category,code,parent_code,name,description,variant_slugs'
             const lines = allTags.map((t) =>
               [
                 escapeCsvCell(t.category ?? ''),
@@ -150,6 +151,7 @@ export function devTaggerPlugin() {
                 escapeCsvCell(t.parent_code ?? ''),
                 escapeCsvCell(t.name ?? ''),
                 escapeCsvCell(t.description ?? ''),
+                escapeCsvCell(t.variant_slugs ?? ''),
               ].join(','),
             )
             const csvText = [header, ...lines].join('\r\n') + '\r\n'
@@ -172,7 +174,7 @@ export function devTaggerPlugin() {
               chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
             }
             const body = JSON.parse(Buffer.concat(chunks).toString('utf8'))
-            const header = 'card_slug,season_code,pool_series,tag_code,params_json,timing'
+            const header = 'card_slug,season_code,pool_series,tag_code,params_json,timing,mode'
             const lines = body.rows.map((r) =>
               [
                 escapeCsvCell(r.card_slug ?? ''),
@@ -181,6 +183,7 @@ export function devTaggerPlugin() {
                 escapeCsvCell(r.tag_code ?? ''),
                 escapeCsvCell(r.params_json ?? '{}'),
                 escapeCsvCell(r.timing ?? ''),
+                escapeCsvCell(r.mode ?? ''),
               ].join(','),
             )
             const csvText = [header, ...lines].join('\r\n') + '\r\n'

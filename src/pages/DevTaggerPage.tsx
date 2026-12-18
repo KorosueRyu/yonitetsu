@@ -9,6 +9,7 @@ interface CsvTagRow {
   tag_code: string
   params_json: string
   timing: string
+  mode?: string
 }
 
 interface CardItem {
@@ -160,6 +161,7 @@ export function DevTaggerPage() {
   const [variantFilter, setVariantFilter] = useState<string>('all')
   const [cardSearch, setCardSearch] = useState('')
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [activeMode, setActiveMode] = useState('')
 
   // Tag picker state
   const [tagDefs, setTagDefs] = useState<TagDef[]>(() => catalog.tags)
@@ -345,6 +347,39 @@ export function DevTaggerPage() {
   const safeIndex = filteredItems.length > 0 ? Math.min(currentIndex, filteredItems.length - 1) : 0
   const currentItem = filteredItems[safeIndex]
 
+  useEffect(() => {
+    if (!currentItem) {
+      if (activeMode !== '') setActiveMode('')
+      return
+    }
+    const modes = currentItem.version.modes ?? []
+    if (activeMode !== '' && !modes.some((m) => m.mode === activeMode)) {
+      setActiveMode('')
+    }
+  }, [currentItem, activeMode])
+
+  const effectiveCurrentItem = useMemo<CardItem | undefined>(() => {
+    if (!currentItem) return undefined
+    if (!activeMode) return currentItem
+    const m = currentItem.version.modes?.find((x) => x.mode === activeMode)
+    if (!m) return currentItem
+    return {
+      ...currentItem,
+      version: {
+        ...currentItem.version,
+        cardType: m.cardType ?? currentItem.version.cardType,
+        subtypes: m.subtypes ?? currentItem.version.subtypes,
+        ranges: m.ranges,
+        rangeMin: m.rangeMin,
+        rangeMax: m.rangeMax,
+        auraDamage: m.auraDamage,
+        lifeDamage: m.lifeDamage,
+        chargeCost: m.chargeCost ?? currentItem.version.chargeCost,
+        effectText: m.effectText || currentItem.version.effectText,
+      },
+    }
+  }, [currentItem, activeMode])
+
   // Tag taxonomy helpers
   const parentCodesWithChildren = useMemo(() => {
     const set = new Set<string>()
@@ -376,19 +411,23 @@ export function DevTaggerPage() {
     return Array.from(set)
   }, [selectableTags])
 
-  const currentAssignedRows = useMemo(() => {
+  const currentAllRows = useMemo(() => {
     if (!currentItem) return []
     return rowsByKey.get(currentItem.key) ?? []
   }, [currentItem, rowsByKey])
+
+  const currentAssignedRows = useMemo(() => {
+    return currentAllRows.filter((r) => (r.mode ?? '') === activeMode)
+  }, [currentAllRows, activeMode])
 
   const currentAssignedCodes = useMemo(() => {
     return new Set(currentAssignedRows.map((r) => r.tag_code))
   }, [currentAssignedRows])
 
   const suggestedCodes = useMemo(() => {
-    if (!currentItem) return []
-    return suggestTagCodes(currentItem, selectableTags)
-  }, [currentItem, selectableTags])
+    if (!effectiveCurrentItem) return []
+    return suggestTagCodes(effectiveCurrentItem, selectableTags)
+  }, [effectiveCurrentItem, selectableTags])
 
   const filteredGroupedTags = useMemo(() => {
     const q = tagSearch.trim().toLowerCase()
@@ -426,7 +465,8 @@ export function DevTaggerPage() {
             r.card_slug === cardSlug &&
             r.season_code === seasonCode &&
             r.pool_series === poolSeries &&
-            r.tag_code === tagCode,
+            r.tag_code === tagCode &&
+            (r.mode ?? '') === activeMode,
         )
         if (exists) {
           return prev.filter(
@@ -435,7 +475,8 @@ export function DevTaggerPage() {
                 r.card_slug === cardSlug &&
                 r.season_code === seasonCode &&
                 r.pool_series === poolSeries &&
-                r.tag_code === tagCode
+                r.tag_code === tagCode &&
+                (r.mode ?? '') === activeMode
               ),
           )
         }
@@ -448,11 +489,12 @@ export function DevTaggerPage() {
             tag_code: tagCode,
             params_json: '{}',
             timing: '',
+            mode: activeMode,
           },
         ]
       })
     },
-    [currentItem, updateRowsAndSave],
+    [currentItem, activeMode, updateRowsAndSave],
   )
 
   const addAllSuggested = useCallback(() => {
@@ -469,9 +511,10 @@ export function DevTaggerPage() {
         tag_code: code,
         params_json: '{}',
         timing: '',
+        mode: activeMode,
       })),
     ])
-  }, [currentItem, suggestedCodes, currentAssignedCodes, updateRowsAndSave])
+  }, [currentItem, activeMode, suggestedCodes, currentAssignedCodes, updateRowsAndSave])
 
   const addFullNegateSet = useCallback(() => {
     if (!currentItem) return
@@ -496,9 +539,10 @@ export function DevTaggerPage() {
         tag_code: code,
         params_json: '{}',
         timing: '',
+        mode: activeMode,
       })),
     ])
-  }, [currentItem, tagDefs, currentAssignedCodes, updateRowsAndSave])
+  }, [currentItem, activeMode, tagDefs, currentAssignedCodes, updateRowsAndSave])
 
   const updateTagMeta = useCallback(
     (tagCode: string, patch: { timing?: string; params_json?: string }, debounceMs = 0) => {
@@ -510,14 +554,15 @@ export function DevTaggerPage() {
             r.card_slug === cardSlug &&
             r.season_code === seasonCode &&
             r.pool_series === poolSeries &&
-            r.tag_code === tagCode
+            r.tag_code === tagCode &&
+            (r.mode ?? '') === activeMode
               ? { ...r, ...patch }
               : r,
           ),
         debounceMs,
       )
     },
-    [currentItem, updateRowsAndSave],
+    [currentItem, activeMode, updateRowsAndSave],
   )
 
   const goNextUntagged = useCallback(() => {
@@ -883,7 +928,7 @@ export function DevTaggerPage() {
                         {st}
                       </span>
                     ))}
-                    {currentItem.version.ranges.length > 0 && (
+                    {(effectiveCurrentItem?.version.ranges.length ?? 0) > 0 && (
                       <span
                         style={{
                           padding: '2px 7px',
@@ -892,11 +937,11 @@ export function DevTaggerPage() {
                           border: '1px solid var(--border)',
                         }}
                       >
-                        間合: {currentItem.version.ranges.join(',')}
+                        間合: {effectiveCurrentItem!.version.ranges.join(',')}
                       </span>
                     )}
-                    {(currentItem.version.auraDamage !== null ||
-                      currentItem.version.lifeDamage !== null) && (
+                    {(effectiveCurrentItem?.version.auraDamage !== null ||
+                      effectiveCurrentItem?.version.lifeDamage !== null) && (
                       <span
                         style={{
                           padding: '2px 7px',
@@ -905,7 +950,7 @@ export function DevTaggerPage() {
                           border: '1px solid var(--border)',
                         }}
                       >
-                        {currentItem.version.auraDamage ?? '-'} / {currentItem.version.lifeDamage ?? '-'}
+                        {effectiveCurrentItem?.version.auraDamage ?? '-'} / {effectiveCurrentItem?.version.lifeDamage ?? '-'}
                       </span>
                     )}
                     {currentItem.version.flareCost !== null && (
@@ -936,6 +981,49 @@ export function DevTaggerPage() {
                 </div>
               </div>
 
+              {(currentItem.version.modes?.length ?? 0) > 0 && (
+                <div
+                  style={{
+                    marginTop: 12,
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 6,
+                    alignItems: 'center',
+                  }}
+                >
+                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>タグ対象状態：</span>
+                  {[
+                    { code: '', label: '共通' },
+                    ...(currentItem.version.modes ?? []).map((m) => ({
+                      code: m.mode,
+                      label: `${m.modeLabel}状態`,
+                    })),
+                  ].map((opt) => {
+                    const cnt = currentAllRows.filter((r) => (r.mode ?? '') === opt.code).length
+                    const isSelected = activeMode === opt.code
+                    return (
+                      <button
+                        key={opt.code || '_common'}
+                        type="button"
+                        onClick={() => setActiveMode(opt.code)}
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: 6,
+                          border: isSelected ? '1px solid var(--primary)' : '1px solid var(--border)',
+                          background: isSelected ? 'var(--primary)' : 'var(--surface-alt)',
+                          color: isSelected ? '#fff' : 'var(--text)',
+                          fontSize: 12,
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {opt.label} ({cnt})
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+
               <div
                 style={{
                   marginTop: 14,
@@ -948,7 +1036,7 @@ export function DevTaggerPage() {
                   lineHeight: 1.6,
                 }}
               >
-                {currentItem.version.effectText || '（効果テキストなし）'}
+                {effectiveCurrentItem?.version.effectText || '（効果テキストなし）'}
               </div>
             </div>
 
