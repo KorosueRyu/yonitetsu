@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { AttackCounterTable, ReactionNegationTable } from '../components/CounterTables'
 import { FormatUnavailableBanner } from '../components/FormatUnavailableBanner'
 import { KeywordText } from '../components/KeywordText'
 import { Layout } from '../components/Layout'
 import { CompactRangeMap, RangeMapBar } from '../components/RangeMapBar'
+import { RechargeInfo, isEmptyAttackEffect } from '../components/RechargeInfo'
+import { VariantCardGroupTables, resolveVariantCardList } from '../components/VariantCardTables'
 import { useApp } from '../context/AppContext'
 import {
   cardHasVariant,
@@ -11,12 +13,16 @@ import {
   cardTypeLabel,
   formatConditionTags,
   formatDamage,
+  formatDamageParts,
   formatLabel,
   formatMegamiDisplayName,
   formatRange,
   generateAttackCounters,
   generateReactionNegations,
   getResolvedCards,
+  getVariantShortCode,
+  isOriginCardUsableInAnother,
+  isOriginVariant,
   isVariantAvailable,
   parseObtainFrom,
   resolveCardForMode,
@@ -88,15 +94,15 @@ export function CardListPage() {
   const [tagFilterOpen, setTagFilterOpen] = useState(() =>
     Boolean(
       selectedTags.length > 0 ||
-        selectedKinds.length > 0 ||
-        selectedCardTypes.length > 0 ||
-        selectedSubtypes.length > 0 ||
-        selectedModes.length > 0
+      selectedKinds.length > 0 ||
+      selectedCardTypes.length > 0 ||
+      selectedSubtypes.length > 0 ||
+      selectedModes.length > 0
     )
   )
 
   useEffect(() => {
-    document.title = 'カード図鑑・詳細検索｜ふるよに徹底攻略'
+    document.title = 'カード図鑑｜ふるよに徹底攻略'
   }, [])
 
   const parsedRanges = useMemo(() => {
@@ -150,7 +156,7 @@ export function CardListPage() {
     const qs = p.toString()
     const nextUrl = qs ? `/card/?${qs}` : '/card/'
     if (window.location.pathname + window.location.search !== nextUrl) {
-      navigate(nextUrl, { replace: true })
+      navigate(nextUrl, { replace: true, scroll: false })
     }
   }, [
     query,
@@ -170,6 +176,7 @@ export function CardListPage() {
   ])
 
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
+  const variantMap = useMemo(() => new Map(catalog.variants.map((v) => [v.slug, v])), [catalog.variants])
   const availableVariants = useMemo(
     () => catalog.variants.filter((v) => isVariantAvailable(catalog, v.slug, format, seasonCode)),
     [catalog, format, seasonCode]
@@ -394,10 +401,10 @@ export function CardListPage() {
   })
 
   return (
-    <Layout breadcrumbs={[{ label: 'カード図鑑・詳細検索' }]}>
+    <Layout breadcrumbs={[{ label: 'カード図鑑' }]}>
       <section className="panel">
         <div className="panel-header">
-          <h1>カード図鑑・詳細検索（{formatLabel(format)}）</h1>
+          <h1>カード図鑑（{formatLabel(format)}）</h1>
           <div className="inline-actions">
             <button
               type="button"
@@ -609,244 +616,244 @@ export function CardListPage() {
                       selectedSubtypes.length +
                       selectedModes.length >
                       0 && (
-                      <span className="tag-group-badge">
-                        選択中:{' '}
-                        {selectedTags.length +
-                          selectedKinds.length +
-                          selectedCardTypes.length +
-                          selectedSubtypes.length +
-                          selectedModes.length}
-                      </span>
-                    )}
+                        <span className="tag-group-badge">
+                          選択中:{' '}
+                          {selectedTags.length +
+                            selectedKinds.length +
+                            selectedCardTypes.length +
+                            selectedSubtypes.length +
+                            selectedModes.length}
+                        </span>
+                      )}
                   </button>
                 </div>
                 {tagFilterOpen && (
                   <div className="filter-section-body">
                     <div className="tag-filter-section">
-              <div className="tag-filter-toolbar">
-                <span className="muted">効果・対応能力・条件タグ（AND検索）：</span>
-                <input
-                  type="text"
-                  className="tag-filter-search"
-                  value={tagFilterQuery}
-                  onChange={(e) => setTagFilterQuery(e.target.value)}
-                  placeholder="タグ名で絞り込み..."
-                />
-                <button
-                  type="button"
-                  className="btn-link btn-xs"
-                  onClick={() => setAllTagGroups(true)}
-                >
-                  すべて開く
-                </button>
-                <button
-                  type="button"
-                  className="btn-link btn-xs"
-                  onClick={() => setAllTagGroups(false)}
-                >
-                  すべて閉じる
-                </button>
-              </div>
-              <div className="tag-group-list">
-                {(() => {
-                  const coreRows: Array<{
-                    label: string
-                    items: Array<{ code: string; name: string; checked: boolean; onToggle: () => void }>
-                  }> = [
-                      {
-                        label: '分類',
-                        items: (['normal', 'trump', 'extra', 'object', 'other'] as const).map((k) => ({
-                          code: k,
-                          name: kindLabelMap[k],
-                          checked: selectedKinds.includes(k),
-                          onToggle: () => toggleInList<string>(setSelectedKinds, k),
-                        })),
-                      },
-                      {
-                        label: 'カードタイプ',
-                        items: (['attack', 'action', 'grant', 'variable', 'other'] as const).map((ct) => ({
-                          code: ct,
-                          name: cardTypeLabel(ct),
-                          checked: selectedCardTypes.includes(ct),
-                          onToggle: () => toggleInList(setSelectedCardTypes, ct),
-                        })),
-                      },
-                      {
-                        label: 'サブタイプ',
-                        items: (['reaction', 'full_power', 'variable'] as const).map((st) => ({
-                          code: st,
-                          name: subtypeLabel(st),
-                          checked: selectedSubtypes.includes(st),
-                          onToggle: () => toggleInList<string>(setSelectedSubtypes, st),
-                        })),
-                      },
-                      {
-                        label: '状態',
-                        items: (['closed', 'open', 'normal', 'full_power'] as const).map((md) => ({
-                          code: md,
-                          name: modeLabelMap[md],
-                          checked: selectedModes.includes(md),
-                          onToggle: () => toggleInList<string>(setSelectedModes, md),
-                        })),
-                      },
-                    ]
-                  const q = tagFilterQuery.trim().toLowerCase()
-                  const visibleCoreRows = coreRows
-                    .map((r) => ({
-                      ...r,
-                      items: q
-                        ? r.items.filter(
-                          (it) =>
-                            it.name.toLowerCase().includes(q) ||
-                            it.code.toLowerCase().includes(q) ||
-                            r.label.toLowerCase().includes(q),
-                        )
-                        : r.items,
-                    }))
-                    .filter((r) => r.items.length > 0)
-                  if (q && visibleCoreRows.length === 0) return null
-
-                  const selectedCoreCount =
-                    selectedKinds.length +
-                    selectedCardTypes.length +
-                    selectedSubtypes.length +
-                    selectedModes.length
-                  const isCoreOpen = q ? true : Boolean(openTagGroups._core_attrs)
-
-                  return (
-                    <div className="tag-group-box">
-                      <div className="tag-group-header-row">
+                      <div className="tag-filter-toolbar">
+                        <span className="muted">効果・対応能力・条件タグ（AND検索）：</span>
+                        <input
+                          type="text"
+                          className="tag-filter-search"
+                          value={tagFilterQuery}
+                          onChange={(e) => setTagFilterQuery(e.target.value)}
+                          placeholder="タグ名で絞り込み..."
+                        />
                         <button
                           type="button"
-                          className="tag-group-header"
-                          onClick={() => toggleTagGroup('_core_attrs')}
-                          aria-expanded={isCoreOpen}
+                          className="btn-link btn-xs"
+                          onClick={() => setAllTagGroups(true)}
                         >
-                          <span className="tag-group-arrow">{isCoreOpen ? '▼' : '▶'}</span>
-                          <span className="tag-group-title">分類・カードタイプ・サブタイプ・状態</span>
-                          <span className="tag-group-count">
-                            ({visibleCoreRows.reduce((s, r) => s + r.items.length, 0)})
-                          </span>
-                          {selectedCoreCount > 0 && (
-                            <span className="tag-group-badge">選択中: {selectedCoreCount}</span>
-                          )}
-                        </button>
-                        {selectedCoreCount > 0 && (
-                          <button
-                            type="button"
-                            className="btn-link btn-xs tag-group-select-all"
-                            onClick={() => {
-                              setSelectedKinds([])
-                              setSelectedCardTypes([])
-                              setSelectedSubtypes([])
-                              setSelectedModes([])
-                            }}
-                          >
-                            全解除
-                          </button>
-                        )}
-                      </div>
-                      {isCoreOpen && (
-                        <div className="tag-check-rows">
-                          {visibleCoreRows.map((row) => (
-                            <div key={row.label} className="tag-check-grid">
-                              <span className="tag-row-label">{row.label}</span>
-                              {row.items.map((it) => (
-                                <label key={`${row.label}-${it.code}`} className="tag-check-pill">
-                                  <input
-                                    type="checkbox"
-                                    checked={it.checked}
-                                    onChange={it.onToggle}
-                                  />
-                                  {it.name}
-                                </label>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )
-                })()}
-                {tagGroups.map((group) => {
-                  const q = tagFilterQuery.trim().toLowerCase()
-                  const visibleRows = group.rows
-                    .map((row) => ({
-                      ...row,
-                      tags: q
-                        ? row.label.toLowerCase().includes(q)
-                          ? row.tags
-                          : row.tags.filter(
-                              (t) =>
-                                t.name.toLowerCase().includes(q) ||
-                                t.code.toLowerCase().includes(q),
-                            )
-                        : row.tags,
-                    }))
-                    .filter((row) => row.tags.length > 0)
-                  const visibleTags = visibleRows.flatMap((row) => row.tags)
-                  if (q && visibleTags.length === 0) return null
-
-                  const selectedInGroup = group.allTags.filter((t) =>
-                    selectedTags.includes(t.code),
-                  ).length
-                  const visibleCodes = visibleTags.map((t) => t.code)
-                  const allVisibleSelected =
-                    visibleCodes.length > 0 &&
-                    visibleCodes.every((c) => selectedTags.includes(c))
-                  const isOpen = q ? true : Boolean(openTagGroups[group.code])
-
-                  return (
-                    <div key={group.code} className="tag-group-box">
-                      <div className="tag-group-header-row">
-                        <button
-                          type="button"
-                          className="tag-group-header"
-                          onClick={() => toggleTagGroup(group.code)}
-                          aria-expanded={isOpen}
-                        >
-                          <span className="tag-group-arrow">{isOpen ? '▼' : '▶'}</span>
-                          <span className="tag-group-title">{group.name}</span>
-                          <span className="tag-group-count">({visibleTags.length})</span>
-                          {selectedInGroup > 0 && (
-                            <span className="tag-group-badge">選択中: {selectedInGroup}</span>
-                          )}
+                          すべて開く
                         </button>
                         <button
                           type="button"
-                          className="btn-link btn-xs tag-group-select-all"
-                          onClick={() => toggleTagGroupSelection(visibleCodes)}
+                          className="btn-link btn-xs"
+                          onClick={() => setAllTagGroups(false)}
                         >
-                          {allVisibleSelected ? '全解除' : '全選択'}
+                          すべて閉じる
                         </button>
                       </div>
-                      {isOpen && (
-                        <div className="tag-check-rows">
-                          {visibleRows.map((row) => (
-                            <div key={row.key} className="tag-check-grid">
-                              {row.label && <span className="tag-row-label">{row.label}</span>}
-                              {row.tags.map((t) => (
-                                <label
-                                  key={t.code}
-                                  className="tag-check-pill"
-                                  title={t.description ?? ''}
+                      <div className="tag-group-list">
+                        {(() => {
+                          const coreRows: Array<{
+                            label: string
+                            items: Array<{ code: string; name: string; checked: boolean; onToggle: () => void }>
+                          }> = [
+                              {
+                                label: '分類',
+                                items: (['normal', 'trump', 'extra', 'object', 'other'] as const).map((k) => ({
+                                  code: k,
+                                  name: kindLabelMap[k],
+                                  checked: selectedKinds.includes(k),
+                                  onToggle: () => toggleInList<string>(setSelectedKinds, k),
+                                })),
+                              },
+                              {
+                                label: 'カードタイプ',
+                                items: (['attack', 'action', 'grant', 'variable', 'other'] as const).map((ct) => ({
+                                  code: ct,
+                                  name: cardTypeLabel(ct),
+                                  checked: selectedCardTypes.includes(ct),
+                                  onToggle: () => toggleInList(setSelectedCardTypes, ct),
+                                })),
+                              },
+                              {
+                                label: 'サブタイプ',
+                                items: (['reaction', 'full_power', 'variable'] as const).map((st) => ({
+                                  code: st,
+                                  name: subtypeLabel(st),
+                                  checked: selectedSubtypes.includes(st),
+                                  onToggle: () => toggleInList<string>(setSelectedSubtypes, st),
+                                })),
+                              },
+                              {
+                                label: '状態',
+                                items: (['closed', 'open', 'normal', 'full_power'] as const).map((md) => ({
+                                  code: md,
+                                  name: modeLabelMap[md],
+                                  checked: selectedModes.includes(md),
+                                  onToggle: () => toggleInList<string>(setSelectedModes, md),
+                                })),
+                              },
+                            ]
+                          const q = tagFilterQuery.trim().toLowerCase()
+                          const visibleCoreRows = coreRows
+                            .map((r) => ({
+                              ...r,
+                              items: q
+                                ? r.items.filter(
+                                  (it) =>
+                                    it.name.toLowerCase().includes(q) ||
+                                    it.code.toLowerCase().includes(q) ||
+                                    r.label.toLowerCase().includes(q),
+                                )
+                                : r.items,
+                            }))
+                            .filter((r) => r.items.length > 0)
+                          if (q && visibleCoreRows.length === 0) return null
+
+                          const selectedCoreCount =
+                            selectedKinds.length +
+                            selectedCardTypes.length +
+                            selectedSubtypes.length +
+                            selectedModes.length
+                          const isCoreOpen = q ? true : Boolean(openTagGroups._core_attrs)
+
+                          return (
+                            <div className="tag-group-box">
+                              <div className="tag-group-header-row">
+                                <button
+                                  type="button"
+                                  className="tag-group-header"
+                                  onClick={() => toggleTagGroup('_core_attrs')}
+                                  aria-expanded={isCoreOpen}
                                 >
-                                  <input
-                                    type="checkbox"
-                                    checked={selectedTags.includes(t.code)}
-                                    onChange={() => toggleTag(t.code)}
-                                  />
-                                  {t.name}
-                                </label>
-                              ))}
+                                  <span className="tag-group-arrow">{isCoreOpen ? '▼' : '▶'}</span>
+                                  <span className="tag-group-title">分類・カードタイプ・サブタイプ・状態</span>
+                                  <span className="tag-group-count">
+                                    ({visibleCoreRows.reduce((s, r) => s + r.items.length, 0)})
+                                  </span>
+                                  {selectedCoreCount > 0 && (
+                                    <span className="tag-group-badge">選択中: {selectedCoreCount}</span>
+                                  )}
+                                </button>
+                                {selectedCoreCount > 0 && (
+                                  <button
+                                    type="button"
+                                    className="btn-link btn-xs tag-group-select-all"
+                                    onClick={() => {
+                                      setSelectedKinds([])
+                                      setSelectedCardTypes([])
+                                      setSelectedSubtypes([])
+                                      setSelectedModes([])
+                                    }}
+                                  >
+                                    全解除
+                                  </button>
+                                )}
+                              </div>
+                              {isCoreOpen && (
+                                <div className="tag-check-rows">
+                                  {visibleCoreRows.map((row) => (
+                                    <div key={row.label} className="tag-check-grid">
+                                      <span className="tag-row-label">{row.label}</span>
+                                      {row.items.map((it) => (
+                                        <label key={`${row.label}-${it.code}`} className="tag-check-pill">
+                                          <input
+                                            type="checkbox"
+                                            checked={it.checked}
+                                            onChange={it.onToggle}
+                                          />
+                                          {it.name}
+                                        </label>
+                                      ))}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
+                          )
+                        })()}
+                        {tagGroups.map((group) => {
+                          const q = tagFilterQuery.trim().toLowerCase()
+                          const visibleRows = group.rows
+                            .map((row) => ({
+                              ...row,
+                              tags: q
+                                ? row.label.toLowerCase().includes(q)
+                                  ? row.tags
+                                  : row.tags.filter(
+                                    (t) =>
+                                      t.name.toLowerCase().includes(q) ||
+                                      t.code.toLowerCase().includes(q),
+                                  )
+                                : row.tags,
+                            }))
+                            .filter((row) => row.tags.length > 0)
+                          const visibleTags = visibleRows.flatMap((row) => row.tags)
+                          if (q && visibleTags.length === 0) return null
+
+                          const selectedInGroup = group.allTags.filter((t) =>
+                            selectedTags.includes(t.code),
+                          ).length
+                          const visibleCodes = visibleTags.map((t) => t.code)
+                          const allVisibleSelected =
+                            visibleCodes.length > 0 &&
+                            visibleCodes.every((c) => selectedTags.includes(c))
+                          const isOpen = q ? true : Boolean(openTagGroups[group.code])
+
+                          return (
+                            <div key={group.code} className="tag-group-box">
+                              <div className="tag-group-header-row">
+                                <button
+                                  type="button"
+                                  className="tag-group-header"
+                                  onClick={() => toggleTagGroup(group.code)}
+                                  aria-expanded={isOpen}
+                                >
+                                  <span className="tag-group-arrow">{isOpen ? '▼' : '▶'}</span>
+                                  <span className="tag-group-title">{group.name}</span>
+                                  <span className="tag-group-count">({visibleTags.length})</span>
+                                  {selectedInGroup > 0 && (
+                                    <span className="tag-group-badge">選択中: {selectedInGroup}</span>
+                                  )}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn-link btn-xs tag-group-select-all"
+                                  onClick={() => toggleTagGroupSelection(visibleCodes)}
+                                >
+                                  {allVisibleSelected ? '全解除' : '全選択'}
+                                </button>
+                              </div>
+                              {isOpen && (
+                                <div className="tag-check-rows">
+                                  {visibleRows.map((row) => (
+                                    <div key={row.key} className="tag-check-grid">
+                                      {row.label && <span className="tag-row-label">{row.label}</span>}
+                                      {row.tags.map((t) => (
+                                        <label
+                                          key={t.code}
+                                          className="tag-check-pill"
+                                          title={t.description ?? ''}
+                                        >
+                                          <input
+                                            type="checkbox"
+                                            checked={selectedTags.includes(t.code)}
+                                            onChange={() => toggleTag(t.code)}
+                                          />
+                                          {t.name}
+                                        </label>
+                                      ))}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
                     </div>
                   </div>
                 )}
@@ -892,85 +899,196 @@ export function CardListPage() {
                 <th>メガミ</th>
                 <th>種別</th>
                 <th>消費</th>
-                <th>適正間合</th>
-                <th>ダメージ・納</th>
+                <th className="col-damage">ダメージ・納</th>
                 <th>効果要約</th>
               </tr>
             </thead>
             <tbody>
-              {results.map((item) => (
-                <tr key={item.card.slug} className={`card-type-${item.version.cardType}`}>
-                  <td data-label="カード名">
-                    <AppLink to={`/card/${item.card.slug}`} className="strong-link">
-                      {item.card.name}
-                    </AppLink>
-                    {item.isBanned && <span className="mini-tag ban-tag">禁止</span>}
-                  </td>
-                  <td data-label="メガミ">
-                    <AppLink to={`/megami/${item.variant.slug}`} className="megami-cell-link">
-                      {item.variant.sdImagePath && (
-                        <img src={item.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
-                      )}
-                      <span>
-                        {formatMegamiDisplayName(item.megami.name, item.variant)}
-                      </span>
-                    </AppLink>
-                  </td>
-                  <td data-label="種別">
-                    <div className="badge-row">
-                      <span className={`kind-badge ${item.card.kind}`}>
-                        {cardKindLabel(item.card.kind)}
-                      </span>
-                      <span className={`type-badge type-${item.version.cardType}`}>
-                        {cardTypeLabel(item.version.cardType)}
-                      </span>
-                      {item.version.subtypes.map((s) => (
-                        <span key={s} className={`mini-tag sub-${s}`}>
-                          {subtypeLabel(s)}
-                        </span>
-                      ))}
-                    </div>
-                  </td>
-                  <td
-                    data-label="消費"
-                    className={`mono${item.card.kind !== 'trump' ? ' mobile-empty-hide' : ''}`}
-                  >
-                    {item.card.kind === 'trump'
-                      ? item.version.flareCost !== null
-                        ? item.version.flareCost
-                        : '-'
-                      : '-'}
-                  </td>
-                  <td
-                    data-label="適正間合"
-                    className={formatRange(item.version) === '-' ? 'mobile-empty-hide' : undefined}
-                  >
-                    <CompactRangeMap version={item.version} />
-                  </td>
-                  <td
-                    data-label={
-                      item.version.cardType === 'attack'
-                        ? 'ダメージ'
-                        : item.version.cardType === 'grant'
-                          ? '納'
-                          : 'ダメージ・納'
-                    }
-                    className="mono"
-                  >
-                    {item.version.cardType === 'attack' ? (
-                      formatDamage(item.version)
-                    ) : item.version.chargeCost !== null ? (
-                      <>
-                        <span className="desktop-only-inline">納</span>
-                        {item.version.chargeCost}
-                      </>
-                    ) : (
-                      '-'
+              {results.map((item) => {
+                const hasRange = formatRange(item.version) !== '-'
+                return (
+                  <Fragment key={item.card.slug}>
+                    <tr className={`card-type-${item.version.cardType}`}>
+                      <td data-label="カード名" rowSpan={hasRange ? 2 : undefined}>
+                        <AppLink to={`/card/${item.card.slug}`} className="strong-link">
+                          {item.card.name}
+                        </AppLink>
+                        {item.isBanned && <span className="mini-tag ban-tag">禁止</span>}
+                      </td>
+                      <td data-label="メガミ" rowSpan={hasRange ? 2 : undefined}>
+                        {(() => {
+                          const appearanceVariantSlugs = (item.card.appearances ?? [])
+                            .map((a) => a.variantSlug)
+                            .filter(
+                              (vs) =>
+                                vs !== item.variant.slug &&
+                                isVariantAvailable(catalog, vs, format, seasonCode)
+                            )
+                          const inheritedAnotherSlugs = isOriginVariant(item.variant.variantType)
+                            ? catalog.variants
+                              .filter(
+                                (av) =>
+                                  av.megamiSlug === item.variant.megamiSlug &&
+                                  !isOriginVariant(av.variantType) &&
+                                  av.slug !== item.variant.slug &&
+                                  isVariantAvailable(catalog, av.slug, format, seasonCode) &&
+                                  isOriginCardUsableInAnother(
+                                    catalog,
+                                    item.card,
+                                    item.variant.slug,
+                                    av.slug
+                                  )
+                              )
+                              .map((av) => av.slug)
+                            : []
+                          const otherVariants = [
+                            ...new Set([...appearanceVariantSlugs, ...inheritedAnotherSlugs]),
+                          ]
+                            .map((vs) => variantMap.get(vs))
+                            .filter((v): v is NonNullable<typeof v> => Boolean(v))
+
+                          return (
+                            <div className="megami-cell-stack">
+                              <AppLink to={`/megami/${item.variant.slug}`} className="megami-cell-link">
+                                {(() => {
+                                  const label = formatMegamiDisplayName(
+                                    item.megami.name,
+                                    item.variant,
+                                    false
+                                  )
+                                  const idx = label.indexOf('【')
+                                  if (idx === -1) return <span>{label}</span>
+                                  return (
+                                    <span className="megami-name-wrap">
+                                      <span className="nowrap">{label.slice(0, idx)}</span>
+                                      <span className="nowrap">{label.slice(idx)}</span>
+                                    </span>
+                                  )
+                                })()}
+                              </AppLink>
+                              {otherVariants.length > 0 && (
+                                <div className="megami-also-variants">
+                                  {otherVariants.map((av) => {
+                                    const am = megamiMap.get(av.megamiSlug)
+                                    const fullName = am ? formatMegamiDisplayName(am.name, av) : av.slug
+                                    const shortLabel =
+                                      av.megamiSlug === item.megami.slug
+                                        ? av.weapon || getVariantShortCode(av) || av.title || av.slug
+                                        : am
+                                          ? formatMegamiDisplayName(am.name, av, false)
+                                          : av.slug
+                                    return (
+                                      <AppLink
+                                        key={av.slug}
+                                        to={`/megami/${av.slug}`}
+                                        className="variant-chip-link"
+                                        title={fullName}
+                                      >
+                                        {shortLabel}
+                                      </AppLink>
+                                    )
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })()}
+                      </td>
+                      <td data-label="種別">
+                        <div className="badge-row">
+                          <span className={`kind-badge ${item.card.kind}`}>
+                            {cardKindLabel(item.card.kind)}
+                          </span>
+                          <span className={`type-badge type-${item.version.cardType}`}>
+                            {cardTypeLabel(item.version.cardType)}
+                          </span>
+                          {item.version.subtypes.map((s) => (
+                            <span key={s} className={`mini-tag sub-${s}`}>
+                              {subtypeLabel(s)}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td
+                        data-label="消費"
+                        className={`mono${item.card.kind !== 'trump' ? ' mobile-empty-hide' : ''}`}
+                      >
+                        {item.card.kind === 'trump'
+                          ? item.version.flareCost !== null
+                            ? item.version.flareCost
+                            : '-'
+                          : '-'}
+                      </td>
+                      <td
+                        data-label={
+                          item.version.cardType === 'attack'
+                            ? 'ダメージ'
+                            : item.version.cardType === 'grant'
+                              ? '納'
+                              : 'ダメージ・納'
+                        }
+                        className="mono col-damage"
+                      >
+                        {item.version.cardType === 'attack' ? (
+                          (() => {
+                            const parts = formatDamageParts(item.version)
+                            if (parts.length === 0) return '-'
+                            if (parts.length === 1) return <span className="nowrap">{parts[0]}</span>
+                            return (
+                              <span className="damage-mode-list">
+                                {parts.map((part, idx) => (
+                                  <span key={idx} className="damage-mode-item nowrap">
+                                    {part}
+                                    {idx < parts.length - 1 && (
+                                      <span className="mobile-only-inline">{'\u00A0/\u00A0'}</span>
+                                    )}
+                                  </span>
+                                ))}
+                              </span>
+                            )
+                          })()
+                        ) : item.version.chargeCost !== null ? (
+                          <span className="nowrap">
+                            <span className="desktop-only-inline">納</span>
+                            {item.version.chargeCost}
+                          </span>
+                        ) : (
+                          '-'
+                        )}
+                      </td>
+                      <td
+                        data-label="適正間合"
+                        className={`desktop-hide${!hasRange ? ' mobile-empty-hide' : ''}`}
+                      >
+                        <CompactRangeMap version={item.version} />
+                      </td>
+                      <td
+                        data-label="効果要約"
+                        rowSpan={hasRange ? 2 : undefined}
+                        className={
+                          isEmptyAttackEffect(item.version, item.tags) ? 'mobile-empty-hide' : undefined
+                        }
+                      >
+                        <div className="effect-cell-stack">
+                          <div>{item.version.effectText}</div>
+                          <RechargeInfo
+                            tags={item.tags}
+                            rechargeCondition={item.version.rechargeCondition}
+                            className="recharge-cell recharge-cell-below"
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                    {hasRange && (
+                      <tr className={`card-type-${item.version.cardType} card-range-subrow`}>
+                        <td colSpan={3} className="card-range-subcell">
+                          <CompactRangeMap version={item.version} />
+                        </td>
+                      </tr>
                     )}
-                  </td>
-                  <td data-label="効果要約">{item.version.effectText}</td>
-                </tr>
-              ))}
+                  </Fragment>
+                )
+              })}
             </tbody>
           </table>
         </div>
@@ -993,10 +1111,27 @@ export function CardDetailPage({ slug }: { slug: string }) {
   const [selfFilter2, setSelfFilter2] = useState('')
   const [selectedMode, setSelectedMode] = useState('')
   const [includeGeneratedObjectCounters, setIncludeGeneratedObjectCounters] = useState(false)
+  const [otherCardsOpen, setOtherCardsOpen] = useState(true)
 
   const card = catalog.cards.find((c) => c.slug === slug)
   const variant = card ? catalog.variants.find((v) => v.slug === card.variantSlug) : undefined
   const megami = variant ? catalog.megami.find((m) => m.slug === variant.megamiSlug) : undefined
+  const originVariant =
+    variant && !isOriginVariant(variant.variantType)
+      ? catalog.variants.find(
+        (v) => v.megamiSlug === variant.megamiSlug && isOriginVariant(v.variantType)
+      )
+      : undefined
+  const replacedOriginCard =
+    card && originVariant && !card.isExtra && card.kind !== 'object'
+      ? catalog.cards.find(
+        (c) =>
+          cardHasVariant(c, originVariant.slug) &&
+          c.slot === card.slot &&
+          !c.isExtra &&
+          c.kind !== 'object'
+      )
+      : undefined
 
   useEffect(() => {
     if (card && megami) {
@@ -1102,9 +1237,9 @@ export function CardDetailPage({ slug }: { slug: string }) {
       (p.deck?.normals.includes(card.slug) || p.deck?.trumps.includes(card.slug))
   )
 
-  const siblingCards = catalog.cards.filter(
-    (c) => cardHasVariant(c, variant.slug) && c.slug !== card.slug
-  )
+  const otherVariantCards = resolveVariantCardList(catalog, variant, format, seasonCode).filter(
+      (x) => x.card.slug !== card.slug
+    )
 
   const generatedAttackObjects = allCardsIncludingUnavailable.filter(
     (c) => c.card.kind === 'object' && parseObtainFrom(c.card.obtainFrom).includes(card.slug)
@@ -1168,30 +1303,24 @@ export function CardDetailPage({ slug }: { slug: string }) {
                   )
                 }
               )}
-              <span> ／ </span>
-              <AppLink to={`/card/?kind=${card.kind}`} className={`kind-badge ${card.kind}`}>
-                {cardKindLabel(card.kind)}
-              </AppLink>
-              <AppLink
-                to={`/card/?type=${resolved.version.cardType}`}
-                className={`type-badge type-${resolved.version.cardType}`}
-              >
-                {cardTypeLabel(resolved.version.cardType)}
-              </AppLink>
-              {resolved.version.subtypes.map((s) => (
-                <AppLink key={s} to={`/card/?sub=${s}`} className={`mini-tag sub-${s}`}>
-                  {subtypeLabel(s)}
-                </AppLink>
-              ))}
             </p>
           </div>
         </div>
-
         <div className="entity-hero-grid mt-md">
           <div>
             <div className="table-wrap">
               <table className="kv-table kv-vertical">
                 <tbody>
+                  {replacedOriginCard && (
+                    <tr>
+                      <th>差し替え元</th>
+                      <td>
+                        <AppLink to={`/card/${replacedOriginCard.slug}`} className="strong-link">
+                          {replacedOriginCard.name}
+                        </AppLink>
+                      </td>
+                    </tr>
+                  )}
                   <tr>
                     <th>種別</th>
                     <td>
@@ -1220,7 +1349,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
                         <td className="mono">{formatRange(resolved.version)}</td>
                       </tr>
                       <tr>
-                        <th>オーラ / ライフダメージ</th>
+                        <th>ダメージ</th>
                         <td className="mono">{formatDamage(resolved.version)}</td>
                       </tr>
                     </>
@@ -1236,11 +1365,11 @@ export function CardDetailPage({ slug }: { slug: string }) {
                       <tr>
                         <th>再起条件</th>
                         <td>
-                          {resolved.version.rechargeCondition ? (
-                            <KeywordText text={resolved.version.rechargeCondition} />
-                          ) : (
-                            '-'
-                          )}
+                          <RechargeInfo
+                            tags={resolved.tags}
+                            rechargeCondition={resolved.version.rechargeCondition}
+                            emptyFallback="-"
+                          />
                         </td>
                       </tr>
                     </>
@@ -1400,7 +1529,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
                         <td className="mono">{formatRange(obj.version)}</td>
                       </tr>
                       <tr>
-                        <th>オーラ / ライフダメージ</th>
+                        <th>ダメージ</th>
                         <td className="mono">{formatDamage(obj.version)}</td>
                       </tr>
                       {obj.version.effectText && (
@@ -1611,14 +1740,18 @@ export function CardDetailPage({ slug }: { slug: string }) {
       </section>
 
       <section className="panel">
-        <h2>{megami.name} の他のカード</h2>
-        <div className="chip-bar">
-          {siblingCards.map((sc) => (
-            <AppLink key={sc.slug} to={`/card/${sc.slug}`} className="chip-link">
-              {sc.name}
-            </AppLink>
-          ))}
-        </div>
+          <div className="panel-header">
+            <h2>{formatMegamiDisplayName(megami.name, variant)} の他のカード</h2>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setOtherCardsOpen((prev) => !prev)}
+              aria-expanded={otherCardsOpen}
+            >
+              {otherCardsOpen ? '閉じる' : '開く'}
+            </button>
+          </div>
+          {otherCardsOpen && <VariantCardGroupTables items={otherVariantCards} catalog={catalog} />}
       </section>
     </Layout>
   )

@@ -105,10 +105,10 @@ h1, h2, h3, h4 {
   line-height: 1.3;
 }
 
-h1 { font-size: 1.35rem; }
-h2 { font-size: 1.1rem; border-bottom: 2px solid var(--primary); padding-bottom: 0.25rem; margin-bottom: 0.75rem; }
-h3 { font-size: 0.98rem; }
-h4 { font-size: 0.92rem; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; border-bottom: 2px solid var(--primary); padding-bottom: 0.25rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.05rem; }
+h4 { font-size: 0.98rem; }
 
 p {
   margin: 0 0 0.6rem;
@@ -444,6 +444,11 @@ p {
 .mb-sm { margin-bottom: 8px; }
 .mb-md { margin-bottom: 12px; }
 .ml-sm { margin-left: 8px; }
+.mobile-only-inline,
+.mini-tag.mobile-only-inline,
+.badge-row.mobile-only-inline {
+  display: none;
+}
 
 /* Buttons & Inputs */
 .btn {
@@ -650,7 +655,7 @@ textarea {
 .kv-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: 1rem;
 }
 
 .data-table th,
@@ -686,6 +691,19 @@ textarea {
 .data-table tbody tr.card-type-variable td:first-child { border-left: 4px solid var(--type-variable-accent); }
 .data-table tbody tr.card-type-other td:first-child { border-left: 4px solid var(--type-other-accent); }
 
+.data-table tbody tr.card-range-subrow td:first-child {
+  border-left: 0;
+}
+
+.card-range-subcell {
+  padding: 4px 8px;
+  vertical-align: middle;
+}
+
+.data-table td.desktop-hide {
+  display: none;
+}
+
 .row-selected {
   background: var(--primary-soft) !important;
 }
@@ -711,7 +729,7 @@ textarea {
 .outcome-badge,
 .badge {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   padding: 1px 6px;
   border-radius: 3px;
   border: 1px solid var(--border);
@@ -723,7 +741,9 @@ textarea {
 .type-badge,
 .mini-tag.sub-reaction,
 .mini-tag.sub-full_power,
-.mini-tag.sub-variable {
+.mini-tag.sub-variable,
+.mini-tag.sub-charge,
+.mini-tag.sub-cost {
   padding: 2px 7px;
   font-weight: 600;
 }
@@ -786,6 +806,13 @@ textarea {
   background: var(--type-other-bg);
   color: var(--type-other-accent);
   border-color: var(--type-other-border);
+}
+
+.mini-tag.sub-charge,
+.mini-tag.sub-cost {
+  background: var(--surface);
+  color: var(--text-muted);
+  border-color: var(--border);
 }
 
 .mini-tag.sub-reaction {
@@ -1045,7 +1072,7 @@ textarea {
 }
 
 .compact-range-label {
-  font-size: 0.7rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-muted);
   min-width: 18px;
@@ -1054,16 +1081,16 @@ textarea {
 
 .compact-range-grid {
   display: grid;
-  grid-template-columns: repeat(11, 17px);
-  gap: 2px;
+  grid-template-columns: repeat(11, 24px);
+  gap: 3px;
 }
 
 .compact-range-cell {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 18px;
-  font-size: 0.68rem;
+  height: 26px;
+  font-size: 0.92rem;
   font-weight: 700;
   border: 1px solid var(--border);
   border-radius: 2px;
@@ -1081,8 +1108,8 @@ textarea {
   }
 
   .compact-range-cell {
-    height: 22px;
-    font-size: 0.74rem;
+    height: 26px;
+    font-size: 0.9rem;
   }
 }
 
@@ -1588,6 +1615,12 @@ textarea {
   gap: 6px;
 }
 
+.megami-name-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
 .sd-thumb {
   width: 24px;
   height: 24px;
@@ -1780,7 +1813,7 @@ textarea {
     border: 0;
     border-bottom: 1px dotted var(--border);
     padding: 5px 0;
-    font-size: 0.82rem;
+    font-size: 0.92rem;
     white-space: normal;
     word-break: break-word;
     overflow-wrap: anywhere;
@@ -1814,6 +1847,16 @@ textarea {
     color: var(--text-muted);
   }
 
+  .data-table td.desktop-hide {
+    display: grid;
+  }
+
+  .data-table tr.card-range-subrow {
+    display: none;
+  }
+
+  .data-table td.mobile-hide,
+  .data-table td.mobile-hide[data-label],
   .data-table td.mobile-empty-hide,
   .data-table td.mobile-empty-hide[data-label] {
     display: none;
@@ -1825,6 +1868,22 @@ textarea {
 
   .desktop-only-inline {
     display: none;
+  }
+
+  .mobile-only-inline,
+  .mini-tag.mobile-only-inline {
+    display: inline-block;
+  }
+
+  .badge-row.mobile-only-inline {
+    display: inline-flex;
+  }
+
+  .card-name-cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
   }
 }
 
@@ -1838,11 +1897,11 @@ textarea {
   }
 
   h1 {
-    font-size: 1.18rem;
+    font-size: 1.3rem;
   }
 
   h2 {
-    font-size: 1.02rem;
+    font-size: 1.12rem;
   }
 
   .header-top {
@@ -1954,7 +2013,7 @@ textarea {
     border-top: 0;
     border-bottom: 1px solid var(--border);
     padding: 6px 8px;
-    font-size: 0.84rem;
+    font-size: 0.92rem;
   }
 
   .kv-table th {
@@ -2095,6 +2154,111 @@ textarea {
 .range-text-input {
   flex: 1;
   min-width: 140px;
+}
+
+.megami-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.megami-also-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.variant-chip-link {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.variant-chip-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+@media (min-width: 721px) {
+  .data-table td[data-label="メガミ"] {
+    min-width: 112px;
+  }
+
+  .data-table td[data-label="種別"] {
+    min-width: 124px;
+  }
+
+  .data-table th.col-damage {
+    width: 112px;
+    white-space: nowrap;
+  }
+
+  .compact-range-map {
+    max-width: none;
+  }
+
+  .data-table td.col-damage {
+    white-space: nowrap;
+  }
+
+  .damage-mode-list {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+}
+
+@media (max-width: 720px) {
+  .damage-mode-list {
+    display: inline-flex;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .megami-cell-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px 8px;
+  }
+}
+
+.recharge-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.recharge-cell-below {
+  margin-top: 6px;
+}
+
+.reprise-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.reprise-badge.instant {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .results-bar {

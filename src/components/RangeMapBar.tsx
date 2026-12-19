@@ -1,4 +1,4 @@
-import { computeRangeMap, formatRange, getVersionRanges } from '../engine/counterEngine'
+import { computeRangeMap, formatRange, getVersionRanges, shortModeLabel } from '../engine/counterEngine'
 import type { CardVersion } from '../types/domain'
 
 export interface RangeMapModeRow {
@@ -184,7 +184,9 @@ export function CompactRangeMap({ version }: { version: CardVersion }) {
   if (validModes.length > 1 && !allModesIdentical) {
     return (
       <div className="compact-range-map" title={formatRange(version)}>
-        {validModes.map((m) => renderGrid(m.ranges, m.rangeMin, m.rangeMax, m.modeLabel))}
+        {validModes.map((m) =>
+          renderGrid(m.ranges, m.rangeMin, m.rangeMax, shortModeLabel(m.modeLabel))
+        )}
       </div>
     )
   }

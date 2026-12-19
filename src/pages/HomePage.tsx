@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Layout } from '../components/Layout'
+import { RechargeInfo, isEmptyAttackEffect } from '../components/RechargeInfo'
 import { CompactRangeMap } from '../components/RangeMapBar'
 import { NEWS_ITEMS } from '../data/communitySeed'
 import { useApp } from '../context/AppContext'
@@ -289,7 +290,21 @@ export function HomePage() {
                       '-'
                     )}
                   </td>
-                  <td data-label="効果">{item.version.effectText}</td>
+                  <td
+                    data-label="効果"
+                    className={
+                      isEmptyAttackEffect(item.version, item.tags) ? 'mobile-empty-hide' : undefined
+                    }
+                  >
+                    <div className="effect-cell-stack">
+                      <div>{item.version.effectText}</div>
+                      <RechargeInfo
+                        tags={item.tags}
+                        rechargeCondition={item.version.rechargeCondition}
+                        className="recharge-cell recharge-cell-below"
+                      />
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>

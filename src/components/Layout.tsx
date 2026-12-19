@@ -156,7 +156,7 @@ export function Layout({
                 メガミ図鑑
               </AppLink>
               <AppLink to="/card/" className={pathname.startsWith('/card') ? 'active' : ''}>
-                カード図鑑・詳細検索
+                カード図鑑
               </AppLink>
               <AppLink to="/quick/" className={pathname.startsWith('/quick') ? 'active' : ''}>
                 対戦早見表
