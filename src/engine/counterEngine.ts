@@ -142,6 +142,50 @@ export function cardHasVariant(card: Card, variantSlug: string): boolean {
     : card.variantSlug === variantSlug
 }
 
+/** オリジンカードが指定のアナザー版でも使用可能か（差し替え対象でないか）を判定する */
+export function isOriginCardUsableInAnother(
+  catalog: CatalogData,
+  card: Card,
+  originVariantSlug: string,
+  anotherVariantSlug: string,
+  visited: Set<string> = new Set()
+): boolean {
+  if (visited.has(card.slug)) return false
+  visited.add(card.slug)
+
+  const avOwnCards = catalog.cards.filter((c) => cardHasVariant(c, anotherVariantSlug))
+  const avOwnSlots = new Set(avOwnCards.map((c) => c.slot))
+  if (avOwnSlots.has(card.slot)) return false
+
+  const baseSlot = card.slot.replace(/_OBJ\d*$|_EX\d+.*$/, '')
+  if (baseSlot !== card.slot && avOwnSlots.has(baseSlot)) return false
+
+  if (card.obtainFrom) {
+    const sources = card.obtainFrom
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+    if (sources.length > 0) {
+      return sources.some((srcSlug) => {
+        if (avOwnCards.some((c) => c.slug === srcSlug)) return true
+        const srcCard = catalog.cards.find(
+          (c) => c.slug === srcSlug && cardHasVariant(c, originVariantSlug)
+        )
+        if (!srcCard) return false
+        return isOriginCardUsableInAnother(
+          catalog,
+          srcCard,
+          originVariantSlug,
+          anotherVariantSlug,
+          new Set(visited)
+        )
+      })
+    }
+  }
+
+  return true
+}
+
 export function resolveCardVersion(
   catalog: CatalogData,
   card: Card,
@@ -270,6 +314,12 @@ export function formatConditionTags(tags: CardVersionTag[]): string {
         return `集中力${String(p.min ?? 1)}以上`
       case 'requires_hand':
         return `手札${String(p.min ?? 1)}枚以上`
+      case 'hassou':
+        return '八相'
+      case 'kyouchi':
+        return '境地'
+      case 'range_restriction':
+        return '間合制限'
       default:
         return t.tagCode
     }
@@ -1157,23 +1207,31 @@ export function formatRange(v: CardVersion): string {
   return formatRangeList(getVersionRanges(v))
 }
 
-export function formatDamage(v: CardVersion): string {
+export function shortModeLabel(modeLabel: string): string {
+  return modeLabel === '全力化' ? '全力' : modeLabel
+}
+
+export function formatDamageParts(v: CardVersion): string[] {
   if (v.modes && v.modes.length > 0) {
-    const parts = v.modes
+    return v.modes
       .map((m) => {
         const ct = m.cardType ?? v.cardType
         if (ct !== 'attack') return null
         const a = m.auraDamage !== null ? String(m.auraDamage) : '-'
         const l = m.lifeDamage !== null ? String(m.lifeDamage) : '-'
-        return `${m.modeLabel}:${a}/${l}`
+        return `${shortModeLabel(m.modeLabel)}:${a}/${l}`
       })
       .filter((x): x is string => x !== null)
-    return parts.length > 0 ? parts.join(' / ') : '-'
   }
-  if (v.cardType !== 'attack') return '-'
+  if (v.cardType !== 'attack') return []
   const a = v.auraDamage !== null ? String(v.auraDamage) : '-'
   const l = v.lifeDamage !== null ? String(v.lifeDamage) : '-'
-  return `${a}/${l}`
+  return [`${a}/${l}`]
+}
+
+export function formatDamage(v: CardVersion): string {
+  const parts = formatDamageParts(v)
+  return parts.length > 0 ? parts.join(' / ') : '-'
 }
 
 export function parseObtainFrom(obtainFrom: string | null | undefined): string[] {

@@ -16,7 +16,7 @@ function readLocation(): RouteLocation {
   }
 }
 
-export function navigate(to: string, options?: { replace?: boolean }) {
+export function navigate(to: string, options?: { replace?: boolean; scroll?: boolean }) {
   const url = new URL(to, window.location.origin)
   const nextFull = url.pathname + url.search + url.hash
   if (options?.replace) {
@@ -25,7 +25,7 @@ export function navigate(to: string, options?: { replace?: boolean }) {
     window.history.pushState({}, '', nextFull)
   }
   window.dispatchEvent(new PopStateEvent('popstate'))
-  if (!url.hash) {
+  if (!url.hash && options?.scroll !== false) {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 }

@@ -61,10 +61,14 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
                   </AppLink>
                 </td>
                 <td data-label="種別">
-                  <span className={`kind-badge ${row.reaction.card.kind}`}>
-                    {cardKindLabel(row.reaction.card.kind)}
-                  </span>{' '}
-                  <small>{cardTypeLabel(row.reaction.version.cardType)}</small>
+                  <div className="badge-row">
+                    <span className={`kind-badge ${row.reaction.card.kind}`}>
+                      {cardKindLabel(row.reaction.card.kind)}
+                    </span>
+                    <span className={`type-badge type-${row.reaction.version.cardType}`}>
+                      {cardTypeLabel(row.reaction.version.cardType)}
+                    </span>
+                  </div>
                 </td>
                 <td data-label="有効条件">
                   <KeywordText text={row.conditionsText} />

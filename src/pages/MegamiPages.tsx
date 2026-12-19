@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { FormatUnavailableBanner } from '../components/FormatUnavailableBanner'
 import { KeywordText } from '../components/KeywordText'
 import { Layout } from '../components/Layout'
-import { CompactRangeMap } from '../components/RangeMapBar'
+import { RechargeInfo, isEmptyAttackEffect } from '../components/RechargeInfo'
+import {
+  VariantCardGroupTables,
+  renderDamageCell,
+  resolveVariantCardList,
+} from '../components/VariantCardTables'
 import { useApp } from '../context/AppContext'
 import {
-  cardHasVariant,
   cardKindLabel,
   cardTypeLabel,
   formatDamage,
@@ -18,12 +22,11 @@ import {
   hasPrereleaseContent,
   isOriginVariant,
   isVariantAvailable,
-  parseObtainFrom,
-  resolveCardVersion,
   subtypeLabel,
   variantTypeLabel,
 } from '../engine/counterEngine'
 import { AppLink, useRouter } from '../router'
+import { CompactRangeMap } from '../components/RangeMapBar'
 import type { CatalogData, FormatCode, MegamiVariant } from '../types/domain'
 
 export function MegamiListPage() {
@@ -341,59 +344,6 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
         )}
       </section>
     </Layout>
-  )
-}
-
-function resolveVariantCardList(
-  catalog: CatalogData,
-  variant: MegamiVariant,
-  format: FormatCode,
-  seasonCode: string
-) {
-  const resolveForVariant = (targetVariantSlug: string) =>
-    catalog.cards
-      .filter((c) => cardHasVariant(c, targetVariantSlug))
-      .map((c) => {
-        const version = resolveCardVersion(catalog, c, format, seasonCode, targetVariantSlug)
-        if (!version) return null
-        const appSlot = c.appearances?.find((a) => a.variantSlug === targetVariantSlug)?.slot
-        return {
-          card: {
-            ...c,
-            slot: version.slot ?? appSlot ?? c.slot,
-            name: version.name ?? c.name,
-            reading: version.reading !== undefined ? version.reading : c.reading,
-            kind: version.kind ?? c.kind,
-            isExtra: version.isExtra !== undefined ? version.isExtra : c.isExtra,
-            obtainFrom: version.obtainFrom !== undefined ? version.obtainFrom : c.obtainFrom,
-          },
-          version,
-          ban: catalog.cardBans.find(
-            (b) => b.cardSlug === c.slug && b.seasonCode === seasonCode && b.format === format
-          ),
-        }
-      })
-      .filter((x): x is NonNullable<typeof x> => Boolean(x))
-
-  const ownItems = resolveForVariant(variant.slug)
-  if (isOriginVariant(variant.variantType)) {
-    return ownItems
-  }
-
-  const originVariant = catalog.variants.find(
-    (v) => v.megamiSlug === variant.megamiSlug && isOriginVariant(v.variantType)
-  )
-  if (!originVariant) {
-    return ownItems
-  }
-
-  const usedSlots = new Set(ownItems.map((x) => x.card.slot))
-  const originItems = resolveForVariant(originVariant.slug).filter(
-    (x) => !usedSlots.has(x.card.slot)
-  )
-
-  return [...ownItems, ...originItems].sort((a, b) =>
-    a.card.slot.localeCompare(b.card.slot, undefined, { numeric: true })
   )
 }
 
@@ -796,154 +746,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
 
         <MegamiRangeChart items={cardListItems} />
 
-        {(
-          [
-            {
-              title: '通常札',
-              items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'normal'),
-              showKind: false,
-              showObtainFrom: false,
-              obtainFromLabel: '取得元',
-              showFlare: false,
-              alwaysShow: true,
-            },
-            {
-              title: '切札',
-              items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'trump'),
-              showKind: false,
-              showObtainFrom: false,
-              obtainFromLabel: '取得元',
-              showFlare: true,
-              alwaysShow: true,
-            },
-            {
-              title: 'その他',
-              items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'other'),
-              showKind: true,
-              showObtainFrom: false,
-              obtainFromLabel: '取得元',
-              showFlare: false,
-              alwaysShow: false,
-            },
-            {
-              title: '追加札',
-              items: cardListItems.filter((x) => Boolean(x.card.isExtra)),
-              showKind: true,
-              showObtainFrom: true,
-              obtainFromLabel: '取得元',
-              showFlare: true,
-              alwaysShow: false,
-            },
-            {
-              title: '効果攻撃',
-              items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'object'),
-              showKind: false,
-              showObtainFrom: true,
-              obtainFromLabel: '発生源',
-              showFlare: false,
-              alwaysShow: false,
-            },
-          ] as const
-        )
-          .filter((group) => group.alwaysShow || group.items.length > 0)
-          .map((group) => (
-            <div key={group.title} className="mt-md">
-              <h3>
-                {group.title}（{group.items.length}枚）
-              </h3>
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>No</th>
-                      <th>カード名</th>
-                      {group.showObtainFrom && <th>{group.obtainFromLabel}</th>}
-                      {group.showFlare && <th>消費フレア</th>}
-                      <th>種別</th>
-                      <th>間合</th>
-                      <th>ダメージ</th>
-                      <th>納</th>
-                      <th>効果</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {group.items.map(({ card, version, ban }) => {
-                      const obtainRefs = parseObtainFrom(card.obtainFrom).map((ref) => ({
-                        ref,
-                        target: catalog.cards.find((c) => c.slug === ref || c.name === ref),
-                      }))
-                      return (
-                        <tr key={card.slug} className={`card-type-${version.cardType}`}>
-                          <td data-label="No" className="mono">{card.slot}</td>
-                          <td data-label="カード名">
-                            <AppLink to={`/card/${card.slug}`} className="strong-link">
-                              {card.name}
-                            </AppLink>
-                            {ban && <span className="mini-tag ban-tag">禁止</span>}
-                          </td>
-                          {group.showObtainFrom && (
-                            <td data-label={group.obtainFromLabel}>
-                              {obtainRefs.length === 0 ? (
-                                <span className="muted">-</span>
-                              ) : (
-                                obtainRefs.map((item, idx) => (
-                                  <span key={`${item.ref}-${idx}`}>
-                                    {idx > 0 && '、'}
-                                    {item.target ? (
-                                      <AppLink to={`/card/${item.target.slug}`}>
-                                        {item.target.name}
-                                      </AppLink>
-                                    ) : (
-                                      item.ref
-                                    )}
-                                  </span>
-                                ))
-                              )}
-                            </td>
-                          )}
-                          {group.showFlare && (
-                            <td data-label="消費フレア" className="mono">
-                              {version.flareCost !== null ? version.flareCost : '-'}
-                            </td>
-                          )}
-                          <td data-label="種別">
-                            <div className="badge-row">
-                              {group.showKind && (
-                                <span className={`kind-badge ${card.kind}`}>
-                                  {cardKindLabel(card.kind)}
-                                </span>
-                              )}
-                              <span className={`type-badge type-${version.cardType}`}>
-                                {cardTypeLabel(version.cardType)}
-                              </span>
-                              {version.subtypes.map((s) => (
-                                <span key={s} className={`mini-tag sub-${s}`}>
-                                  {subtypeLabel(s)}
-                                </span>
-                              ))}
-                            </div>
-                          </td>
-                          <td
-                            data-label="間合"
-                            className={formatRange(version) === '-' ? 'mobile-empty-hide' : undefined}
-                          >
-                            <CompactRangeMap version={version} />
-                          </td>
-                          <td data-label="ダメージ" className="mono">{formatDamage(version)}</td>
-                          <td data-label="納" className="mono">
-                            {version.chargeCost !== null ? version.chargeCost : '-'}
-                          </td>
-                          <td data-label="効果">
-                            <KeywordText text={version.effectText} />
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
+        <VariantCardGroupTables items={cardListItems} catalog={catalog} />
       </section>
 
       {/* 4. 相手にしたときの対策 */}
@@ -990,48 +793,125 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
         <h3 className="mt-md">警戒すべきカード（警戒タグ付与）</h3>
         {watchCards.length === 0 ? (
           <p className="muted">警戒タグ（<code>watch_card</code>）が付与されたカードはまだありません。</p>
-        ) : (
-          <div className="table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>カード名</th>
-                  <th>枠</th>
-                  <th>間合</th>
-                  <th>ダメージ / 消費</th>
-                  <th>効果要約</th>
-                </tr>
-              </thead>
-              <tbody>
-                {watchCards.map(({ card, version }) => (
-                  <tr key={card.slug}>
-                    <td>
-                      <AppLink to={`/card/${card.slug}`} className="strong-link">
-                        {card.name}
-                      </AppLink>
-                    </td>
-                    <td>
-                      <span className={`kind-badge ${card.kind}`}>
-                        {cardKindLabel(card.kind)}
-                      </span>
-                    </td>
-                    <td className="mono">{formatRange(version)}</td>
-                    <td className="mono">
-                      {version.cardType === 'attack'
-                        ? formatDamage(version)
-                        : version.flareCost !== null
-                          ? `フレア${version.flareCost}`
-                          : '-'}
-                    </td>
-                    <td>
-                      <KeywordText text={version.effectText} />
-                    </td>
+        ) : (() => {
+          const hasTrumpWatch = watchCards.some((x) => x.card.kind === 'trump')
+          return (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>カード名</th>
+                    {hasTrumpWatch && <th>消費</th>}
+                    <th>種別</th>
+                    <th>ダメージ</th>
+                    <th>納</th>
+                    <th>効果</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                </thead>
+                <tbody>
+                  {watchCards.map(({ card, version, tags, ban }) => {
+                    const hasRange = formatRange(version) !== '-'
+                    const watchMidColSpan = (hasTrumpWatch ? 1 : 0) + 3
+                    return (
+                      <Fragment key={card.slug}>
+                        <tr className={`card-type-${version.cardType}`}>
+                          <td
+                            data-label="No"
+                            rowSpan={hasRange ? 2 : undefined}
+                            className="mono mobile-hide"
+                          >
+                            {card.slot}
+                          </td>
+                          <td data-label="カード名" rowSpan={hasRange ? 2 : undefined}>
+                            <div className="card-name-cell">
+                              <AppLink to={`/card/${card.slug}`} className="strong-link">
+                                {card.name}
+                              </AppLink>
+                              {ban && <span className="mini-tag ban-tag">禁止</span>}
+                              {card.kind === 'trump' && version.flareCost !== null && (
+                                <span className="mini-tag sub-cost mobile-only-inline">
+                                  消費{version.flareCost}
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          {hasTrumpWatch && (
+                            <td data-label="消費" className="mono mobile-hide">
+                              {card.kind === 'trump' && version.flareCost !== null
+                                ? version.flareCost
+                                : '-'}
+                            </td>
+                          )}
+                          <td data-label="種別">
+                            <div className="badge-row">
+                              <span className={`kind-badge ${card.kind}`}>
+                                {cardKindLabel(card.kind)}
+                              </span>
+                              <span className={`type-badge type-${version.cardType}`}>
+                                {cardTypeLabel(version.cardType)}
+                              </span>
+                              {version.subtypes.map((s) => (
+                                <span key={s} className={`mini-tag sub-${s}`}>
+                                  {subtypeLabel(s)}
+                                </span>
+                              ))}
+                              {version.cardType === 'grant' && version.chargeCost !== null && (
+                                <span className="mini-tag sub-charge mobile-only-inline">
+                                  納{version.chargeCost}
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          <td
+                            data-label="間合"
+                            className={`desktop-hide${!hasRange ? ' mobile-empty-hide' : ''}`}
+                          >
+                            <CompactRangeMap version={version} />
+                          </td>
+                          <td
+                            data-label="ダメージ"
+                            className={`mono col-damage${version.cardType !== 'attack' ? ' mobile-empty-hide' : ''}`}
+                          >
+                            {renderDamageCell(version)}
+                          </td>
+                          <td data-label="納" className="mono mobile-hide">
+                            {version.chargeCost !== null ? version.chargeCost : '-'}
+                          </td>
+                          <td
+                            data-label="効果"
+                            rowSpan={hasRange ? 2 : undefined}
+                            className={
+                              isEmptyAttackEffect(version, tags) ? 'mobile-empty-hide' : undefined
+                            }
+                          >
+                            <div className="effect-cell-stack">
+                              <div>
+                                <KeywordText text={version.effectText} />
+                              </div>
+                              <RechargeInfo
+                                tags={tags}
+                                rechargeCondition={version.rechargeCondition}
+                                className="recharge-cell recharge-cell-below"
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                        {hasRange && (
+                          <tr className={`card-type-${version.cardType} card-range-subrow`}>
+                            <td colSpan={watchMidColSpan} className="card-range-subcell">
+                              <CompactRangeMap version={version} />
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )
+        })()}
       </section>
 
       {/* 6. 自動欄（関連投稿・相性投票・更新履歴） */}

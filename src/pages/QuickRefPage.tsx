@@ -80,7 +80,7 @@ export function QuickRefPage() {
     if (self2) p.set('s2', self2)
     const nextUrl = `/quick/?${p.toString()}`
     if (window.location.pathname + window.location.search !== nextUrl) {
-      navigate(nextUrl, { replace: true })
+      navigate(nextUrl, { replace: true, scroll: false })
     }
   }, [opp1, opp2, self1, self2])
 
