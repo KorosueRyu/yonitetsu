@@ -38,12 +38,31 @@ export function variantTypeLabel(variantType: VariantType): string {
   return 'アナザー'
 }
 
+const VARIANT_SHORT_CODE: Record<VariantType, string> = {
+  origin: '',
+  origin1: 'O1',
+  origin2: 'O2',
+  origin3: 'O3',
+  another1: 'A1',
+  another2: 'A2',
+  another3: 'A3',
+}
+
+export function getVariantShortCode(
+  variant: Pick<MegamiVariant, 'variantType'> & { slug?: string }
+): string {
+  if (variant.slug === 'yatsuha-aa1') return 'AA'
+  return VARIANT_SHORT_CODE[variant.variantType] ?? ''
+}
+
 export function formatMegamiDisplayName(
   megamiName: string,
-  variant: Pick<MegamiVariant, 'variantType' | 'weapon' | 'title'>,
+  variant: Pick<MegamiVariant, 'variantType' | 'weapon' | 'title'> & { slug?: string },
   includeTitle = true
 ): string {
-  const base = variant.weapon ? `${megamiName}【${variant.weapon}】` : megamiName
+  const shortCode = getVariantShortCode(variant)
+  const nameWithCode = shortCode ? `${megamiName}${shortCode}` : megamiName
+  const base = variant.weapon ? `${nameWithCode}【${variant.weapon}】` : nameWithCode
   if (!includeTitle || variant.variantType === 'origin' || !variant.title) {
     return base
   }
@@ -860,9 +879,44 @@ export function resolveCardForMode(resolved: ResolvedCard, modeCode: string): Re
 }
 
 export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): ResolvedCard[] {
-  const q = filter.query?.trim().toLowerCase() ?? ''
+  const queryTerms = (filter.query ?? '')
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
   const rangeMinFilter = filter.rangeMin ?? null
   const rangeMaxFilter = filter.rangeMax ?? rangeMinFilter
+  const filterRanges: number[] | null =
+    filter.ranges && filter.ranges.length > 0
+      ? filter.ranges
+      : rangeMinFilter !== null && rangeMaxFilter !== null
+        ? Array.from(
+            {
+              length:
+                Math.max(rangeMinFilter, rangeMaxFilter) -
+                Math.min(rangeMinFilter, rangeMaxFilter) +
+                1,
+            },
+            (_, i) => Math.min(rangeMinFilter, rangeMaxFilter) + i
+          )
+        : null
+
+  const kindFilters = new Set<string>([
+    ...(filter.kinds ?? []),
+    ...(filter.kind ? [filter.kind] : []),
+  ])
+  const cardTypeFilters = new Set<CardVersion['cardType']>([
+    ...(filter.cardTypes ?? []),
+    ...(filter.cardType ? [filter.cardType] : []),
+  ])
+  const subtypeFilters = new Set<string>([
+    ...(filter.subtypes ?? []),
+    ...(filter.subtype ? [filter.subtype] : []),
+  ])
+  const modeFilters = new Set<string>([
+    ...(filter.modes ?? []),
+    ...(filter.mode ? [filter.mode] : []),
+  ])
 
   const matchesSlice = (
     item: ResolvedCard,
@@ -878,31 +932,26 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
       tags: CardVersionTag[]
     }
   ): boolean => {
-    if (filter.cardType && slice.cardType !== filter.cardType) return false
-    if (filter.subtype) {
+    if (cardTypeFilters.size > 0 && !cardTypeFilters.has(slice.cardType)) return false
+    if (subtypeFilters.size > 0) {
       const hasSubtype =
-        slice.subtypes.includes(filter.subtype) ||
-        slice.tags.some((t) => t.tagCode === filter.subtype)
+        slice.subtypes.some((s) => subtypeFilters.has(s)) ||
+        slice.tags.some((t) => subtypeFilters.has(t.tagCode))
       if (!hasSubtype) return false
     }
 
-    if (rangeMinFilter !== null && rangeMaxFilter !== null) {
+    if (filterRanges && filterRanges.length > 0) {
       const vRanges = getVersionRanges(slice)
       if (vRanges.length === 0) return false
       const rSet = new Set(vRanges)
-      const lo = Math.min(rangeMinFilter, rangeMaxFilter)
-      const hi = Math.max(rangeMinFilter, rangeMaxFilter)
       const mode = filter.rangeMode ?? 'contains'
       if (mode === 'contains') {
-        for (let n = lo; n <= hi; n++) {
-          if (!rSet.has(n)) return false
-        }
+        if (!filterRanges.every((n) => rSet.has(n))) return false
       } else if (mode === 'overlaps') {
-        if (!vRanges.some((n) => n >= lo && n <= hi)) return false
+        if (!filterRanges.some((n) => rSet.has(n))) return false
       } else if (mode === 'exact') {
-        if (vRanges.length !== hi - lo + 1) return false
-        for (let n = lo; n <= hi; n++) {
-          if (!rSet.has(n)) return false
+        if (vRanges.length !== filterRanges.length || !filterRanges.every((n) => rSet.has(n))) {
+          return false
         }
       }
     }
@@ -921,7 +970,7 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
       }
     }
 
-    if (q) {
+    if (queryTerms.length > 0) {
       const hay = [
         item.card.name,
         item.card.reading ?? '',
@@ -932,7 +981,48 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
       ]
         .join(' ')
         .toLowerCase()
-      if (!hay.includes(q)) return false
+
+      const matchesTerm = (term: string): boolean => {
+        const statsMatch = term.match(/^(\d+|-)\/(\d+|-)$/)
+        if (statsMatch) {
+          if (slice.cardType !== 'attack') return false
+          const auraReq = statsMatch[1] === '-' ? null : Number(statsMatch[1])
+          const lifeReq = statsMatch[2] === '-' ? null : Number(statsMatch[2])
+          return slice.auraDamage === auraReq && slice.lifeDamage === lifeReq
+        }
+
+        const rangeSpanMatch = term.match(/^(\d+)[-〜~](\d+)$/)
+        if (rangeSpanMatch) {
+          if (slice.cardType !== 'attack') return false
+          const a = Number(rangeSpanMatch[1])
+          const b = Number(rangeSpanMatch[2])
+          const lo = Math.min(a, b)
+          const hi = Math.max(a, b)
+          if (lo < 0 || hi > 10) return false
+          const vRanges = getVersionRanges(slice)
+          if (vRanges.length !== hi - lo + 1) return false
+          const rSet = new Set(vRanges)
+          for (let n = lo; n <= hi; n++) {
+            if (!rSet.has(n)) return false
+          }
+          return true
+        }
+
+        const rangeListMatch = term.match(/^(\d+(?:,\d+)+)$/)
+        if (rangeListMatch) {
+          if (slice.cardType !== 'attack') return false
+          const expected = [...new Set(rangeListMatch[1].split(',').map(Number))]
+          if (expected.some((n) => n < 0 || n > 10)) return false
+          const vRanges = getVersionRanges(slice)
+          if (vRanges.length !== expected.length) return false
+          const rSet = new Set(vRanges)
+          return expected.every((n) => rSet.has(n))
+        }
+
+        return hay.includes(term)
+      }
+
+      if (!queryTerms.every(matchesTerm)) return false
     }
 
     return true
@@ -941,17 +1031,27 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
   const filtered = cards.filter((item) => {
     const v = item.version
     if (filter.variantSlug && !cardHasVariant(item.card, filter.variantSlug)) return false
-    if (!filter.includeObjects && filter.kind !== 'object' && item.card.kind === 'object') {
+    if (
+      !filter.includeObjects &&
+      !kindFilters.has('object') &&
+      item.card.kind === 'object'
+    ) {
       return false
     }
-    if (filter.kind && item.card.kind !== filter.kind) return false
+    if (kindFilters.size > 0) {
+      const matchKind =
+        kindFilters.has(item.card.kind) ||
+        (kindFilters.has('extra') && Boolean(item.card.isExtra || v.isExtra))
+      if (!matchKind) return false
+    }
     if (filter.maxFlareCost !== null && filter.maxFlareCost !== undefined) {
       if (v.flareCost !== null && v.flareCost > filter.maxFlareCost) return false
     }
 
     const modes = v.modes ?? []
     if (modes.length > 0) {
-      const targetModes = filter.mode ? modes.filter((m) => m.mode === filter.mode) : modes
+      const targetModes =
+        modeFilters.size > 0 ? modes.filter((m) => modeFilters.has(m.mode)) : modes
       if (targetModes.length === 0) return false
       return targetModes.some((m) =>
         matchesSlice(item, {
@@ -968,7 +1068,7 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
       )
     }
 
-    if (filter.mode) return false
+    if (modeFilters.size > 0) return false
     return matchesSlice(item, {
       cardType: v.cardType,
       subtypes: v.subtypes,
@@ -989,7 +1089,8 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
       if (kind === 'auraDamage') return v.auraDamage ?? -1
       return v.lifeDamage ?? -1
     }
-    const targetModes = filter.mode ? modes.filter((m) => m.mode === filter.mode) : modes
+    const targetModes =
+      modeFilters.size > 0 ? modes.filter((m) => modeFilters.has(m.mode)) : modes
     if (kind === 'rangeMin') {
       const vals = targetModes.map((m) => m.rangeMin).filter((x): x is number => x !== null)
       return vals.length > 0 ? Math.min(...vals) : 99
@@ -1086,7 +1187,7 @@ export function parseObtainFrom(obtainFrom: string | null | undefined): string[]
 export function cardKindLabel(kind: Card['kind']): string {
   if (kind === 'normal') return '通常札'
   if (kind === 'trump') return '切札'
-  if (kind === 'object') return '攻撃オブジェクト'
+  if (kind === 'object') return '効果攻撃'
   return 'その他'
 }
 

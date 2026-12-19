@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { FormatUnavailableBanner } from '../components/FormatUnavailableBanner'
 import { KeywordText } from '../components/KeywordText'
 import { Layout } from '../components/Layout'
+import { CompactRangeMap } from '../components/RangeMapBar'
 import { useApp } from '../context/AppContext'
 import {
   cardHasVariant,
@@ -442,7 +443,7 @@ function MegamiRangeChart({ items }: { items: ReturnType<typeof resolveVariantCa
                 checked={includeObjects}
                 onChange={(e) => setIncludeObjects(e.target.checked)}
               />
-              攻撃オブジェクトを含める
+              効果攻撃を含める
             </label>
           )}
           <span>
@@ -462,7 +463,7 @@ function MegamiRangeChart({ items }: { items: ReturnType<typeof resolveVariantCa
           {includeObjects && buckets.some((b) => b.object > 0) && (
             <span>
               <span className="legend-dot object" />
-              攻撃オブジェクト
+              効果攻撃
             </span>
           )}
         </div>
@@ -834,7 +835,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
               alwaysShow: false,
             },
             {
-              title: '攻撃オブジェクト',
+              title: '効果攻撃',
               items: cardListItems.filter((x) => !x.card.isExtra && x.card.kind === 'object'),
               showKind: false,
               showObtainFrom: true,
@@ -856,11 +857,9 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                     <tr>
                       <th>No</th>
                       <th>カード名</th>
-                      {group.showKind && <th>分類</th>}
                       {group.showObtainFrom && <th>{group.obtainFromLabel}</th>}
                       {group.showFlare && <th>消費フレア</th>}
-                      <th>カードタイプ</th>
-                      <th>サブタイプ</th>
+                      <th>種別</th>
                       <th>間合</th>
                       <th>ダメージ</th>
                       <th>納</th>
@@ -874,23 +873,16 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                         target: catalog.cards.find((c) => c.slug === ref || c.name === ref),
                       }))
                       return (
-                        <tr key={card.slug}>
-                          <td className="mono">{card.slot}</td>
-                          <td>
+                        <tr key={card.slug} className={`card-type-${version.cardType}`}>
+                          <td data-label="No" className="mono">{card.slot}</td>
+                          <td data-label="カード名">
                             <AppLink to={`/card/${card.slug}`} className="strong-link">
                               {card.name}
                             </AppLink>
                             {ban && <span className="mini-tag ban-tag">禁止</span>}
                           </td>
-                          {group.showKind && (
-                            <td>
-                              <span className={`kind-badge ${card.kind}`}>
-                                {cardKindLabel(card.kind)}
-                              </span>
-                            </td>
-                          )}
                           {group.showObtainFrom && (
-                            <td>
+                            <td data-label={group.obtainFromLabel}>
                               {obtainRefs.length === 0 ? (
                                 <span className="muted">-</span>
                               ) : (
@@ -910,28 +902,38 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                             </td>
                           )}
                           {group.showFlare && (
-                            <td className="mono">
+                            <td data-label="消費フレア" className="mono">
                               {version.flareCost !== null ? version.flareCost : '-'}
                             </td>
                           )}
-                          <td>{cardTypeLabel(version.cardType)}</td>
-                          <td>
-                            {version.subtypes.length === 0 ? (
-                              <span className="muted">-</span>
-                            ) : (
-                              version.subtypes.map((s) => (
-                                <span key={s} className="mini-tag">
+                          <td data-label="種別">
+                            <div className="badge-row">
+                              {group.showKind && (
+                                <span className={`kind-badge ${card.kind}`}>
+                                  {cardKindLabel(card.kind)}
+                                </span>
+                              )}
+                              <span className={`type-badge type-${version.cardType}`}>
+                                {cardTypeLabel(version.cardType)}
+                              </span>
+                              {version.subtypes.map((s) => (
+                                <span key={s} className={`mini-tag sub-${s}`}>
                                   {subtypeLabel(s)}
                                 </span>
-                              ))
-                            )}
+                              ))}
+                            </div>
                           </td>
-                          <td className="mono">{formatRange(version)}</td>
-                          <td className="mono">{formatDamage(version)}</td>
-                          <td className="mono">
+                          <td
+                            data-label="間合"
+                            className={formatRange(version) === '-' ? 'mobile-empty-hide' : undefined}
+                          >
+                            <CompactRangeMap version={version} />
+                          </td>
+                          <td data-label="ダメージ" className="mono">{formatDamage(version)}</td>
+                          <td data-label="納" className="mono">
                             {version.chargeCost !== null ? version.chargeCost : '-'}
                           </td>
-                          <td>
+                          <td data-label="効果">
                             <KeywordText text={version.effectText} />
                           </td>
                         </tr>

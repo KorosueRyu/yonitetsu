@@ -192,6 +192,9 @@ $tagCols = $pdo->query('SHOW COLUMNS FROM tags')->fetchAll(PDO::FETCH_COLUMN);
 if (!in_array('parent_code', $tagCols, true)) {
     $pdo->exec('ALTER TABLE tags ADD COLUMN parent_code VARCHAR(64) NULL AFTER code, ADD INDEX idx_tags_parent (parent_code)');
 }
+if (in_array('row_group', $tagCols, true)) {
+    $pdo->exec('ALTER TABLE tags DROP COLUMN row_group');
+}
 if (in_array('group_code', $tagCols, true)) {
     $pdo->exec('ALTER TABLE tags DROP COLUMN group_code');
 }
@@ -440,7 +443,6 @@ try {
          ON DUPLICATE KEY UPDATE category = VALUES(category), parent_code = VALUES(parent_code), name = VALUES(name), description = VALUES(description)'
     );
     foreach (read_csv_assoc("{$csvDir}/tags.csv") as $r) {
-        $ranges = parse_ranges($r['ranges'] ?? null, $r['range_min'] ?? null, $r['range_max'] ?? null);
         $stmt->execute([
             ':category' => trim($r['category']),
             ':code' => trim($r['code']),

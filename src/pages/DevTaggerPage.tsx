@@ -40,26 +40,13 @@ function makeVersionKey(cardSlug: string, seasonCode: string, poolSeries: string
 }
 
 function suggestTagCodes(item: CardItem, selectableTags: TagDef[]): string[] {
-  const { version, card } = item
+  const { version } = item
   const text = version.effectText || ''
   const suggested = new Set<string>()
   const validCodes = new Set(selectableTags.map((t) => t.code))
   const add = (code: string) => {
     if (validCodes.has(code)) suggested.add(code)
   }
-
-  // Card kind & extra
-  if (card?.kind === 'normal') add('normal_card')
-  if (card?.kind === 'trump') add('trump_card')
-  if (card?.isExtra || version.isExtra) add('extra_card')
-
-  // Card type & subtypes
-  if (version.cardType === 'attack') add('attack_card')
-  if (version.cardType === 'action') add('action_card')
-  if (version.cardType === 'grant') add('grant_card')
-  if (version.cardType === 'variable') add('variable_card')
-  if (version.subtypes.includes('reaction')) add('reaction_card')
-  if (version.subtypes.includes('full_power')) add('full_power')
 
   // Damage pattern
   if (version.cardType === 'attack') {
@@ -584,13 +571,18 @@ export function DevTaggerPage() {
 
   const selectableTags = useMemo(() => {
     return tagDefs.filter(
-      (t) => t.parentCode !== null || !parentCodesWithChildren.has(t.code) || t.code === 'unblockable',
+      (t) => !parentCodesWithChildren.has(t.code) || t.code === 'unblockable',
     )
   }, [tagDefs, parentCodesWithChildren])
 
   const parentCandidates = useMemo(() => {
-    return tagDefs.filter((t) => t.category === newTagCategory && t.parentCode === null)
-  }, [tagDefs, newTagCategory])
+    return tagDefs.filter((t) => {
+      if (t.category !== newTagCategory) return false
+      if (!t.parentCode) return true
+      const parent = tagByCode.get(t.parentCode)
+      return !parent?.parentCode
+    })
+  }, [tagDefs, newTagCategory, tagByCode])
 
   const availableCategories = useMemo(() => {
     const set = new Set<TagCategory>()
@@ -631,10 +623,13 @@ export function DevTaggerPage() {
     const groups = new Map<string, { groupLabel: string; tags: TagDef[] }>()
     for (const t of matching) {
       const parent = t.parentCode ? tagByCode.get(t.parentCode) : null
+      const grandParent = parent?.parentCode ? tagByCode.get(parent.parentCode) : null
       const groupKey = `${t.category}::${t.parentCode ?? '_root'}`
-      const groupLabel = parent
-        ? `${CATEGORY_LABELS[t.category] ?? t.category} / ${parent.name}`
-        : CATEGORY_LABELS[t.category] ?? t.category
+      const groupLabel = grandParent && parent
+        ? `${CATEGORY_LABELS[t.category] ?? t.category} / ${grandParent.name} / ${parent.name}`
+        : parent
+          ? `${CATEGORY_LABELS[t.category] ?? t.category} / ${parent.name}`
+          : CATEGORY_LABELS[t.category] ?? t.category
       const existing = groups.get(groupKey)
       if (existing) existing.tags.push(t)
       else groups.set(groupKey, { groupLabel, tags: [t] })

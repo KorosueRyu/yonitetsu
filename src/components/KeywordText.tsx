@@ -31,11 +31,11 @@ export function KeywordText({ text }: { text: string }) {
   }, [catalog.megami, catalog.variants])
 
   if (!text) return null
-  if (!kwRegex) return <>{text}</>
+  if (!kwRegex) return <span>{text}</span>
 
   const parts = text.split(kwRegex)
   return (
-    <>
+    <span>
       {parts.map((part, idx) => {
         const megamiSlug = kwMap.get(part)
         if (megamiSlug) {
@@ -47,6 +47,6 @@ export function KeywordText({ text }: { text: string }) {
         }
         return <Fragment key={idx}>{part}</Fragment>
       })}
-    </>
+    </span>
   )
 }
