@@ -4,6 +4,7 @@ import path from 'node:path'
 import {
   computeRangeMap,
   evaluateBoardState,
+  formatMegamiDisplayName,
   generateAttackCounters,
   generateReactionNegations,
   getResolvedCards,
@@ -144,5 +145,32 @@ const shikomiOpen = resolveCardForMode(shikomiCard, 'open')
 assert.equal(shikomiOpen.version.auraDamage, 1)
 assert.equal(shikomiOpen.version.lifeDamage, 2)
 assert.deepEqual(shikomiOpen.version.ranges, [0, 1, 2])
+
+// メガミ表記フォーマット検証
+assert.equal(
+  formatMegamiDisplayName('ユリナ', { variantType: 'origin', weapon: '刀', title: 'オリジン' }),
+  'ユリナ【刀】'
+)
+assert.equal(
+  formatMegamiDisplayName('ユリナ', { variantType: 'another2', weapon: '心', title: '調停者' }),
+  'ユリナA2【心】（調停者）'
+)
+assert.equal(
+  formatMegamiDisplayName('イニルノルニル', {
+    variantType: 'origin1',
+    weapon: '槍：過去',
+    title: 'イヌル',
+  }),
+  'イニルノルニルO1【槍：過去】（イヌル）'
+)
+assert.equal(
+  formatMegamiDisplayName('ヤツハ', {
+    slug: 'yatsuha-aa1',
+    variantType: 'another2',
+    weapon: '魂',
+    title: '自我',
+  }),
+  'ヤツハAA【魂】（自我）'
+)
 
 console.log('All counter engine verification assertions passed!')

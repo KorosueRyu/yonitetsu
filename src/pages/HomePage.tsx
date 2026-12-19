@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Layout } from '../components/Layout'
+import { CompactRangeMap } from '../components/RangeMapBar'
 import { NEWS_ITEMS } from '../data/communitySeed'
 import { useApp } from '../context/AppContext'
 import { formatDamage, formatLabel, formatMegamiDisplayName, formatRange, isVariantAvailable } from '../engine/counterEngine'
@@ -247,29 +248,48 @@ export function HomePage() {
             </thead>
             <tbody>
               {featuredCards.map((item) => (
-                <tr key={item.card.slug}>
-                  <td>
+                <tr key={item.card.slug} className={`card-type-${item.version.cardType}`}>
+                  <td data-label="カード名">
                     <AppLink to={`/card/${item.card.slug}`} className="strong-link">
                       {item.card.name}
                     </AppLink>
                   </td>
-                  <td>
+                  <td data-label="メガミ">
                     <AppLink to={`/megami/${item.variant.slug}`}>{item.megami.name}</AppLink>
                   </td>
-                  <td>
+                  <td data-label="枠">
                     <span className={`kind-badge ${item.card.kind}`}>
                       {item.card.kind === 'trump' ? '切札' : '通常'}
                     </span>
                   </td>
-                  <td className="mono">{formatRange(item.version)}</td>
-                  <td className="mono">
-                    {item.version.cardType === 'attack'
-                      ? formatDamage(item.version)
-                      : item.version.flareCost !== null
-                        ? `フレア${item.version.flareCost}`
-                        : '-'}
+                  <td
+                    data-label="間合"
+                    className={formatRange(item.version) === '-' ? 'mobile-empty-hide' : undefined}
+                  >
+                    <CompactRangeMap version={item.version} />
                   </td>
-                  <td>{item.version.effectText}</td>
+                  <td
+                    data-label={
+                      item.version.cardType === 'attack'
+                        ? 'ダメージ'
+                        : item.version.flareCost !== null
+                          ? '消費フレア'
+                          : 'ダメージ / 消費'
+                    }
+                    className="mono"
+                  >
+                    {item.version.cardType === 'attack' ? (
+                      formatDamage(item.version)
+                    ) : item.version.flareCost !== null ? (
+                      <>
+                        <span className="desktop-only-inline">フレア</span>
+                        {item.version.flareCost}
+                      </>
+                    ) : (
+                      '-'
+                    )}
+                  </td>
+                  <td data-label="効果">{item.version.effectText}</td>
                 </tr>
               ))}
             </tbody>
@@ -342,7 +362,7 @@ export function HomePage() {
                 if (!m) return null
                 return (
                   <tr key={v.slug}>
-                    <td>
+                    <td data-label="メガミ">
                       <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
                         {v.sdImagePath && (
                           <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
@@ -350,11 +370,11 @@ export function HomePage() {
                         <span>{formatMegamiDisplayName(m.name, v)}</span>
                       </AppLink>
                     </td>
-                    <td>{v.weapon ?? '-'}</td>
-                    <td>{v.roleLabel ?? '-'}</td>
-                    <td className="mono">{v.bestRange ?? '-'}</td>
-                    <td>{v.setName ?? '-'}</td>
-                    <td>
+                    <td data-label="象徴武器">{v.weapon ?? '-'}</td>
+                    <td data-label="戦術タイプ">{v.roleLabel ?? '-'}</td>
+                    <td data-label="得意間合" className="mono">{v.bestRange ?? '-'}</td>
+                    <td data-label="収録">{v.setName ?? '-'}</td>
+                    <td data-label="関連">
                       <AppLink to={`/vs/${v.slug}`}>相性</AppLink>
                     </td>
                   </tr>

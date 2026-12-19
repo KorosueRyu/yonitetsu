@@ -265,9 +265,13 @@ export interface CardSearchFilter {
   query?: string
   variantSlug?: string
   kind?: CardKind | ''
+  kinds?: string[]
   cardType?: CardType | ''
+  cardTypes?: CardType[]
   subtype?: string
+  subtypes?: string[]
   rangeMode?: RangeMatchMode
+  ranges?: number[]
   rangeMin?: number | null
   rangeMax?: number | null
   minAuraDamage?: number | null
@@ -275,6 +279,7 @@ export interface CardSearchFilter {
   maxFlareCost?: number | null
   tagCodes?: string[]
   mode?: string
+  modes?: string[]
   includeObjects?: boolean
   sortBy?: 'name' | 'rangeMin' | 'auraDamage' | 'lifeDamage' | 'flareCost'
 }

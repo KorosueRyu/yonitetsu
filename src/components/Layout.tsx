@@ -1,6 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useApp } from '../context/AppContext'
-import { formatLabel, formatMegamiDisplayName, hasPrereleaseContent, isVariantAvailable } from '../engine/counterEngine'
+import {
+  formatLabel,
+  getVariantShortCode,
+  hasPrereleaseContent,
+  isVariantAvailable,
+} from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
 import type { FormatCode } from '../types/domain'
 
@@ -399,7 +404,11 @@ export function Layout({
                 return (
                   <li key={v.slug}>
                     <AppLink to={`/megami/${v.slug}`}>
-                      <span>{formatMegamiDisplayName(m.name, v, false)}</span>
+                      <span className="side-megami-label">
+                        <span>{m.name}</span>
+                        <span className="side-variant-code">{getVariantShortCode(v)}</span>
+                        {v.weapon && <span>【{v.weapon}】</span>}
+                      </span>
                       {v.variantType !== 'origin' && v.title && (
                         <span className="side-sub">{v.title}</span>
                       )}

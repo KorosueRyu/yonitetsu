@@ -43,14 +43,14 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
           </thead>
           <tbody>
             {result.rows.map((row) => (
-              <tr key={row.reaction.version.id}>
-                <td>
+              <tr key={row.reaction.version.id} className={`card-type-${row.reaction.version.cardType}`}>
+                <td data-label="カード名">
                   <AppLink to={`/card/${row.reaction.card.slug}`} className="strong-link">
                     {row.reaction.card.name}
                   </AppLink>
                   {row.isOverride && <span className="mini-tag override-tag">注記</span>}
                 </td>
-                <td>
+                <td data-label="メガミ">
                   <AppLink to={`/megami/${row.reaction.variant.slug}`} className="megami-cell-link">
                     {row.reaction.variant.sdImagePath && (
                       <img src={row.reaction.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
@@ -60,16 +60,16 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
                     </span>
                   </AppLink>
                 </td>
-                <td>
+                <td data-label="種別">
                   <span className={`kind-badge ${row.reaction.card.kind}`}>
                     {cardKindLabel(row.reaction.card.kind)}
                   </span>{' '}
                   <small>{cardTypeLabel(row.reaction.version.cardType)}</small>
                 </td>
-                <td>
+                <td data-label="有効条件">
                   <KeywordText text={row.conditionsText} />
                 </td>
-                <td>
+                <td data-label="結果">
                   <span className={`outcome-badge outcome-${row.outcomeType}`}>
                     <KeywordText text={row.resultText} />
                   </span>
@@ -116,13 +116,13 @@ export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] })
                 </thead>
                 <tbody>
                   {groupRows.map((row, idx) => (
-                    <tr key={`${row.card.version.id}-${idx}`}>
-                      <td>
+                    <tr key={`${row.card.version.id}-${idx}`} className={`card-type-${row.card.version.cardType}`}>
+                      <td data-label="カード名">
                         <AppLink to={`/card/${row.card.card.slug}`} className="strong-link">
                           {row.card.card.name}
                         </AppLink>
                       </td>
-                      <td>
+                      <td data-label="メガミ">
                         <AppLink to={`/megami/${row.card.variant.slug}`} className="megami-cell-link">
                           {row.card.variant.sdImagePath && (
                             <img src={row.card.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
@@ -132,15 +132,15 @@ export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] })
                           </span>
                         </AppLink>
                       </td>
-                      <td>
+                      <td data-label="種別">
                         <span className={`kind-badge ${row.card.card.kind}`}>
                           {cardKindLabel(row.card.card.kind)}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="対象条件">
                         <KeywordText text={row.matchedCondition} />
                       </td>
-                      <td>
+                      <td data-label="無効化の仕組み">
                         <KeywordText text={row.reason} />
                       </td>
                     </tr>

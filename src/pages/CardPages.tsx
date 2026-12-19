@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AttackCounterTable, ReactionNegationTable } from '../components/CounterTables'
 import { FormatUnavailableBanner } from '../components/FormatUnavailableBanner'
 import { KeywordText } from '../components/KeywordText'
 import { Layout } from '../components/Layout'
-import { RangeMapBar } from '../components/RangeMapBar'
+import { CompactRangeMap, RangeMapBar } from '../components/RangeMapBar'
 import { useApp } from '../context/AppContext'
 import {
   cardHasVariant,
@@ -24,22 +24,45 @@ import {
   subtypeLabel,
 } from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
-import type { CardKind, CardSearchFilter, CardType, RangeMatchMode } from '../types/domain'
+import type { CardSearchFilter, CardType, RangeMatchMode } from '../types/domain'
 
 export function CardListPage() {
   const { catalog, format, seasonCode, resolvedCards } = useApp()
   const { params } = useRouter()
 
-  const [query, setQuery] = useState(params.get('q') ?? '')
+  const urlQuery = params.get('q') ?? ''
+  const [query, setQuery] = useState(urlQuery)
+  const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery)
+  if (urlQuery !== prevUrlQuery) {
+    setPrevUrlQuery(urlQuery)
+    if (urlQuery !== query.trim()) {
+      setQuery(urlQuery)
+    }
+  }
   const [variantSlug, setVariantSlug] = useState(params.get('v') ?? '')
-  const [kind, setKind] = useState<CardKind | ''>((params.get('kind') as CardKind) ?? '')
-  const [cardType, setCardType] = useState<CardType | ''>((params.get('type') as CardType) ?? '')
-  const [subtype, setSubtype] = useState(params.get('sub') ?? '')
+  const [selectedKinds, setSelectedKinds] = useState<string[]>(() => {
+    const raw = params.get('kind')
+    return raw ? raw.split(',').filter(Boolean) : []
+  })
+  const [selectedCardTypes, setSelectedCardTypes] = useState<CardType[]>(() => {
+    const raw = params.get('type')
+    return raw ? (raw.split(',').filter(Boolean) as CardType[]) : []
+  })
+  const [selectedSubtypes, setSelectedSubtypes] = useState<string[]>(() => {
+    const raw = params.get('sub')
+    return raw ? raw.split(',').filter(Boolean) : []
+  })
   const [rangeMode, setRangeMode] = useState<RangeMatchMode>(
     (params.get('rmode') as RangeMatchMode) ?? 'contains'
   )
-  const [rangeMinStr, setRangeMinStr] = useState(params.get('rmin') ?? '')
-  const [rangeMaxStr, setRangeMaxStr] = useState(params.get('rmax') ?? '')
+  const [rangesStr, setRangesStr] = useState(() => {
+    const raw = params.get('ranges')
+    if (raw !== null) return raw
+    const rmin = params.get('rmin')
+    const rmax = params.get('rmax')
+    if (rmin && rmax) return `${rmin}-${rmax}`
+    return rmin ?? ''
+  })
   const [minAuraStr, setMinAuraStr] = useState(params.get('aura') ?? '')
   const [minLifeStr, setMinLifeStr] = useState(params.get('life') ?? '')
   const [maxFlareStr, setMaxFlareStr] = useState(params.get('flare') ?? '')
@@ -50,31 +73,78 @@ export function CardListPage() {
   const [sortBy, setSortBy] = useState<NonNullable<CardSearchFilter['sortBy']>>(
     (params.get('sort') as NonNullable<CardSearchFilter['sortBy']>) ?? 'name'
   )
-  const [modeFilter, setModeFilter] = useState(params.get('mode') ?? '')
+  const [selectedModes, setSelectedModes] = useState<string[]>(() => {
+    const raw = params.get('mode')
+    return raw ? raw.split(',').filter(Boolean) : []
+  })
   const [includeObjects, setIncludeObjects] = useState(params.get('obj') === '1')
   const [filtersOpen, setFiltersOpen] = useState(true)
+  const [rangeFilterOpen, setRangeFilterOpen] = useState(() =>
+    Boolean(rangesStr.trim() !== '')
+  )
+  const [damageFlareFilterOpen, setDamageFlareFilterOpen] = useState(() =>
+    Boolean(minAuraStr || minLifeStr || maxFlareStr)
+  )
+  const [tagFilterOpen, setTagFilterOpen] = useState(() =>
+    Boolean(
+      selectedTags.length > 0 ||
+        selectedKinds.length > 0 ||
+        selectedCardTypes.length > 0 ||
+        selectedSubtypes.length > 0 ||
+        selectedModes.length > 0
+    )
+  )
 
   useEffect(() => {
     document.title = 'カード図鑑・詳細検索｜ふるよに徹底攻略'
   }, [])
 
+  const parsedRanges = useMemo(() => {
+    const nums = new Set<number>()
+    for (const part of rangesStr.split(/[,|、\s]+/)) {
+      const p = part.trim()
+      if (!p) continue
+      const rm = p.match(/^(-?\d+)\s*[-〜~]\s*(-?\d+)$/)
+      if (rm) {
+        const a = Number(rm[1])
+        const b = Number(rm[2])
+        for (let n = Math.min(a, b); n <= Math.max(a, b); n++) {
+          if (n >= 0 && n <= 10) nums.add(n)
+        }
+      } else if (/^-?\d+$/.test(p)) {
+        const n = Number(p)
+        if (n >= 0 && n <= 10) nums.add(n)
+      }
+    }
+    return [...nums].sort((a, b) => a - b)
+  }, [rangesStr])
+
+  const toggleRangeNum = useCallback(
+    (n: number) => {
+      const next = new Set(parsedRanges)
+      if (next.has(n)) next.delete(n)
+      else next.add(n)
+      setRangesStr([...next].sort((a, b) => a - b).join(','))
+    },
+    [parsedRanges]
+  )
+
   useEffect(() => {
     const p = new URLSearchParams()
     if (query.trim()) p.set('q', query.trim())
     if (variantSlug) p.set('v', variantSlug)
-    if (kind) p.set('kind', kind)
-    if (cardType) p.set('type', cardType)
-    if (subtype) p.set('sub', subtype)
-    if (rangeMinStr) {
+    if (selectedKinds.length > 0) p.set('kind', selectedKinds.join(','))
+    if (selectedCardTypes.length > 0) p.set('type', selectedCardTypes.join(','))
+    if (selectedSubtypes.length > 0) p.set('sub', selectedSubtypes.join(','))
+    if (parsedRanges.length > 0) {
       p.set('rmode', rangeMode)
-      p.set('rmin', rangeMinStr)
-      if (rangeMaxStr) p.set('rmax', rangeMaxStr)
+      p.set('ranges', parsedRanges.join(','))
     }
     if (minAuraStr) p.set('aura', minAuraStr)
     if (minLifeStr) p.set('life', minLifeStr)
     if (maxFlareStr) p.set('flare', maxFlareStr)
     if (selectedTags.length > 0) p.set('tags', selectedTags.join(','))
-    if (modeFilter) p.set('mode', modeFilter)
+    if (selectedModes.length > 0) p.set('mode', selectedModes.join(','))
     if (includeObjects) p.set('obj', '1')
     if (sortBy !== 'name') p.set('sort', sortBy)
     const qs = p.toString()
@@ -85,17 +155,16 @@ export function CardListPage() {
   }, [
     query,
     variantSlug,
-    kind,
-    cardType,
-    subtype,
+    selectedKinds,
+    selectedCardTypes,
+    selectedSubtypes,
     rangeMode,
-    rangeMinStr,
-    rangeMaxStr,
+    parsedRanges,
     minAuraStr,
     minLifeStr,
     maxFlareStr,
     selectedTags,
-    modeFilter,
+    selectedModes,
     includeObjects,
     sortBy,
   ])
@@ -107,22 +176,19 @@ export function CardListPage() {
   )
 
   const results = useMemo(() => {
-    const rMin = rangeMinStr !== '' ? Number(rangeMinStr) : null
-    const rMax = rangeMaxStr !== '' ? Number(rangeMaxStr) : rMin
     return searchCards(resolvedCards, {
       query,
       variantSlug,
-      kind,
-      cardType,
-      subtype,
+      kinds: selectedKinds,
+      cardTypes: selectedCardTypes,
+      subtypes: selectedSubtypes,
       rangeMode,
-      rangeMin: Number.isFinite(rMin) ? rMin : null,
-      rangeMax: Number.isFinite(rMax) ? rMax : null,
+      ranges: parsedRanges,
       minAuraDamage: minAuraStr !== '' ? Number(minAuraStr) : null,
       minLifeDamage: minLifeStr !== '' ? Number(minLifeStr) : null,
       maxFlareCost: maxFlareStr !== '' ? Number(maxFlareStr) : null,
       tagCodes: selectedTags,
-      mode: modeFilter || undefined,
+      modes: selectedModes,
       includeObjects,
       sortBy,
     })
@@ -130,17 +196,16 @@ export function CardListPage() {
     resolvedCards,
     query,
     variantSlug,
-    kind,
-    cardType,
-    subtype,
+    selectedKinds,
+    selectedCardTypes,
+    selectedSubtypes,
     rangeMode,
-    rangeMinStr,
-    rangeMaxStr,
+    parsedRanges,
     minAuraStr,
     minLifeStr,
     maxFlareStr,
     selectedTags,
-    modeFilter,
+    selectedModes,
     includeObjects,
     sortBy,
   ])
@@ -156,7 +221,7 @@ export function CardListPage() {
     const parents = catalog.tags.filter((t) => !t.parentCode)
     const childrenByParent = new Map<string, typeof catalog.tags>()
     for (const t of catalog.tags) {
-      if (!t.parentCode || !isTagAvailable(t)) continue
+      if (!t.parentCode) continue
       const list = childrenByParent.get(t.parentCode)
       if (list) list.push(t)
       else childrenByParent.set(t.parentCode, [t])
@@ -165,24 +230,55 @@ export function CardListPage() {
     const groups: Array<{
       code: string
       name: string
-      tags: typeof catalog.tags
+      rows: Array<{ key: string; label: string; tags: typeof catalog.tags }>
+      allTags: typeof catalog.tags
     }> = []
 
     for (const p of parents) {
-      const children = childrenByParent.get(p.code) ?? []
-      if (children.length === 0) continue
-      groups.push({ code: p.code, name: p.name, tags: children })
+      const directChildren = childrenByParent.get(p.code) ?? []
+      if (directChildren.length === 0) continue
+
+      const rows: Array<{ key: string; label: string; tags: typeof catalog.tags }> = []
+      const directLeafTags: typeof catalog.tags = []
+      const allTags: typeof catalog.tags = []
+
+      for (const child of directChildren) {
+        const rawGrandChildren = childrenByParent.get(child.code) ?? []
+        if (rawGrandChildren.length > 0) {
+          const grandChildren = rawGrandChildren.filter(isTagAvailable)
+          if (grandChildren.length > 0) {
+            rows.push({ key: child.code, label: child.name, tags: grandChildren })
+            allTags.push(...grandChildren)
+          }
+        } else if (isTagAvailable(child)) {
+          directLeafTags.push(child)
+          allTags.push(child)
+        }
+      }
+
+      if (directLeafTags.length > 0) {
+        rows.push({ key: '_default', label: '', tags: directLeafTags })
+      }
+      if (allTags.length === 0) continue
+      groups.push({ code: p.code, name: p.name, rows, allTags })
     }
     return groups
   }, [catalog, format, seasonCode])
 
   const [openTagGroups, setOpenTagGroups] = useState<Record<string, boolean>>(() => {
-    const init: Record<string, boolean> = {}
+    const init: Record<string, boolean> = {
+      _core_attrs: true,
+    }
     if (selectedTags.length > 0) {
+      const tagByCode = new Map(catalog.tags.map((t) => [t.code, t]))
       const selectedSet = new Set(selectedTags)
       for (const t of catalog.tags) {
         if (selectedSet.has(t.code)) {
-          init[t.parentCode ?? t.code] = true
+          let root = t
+          while (root.parentCode && tagByCode.has(root.parentCode)) {
+            root = tagByCode.get(root.parentCode)!
+          }
+          init[root.code] = true
         }
       }
     }
@@ -194,7 +290,7 @@ export function CardListPage() {
   }
 
   const setAllTagGroups = (open: boolean) => {
-    const next: Record<string, boolean> = {}
+    const next: Record<string, boolean> = { _core_attrs: open }
     for (const g of tagGroups) next[g.code] = open
     setOpenTagGroups(next)
   }
@@ -218,49 +314,75 @@ export function CardListPage() {
     )
   }
 
+  const toggleInList = <T extends string>(
+    setter: React.Dispatch<React.SetStateAction<T[]>>,
+    val: T
+  ) => {
+    setter((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]))
+  }
+
   const resetAll = () => {
     setQuery('')
     setVariantSlug('')
-    setKind('')
-    setCardType('')
-    setSubtype('')
+    setSelectedKinds([])
+    setSelectedCardTypes([])
+    setSelectedSubtypes([])
     setRangeMode('contains')
-    setRangeMinStr('')
-    setRangeMaxStr('')
+    setRangesStr('')
     setMinAuraStr('')
     setMinLifeStr('')
     setMaxFlareStr('')
     setSelectedTags([])
-    setModeFilter('')
+    setSelectedModes([])
     setIncludeObjects(false)
     setSortBy('name')
+  }
+
+  const kindLabelMap: Record<string, string> = {
+    normal: '通常札',
+    trump: '切札',
+    extra: '追加札',
+    object: '効果攻撃',
+    other: 'その他',
+  }
+  const modeLabelMap: Record<string, string> = {
+    closed: '閉状態',
+    open: '開状態',
+    normal: '通常使用',
+    full_power: '全力化使用',
   }
 
   const activeChips: { label: string; onClear: () => void }[] = []
   if (query.trim()) activeChips.push({ label: `語句: ${query}`, onClear: () => setQuery('') })
   if (variantSlug) activeChips.push({ label: `メガミ: ${variantSlug}`, onClear: () => setVariantSlug('') })
-  if (kind) activeChips.push({ label: cardKindLabel(kind), onClear: () => setKind('') })
-  if (cardType) activeChips.push({ label: cardTypeLabel(cardType), onClear: () => setCardType('') })
-  if (subtype) activeChips.push({ label: subtypeLabel(subtype), onClear: () => setSubtype('') })
-  if (modeFilter) {
-    const modeLabels: Record<string, string> = {
-      closed: '閉',
-      open: '開',
-      normal: '通常',
-      full_power: '全力化',
-    }
+  selectedKinds.forEach((k) => {
     activeChips.push({
-      label: `状態: ${modeLabels[modeFilter] ?? modeFilter}`,
-      onClear: () => setModeFilter(''),
+      label: `分類: ${kindLabelMap[k] ?? k}`,
+      onClear: () => toggleInList(setSelectedKinds, k),
     })
-  }
-  if (rangeMinStr !== '') {
+  })
+  selectedCardTypes.forEach((ct) => {
     activeChips.push({
-      label: `間合(${rangeMode}): ${rangeMinStr}${rangeMaxStr ? `〜${rangeMaxStr}` : ''}`,
-      onClear: () => {
-        setRangeMinStr('')
-        setRangeMaxStr('')
-      },
+      label: `タイプ: ${cardTypeLabel(ct)}`,
+      onClear: () => toggleInList(setSelectedCardTypes, ct),
+    })
+  })
+  selectedSubtypes.forEach((st) => {
+    activeChips.push({
+      label: `サブ: ${subtypeLabel(st)}`,
+      onClear: () => toggleInList(setSelectedSubtypes, st),
+    })
+  })
+  selectedModes.forEach((md) => {
+    activeChips.push({
+      label: `状態: ${modeLabelMap[md] ?? md}`,
+      onClear: () => toggleInList(setSelectedModes, md),
+    })
+  })
+  if (parsedRanges.length > 0) {
+    activeChips.push({
+      label: `間合(${rangeMode}): ${parsedRanges.join(',')}`,
+      onClear: () => setRangesStr(''),
     })
   }
   selectedTags.forEach((tc) => {
@@ -335,143 +457,172 @@ export function CardListPage() {
                   })}
                 </select>
               </label>
-
-              <label>
-                分類
-                <select value={kind} onChange={(e) => setKind(e.target.value as CardKind | '')}>
-                  <option value="">すべて</option>
-                  <option value="normal">通常札</option>
-                  <option value="trump">切札</option>
-                  <option value="other">その他</option>
-                  <option value="object">攻撃オブジェクト</option>
-                </select>
-              </label>
-
-              <label>
-                カードタイプ
-                <select
-                  value={cardType}
-                  onChange={(e) => setCardType(e.target.value as CardType | '')}
-                >
-                  <option value="">すべて</option>
-                  <option value="attack">攻撃</option>
-                  <option value="action">行動</option>
-                  <option value="grant">付与</option>
-                  <option value="variable">不定</option>
-                  <option value="other">その他</option>
-                </select>
-              </label>
-
-              <label>
-                サブタイプ
-                <select value={subtype} onChange={(e) => setSubtype(e.target.value)}>
-                  <option value="">すべて</option>
-                  <option value="reaction">対応</option>
-                  <option value="full_power">全力</option>
-                  <option value="variable">不定</option>
-                </select>
-              </label>
-
-              <label>
-                状態（傘・全力化など）
-                <select value={modeFilter} onChange={(e) => setModeFilter(e.target.value)}>
-                  <option value="">すべて</option>
-                  <option value="closed">閉状態</option>
-                  <option value="open">開状態</option>
-                  <option value="normal">通常使用</option>
-                  <option value="full_power">全力化使用</option>
-                </select>
-              </label>
-
-              <label>
-                並び順
-                <select
-                  value={sortBy}
-                  onChange={(e) =>
-                    setSortBy(e.target.value as NonNullable<CardSearchFilter['sortBy']>)
-                  }
-                >
-                  <option value="name">メガミ・スロット順</option>
-                  <option value="rangeMin">適正間合（近い順）</option>
-                  <option value="auraDamage">オーラダメージ（高い順）</option>
-                  <option value="lifeDamage">ライフダメージ（高い順）</option>
-                  <option value="flareCost">消費フレア（軽い順）</option>
-                </select>
-              </label>
             </div>
 
-            {/* 適正間合 3モード & 数値条件 */}
-            <div className="filter-grid mt-sm">
-              <label>
-                適正間合モード
-                <select
-                  value={rangeMode}
-                  onChange={(e) => setRangeMode(e.target.value as RangeMatchMode)}
-                >
-                  <option value="contains">含む（指定間合で打てる）</option>
-                  <option value="overlaps">重なる（1マスでも重複）</option>
-                  <option value="exact">完全一致</option>
-                </select>
-              </label>
-              <label>
-                間合（最小 / 単一）
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  value={rangeMinStr}
-                  onChange={(e) => setRangeMinStr(e.target.value)}
-                  placeholder="例: 3"
-                />
-              </label>
-              <label>
-                間合（最大・任意）
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  value={rangeMaxStr}
-                  onChange={(e) => setRangeMaxStr(e.target.value)}
-                  placeholder="例: 4"
-                />
-              </label>
-              <label>
-                最小オーラダメージ
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  value={minAuraStr}
-                  onChange={(e) => setMinAuraStr(e.target.value)}
-                  placeholder="例: 3"
-                />
-              </label>
-              <label>
-                最小ライフダメージ
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  value={minLifeStr}
-                  onChange={(e) => setMinLifeStr(e.target.value)}
-                  placeholder="例: 2"
-                />
-              </label>
-              <label>
-                最大消費フレア
-                <input
-                  type="number"
-                  min={0}
-                  max={12}
-                  value={maxFlareStr}
-                  onChange={(e) => setMaxFlareStr(e.target.value)}
-                  placeholder="例: 5"
-                />
-              </label>
-            </div>
+            {/* 折りたたみ検索エリア（間合い・ダメージ/フレア・タグ） */}
+            <div className="filter-sections mt-sm">
+              {/* 間合い検索 */}
+              <div className="tag-group-box">
+                <div className="tag-group-header-row">
+                  <button
+                    type="button"
+                    className="tag-group-header"
+                    onClick={() => setRangeFilterOpen((v) => !v)}
+                    aria-expanded={rangeFilterOpen}
+                  >
+                    <span className="tag-group-arrow">{rangeFilterOpen ? '▼' : '▶'}</span>
+                    <span className="tag-group-title">間合い検索</span>
+                    {parsedRanges.length > 0 && (
+                      <span className="tag-group-badge">設定中: {parsedRanges.join(',')}</span>
+                    )}
+                  </button>
+                </div>
+                {rangeFilterOpen && (
+                  <div className="filter-section-body">
+                    <div className="range-filter-layout">
+                      <label className="range-mode-field">
+                        適正間合モード
+                        <select
+                          value={rangeMode}
+                          onChange={(e) => setRangeMode(e.target.value as RangeMatchMode)}
+                        >
+                          <option value="contains">含む（指定間合で打てる）</option>
+                          <option value="overlaps">重なる（1マスでも重複）</option>
+                          <option value="exact">完全一致</option>
+                        </select>
+                      </label>
+                      <div className="range-input-field">
+                        <div className="range-input-label-row">
+                          <span>適正間合（クリックまたはテキスト入力）</span>
+                          <span
+                            className="tooltip-hint"
+                            tabIndex={0}
+                            aria-label="入力例: 3,4 や 0-2（カンマ・スペース・ハイフン区切りに対応）"
+                            data-tooltip="例: 3,4 や 0-2（カンマ・スペース・ハイフン区切り対応）"
+                          >
+                            ?
+                          </span>
+                        </div>
+                        <div className="range-buttons-row">
+                          {Array.from({ length: 11 }, (_, n) => {
+                            const active = parsedRanges.includes(n)
+                            return (
+                              <button
+                                key={n}
+                                type="button"
+                                className={`range-num-btn${active ? ' active' : ''}`}
+                                onClick={() => toggleRangeNum(n)}
+                              >
+                                {n}
+                              </button>
+                            )
+                          })}
+                          <input
+                            type="text"
+                            className="range-text-input"
+                            value={rangesStr}
+                            onChange={(e) => setRangesStr(e.target.value)}
+                            placeholder="例: 3,4 や 0-2"
+                            title="例: 3,4 や 0-2（カンマ・スペース・ハイフン区切り対応）"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
 
-            {/* 効果・対策タグフィルタ（AND検索） */}
-            <div className="tag-filter-section mt-sm">
+              {/* ダメージ・フレア検索 */}
+              <div className="tag-group-box">
+                <div className="tag-group-header-row">
+                  <button
+                    type="button"
+                    className="tag-group-header"
+                    onClick={() => setDamageFlareFilterOpen((v) => !v)}
+                    aria-expanded={damageFlareFilterOpen}
+                  >
+                    <span className="tag-group-arrow">{damageFlareFilterOpen ? '▼' : '▶'}</span>
+                    <span className="tag-group-title">ダメージ・フレア検索</span>
+                    {(minAuraStr !== '' || minLifeStr !== '' || maxFlareStr !== '') && (
+                      <span className="tag-group-badge">
+                        設定中:{' '}
+                        {[minAuraStr, minLifeStr, maxFlareStr].filter((s) => s !== '').length}
+                      </span>
+                    )}
+                  </button>
+                </div>
+                {damageFlareFilterOpen && (
+                  <div className="filter-section-body">
+                    <div className="filter-grid">
+                      <label>
+                        最小オーラダメージ
+                        <input
+                          type="number"
+                          min={0}
+                          max={10}
+                          value={minAuraStr}
+                          onChange={(e) => setMinAuraStr(e.target.value)}
+                          placeholder="例: 3"
+                        />
+                      </label>
+                      <label>
+                        最小ライフダメージ
+                        <input
+                          type="number"
+                          min={0}
+                          max={10}
+                          value={minLifeStr}
+                          onChange={(e) => setMinLifeStr(e.target.value)}
+                          placeholder="例: 2"
+                        />
+                      </label>
+                      <label>
+                        最大消費フレア
+                        <input
+                          type="number"
+                          min={0}
+                          max={12}
+                          value={maxFlareStr}
+                          onChange={(e) => setMaxFlareStr(e.target.value)}
+                          placeholder="例: 5"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* タグ検索 */}
+              <div className="tag-group-box">
+                <div className="tag-group-header-row">
+                  <button
+                    type="button"
+                    className="tag-group-header"
+                    onClick={() => setTagFilterOpen((v) => !v)}
+                    aria-expanded={tagFilterOpen}
+                  >
+                    <span className="tag-group-arrow">{tagFilterOpen ? '▼' : '▶'}</span>
+                    <span className="tag-group-title">タグ検索</span>
+                    {selectedTags.length +
+                      selectedKinds.length +
+                      selectedCardTypes.length +
+                      selectedSubtypes.length +
+                      selectedModes.length >
+                      0 && (
+                      <span className="tag-group-badge">
+                        選択中:{' '}
+                        {selectedTags.length +
+                          selectedKinds.length +
+                          selectedCardTypes.length +
+                          selectedSubtypes.length +
+                          selectedModes.length}
+                      </span>
+                    )}
+                  </button>
+                </div>
+                {tagFilterOpen && (
+                  <div className="filter-section-body">
+                    <div className="tag-filter-section">
               <div className="tag-filter-toolbar">
                 <span className="muted">効果・対応能力・条件タグ（AND検索）：</span>
                 <input
@@ -497,18 +648,146 @@ export function CardListPage() {
                 </button>
               </div>
               <div className="tag-group-list">
+                {(() => {
+                  const coreRows: Array<{
+                    label: string
+                    items: Array<{ code: string; name: string; checked: boolean; onToggle: () => void }>
+                  }> = [
+                      {
+                        label: '分類',
+                        items: (['normal', 'trump', 'extra', 'object', 'other'] as const).map((k) => ({
+                          code: k,
+                          name: kindLabelMap[k],
+                          checked: selectedKinds.includes(k),
+                          onToggle: () => toggleInList<string>(setSelectedKinds, k),
+                        })),
+                      },
+                      {
+                        label: 'カードタイプ',
+                        items: (['attack', 'action', 'grant', 'variable', 'other'] as const).map((ct) => ({
+                          code: ct,
+                          name: cardTypeLabel(ct),
+                          checked: selectedCardTypes.includes(ct),
+                          onToggle: () => toggleInList(setSelectedCardTypes, ct),
+                        })),
+                      },
+                      {
+                        label: 'サブタイプ',
+                        items: (['reaction', 'full_power', 'variable'] as const).map((st) => ({
+                          code: st,
+                          name: subtypeLabel(st),
+                          checked: selectedSubtypes.includes(st),
+                          onToggle: () => toggleInList<string>(setSelectedSubtypes, st),
+                        })),
+                      },
+                      {
+                        label: '状態',
+                        items: (['closed', 'open', 'normal', 'full_power'] as const).map((md) => ({
+                          code: md,
+                          name: modeLabelMap[md],
+                          checked: selectedModes.includes(md),
+                          onToggle: () => toggleInList<string>(setSelectedModes, md),
+                        })),
+                      },
+                    ]
+                  const q = tagFilterQuery.trim().toLowerCase()
+                  const visibleCoreRows = coreRows
+                    .map((r) => ({
+                      ...r,
+                      items: q
+                        ? r.items.filter(
+                          (it) =>
+                            it.name.toLowerCase().includes(q) ||
+                            it.code.toLowerCase().includes(q) ||
+                            r.label.toLowerCase().includes(q),
+                        )
+                        : r.items,
+                    }))
+                    .filter((r) => r.items.length > 0)
+                  if (q && visibleCoreRows.length === 0) return null
+
+                  const selectedCoreCount =
+                    selectedKinds.length +
+                    selectedCardTypes.length +
+                    selectedSubtypes.length +
+                    selectedModes.length
+                  const isCoreOpen = q ? true : Boolean(openTagGroups._core_attrs)
+
+                  return (
+                    <div className="tag-group-box">
+                      <div className="tag-group-header-row">
+                        <button
+                          type="button"
+                          className="tag-group-header"
+                          onClick={() => toggleTagGroup('_core_attrs')}
+                          aria-expanded={isCoreOpen}
+                        >
+                          <span className="tag-group-arrow">{isCoreOpen ? '▼' : '▶'}</span>
+                          <span className="tag-group-title">分類・カードタイプ・サブタイプ・状態</span>
+                          <span className="tag-group-count">
+                            ({visibleCoreRows.reduce((s, r) => s + r.items.length, 0)})
+                          </span>
+                          {selectedCoreCount > 0 && (
+                            <span className="tag-group-badge">選択中: {selectedCoreCount}</span>
+                          )}
+                        </button>
+                        {selectedCoreCount > 0 && (
+                          <button
+                            type="button"
+                            className="btn-link btn-xs tag-group-select-all"
+                            onClick={() => {
+                              setSelectedKinds([])
+                              setSelectedCardTypes([])
+                              setSelectedSubtypes([])
+                              setSelectedModes([])
+                            }}
+                          >
+                            全解除
+                          </button>
+                        )}
+                      </div>
+                      {isCoreOpen && (
+                        <div className="tag-check-rows">
+                          {visibleCoreRows.map((row) => (
+                            <div key={row.label} className="tag-check-grid">
+                              <span className="tag-row-label">{row.label}</span>
+                              {row.items.map((it) => (
+                                <label key={`${row.label}-${it.code}`} className="tag-check-pill">
+                                  <input
+                                    type="checkbox"
+                                    checked={it.checked}
+                                    onChange={it.onToggle}
+                                  />
+                                  {it.name}
+                                </label>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )
+                })()}
                 {tagGroups.map((group) => {
                   const q = tagFilterQuery.trim().toLowerCase()
-                  const visibleTags = q
-                    ? group.tags.filter(
-                        (t) =>
-                          t.name.toLowerCase().includes(q) ||
-                          t.code.toLowerCase().includes(q),
-                      )
-                    : group.tags
+                  const visibleRows = group.rows
+                    .map((row) => ({
+                      ...row,
+                      tags: q
+                        ? row.label.toLowerCase().includes(q)
+                          ? row.tags
+                          : row.tags.filter(
+                              (t) =>
+                                t.name.toLowerCase().includes(q) ||
+                                t.code.toLowerCase().includes(q),
+                            )
+                        : row.tags,
+                    }))
+                    .filter((row) => row.tags.length > 0)
+                  const visibleTags = visibleRows.flatMap((row) => row.tags)
                   if (q && visibleTags.length === 0) return null
 
-                  const selectedInGroup = group.tags.filter((t) =>
+                  const selectedInGroup = group.allTags.filter((t) =>
                     selectedTags.includes(t.code),
                   ).length
                   const visibleCodes = visibleTags.map((t) => t.code)
@@ -542,20 +821,25 @@ export function CardListPage() {
                         </button>
                       </div>
                       {isOpen && (
-                        <div className="tag-check-grid">
-                          {visibleTags.map((t) => (
-                            <label
-                              key={t.code}
-                              className="tag-check-pill"
-                              title={t.description ?? ''}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={selectedTags.includes(t.code)}
-                                onChange={() => toggleTag(t.code)}
-                              />
-                              {t.name}
-                            </label>
+                        <div className="tag-check-rows">
+                          {visibleRows.map((row) => (
+                            <div key={row.key} className="tag-check-grid">
+                              {row.label && <span className="tag-row-label">{row.label}</span>}
+                              {row.tags.map((t) => (
+                                <label
+                                  key={t.code}
+                                  className="tag-check-pill"
+                                  title={t.description ?? ''}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={selectedTags.includes(t.code)}
+                                    onChange={() => toggleTag(t.code)}
+                                  />
+                                  {t.name}
+                                </label>
+                              ))}
+                            </div>
                           ))}
                         </div>
                       )}
@@ -563,23 +847,41 @@ export function CardListPage() {
                   )
                 })}
               </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             <label className="inline-check mt-sm">
               <input
                 type="checkbox"
-                checked={includeObjects || kind === 'object'}
-                disabled={kind === 'object'}
+                checked={includeObjects || selectedKinds.includes('object')}
+                disabled={selectedKinds.includes('object')}
                 onChange={(e) => setIncludeObjects(e.target.checked)}
               />
-              攻撃オブジェクトを含める
+              効果攻撃を含める
             </label>
           </div>
         )}
 
         <div className="results-bar mt-md">
           <strong>検索結果：{results.length}枚</strong>
-          <span className="muted">（検索条件はURLに自動反映され、そのまま共有できます）</span>
+          <label className="results-sort">
+            <span>並び順</span>
+            <select
+              value={sortBy}
+              onChange={(e) =>
+                setSortBy(e.target.value as NonNullable<CardSearchFilter['sortBy']>)
+              }
+            >
+              <option value="name">メガミ・スロット順</option>
+              <option value="rangeMin">適正間合（近い順）</option>
+              <option value="auraDamage">オーラダメージ（高い順）</option>
+              <option value="lifeDamage">ライフダメージ（高い順）</option>
+              <option value="flareCost">消費フレア（軽い順）</option>
+            </select>
+          </label>
         </div>
 
         <div className="table-wrap">
@@ -588,9 +890,8 @@ export function CardListPage() {
               <tr>
                 <th>カード名</th>
                 <th>メガミ</th>
-                <th>分類</th>
-                <th>カードタイプ</th>
-                <th>サブタイプ</th>
+                <th>種別</th>
+                <th>消費</th>
                 <th>適正間合</th>
                 <th>ダメージ・納</th>
                 <th>効果要約</th>
@@ -598,14 +899,14 @@ export function CardListPage() {
             </thead>
             <tbody>
               {results.map((item) => (
-                <tr key={item.card.slug}>
-                  <td>
+                <tr key={item.card.slug} className={`card-type-${item.version.cardType}`}>
+                  <td data-label="カード名">
                     <AppLink to={`/card/${item.card.slug}`} className="strong-link">
                       {item.card.name}
                     </AppLink>
                     {item.isBanned && <span className="mini-tag ban-tag">禁止</span>}
                   </td>
-                  <td>
+                  <td data-label="メガミ">
                     <AppLink to={`/megami/${item.variant.slug}`} className="megami-cell-link">
                       {item.variant.sdImagePath && (
                         <img src={item.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
@@ -615,38 +916,59 @@ export function CardListPage() {
                       </span>
                     </AppLink>
                   </td>
-                  <td>
-                    <span className={`kind-badge ${item.card.kind}`}>
-                      {cardKindLabel(item.card.kind)}
-                    </span>
-                    {item.card.kind === 'trump' && (
-                      <small className="mono">
-                        {' '}
-                        (消費{item.version.flareCost !== null ? item.version.flareCost : '-'})
-                      </small>
-                    )}
-                  </td>
-                  <td>{cardTypeLabel(item.version.cardType)}</td>
-                  <td>
-                    {item.version.subtypes.length === 0 ? (
-                      <span className="muted">-</span>
-                    ) : (
-                      item.version.subtypes.map((s) => (
-                        <span key={s} className="mini-tag">
+                  <td data-label="種別">
+                    <div className="badge-row">
+                      <span className={`kind-badge ${item.card.kind}`}>
+                        {cardKindLabel(item.card.kind)}
+                      </span>
+                      <span className={`type-badge type-${item.version.cardType}`}>
+                        {cardTypeLabel(item.version.cardType)}
+                      </span>
+                      {item.version.subtypes.map((s) => (
+                        <span key={s} className={`mini-tag sub-${s}`}>
                           {subtypeLabel(s)}
                         </span>
-                      ))
+                      ))}
+                    </div>
+                  </td>
+                  <td
+                    data-label="消費"
+                    className={`mono${item.card.kind !== 'trump' ? ' mobile-empty-hide' : ''}`}
+                  >
+                    {item.card.kind === 'trump'
+                      ? item.version.flareCost !== null
+                        ? item.version.flareCost
+                        : '-'
+                      : '-'}
+                  </td>
+                  <td
+                    data-label="適正間合"
+                    className={formatRange(item.version) === '-' ? 'mobile-empty-hide' : undefined}
+                  >
+                    <CompactRangeMap version={item.version} />
+                  </td>
+                  <td
+                    data-label={
+                      item.version.cardType === 'attack'
+                        ? 'ダメージ'
+                        : item.version.cardType === 'grant'
+                          ? '納'
+                          : 'ダメージ・納'
+                    }
+                    className="mono"
+                  >
+                    {item.version.cardType === 'attack' ? (
+                      formatDamage(item.version)
+                    ) : item.version.chargeCost !== null ? (
+                      <>
+                        <span className="desktop-only-inline">納</span>
+                        {item.version.chargeCost}
+                      </>
+                    ) : (
+                      '-'
                     )}
                   </td>
-                  <td className="mono">{formatRange(item.version)}</td>
-                  <td className="mono">
-                    {item.version.cardType === 'attack'
-                      ? formatDamage(item.version)
-                      : item.version.chargeCost !== null
-                        ? `納${item.version.chargeCost}`
-                        : '-'}
-                  </td>
-                  <td>{item.version.effectText}</td>
+                  <td data-label="効果要約">{item.version.effectText}</td>
                 </tr>
               ))}
             </tbody>
@@ -670,6 +992,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
   const [selfFilter1, setSelfFilter1] = useState('')
   const [selfFilter2, setSelfFilter2] = useState('')
   const [selectedMode, setSelectedMode] = useState('')
+  const [includeGeneratedObjectCounters, setIncludeGeneratedObjectCounters] = useState(false)
 
   const card = catalog.cards.find((c) => c.slug === slug)
   const variant = card ? catalog.variants.find((v) => v.slug === card.variantSlug) : undefined
@@ -710,11 +1033,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
 
   const modes = resolved.version.modes ?? []
   const activeModeCode =
-    modes.length > 0
-      ? modes.some((m) => m.mode === selectedMode)
-        ? selectedMode
-        : modes[0].mode
-      : ''
+    modes.length > 0 && modes.some((m) => m.mode === selectedMode) ? selectedMode : ''
   const activeResolved =
     activeModeCode ? resolveCardForMode(resolved, activeModeCode) : resolved
 
@@ -729,6 +1048,47 @@ export function CardDetailPage({ slug }: { slug: string }) {
     filterVariantSlugs: filterSlugs,
   })
   const reactionNegations = generateReactionNegations(activeResolved, resolvedCards)
+
+  const rangeMapModeRows = modes
+    .filter((m) => (m.cardType ?? resolved.version.cardType) === 'attack')
+    .map((m) => ({
+      mode: m.mode,
+      label: m.modeLabel,
+      rangeMin: m.rangeMin,
+      rangeMax: m.rangeMax,
+      ranges: m.ranges,
+    }))
+  const showRangeMap =
+    modes.length > 0
+      ? rangeMapModeRows.some((m) => m.ranges.length > 0 || (m.rangeMin !== null && m.rangeMax !== null))
+      : resolved.version.cardType === 'attack'
+
+  const attackModeEntries =
+    modes.length > 0
+      ? (activeModeCode
+        ? modes.filter((m) => m.mode === activeModeCode)
+        : modes
+      )
+        .map((m) => {
+          const mr = resolveCardForMode(resolved, m.mode)
+          return {
+            mode: m,
+            resolved: mr,
+            counters: generateAttackCounters(catalog, mr, resolvedCards, {
+              filterVariantSlugs: filterSlugs,
+            }),
+          }
+        })
+        .filter((e) => e.resolved.version.cardType === 'attack')
+      : resolved.version.cardType === 'attack'
+        ? [
+          {
+            mode: null,
+            resolved,
+            counters: attackCounters,
+          },
+        ]
+        : []
 
   const availableVariants = catalog.variants.filter((v) =>
     isVariantAvailable(catalog, v.slug, format, seasonCode)
@@ -745,6 +1105,19 @@ export function CardDetailPage({ slug }: { slug: string }) {
   const siblingCards = catalog.cards.filter(
     (c) => cardHasVariant(c, variant.slug) && c.slug !== card.slug
   )
+
+  const generatedAttackObjects = allCardsIncludingUnavailable.filter(
+    (c) => c.card.kind === 'object' && parseObtainFrom(c.card.obtainFrom).includes(card.slug)
+  )
+
+  const generatedAttackCounterEntries = includeGeneratedObjectCounters
+    ? generatedAttackObjects.map((obj) => ({
+      obj,
+      counters: generateAttackCounters(catalog, obj, resolvedCards, {
+        filterVariantSlugs: filterSlugs,
+      }),
+    }))
+    : []
 
   return (
     <Layout
@@ -774,7 +1147,6 @@ export function CardDetailPage({ slug }: { slug: string }) {
               {card.reading && <span className="reading">（{card.reading}）</span>}
             </h1>
             <p className="muted card-meta-line">
-              <span>所属：</span>
               {(card.appearances ?? [{ variantSlug: variant.slug, slot: card.slot }]).map(
                 (app, idx) => {
                   const av = catalog.variants.find((v) => v.slug === app.variantSlug)
@@ -800,12 +1172,14 @@ export function CardDetailPage({ slug }: { slug: string }) {
               <AppLink to={`/card/?kind=${card.kind}`} className={`kind-badge ${card.kind}`}>
                 {cardKindLabel(card.kind)}
               </AppLink>
-              <span> ／ </span>
-              <AppLink to={`/card/?type=${resolved.version.cardType}`}>
+              <AppLink
+                to={`/card/?type=${resolved.version.cardType}`}
+                className={`type-badge type-${resolved.version.cardType}`}
+              >
                 {cardTypeLabel(resolved.version.cardType)}
               </AppLink>
               {resolved.version.subtypes.map((s) => (
-                <AppLink key={s} to={`/card/?sub=${s}`} className="mini-tag">
+                <AppLink key={s} to={`/card/?sub=${s}`} className={`mini-tag sub-${s}`}>
                   {subtypeLabel(s)}
                 </AppLink>
               ))}
@@ -819,25 +1193,24 @@ export function CardDetailPage({ slug }: { slug: string }) {
               <table className="kv-table kv-vertical">
                 <tbody>
                   <tr>
-                    <th>カードタイプ</th>
+                    <th>種別</th>
                     <td>
-                      <AppLink to={`/card/?type=${resolved.version.cardType}`}>
-                        {cardTypeLabel(resolved.version.cardType)}
-                      </AppLink>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>サブタイプ</th>
-                    <td>
-                      {resolved.version.subtypes.length === 0 ? (
-                        '-'
-                      ) : (
-                        resolved.version.subtypes.map((s) => (
-                          <AppLink key={s} to={`/card/?sub=${s}`} className="mini-tag">
+                      <div className="badge-row">
+                        <AppLink to={`/card/?kind=${card.kind}`} className={`kind-badge ${card.kind}`}>
+                          {cardKindLabel(card.kind)}
+                        </AppLink>
+                        <AppLink
+                          to={`/card/?type=${resolved.version.cardType}`}
+                          className={`type-badge type-${resolved.version.cardType}`}
+                        >
+                          {cardTypeLabel(resolved.version.cardType)}
+                        </AppLink>
+                        {resolved.version.subtypes.map((s) => (
+                          <AppLink key={s} to={`/card/?sub=${s}`} className={`mini-tag sub-${s}`}>
                             {subtypeLabel(s)}
                           </AppLink>
-                        ))
-                      )}
+                        ))}
+                      </div>
                     </td>
                   </tr>
                   {resolved.version.cardType === 'attack' && (
@@ -921,7 +1294,6 @@ export function CardDetailPage({ slug }: { slug: string }) {
                   alt={`${card.name} カード画像`}
                   className="card-img"
                 />
-                <figcaption className="media-caption">{card.name}</figcaption>
               </figure>
             ) : (
               <div className="entity-media-placeholder">
@@ -942,9 +1314,9 @@ export function CardDetailPage({ slug }: { slug: string }) {
                 <thead>
                   <tr>
                     <th>状態</th>
-                    <th>タイプ</th>
                     <th>適正間合</th>
-                    <th>ダメージ / 納</th>
+                    {resolved.version.cardType === 'attack' && <th>ダメージ</th>}
+                    {resolved.version.cardType === 'grant' && <th>納</th>}
                     <th>効果</th>
                   </tr>
                 </thead>
@@ -952,20 +1324,27 @@ export function CardDetailPage({ slug }: { slug: string }) {
                   {modes.map((m) => {
                     const mVersion = resolveCardForMode(resolved, m.mode).version
                     return (
-                      <tr key={m.mode}>
-                        <td>
+                      <tr key={m.mode} className={`card-type-${mVersion.cardType}`}>
+                        <td data-label="状態" className="nowrap">
                           <strong>{m.modeLabel}</strong>
                         </td>
-                        <td>{cardTypeLabel(mVersion.cardType)}</td>
-                        <td className="mono">{formatRange(mVersion)}</td>
-                        <td className="mono">
-                          {mVersion.cardType === 'attack'
-                            ? formatDamage(mVersion)
-                            : mVersion.chargeCost !== null
-                              ? `納${mVersion.chargeCost}`
-                              : '-'}
+                        <td
+                          data-label="適正間合"
+                          className={formatRange(mVersion) === '-' ? 'mobile-empty-hide' : undefined}
+                        >
+                          <CompactRangeMap version={mVersion} />
                         </td>
-                        <td>
+                        {resolved.version.cardType === 'attack' && (
+                          <td data-label="ダメージ" className="mono">
+                            {formatDamage(mVersion)}
+                          </td>
+                        )}
+                        {resolved.version.cardType === 'grant' && (
+                          <td data-label="納" className="mono">
+                            {mVersion.chargeCost !== null ? mVersion.chargeCost : '-'}
+                          </td>
+                        )}
+                        <td data-label="効果">
                           <KeywordText text={m.effectText} />
                         </td>
                       </tr>
@@ -977,31 +1356,77 @@ export function CardDetailPage({ slug }: { slug: string }) {
           </div>
         )}
 
-        {activeResolved.version.cardType === 'attack' && (
+        {showRangeMap && (
           <div className="mt-md">
-            {modes.length > 0 && (
-              <div className="tab-row mb-sm">
-                <span className="muted">間合マップ・対策表示：</span>
-                {modes.map((m) => (
-                  <button
-                    key={m.mode}
-                    type="button"
-                    className={`pill-btn ${activeModeCode === m.mode ? 'active' : ''}`}
-                    onClick={() => setSelectedMode(m.mode)}
-                  >
-                    {m.modeLabel}状態
-                  </button>
-                ))}
-              </div>
-            )}
             <RangeMapBar
-              rangeMin={activeResolved.version.rangeMin}
-              rangeMax={activeResolved.version.rangeMax}
-              ranges={activeResolved.version.ranges}
+              rangeMin={resolved.version.rangeMin}
+              rangeMax={resolved.version.rangeMax}
+              ranges={resolved.version.ranges}
+              modeRows={rangeMapModeRows}
+              activeMode={activeModeCode}
             />
           </div>
         )}
       </section>
+
+      {/* 2.5. 効果攻撃 */}
+      {generatedAttackObjects.length > 0 && (
+        <section className="panel">
+          <div className="panel-header">
+            <h2>効果攻撃</h2>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {generatedAttackObjects.map((obj) => (
+              <div
+                key={obj.card.slug}
+                style={{
+                  paddingTop: 12,
+                  borderTop: '1px solid var(--border)',
+                }}
+              >
+                <div className="entity-header" style={{ marginBottom: 8 }}>
+                  <h3 style={{ margin: 0 }}>
+                    <AppLink to={`/card/${obj.card.slug}`} className="strong-link">
+                      {obj.card.name}
+                    </AppLink>
+                  </h3>
+                </div>
+
+                <div className="table-wrap">
+                  <table className="kv-table kv-vertical">
+                    <tbody>
+                      <tr>
+                        <th>適正間合</th>
+                        <td className="mono">{formatRange(obj.version)}</td>
+                      </tr>
+                      <tr>
+                        <th>オーラ / ライフダメージ</th>
+                        <td className="mono">{formatDamage(obj.version)}</td>
+                      </tr>
+                      {obj.version.effectText && (
+                        <tr>
+                          <th>効果</th>
+                          <td>
+                            <KeywordText text={obj.version.effectText} />
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="mt-sm">
+                  <RangeMapBar
+                    rangeMin={obj.version.rangeMin}
+                    rangeMax={obj.version.rangeMax}
+                    ranges={obj.version.ranges}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 3. 自分で使う場合 */}
       <section className="panel">
@@ -1022,12 +1447,42 @@ export function CardDetailPage({ slug }: { slug: string }) {
       <section className="panel">
         <div className="panel-header">
           <h2>対策</h2>
+          {modes.length > 0 && (
+            <div className="inline-actions" role="group" aria-label="表示状態の切り替え">
+              {modes.map((m) => (
+                <button
+                  key={m.mode}
+                  type="button"
+                  className={`tab-btn ${activeModeCode === m.mode ? 'active' : ''}`}
+                  onClick={() => setSelectedMode(m.mode)}
+                >
+                  {m.modeLabel}状態
+                </button>
+              ))}
+              <button
+                type="button"
+                className={`tab-btn ${activeModeCode === '' ? 'active' : ''}`}
+                onClick={() => setSelectedMode('')}
+              >
+                共通
+              </button>
+            </div>
+          )}
         </div>
 
-        {activeResolved.version.cardType === 'attack' && (
+        {(attackModeEntries.length > 0 || generatedAttackObjects.length > 0) && (
           <div className="mb-md">
             <div className="panel-header">
-              <h3>この攻撃を打ち消せる・回避できる対応札</h3>
+              {generatedAttackObjects.length > 0 && (
+                <label className="inline-check">
+                  <input
+                    type="checkbox"
+                    checked={includeGeneratedObjectCounters}
+                    onChange={(e) => setIncludeGeneratedObjectCounters(e.target.checked)}
+                  />
+                  効果攻撃の対策を含む（{generatedAttackObjects.length}件）
+                </label>
+              )}
             </div>
             <div className="inline-filter-row">
               <span>自分のメガミで絞り込む：</span>
@@ -1062,7 +1517,27 @@ export function CardDetailPage({ slug }: { slug: string }) {
                 ))}
               </select>
             </div>
-            <AttackCounterTable result={attackCounters} />
+            {attackModeEntries.map((entry) => (
+              <div key={entry.mode?.mode ?? 'base'} className="mt-sm">
+                {entry.mode && activeModeCode === '' && (
+                  <h4 className="mb-xs">{entry.mode.modeLabel}状態への対策</h4>
+                )}
+                <AttackCounterTable result={entry.counters} />
+              </div>
+            ))}
+            {attackModeEntries.length === 0 && !includeGeneratedObjectCounters && (
+              <p className="muted mt-sm">
+                このカード自体は《攻撃》ではありません。「効果攻撃の対策を含む」にチェックを入れると、効果攻撃への対策を表示できます。
+              </p>
+            )}
+            {generatedAttackCounterEntries.map(({ obj, counters }) => (
+              <div key={obj.card.slug} className="mt-md">
+                <h4 className="mb-xs">
+                  <AppLink to={`/card/${obj.card.slug}`}>{obj.card.name}</AppLink> への対策
+                </h4>
+                <AttackCounterTable result={counters} />
+              </div>
+            ))}
           </div>
         )}
 

@@ -32,7 +32,7 @@ utsuro,utsuro,origin,オリジン,鎌,ダスト操作・リソース削り,4～7
 utsuro,utsuro-a1,another1,終章,塵,灰塵（※暫定）,4～7,上級者向け,第壱拡張,re,re-s1-2,ウツロのアナザー1版。,/images/megami/tarot/tarot_13_utsuro_a1.png,/images/megami/sd/sd_utsuro_a1.png,active
 honoka,honoka,origin,オリジン,旗,未設定（※暫定）,2～5,標準,新幕,shinmaku,re-s1-1,ホノカのオリジン版。,/images/megami/tarot/tarot_14.png,/images/megami/sd/sd_honoka.png,active
 honoka,honoka-a1,another1,桜花拝,勾玉,未設定（※暫定）,2～5,標準,新幕,shinmaku,re-s1-1,ホノカのアナザー1版。,/images/megami/tarot/tarot_14_a1.png,,active
-korunu,korunu,origin,オリジン,橇,凍結・連撃（新幕枠）,2～5,標準,達人セット,re,re-s1-1,凍結で基本動作を縛る古典戦プール枠メガミ。,/images/megami/tarot/tarot_15_korunu.png,/images/megami/sd/sd_korunu.png,active
+korunu,korunu,origin,オリジン,橇,凍結・連撃（新幕枠）,2～5,標準,達人セット,re,re-s1-1,凍結で基本動作を縛るプール枠メガミ。,/images/megami/tarot/tarot_15_korunu.png,/images/megami/sd/sd_korunu.png,active
 korunu,korunu-a1,another1,徒神,試練,凍結（※暫定）,2～5,上級者向け,達人セット,re,re-s1-1,コルヌのアナザー1版。,/images/megami/tarot/tarot_15_korunu_a1.png,,active
 yatsuha,yatsuha,origin,オリジン,鏡,未設定（※暫定）,3～4,標準,新幕,shinmaku,re-s1-1,ヤツハのオリジン版。,/images/megami/tarot/tarot_16.png,/images/megami/sd/sd_yatsuha.png,active
 yatsuha,yatsuha-a1,another1,完全体,華,未設定（※暫定）,3～5,上級者向け,新幕,shinmaku,re-s1-1,ヤツハのアナザー1版。,/images/megami/tarot/tarot_16_a1.png,,active
@@ -49,9 +49,9 @@ renri,renri-a1,another1,歴史家,遺物,未設定（※暫定）,1～5,上級�
 akina,akina,origin,オリジン,算盤,未設定（※暫定）,2～4,上級者向け,新幕,shinmaku,re-s1-1,アキナのオリジン版。,/images/megami/tarot/tarot_23.png,/images/megami/sd/akina.png,active
 sisui,sisui,origin,オリジン,鋸,未設定（※暫定）,2～4,初心者向け,新幕,shinmaku,re-s1-1,シスイのオリジン版。,/images/megami/tarot/tarot_24.png,/images/megami/sd/shisui.png,active
 misora,misora,origin,オリジン,弓,未設定（※暫定）,2～7,上級者向け,新幕,shinmaku,re-s1-1,ミソラのオリジン版。,/images/megami/tarot/tarot_25.png,/images/megami/sd/misora.png,active
-innealra,innealra,origin1,イヌル,槍,未設定（※暫定）,3～8,上級者向け,新幕,shinmaku,re-s1-1,イヌル（オリジン1）版。,/images/megami/tarot/tarot_26_o1.png,/images/megami/sd/innealra_inuru.png,active
-innealra,innealra-o2,origin2,マヒル,槍,未設定（※暫定）,4～6,上級者向け,新幕,shinmaku,re-s1-1,マヒル（オリジン2）版。,/images/megami/tarot/tarot_26_o2.png,/images/megami/sd/innealra_mahiru.png,active
-innealra,innealra-o3,origin3,アクル,槍,未設定（※暫定）,0～3,上級者向け,新幕,shinmaku,re-s1-1,アクル（オリジン3）版。,/images/megami/tarot/tarot_26_o3.png,/images/megami/sd/innealra_akuru.png,active
+innealra,innealra,origin1,イヌル：過去,槍,未設定（※暫定）,3～8,上級者向け,新幕,shinmaku,re-s1-1,イヌル（オリジン1）版。,/images/megami/tarot/tarot_26_o1.png,/images/megami/sd/innealra_inuru.png,active
+innealra,innealra-o2,origin2,マヒル：現在,槍,未設定（※暫定）,4～6,上級者向け,新幕,shinmaku,re-s1-1,マヒル（オリジン2）版。,/images/megami/tarot/tarot_26_o2.png,/images/megami/sd/innealra_mahiru.png,active
+innealra,innealra-o3,origin3,アクル：未来,槍,未設定（※暫定）,0～3,上級者向け,新幕,shinmaku,re-s1-1,アクル（オリジン3）版。,/images/megami/tarot/tarot_26_o3.png,/images/megami/sd/innealra_akuru.png,active
 kiseki,kiseki,origin,オリジン,鉄道,未設定（※暫定）,1～9,標準,第壱拡張,re,re-s2-1,キセキのオリジン版。,,,active
 kodama,kodama,origin,オリジン,鉄拳,設定公開のみ（未実装）,,,,re,,設定およびキーワード能力のみ公開されているメガミ（カード未実装）。,,,lore_only
 kiriko,kiriko,origin,オリジン,長巻,設定公開のみ（未実装）,,,,re,,設定およびキーワード能力のみ公開されているメガミ（カード未実装）。,,,lore_only
