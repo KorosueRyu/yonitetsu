@@ -379,27 +379,6 @@ const cardVersionTags = readCsv('card_version_tags.csv').map((r) => {
   }
 })
 
-const reactionSpecsPath = path.join(CSV_DIR, 'reaction_specs.csv')
-const reactionSpecs = fs.existsSync(reactionSpecsPath)
-  ? readCsv('reaction_specs.csv').map((r) => {
-      const cardVersionId = `${r.card_slug.trim()}::${r.season_code.trim()}::${r.pool_series.trim()}`
-      if (!versionSet.has(cardVersionId)) {
-        throw new Error(`Unknown card_version in reaction_specs.csv: ${cardVersionId} (line ${r.__line})`)
-      }
-      const dirRaw = (r.step_direction || '').trim()
-      const stepDirection =
-        dirRaw === 'away' || dirRaw === 'toward' || dirRaw === 'both' ? dirRaw : null
-      return {
-        cardVersionId,
-        stepDirection,
-        stepWidth: toNullInt(r.step_width),
-        reduceAura: toNullInt(r.reduce_aura),
-        reduceLife: toNullInt(r.reduce_life),
-        conditionNote: (r.condition_note || '').trim() || null,
-      }
-    })
-  : []
-
 const counterOverrides = readCsv('counter_overrides.csv').map((r) => {
   const attackVersionId = `${r.attack_card_slug.trim()}::${r.attack_season_code.trim()}::${r.attack_pool_series.trim()}`
   if (!versionSet.has(attackVersionId)) throw new Error(`Unknown attack version in overrides: ${attackVersionId}`)
@@ -512,7 +491,6 @@ const output = {
   cardBans,
   tags,
   cardVersionTags,
-  reactionSpecs,
   counterOverrides,
   megamiEditorials,
   cardEditorials,

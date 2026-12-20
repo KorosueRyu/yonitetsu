@@ -102,9 +102,7 @@ export function QuickRefPage() {
       oppCards.filter(
         (c) =>
           c.version.subtypes.includes('reaction') ||
-          c.tags.some((t) =>
-            ['negate_attack', 'shift_range', 'reduce_damage'].includes(t.tagCode)
-          )
+          c.tags.some((t) => t.tagCode === 'reaction_timing')
       ),
     [oppCards]
   )
@@ -119,9 +117,7 @@ export function QuickRefPage() {
       selfCards.filter(
         (c) =>
           c.version.subtypes.includes('reaction') ||
-          c.tags.some((t) =>
-            ['negate_attack', 'shift_range', 'reduce_damage'].includes(t.tagCode)
-          )
+          c.tags.some((t) => t.tagCode === 'reaction_timing')
       ),
     [selfCards]
   )
@@ -260,9 +256,6 @@ export function QuickRefPage() {
                           {rx.card.name}
                         </AppLink>
                         <div className="muted small-text megami-cell-link">
-                          {rx.variant.sdImagePath && (
-                            <img src={rx.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
-                          )}
                           <span>{rx.megami.name}</span>
                         </div>
                       </td>
@@ -348,9 +341,6 @@ export function QuickRefPage() {
                           {wc.card.name}
                         </AppLink>
                         <div className="muted small-text megami-cell-link">
-                          {wc.variant.sdImagePath && (
-                            <img src={wc.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
-                          )}
                           <span>{wc.megami.name}</span>
                         </div>
                       </td>

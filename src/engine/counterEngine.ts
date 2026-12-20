@@ -328,48 +328,6 @@ export function formatConditionTags(tags: CardVersionTag[]): string {
   return parts.join(' / ')
 }
 
-function describeRangeShiftOutcome(
-  attackMin: number,
-  attackMax: number,
-  direction: 'away' | 'toward' | 'both',
-  width: number
-): { evadable: boolean; text: string } {
-  const awayRanges: number[] = []
-  const towardRanges: number[] = []
-
-  for (let r = attackMin; r <= attackMax; r++) {
-    if (direction === 'away' || direction === 'both') {
-      const moved = Math.min(10, r + width)
-      if (moved < attackMin || moved > attackMax) {
-        awayRanges.push(r)
-      }
-    }
-    if (direction === 'toward' || direction === 'both') {
-      const moved = Math.max(0, r - width)
-      if (moved < attackMin || moved > attackMax) {
-        towardRanges.push(r)
-      }
-    }
-  }
-
-  const parts: string[] = []
-  if (awayRanges.length > 0) {
-    parts.push(`間合${awayRanges.join('・')}で打たれた場合のみ不発（離脱+${width}）`)
-  }
-  if (towardRanges.length > 0) {
-    parts.push(`間合${towardRanges.join('・')}で打たれた場合のみ不発（接近-${width}）`)
-  }
-
-  if (parts.length === 0) {
-    return {
-      evadable: false,
-      text: `回避不可（適正間合${attackMin}〜${attackMax}に対し移動幅${width}では外に出ない）`,
-    }
-  }
-
-  return { evadable: true, text: parts.join(' / ') }
-}
-
 function describeReduceOutcome(attack: CardVersion, target: string, amount: number): string {
   const aura = attack.auraDamage
   const life = attack.lifeDamage
@@ -394,6 +352,111 @@ export interface AttackCountersResult {
   attackNotes: CounterOverride[]
 }
 
+export const COUNTER_LEVEL_LABELS: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
+  1: '打ち消し',
+  2: '回避',
+  3: '回避',
+  4: '0ダメージ化',
+  5: '軽減',
+  6: '回復',
+}
+
+interface ParsedCounterItem {
+  raw: string
+  num: number | null
+  cond: string
+}
+
+interface ParsedCounterPerf {
+  forwardStep?: ParsedCounterItem
+  backwardStep?: ParsedCounterItem
+  reduceAura?: ParsedCounterItem
+  reduceLife?: ParsedCounterItem
+  recoverAura?: ParsedCounterItem
+  recoverLife?: ParsedCounterItem
+  negate?: { cond: string }
+  phaseEnd?: { cond: string }
+}
+
+function parseCardCounterPerf(text: string | null | undefined): ParsedCounterPerf {
+  const res: ParsedCounterPerf = {}
+  if (!text) return res
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim()
+    if (!line) continue
+    const negM = line.match(/^打ち消し\s*[：:]\s*(.*)$/)
+    if (negM) {
+      res.negate = { cond: negM[1].trim() }
+      continue
+    }
+    const peM = line.match(/^フェイズ終了\s*[：:]\s*(.*)$/)
+    if (peM) {
+      res.phaseEnd = { cond: peM[1].trim() }
+      continue
+    }
+    const numKeys = [
+      ['前ステップ数', 'forwardStep'],
+      ['後ステップ数', 'backwardStep'],
+      ['オーラ軽減数', 'reduceAura'],
+      ['ライフ軽減数', 'reduceLife'],
+      ['オーラ回復数', 'recoverAura'],
+      ['ライフ回復数', 'recoverLife'],
+    ] as const
+    for (const [label, prop] of numKeys) {
+      const m = line.match(new RegExp(`^${label}\\s*[：:]\\s*([^：:]*?)(?:\\s*[：:]\\s*(.*))?$`))
+      if (m) {
+        const raw = (m[1] ?? '').trim()
+        const num = /^\d+$/.test(raw) ? Number(raw) : null
+        res[prop] = { raw, num, cond: (m[2] ?? '').trim() }
+        break
+      }
+    }
+  }
+  return res
+}
+
+function doesReactionTargetAttack(attack: ResolvedCard, cand: ResolvedCard): boolean {
+  if (
+    attack.card.kind === 'normal' &&
+    attack.tags.some((t) => t.tagCode === 'unblockable_normal')
+  ) {
+    return false
+  }
+  if (
+    attack.card.kind === 'trump' &&
+    attack.tags.some((t) => t.tagCode === 'unblockable_trump')
+  ) {
+    return false
+  }
+
+  const targetTags = new Set(
+    cand.tags.filter((t) => t.tagCode.startsWith('def_target_')).map((t) => t.tagCode)
+  )
+  if (targetTags.size === 0 || targetTags.has('def_target_all')) {
+    return true
+  }
+
+  const hasKindFilter =
+    targetTags.has('def_target_normal') ||
+    targetTags.has('def_target_trump') ||
+    targetTags.has('def_target_object')
+  if (hasKindFilter) {
+    if (attack.card.kind === 'normal' && !targetTags.has('def_target_normal')) return false
+    if (attack.card.kind === 'trump' && !targetTags.has('def_target_trump')) return false
+    if (attack.card.kind === 'object' && !targetTags.has('def_target_object')) return false
+  }
+
+  const hasFullFilter =
+    targetTags.has('def_target_full') || targetTags.has('def_target_non_full')
+  if (hasFullFilter && attack.card.kind !== 'object') {
+    const isFull = attack.version.subtypes.includes('full_power')
+    if (isFull && !targetTags.has('def_target_full')) return false
+    if (!isFull && !targetTags.has('def_target_non_full')) return false
+  }
+
+  return true
+}
+
 export function generateAttackCounters(
   catalog: CatalogData,
   attack: ResolvedCard,
@@ -414,10 +477,20 @@ export function generateAttackCounters(
 
   const expandFar = options?.rangeExpandFar ?? 0
   const expandNear = options?.rangeExpandNear ?? 0
-  const effectiveMin =
-    attack.version.rangeMin !== null ? Math.max(0, attack.version.rangeMin - expandNear) : null
-  const effectiveMax =
-    attack.version.rangeMax !== null ? Math.min(10, attack.version.rangeMax + expandFar) : null
+  const baseRanges = getVersionRanges(attack.version)
+  const attackRangeSet = new Set<number>()
+  if (baseRanges.length > 0) {
+    const minR = Math.min(...baseRanges)
+    const maxR = Math.max(...baseRanges)
+    for (const r of baseRanges) attackRangeSet.add(r)
+    for (let d = 1; d <= expandNear; d++) {
+      if (minR - d >= 0) attackRangeSet.add(minR - d)
+    }
+    for (let d = 1; d <= expandFar; d++) {
+      if (maxR + d <= 10) attackRangeSet.add(maxR + d)
+    }
+  }
+  const attackRanges = [...attackRangeSet].sort((a, b) => a - b)
 
   const filterSet =
     options?.filterVariantSlugs && options.filterVariantSlugs.length > 0
@@ -436,104 +509,285 @@ export function generateAttackCounters(
       continue
     }
 
-    const spec = catalog.reactionSpecs?.find((s) => s.cardVersionId === cand.version.id)
     const isReaction =
       cand.version.subtypes.includes('reaction') ||
-      Boolean(spec) ||
-      cand.tags.some((t) =>
-        ['negate_attack', 'shift_range', 'reduce_damage'].includes(t.tagCode)
-      )
+      cand.tags.some((t) => t.tagCode === 'reaction_timing')
     if (!isReaction) continue
+    if (!doesReactionTargetAttack(attack, cand)) continue
+
+    // 対応を持つ攻撃札は、攻撃の適正間合と一致している間合でしか使用できない
+    let usableRanges = attackRanges
+    let partialRangeNote: string | null = null
+    if (cand.version.cardType === 'attack' && attackRanges.length > 0) {
+      const candRanges = new Set(getVersionRanges(cand.version))
+      if (candRanges.size > 0) {
+        usableRanges = attackRanges.filter((r) => candRanges.has(r))
+        if (usableRanges.length === 0) continue
+        if (usableRanges.length < attackRanges.length) {
+          partialRangeNote = `間合${usableRanges.join('・')}`
+        }
+      }
+    }
 
     const override = catalog.counterOverrides.find(
       (o) => o.attackVersionId === attack.version.id && o.reactionVersionId === cand.version.id
     )
-
-    const negateTag = cand.tags.find((t) => t.tagCode === 'negate_attack')
-    const shiftTag = cand.tags.find((t) => t.tagCode === 'shift_range')
-    const reduceTag = cand.tags.find((t) => t.tagCode === 'reduce_damage')
-
-    const baseCondRaw = formatConditionTags(cand.tags)
-    const baseCond =
-      baseCondRaw === 'なし' && spec?.conditionNote ? spec.conditionNote : baseCondRaw
-    const trumpNote = cand.version.flareCost !== null ? `消費フレア${cand.version.flareCost}` : null
-    const conditionsText =
-      baseCond === 'なし'
-        ? trumpNote ?? 'なし'
-        : trumpNote && !baseCond.includes('フレア')
-          ? `${baseCond}（${trumpNote}）`
-          : baseCond
-
     if (override && override.outcome === 'ineffective') {
       continue
     }
 
-    if (negateTag) {
+    const perf = parseCardCounterPerf(cand.card.counterText)
+    const negateTag = cand.tags.find((t) => t.tagCode === 'negate_attack')
+    const shiftTag = cand.tags.find((t) => t.tagCode === 'shift_range')
+    const reduceTag = cand.tags.find((t) => t.tagCode === 'reduce_damage')
+    const reductionTag = cand.tags.find((t) => t.tagCode === 'reduction')
+    const recoveryTag = cand.tags.find((t) => t.tagCode === 'recovery')
+
+    const baseCond = formatConditionTags(cand.tags)
+    const trumpNote = cand.version.flareCost !== null ? `フレア${cand.version.flareCost}` : null
+    const buildCondText = (specificCond?: string | string[]) => {
+      const lines = Array.isArray(specificCond)
+        ? specificCond.map((s) => s.trim()).filter(Boolean)
+        : specificCond?.trim()
+          ? [specificCond.trim()]
+          : baseCond !== 'なし'
+            ? [baseCond]
+            : []
+      if (partialRangeNote) lines.push(partialRangeNote)
+      if (trumpNote && !lines.some((p) => p.includes('フレア'))) lines.push(trumpNote)
+      return lines.length > 0 ? lines.join('\n') : 'なし'
+    }
+
+    let addedAny = false
+
+    // Level 1: 打ち消すことができる
+    if (negateTag || perf.negate) {
+      const hasDamageOnly = cand.tags.some((t) => t.tagCode === 'def_target_damage_only')
+      const hasAfterOnly = cand.tags.some((t) => t.tagCode === 'def_target_after_only')
+      const label = hasDamageOnly
+        ? 'ダメージ打ち消し'
+        : hasAfterOnly
+          ? '【攻撃後】効果打ち消し'
+          : '完全無効（攻撃を打ち消す）'
       rows.push({
         reaction: cand,
+        counterLevel: 1,
         outcomeType: 'negate',
-        conditionsText,
-        resultText: override ? override.note : '完全無効（攻撃を打ち消す）',
+        conditionsText: buildCondText(perf.negate?.cond),
+        resultText: override ? override.note : label,
         isOverride: Boolean(override),
         overrideNote: override?.note,
       })
-      continue
+      addedAny = true
     }
 
-    if ((shiftTag || spec?.stepDirection) && effectiveMin !== null && effectiveMax !== null) {
-      const dir =
-        spec?.stepDirection ??
-        (shiftTag?.params.direction as 'away' | 'toward' | 'both') ??
-        'away'
-      const width = spec?.stepWidth ?? Number(shiftTag?.params.width ?? 1)
-      const shiftRes = describeRangeShiftOutcome(effectiveMin, effectiveMax, dir, width)
-      if (shiftRes.evadable || override) {
+    // Level 2 & 3: ステップ対応（前ステップ・後ステップのいずれか一方のみ使用可能）
+    const hasStepPerf = Boolean(perf.forwardStep || perf.backwardStep)
+    if (attackRanges.length > 0 && (hasStepPerf || shiftTag)) {
+      let fwd = perf.forwardStep?.num ?? 0
+      let bwd = perf.backwardStep?.num ?? 0
+      if (!hasStepPerf) {
+        const dir = (shiftTag?.params.direction as 'away' | 'toward' | 'both') ?? 'away'
+        const width = Number(shiftTag?.params.width ?? 1)
+        if (dir === 'toward' || dir === 'both') fwd = width
+        if (dir === 'away' || dir === 'both') bwd = width
+      }
+
+      const evadableByBwd: number[] = []
+      const evadableByFwd: number[] = []
+      const evadableAny: number[] = []
+
+      for (const r of usableRanges) {
+        const canBwd = bwd > 0 && !attackRangeSet.has(Math.min(10, r + bwd))
+        const canFwd = fwd > 0 && !attackRangeSet.has(Math.max(0, r - fwd))
+        if (canBwd) evadableByBwd.push(r)
+        if (canFwd) evadableByFwd.push(r)
+        if (canBwd || canFwd) evadableAny.push(r)
+      }
+
+      const stepCondLines: string[] = []
+      if (perf.forwardStep && perf.backwardStep) {
+        if (perf.forwardStep.cond || perf.backwardStep.cond) {
+          stepCondLines.push(
+            `前ステップ【${perf.forwardStep.raw}】${perf.forwardStep.cond ? `：${perf.forwardStep.cond}` : ''}`
+          )
+          stepCondLines.push(
+            `後ステップ【${perf.backwardStep.raw}】${perf.backwardStep.cond ? `：${perf.backwardStep.cond}` : ''}`
+          )
+        }
+      } else {
+        const single = perf.forwardStep?.cond || perf.backwardStep?.cond
+        if (single) stepCondLines.push(single)
+      }
+
+      const formatStepLine = (ranges: number[], dirLabel: string, width: number) => {
+        const rangePrefix =
+          ranges.length === attackRanges.length ? '全間合' : `間合${ranges.join('・')}`
+        const stepTag = width > 1 ? `${dirLabel}${width}` : dirLabel
+        return `${rangePrefix}：${stepTag}`
+      }
+
+      const stepResultLines: string[] = []
+      if (evadableByBwd.length > 0) {
+        stepResultLines.push(formatStepLine(evadableByBwd, '後ステップ', bwd))
+      }
+      if (evadableByFwd.length > 0) {
+        stepResultLines.push(formatStepLine(evadableByFwd, '前ステップ', fwd))
+      }
+
+      if (evadableAny.length === attackRanges.length) {
+        const text = stepResultLines.join('\n') || '全間合：ステップ回避'
         rows.push({
           reaction: cand,
+          counterLevel: 2,
           outcomeType: 'evade',
-          conditionsText,
-          resultText: override ? `${shiftRes.text} / ${override.note}` : shiftRes.text,
+          conditionsText: buildCondText(stepCondLines),
+          resultText: override ? `${text}\n${override.note}` : text,
           isOverride: Boolean(override),
           overrideNote: override?.note,
         })
+        addedAny = true
+      } else if (evadableAny.length > 0 || override) {
+        const text =
+          stepResultLines.length > 0
+            ? stepResultLines.join('\n')
+            : '回避不可（移動幅では間合外に出ない）'
+        rows.push({
+          reaction: cand,
+          counterLevel: 3,
+          outcomeType: 'evade',
+          conditionsText: buildCondText(stepCondLines),
+          resultText: override ? `${text}\n${override.note}` : text,
+          isOverride: Boolean(override),
+          overrideNote: override?.note,
+        })
+        addedAny = true
       }
-      continue
     }
 
-    const hasSpecReduce =
-      spec && (spec.reduceAura !== null || spec.reduceLife !== null)
-    if (reduceTag || hasSpecReduce) {
-      let target = String(reduceTag?.params.target ?? 'both')
-      let amount = Number(reduceTag?.params.amount ?? 1)
-      if (hasSpecReduce && spec) {
-        if (spec.reduceAura !== null && spec.reduceLife !== null) {
-          target = 'both'
-          amount = Math.min(spec.reduceAura, spec.reduceLife)
-        } else if (spec.reduceAura !== null) {
-          target = 'aura'
-          amount = spec.reduceAura
-        } else if (spec.reduceLife !== null) {
-          target = 'life'
-          amount = spec.reduceLife
+    // Level 4 & 5: ダメージ軽減（0ダメージにできる / 軽減できる）
+    const hasReducePerf = Boolean(perf.reduceAura || perf.reduceLife)
+    if (hasReducePerf || reductionTag || reduceTag) {
+      const auraDmg = attack.version.auraDamage
+      const lifeDmg = attack.version.lifeDamage
+
+      const rAura = perf.reduceAura
+      const rLife = perf.reduceLife
+
+      let canZero = false
+      let canReduce = false
+      const descParts: string[] = []
+      const redConds: string[] = []
+
+      if (hasReducePerf) {
+        if (rAura && auraDmg !== null && auraDmg > 0) {
+          canReduce = true
+          if (rAura.num !== null) {
+            const rem = Math.max(0, auraDmg - rAura.num)
+            if (rem === 0) canZero = true
+            descParts.push(`オーラ軽減-${rAura.num}（残${rem}）`)
+          } else {
+            descParts.push(`オーラ軽減-${rAura.raw}`)
+          }
+          if (rAura.cond) redConds.push(rAura.cond)
         }
+        if (rLife && lifeDmg !== null && lifeDmg > 0) {
+          canReduce = true
+          if (rLife.num !== null) {
+            const rem = Math.max(0, lifeDmg - rLife.num)
+            if (rem === 0) canZero = true
+            descParts.push(`ライフ軽減-${rLife.num}（残${rem}）`)
+          } else {
+            descParts.push(`ライフ軽減-${rLife.raw}`)
+          }
+          if (rLife.cond) redConds.push(rLife.cond)
+        }
+      } else {
+        const target = String(reduceTag?.params.target ?? 'both')
+        const amount = Number(reduceTag?.params.amount ?? 1)
+        if ((target === 'both' || target === 'aura') && auraDmg !== null && auraDmg > 0) {
+          canReduce = true
+          if (auraDmg - amount <= 0) canZero = true
+        }
+        if ((target === 'both' || target === 'life') && lifeDmg !== null && lifeDmg > 0) {
+          canReduce = true
+          if (lifeDmg - amount <= 0) canZero = true
+        }
+        descParts.push(describeReduceOutcome(attack.version, target, amount))
       }
-      const text = describeReduceOutcome(attack.version, target, amount)
+
+      if (canReduce) {
+        const level: 4 | 5 = canZero ? 4 : 5
+        const text = descParts.join('\n')
+        const redCondLines: string[] = []
+        if (
+          hasReducePerf &&
+          rAura &&
+          auraDmg !== null &&
+          auraDmg > 0 &&
+          rLife &&
+          lifeDmg !== null &&
+          lifeDmg > 0 &&
+          (rAura.cond || rLife.cond)
+        ) {
+          redCondLines.push(`オーラ軽減【${rAura.raw}】${rAura.cond ? `：${rAura.cond}` : ''}`)
+          redCondLines.push(`ライフ軽減【${rLife.raw}】${rLife.cond ? `：${rLife.cond}` : ''}`)
+        } else if (redConds.length > 0) {
+          redCondLines.push([...new Set(redConds)].join(' / '))
+        }
+        rows.push({
+          reaction: cand,
+          counterLevel: level,
+          outcomeType: 'reduce',
+          conditionsText: buildCondText(redCondLines),
+          resultText: override ? `${text}｜${override.note}` : text,
+          isOverride: Boolean(override),
+          overrideNote: override?.note,
+        })
+        addedAny = true
+      }
+    }
+
+    // Level 6: 対応でオーラ・ライフの回復ができる
+    if (perf.recoverAura || perf.recoverLife || recoveryTag) {
+      const recParts: string[] = []
+      const recConds: string[] = []
+      if (perf.recoverAura) {
+        recParts.push(`オーラ回復+${perf.recoverAura.raw}`)
+        if (perf.recoverAura.cond) recConds.push(perf.recoverAura.cond)
+      }
+      if (perf.recoverLife) {
+        recParts.push(`ライフ回復+${perf.recoverLife.raw}`)
+        if (perf.recoverLife.cond) recConds.push(perf.recoverLife.cond)
+      }
+      if (recParts.length === 0) recParts.push('回復対応')
+      const recCondLines: string[] = []
+      if (perf.recoverAura && perf.recoverLife && (perf.recoverAura.cond || perf.recoverLife.cond)) {
+        recCondLines.push(
+          `オーラ回復【${perf.recoverAura.raw}】${perf.recoverAura.cond ? `：${perf.recoverAura.cond}` : ''}`
+        )
+        recCondLines.push(
+          `ライフ回復【${perf.recoverLife.raw}】${perf.recoverLife.cond ? `：${perf.recoverLife.cond}` : ''}`
+        )
+      } else if (recConds.length > 0) {
+        recCondLines.push([...new Set(recConds)].join(' / '))
+      }
       rows.push({
         reaction: cand,
-        outcomeType: 'reduce',
-        conditionsText,
-        resultText: override ? `${text}｜${override.note}` : text,
-        isOverride: Boolean(override),
-        overrideNote: override?.note,
+        counterLevel: 6,
+        outcomeType: 'recover',
+        conditionsText: buildCondText(recCondLines),
+        resultText: recParts.join('\n'),
+        isOverride: false,
       })
-      continue
+      addedAny = true
     }
 
-    if (override) {
+    if (!addedAny && override) {
       rows.push({
         reaction: cand,
         outcomeType: 'override',
-        conditionsText,
+        conditionsText: buildCondText(),
         resultText: override.note,
         isOverride: true,
         overrideNote: override.note,
@@ -541,15 +795,10 @@ export function generateAttackCounters(
     }
   }
 
-  const order: Record<CounterTableRow['outcomeType'], number> = {
-    negate: 0,
-    evade: 1,
-    reduce: 2,
-    override: 3,
-  }
   rows.sort((a, b) => {
-    const diff = order[a.outcomeType] - order[b.outcomeType]
-    if (diff !== 0) return diff
+    const la = a.counterLevel ?? 99
+    const lb = b.counterLevel ?? 99
+    if (la !== lb) return la - lb
     return a.reaction.megami.sortOrder - b.reaction.megami.sortOrder
   })
 

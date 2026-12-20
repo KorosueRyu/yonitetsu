@@ -1174,9 +1174,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
 
   const isReaction =
     activeResolved.version.subtypes.includes('reaction') ||
-    activeResolved.tags.some((t) =>
-      ['negate_attack', 'shift_range', 'reduce_damage'].includes(t.tagCode)
-    )
+    activeResolved.tags.some((t) => t.tagCode === 'reaction_timing')
 
   const filterSlugs = [selfFilter1, selfFilter2].filter(Boolean)
   const attackCounters = generateAttackCounters(catalog, activeResolved, resolvedCards, {
