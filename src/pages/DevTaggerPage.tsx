@@ -28,6 +28,95 @@ const CATEGORY_LABELS: Record<TagCategory, string> = {
   style: 'スタイル (style)',
 }
 
+const COUNTER_NUMERIC_KEYS = [
+  '前ステップ数',
+  '後ステップ数',
+  'オーラ軽減数',
+  'ライフ軽減数',
+  'オーラ回復数',
+  'ライフ回復数',
+] as const
+
+type CounterNumericKey = (typeof COUNTER_NUMERIC_KEYS)[number]
+
+interface CounterPerfState {
+  values: Record<CounterNumericKey, { count: string; cond: string }>
+  negateCond: string
+  phaseEndCond: string
+  extraLines: string
+}
+
+function emptyCounterPerf(): CounterPerfState {
+  return {
+    values: {
+      前ステップ数: { count: '', cond: '' },
+      後ステップ数: { count: '', cond: '' },
+      オーラ軽減数: { count: '', cond: '' },
+      ライフ軽減数: { count: '', cond: '' },
+      オーラ回復数: { count: '', cond: '' },
+      ライフ回復数: { count: '', cond: '' },
+    },
+    negateCond: '',
+    phaseEndCond: '',
+    extraLines: '',
+  }
+}
+
+function parseCounterPerf(text: string): CounterPerfState {
+  const state = emptyCounterPerf()
+  const extra: string[] = []
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim()
+    if (!line) continue
+    const negMatch = line.match(/^打ち消し\s*[：:]\s*(.*)$/)
+    if (negMatch) {
+      state.negateCond = negMatch[1].trim()
+      continue
+    }
+    const phaseEndMatch = line.match(/^フェイズ終了\s*[：:]\s*(.*)$/)
+    if (phaseEndMatch) {
+      state.phaseEndCond = phaseEndMatch[1].trim()
+      continue
+    }
+    let matchedKey = false
+    for (const key of COUNTER_NUMERIC_KEYS) {
+      const m = line.match(new RegExp(`^${key}\\s*[：:]\\s*([^：:]*?)(?:\\s*[：:]\\s*(.*))?$`))
+      if (m) {
+        state.values[key] = {
+          count: (m[1] ?? '').trim(),
+          cond: (m[2] ?? '').trim(),
+        }
+        matchedKey = true
+        break
+      }
+    }
+    if (!matchedKey) extra.push(line)
+  }
+  state.extraLines = extra.join('\n')
+  return state
+}
+
+function serializeCounterPerf(state: CounterPerfState): string {
+  const lines: string[] = []
+  for (const key of COUNTER_NUMERIC_KEYS) {
+    const { count, cond } = state.values[key]
+    const c = count.trim()
+    const cd = cond.trim()
+    if (!c && !cd) continue
+    lines.push(cd ? `${key}：${c}：${cd}` : `${key}：${c}`)
+  }
+  if (state.negateCond.trim()) {
+    lines.push(`打ち消し：${state.negateCond.trim()}`)
+  }
+  if (state.phaseEndCond.trim()) {
+    lines.push(`フェイズ終了：${state.phaseEndCond.trim()}`)
+  }
+  if (state.extraLines.trim()) {
+    lines.push(state.extraLines.trim())
+  }
+  return lines.join('\n')
+}
+
 const TIMING_OPTIONS: Array<{ value: '' | TimingKind; label: string }> = [
   { value: '', label: '指定なし' },
   { value: 'before_attack', label: 'before_attack' },
@@ -147,9 +236,13 @@ export function DevTaggerPage() {
   const [statusFilter, setStatusFilter] = useState<'all' | 'untagged' | 'tagged'>('all')
   const [variantFilter, setVariantFilter] = useState<string>('all')
   const [cardSearch, setCardSearch] = useState('')
+  const [filterTags, setFilterTags] = useState<string[]>([])
+  const [tagFilterOpen, setTagFilterOpen] = useState(false)
+  const [tagFilterSearch, setTagFilterSearch] = useState('')
   const [currentIndex, setCurrentIndex] = useState(0)
   const [activeMode, setActiveMode] = useState('')
   const [localVersionOverrides, setLocalVersionOverrides] = useState<Record<string, CardVersion>>({})
+  const [localCounterOverrides, setLocalCounterOverrides] = useState<Record<string, string>>({})
   const [cardEditOpen, setCardEditOpen] = useState(true)
   const [editCardType, setEditCardType] = useState<CardType>('attack')
   const [editSubtypes, setEditSubtypes] = useState<string[]>([])
@@ -161,6 +254,7 @@ export function DevTaggerPage() {
   const [editChargeStr, setEditChargeStr] = useState('')
   const [editIsExtra, setEditIsExtra] = useState(false)
   const [editEffectText, setEditEffectText] = useState('')
+  const [editCounterText, setEditCounterText] = useState('')
   const [cardSaveStatus, setCardSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [cardSaveError, setCardSaveError] = useState<string | null>(null)
 
@@ -334,6 +428,12 @@ export function DevTaggerPage() {
       if (statusFilter === 'untagged' && assigned.length > 0) return false
       if (statusFilter === 'tagged' && assigned.length === 0) return false
       if (variantFilter !== 'all' && item.variant?.slug !== variantFilter) return false
+      if (filterTags.length > 0) {
+        const assignedCodes = new Set(assigned.map((r) => r.tag_code))
+        for (const reqTag of filterTags) {
+          if (!assignedCodes.has(reqTag)) return false
+        }
+      }
       if (q) {
         const name = (item.version.name ?? item.card?.name ?? '').toLowerCase()
         const reading = (item.version.reading ?? item.card?.reading ?? '').toLowerCase()
@@ -345,7 +445,14 @@ export function DevTaggerPage() {
       }
       return true
     })
-  }, [allItems, rowsByKey, statusFilter, variantFilter, cardSearch])
+  }, [allItems, rowsByKey, statusFilter, variantFilter, filterTags, cardSearch])
+
+  const toggleFilterTag = useCallback((code: string) => {
+    setFilterTags((prev) =>
+      prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]
+    )
+    setCurrentIndex(0)
+  }, [])
 
   const safeIndex = filteredItems.length > 0 ? Math.min(currentIndex, filteredItems.length - 1) : 0
   const currentItem = filteredItems[safeIndex]
@@ -401,9 +508,12 @@ export function DevTaggerPage() {
     setEditChargeStr(v.chargeCost !== null && v.chargeCost !== undefined ? String(v.chargeCost) : '')
     setEditIsExtra(Boolean(v.isExtra ?? effectiveCurrentItem.card?.isExtra))
     setEditEffectText(v.effectText ?? '')
+    setEditCounterText(
+      localCounterOverrides[v.cardSlug] ?? effectiveCurrentItem.card?.counterText ?? ''
+    )
     setCardSaveStatus('idle')
     setCardSaveError(null)
-  }, [effectiveCurrentItem, activeMode])
+  }, [effectiveCurrentItem, activeMode, localCounterOverrides])
 
   const parsedEditRanges = useMemo(() => {
     const nums = new Set<number>()
@@ -468,6 +578,21 @@ export function DevTaggerPage() {
           }),
         })
         if (!res.ok) throw new Error(await res.text())
+        const counterRes = await fetch('/__dev/tagger/save-card', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slug: v.cardSlug,
+            season_code: v.seasonCode,
+            pool_series: v.poolSeries,
+            counter_text: editCounterText,
+          }),
+        })
+        if (!counterRes.ok) throw new Error(await counterRes.text())
+        setLocalCounterOverrides((prev) => ({
+          ...prev,
+          [v.cardSlug]: editCounterText,
+        }))
         setLocalVersionOverrides((prev) => ({
           ...prev,
           [currentItem.key]: {
@@ -511,9 +636,14 @@ export function DevTaggerPage() {
             recharge_condition: editRechargeStr.trim(),
             charge_cost: editChargeStr.trim(),
             effect_text: editEffectText,
+            counter_text: editCounterText,
           }),
         })
         if (!res.ok) throw new Error(await res.text())
+        setLocalCounterOverrides((prev) => ({
+          ...prev,
+          [v.cardSlug]: editCounterText,
+        }))
         setLocalVersionOverrides((prev) => ({
           ...prev,
           [currentItem.key]: {
@@ -552,6 +682,7 @@ export function DevTaggerPage() {
     editChargeStr,
     editIsExtra,
     editEffectText,
+    editCounterText,
   ])
 
   // Tag taxonomy helpers
@@ -702,11 +833,12 @@ export function DevTaggerPage() {
     if (!currentItem) return
     const fullNegateCodes = [
       'negate_attack',
-      'negate_normal_non_full',
-      'negate_normal_full',
-      'negate_trump_non_full',
-      'negate_trump_full',
-      'negate_attack_object',
+      'def_target_all',
+      'def_target_full',
+      'def_target_non_full',
+      'def_target_normal',
+      'def_target_trump',
+      'def_target_object',
     ]
     const valid = new Set(tagDefs.map((t) => t.code))
     const missing = fullNegateCodes.filter((c) => valid.has(c) && !currentAssignedCodes.has(c))
@@ -971,6 +1103,23 @@ export function DevTaggerPage() {
           }}
         />
 
+        <button
+          type="button"
+          onClick={() => setTagFilterOpen((v) => !v)}
+          style={{
+            padding: '6px 10px',
+            borderRadius: 6,
+            border: filterTags.length > 0 ? '1px solid var(--primary)' : '1px solid var(--border)',
+            background: filterTags.length > 0 ? 'var(--primary-soft)' : 'var(--surface-alt)',
+            color: 'var(--text)',
+            cursor: 'pointer',
+            fontWeight: filterTags.length > 0 ? 600 : 400,
+          }}
+        >
+          タグ絞り込み{filterTags.length > 0 ? ` (${filterTags.length})` : ''}{' '}
+          {tagFilterOpen ? '▲' : '▼'}
+        </button>
+
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
           <button
             type="button"
@@ -1023,6 +1172,143 @@ export function DevTaggerPage() {
           </button>
         </div>
       </div>
+
+      {/* Selected filter tags & collapsible tag filter panel */}
+      {(filterTags.length > 0 || tagFilterOpen) && (
+        <div
+          style={{
+            padding: '10px 14px',
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            borderRadius: 8,
+            marginBottom: 14,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 10,
+          }}
+        >
+          {filterTags.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)' }}>
+                絞り込み中（AND）:
+              </span>
+              {filterTags.map((tc) => {
+                const td = tagByCode.get(tc)
+                return (
+                  <button
+                    key={tc}
+                    type="button"
+                    onClick={() => toggleFilterTag(tc)}
+                    style={{
+                      padding: '2px 8px',
+                      borderRadius: 4,
+                      border: '1px solid var(--primary)',
+                      background: 'var(--primary-soft)',
+                      color: 'var(--text)',
+                      fontSize: 12,
+                      cursor: 'pointer',
+                    }}
+                    title="クリックで解除"
+                  >
+                    {td?.name ?? tc} ×
+                  </button>
+                )
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  setFilterTags([])
+                  setCurrentIndex(0)
+                }}
+                style={{
+                  padding: '2px 8px',
+                  borderRadius: 4,
+                  border: '1px solid var(--border)',
+                  background: 'var(--surface-alt)',
+                  color: 'var(--text-muted)',
+                  fontSize: 12,
+                  cursor: 'pointer',
+                }}
+              >
+                すべて解除
+              </button>
+            </div>
+          )}
+
+          {tagFilterOpen && (
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <input
+                  type="text"
+                  value={tagFilterSearch}
+                  onChange={(e) => setTagFilterSearch(e.target.value)}
+                  placeholder="絞り込むタグ名・コードで検索..."
+                  style={{
+                    padding: '5px 8px',
+                    borderRadius: 6,
+                    border: '1px solid var(--border)',
+                    background: 'var(--surface-alt)',
+                    color: 'var(--text)',
+                    fontSize: 12,
+                    minWidth: 220,
+                  }}
+                />
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                  複数選択時はすべてを含むカードを表示します
+                </span>
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 8,
+                  maxHeight: 240,
+                  overflowY: 'auto',
+                }}
+              >
+                {(Object.keys(CATEGORY_LABELS) as TagCategory[]).map((cat) => {
+                  const qTag = tagFilterSearch.trim().toLowerCase()
+                  const tagsInCat = selectableTags.filter((t) => {
+                    if (t.category !== cat) return false
+                    if (!qTag) return true
+                    return (
+                      t.name.toLowerCase().includes(qTag) ||
+                      t.code.toLowerCase().includes(qTag)
+                    )
+                  })
+                  if (tagsInCat.length === 0) return null
+                  return (
+                    <div key={cat}>
+                      <div
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          color: 'var(--text-muted)',
+                          marginBottom: 4,
+                        }}
+                      >
+                        {CATEGORY_LABELS[cat]}
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                        {tagsInCat.map((t) => (
+                          <label key={t.code} className="tag-check-pill">
+                            <input
+                              type="checkbox"
+                              checked={filterTags.includes(t.code)}
+                              onChange={() => toggleFilterTag(t.code)}
+                            />
+                            <span>{t.name}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {/* Main 2-Pane Workspace */}
       {!currentItem ? (
@@ -1467,6 +1753,192 @@ export function DevTaggerPage() {
                       }}
                     />
                   </label>
+
+                  {(() => {
+                    const perf = parseCounterPerf(editCounterText)
+                    const hasShift =
+                      currentAssignedCodes.has('shift_range') ||
+                      Boolean(perf.values['前ステップ数'].count || perf.values['前ステップ数'].cond) ||
+                      Boolean(perf.values['後ステップ数'].count || perf.values['後ステップ数'].cond)
+                    const hasReduction =
+                      currentAssignedCodes.has('reduction') ||
+                      Boolean(perf.values['オーラ軽減数'].count || perf.values['オーラ軽減数'].cond) ||
+                      Boolean(perf.values['ライフ軽減数'].count || perf.values['ライフ軽減数'].cond)
+                    const hasRecovery =
+                      currentAssignedCodes.has('recovery') ||
+                      Boolean(perf.values['オーラ回復数'].count || perf.values['オーラ回復数'].cond) ||
+                      Boolean(perf.values['ライフ回復数'].count || perf.values['ライフ回復数'].cond)
+                    const hasNegate =
+                      currentAssignedCodes.has('negate_attack') || Boolean(perf.negateCond)
+                    const isReaction =
+                      editSubtypes.includes('reaction') ||
+                      Boolean(effectiveCurrentItem?.version.subtypes.includes('reaction'))
+                    const hasPhaseEnd =
+                      (isReaction && currentAssignedCodes.has('phase_end')) ||
+                      Boolean(perf.phaseEndCond)
+
+                    const visibleNumericKeys = COUNTER_NUMERIC_KEYS.filter((key) => {
+                      if (key === '前ステップ数' || key === '後ステップ数') return hasShift
+                      if (key === 'オーラ軽減数' || key === 'ライフ軽減数') return hasReduction
+                      if (key === 'オーラ回復数' || key === 'ライフ回復数') return hasRecovery
+                      return false
+                    })
+
+                    if (
+                      visibleNumericKeys.length === 0 &&
+                      !hasNegate &&
+                      !hasPhaseEnd &&
+                      !editCounterText
+                    ) {
+                      return null
+                    }
+
+                    const updatePerf = (updater: (prev: CounterPerfState) => CounterPerfState) => {
+                      setEditCounterText(serializeCounterPerf(updater(parseCounterPerf(editCounterText))))
+                    }
+
+                    return (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12 }}>
+                        <div style={{ fontWeight: 600 }}>対応性能 (counter_text)</div>
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 5,
+                            padding: '8px 10px',
+                            borderRadius: 6,
+                            border: '1px solid var(--border)',
+                            background: 'var(--surface-alt)',
+                          }}
+                        >
+                          {visibleNumericKeys.map((key) => (
+                            <div
+                              key={key}
+                              style={{ display: 'flex', alignItems: 'center', gap: 6 }}
+                            >
+                              <span style={{ width: 96, flexShrink: 0, fontWeight: 600 }}>{key}</span>
+                              <input
+                                type="text"
+                                value={perf.values[key].count}
+                                onChange={(e) => {
+                                  const val = e.target.value
+                                  updatePerf((prev) => ({
+                                    ...prev,
+                                    values: {
+                                      ...prev.values,
+                                      [key]: { ...prev.values[key], count: val },
+                                    },
+                                  }))
+                                }}
+                                placeholder="数値"
+                                style={{
+                                  width: 64,
+                                  padding: '4px 6px',
+                                  borderRadius: 4,
+                                  border: '1px solid var(--border)',
+                                  fontSize: 12,
+                                }}
+                              />
+                              <span>：</span>
+                              <input
+                                type="text"
+                                value={perf.values[key].cond}
+                                onChange={(e) => {
+                                  const val = e.target.value
+                                  updatePerf((prev) => ({
+                                    ...prev,
+                                    values: {
+                                      ...prev.values,
+                                      [key]: { ...prev.values[key], cond: val },
+                                    },
+                                  }))
+                                }}
+                                placeholder="条件（任意）"
+                                style={{
+                                  flex: 1,
+                                  minWidth: 120,
+                                  padding: '4px 6px',
+                                  borderRadius: 4,
+                                  border: '1px solid var(--border)',
+                                  fontSize: 12,
+                                }}
+                              />
+                            </div>
+                          ))}
+                          {hasNegate && (
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                              <span style={{ width: 96, flexShrink: 0, fontWeight: 600 }}>打ち消し</span>
+                              <span>：</span>
+                              <input
+                                type="text"
+                                value={perf.negateCond}
+                                onChange={(e) => {
+                                  const val = e.target.value
+                                  updatePerf((prev) => ({
+                                    ...prev,
+                                    negateCond: val,
+                                  }))
+                                }}
+                                placeholder="条件（例: なし / 決死 など）"
+                                style={{
+                                  flex: 1,
+                                  minWidth: 120,
+                                  padding: '4px 6px',
+                                  borderRadius: 4,
+                                  border: '1px solid var(--border)',
+                                  fontSize: 12,
+                                }}
+                              />
+                            </div>
+                          )}
+                          {hasPhaseEnd && (
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                              <span style={{ width: 96, flexShrink: 0, fontWeight: 600 }}>
+                                フェイズ終了
+                              </span>
+                              <span>：</span>
+                              <input
+                                type="text"
+                                value={perf.phaseEndCond}
+                                onChange={(e) => {
+                                  const val = e.target.value
+                                  updatePerf((prev) => ({
+                                    ...prev,
+                                    phaseEndCond: val,
+                                  }))
+                                }}
+                                placeholder="条件（例: なし / オーラ0 など）"
+                                style={{
+                                  flex: 1,
+                                  minWidth: 120,
+                                  padding: '4px 6px',
+                                  borderRadius: 4,
+                                  border: '1px solid var(--border)',
+                                  fontSize: 12,
+                                }}
+                              />
+                            </div>
+                          )}
+                          {editCounterText && (
+                            <pre
+                              style={{
+                                margin: '4px 0 0',
+                                padding: '4px 6px',
+                                borderRadius: 4,
+                                background: 'var(--surface)',
+                                border: '1px solid var(--border)',
+                                fontSize: 11,
+                                color: 'var(--text-muted)',
+                                whiteSpace: 'pre-wrap',
+                              }}
+                            >
+                              {editCounterText}
+                            </pre>
+                          )}
+                        </div>
+                      </div>
+                    )
+                  })()}
                 </div>
               )}
             </div>
@@ -1740,7 +2212,7 @@ export function DevTaggerPage() {
                 <button
                   type="button"
                   onClick={addFullNegateSet}
-                  title="negate_attack と 5種類の打ち消し対象タグを一括追加します"
+                  title="打ち消し（negate_attack）と「全て」＋5種類の対応対象タグを一括追加します"
                   style={{
                     padding: '8px 12px',
                     borderRadius: 6,

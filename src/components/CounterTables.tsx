@@ -1,6 +1,12 @@
 import { AppLink } from '../router'
 import { KeywordText } from './KeywordText'
-import { cardKindLabel, cardTypeLabel, formatMegamiDisplayName } from '../engine/counterEngine'
+import {
+  COUNTER_LEVEL_LABELS,
+  cardKindLabel,
+  cardTypeLabel,
+  formatMegamiDisplayName,
+  subtypeLabel,
+} from '../engine/counterEngine'
 import type { AttackCountersResult } from '../engine/counterEngine'
 import type { ReactionNegationRow, TimingKind } from '../types/domain'
 
@@ -34,6 +40,7 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
         <table className="data-table">
           <thead>
             <tr>
+              <th>対策レベル</th>
               <th>カード名</th>
               <th>メガミ</th>
               <th>種別</th>
@@ -42,8 +49,16 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
             </tr>
           </thead>
           <tbody>
-            {result.rows.map((row) => (
-              <tr key={row.reaction.version.id} className={`card-type-${row.reaction.version.cardType}`}>
+            {result.rows.map((row, idx) => (
+              <tr
+                key={`${row.reaction.version.id}-${row.counterLevel ?? row.outcomeType}-${idx}`}
+                className={`card-type-${row.reaction.version.cardType}`}
+              >
+                <td data-label="対策レベル">
+                  <span className={`outcome-badge outcome-${row.outcomeType}`}>
+                    {row.counterLevel ? COUNTER_LEVEL_LABELS[row.counterLevel] : '補足'}
+                  </span>
+                </td>
                 <td data-label="カード名">
                   <AppLink to={`/card/${row.reaction.card.slug}`} className="strong-link">
                     {row.reaction.card.name}
@@ -52,9 +67,6 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
                 </td>
                 <td data-label="メガミ">
                   <AppLink to={`/megami/${row.reaction.variant.slug}`} className="megami-cell-link">
-                    {row.reaction.variant.sdImagePath && (
-                      <img src={row.reaction.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
-                    )}
                     <span>
                       {formatMegamiDisplayName(row.reaction.megami.name, row.reaction.variant)}
                     </span>
@@ -68,15 +80,24 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
                     <span className={`type-badge type-${row.reaction.version.cardType}`}>
                       {cardTypeLabel(row.reaction.version.cardType)}
                     </span>
+                    {row.reaction.version.subtypes.map((s) => (
+                      <span key={s} className={`mini-tag sub-${s}`}>
+                        {subtypeLabel(s)}
+                      </span>
+                    ))}
                   </div>
                 </td>
-                <td data-label="有効条件">
+                <td data-label="有効条件" style={{ whiteSpace: 'pre-line' }}>
                   <KeywordText text={row.conditionsText} />
                 </td>
                 <td data-label="結果">
-                  <span className={`outcome-badge outcome-${row.outcomeType}`}>
-                    <KeywordText text={row.resultText} />
-                  </span>
+                  <div className="outcome-badge-stack">
+                    {row.resultText.split('\n').map((line, lineIdx) => (
+                      <span key={lineIdx} className={`outcome-badge outcome-${row.outcomeType}`}>
+                        <KeywordText text={line} />
+                      </span>
+                    ))}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -128,9 +149,6 @@ export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] })
                       </td>
                       <td data-label="メガミ">
                         <AppLink to={`/megami/${row.card.variant.slug}`} className="megami-cell-link">
-                          {row.card.variant.sdImagePath && (
-                            <img src={row.card.variant.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
-                          )}
                           <span>
                             {formatMegamiDisplayName(row.card.megami.name, row.card.variant)}
                           </span>

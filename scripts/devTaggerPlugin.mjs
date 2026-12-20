@@ -264,6 +264,7 @@ export function devTaggerPlugin() {
                     : {}),
                   ...(body.charge_cost !== undefined ? { charge_cost: String(body.charge_cost) } : {}),
                   ...(body.effect_text !== undefined ? { effect_text: String(body.effect_text) } : {}),
+                  ...(body.counter_text !== undefined ? { counter_text: String(body.counter_text) } : {}),
                 }
               }
               return r
@@ -315,6 +316,7 @@ export function devTaggerPlugin() {
                   ...(body.life_damage !== undefined ? { life_damage: String(body.life_damage) } : {}),
                   ...(body.charge_cost !== undefined ? { charge_cost: String(body.charge_cost) } : {}),
                   ...(body.effect_text !== undefined ? { effect_text: String(body.effect_text) } : {}),
+                  ...(body.counter_text !== undefined ? { counter_text: String(body.counter_text) } : {}),
                 }
               }
               return r

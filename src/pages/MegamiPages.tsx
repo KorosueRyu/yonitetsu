@@ -27,7 +27,7 @@ import {
 } from '../engine/counterEngine'
 import { AppLink, useRouter } from '../router'
 import { CompactRangeMap } from '../components/RangeMapBar'
-import type { CatalogData, FormatCode, MegamiVariant } from '../types/domain'
+import type { FormatCode, MegamiVariant } from '../types/domain'
 
 export function MegamiListPage() {
   const { catalog, format, seasonCode } = useApp()

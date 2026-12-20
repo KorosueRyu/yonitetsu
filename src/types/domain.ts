@@ -135,15 +135,6 @@ export interface CardVersionTag {
   timing: TimingKind | null
 }
 
-export interface ReactionSpec {
-  cardVersionId: string
-  stepDirection: 'away' | 'toward' | 'both' | null
-  stepWidth: number | null
-  reduceAura: number | null
-  reduceLife: number | null
-  conditionNote: string | null
-}
-
 export interface CounterOverride {
   attackVersionId: string
   reactionVersionId: string | null
@@ -198,7 +189,6 @@ export interface CatalogData {
   cardBans: CardBan[]
   tags: TagDef[]
   cardVersionTags: CardVersionTag[]
-  reactionSpecs?: ReactionSpec[]
   counterOverrides: CounterOverride[]
   megamiEditorials: MegamiEditorial[]
   cardEditorials: CardEditorial[]
@@ -218,7 +208,8 @@ export interface ResolvedCard {
 
 export interface CounterTableRow {
   reaction: ResolvedCard
-  outcomeType: 'negate' | 'evade' | 'reduce' | 'override'
+  counterLevel?: 1 | 2 | 3 | 4 | 5 | 6
+  outcomeType: 'negate' | 'evade' | 'reduce' | 'recover' | 'override'
   conditionsText: string
   resultText: string
   isOverride: boolean
