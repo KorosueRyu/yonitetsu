@@ -2273,7 +2273,7 @@ export function PairAggregatePage({ pairSlug }: { pairSlug?: string }) {
   }
 
   useEffect(() => {
-    document.title = `${labelFor(slugA)} × ${labelFor(slugB)} ペア集約｜ふるよに徹底攻略`
+    document.title = `${labelFor(slugA)} × ${labelFor(slugB)} 組み合わせ｜ふるよに徹底攻略`
   }, [slugA, slugB])
 
   const pairPosts = posts.filter(
@@ -2295,7 +2295,7 @@ export function PairAggregatePage({ pairSlug }: { pairSlug?: string }) {
   )
 
   return (
-    <Layout breadcrumbs={[{ label: 'ペア集約' }, { label: `${labelFor(slugA)} × ${labelFor(slugB)}` }]}>
+    <Layout breadcrumbs={[{ label: '組み合わせ' }, { label: `${labelFor(slugA)} × ${labelFor(slugB)}` }]}>
       <section className="panel">
         <div className="panel-header">
           <div>

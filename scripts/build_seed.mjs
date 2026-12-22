@@ -426,6 +426,19 @@ const rulings = readCsv('rulings.csv').map((r, i) => ({
   sourceUrl: r.source_url.trim() || null,
 }))
 
+const guideItems = fs.existsSync(path.join(CSV_DIR, 'guide_items.csv'))
+  ? readCsv('guide_items.csv')
+      .map((r, i) => ({
+        id: i + 1,
+        sortOrder: Number(r.sort_order) || (i + 1) * 10,
+        category: (r.category ?? '').trim(),
+        term: (r.term ?? '').trim(),
+        description: (r.description ?? '').trim(),
+      }))
+      .filter((g) => g.term !== '')
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+  : []
+
 const manualCardUpdates = readCsv('card_updates.csv').map((r, i) => ({
   id: i + 1,
   cardSlug: r.card_slug.trim(),
@@ -494,6 +507,7 @@ const output = {
   megamiEditorials,
   cardEditorials,
   rulings,
+  guideItems,
   cardUpdates,
 }
 

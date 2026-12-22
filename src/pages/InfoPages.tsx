@@ -65,7 +65,7 @@ export function SeasonPage({ seasonId }: { seasonId?: string }) {
                 <tr>
                   <th>カード名</th>
                   <th>変更メモ</th>
-                  <th>過去版 → 現行版（間合 / ダメ）</th>
+                  <th>過去版 → 現行版（間合 / ダメージ）</th>
                 </tr>
               </thead>
               <tbody>
@@ -76,12 +76,20 @@ export function SeasonPage({ seasonId }: { seasonId?: string }) {
                       ? resolveCardVersion(catalog, card, format, prevSeasonCode)
                       : null
                   const curVer = card ? resolveCardVersion(catalog, card, format, targetSeason) : null
+                  const prevName = prevVer?.name ?? card?.name ?? u.cardSlug
+                  const curName = curVer?.name ?? card?.name ?? u.cardSlug
+                  const hasNameChange = Boolean(prevVer && curVer && prevName !== curName)
                   return (
                     <tr key={u.id}>
                       <td>
                         <AppLink to={`/card/${u.cardSlug}`} className="strong-link">
-                          {card?.name ?? u.cardSlug}
+                          {curName}
                         </AppLink>
+                        {hasNameChange && (
+                          <div className="muted small-text">
+                            名称変更：{prevName} → {curName}
+                          </div>
+                        )}
                       </td>
                       <td>{u.note}</td>
                       <td className="mono">
@@ -144,22 +152,38 @@ export function SeasonPage({ seasonId }: { seasonId?: string }) {
 }
 
 export function GuidePage() {
+  const { catalog } = useApp()
+
   useEffect(() => {
     document.title = 'ルール・初心者ガイド・用語集｜ふるよに徹底攻略'
   }, [])
 
+  const items =
+    catalog.guideItems && catalog.guideItems.length > 0
+      ? catalog.guideItems
+      : GLOSSARY_ITEMS.map((g, idx) => ({
+        id: idx + 1,
+        sortOrder: (idx + 1) * 10,
+        category: '',
+        term: g.term,
+        description: g.desc,
+      }))
+
   return (
     <Layout breadcrumbs={[{ label: 'ルール・初心者・用語集' }]}>
       <section className="panel">
-        <h1>初心者ガイド・基本用語集</h1>
+        <h1>初心者ガイド・基本用語集（暫定）</h1>
         <p className="muted">
           『桜降る代に決闘を』で特定の切札や対応札に負けたときに確認したい基本概念を整理しています。
         </p>
         <dl className="glossary-list mt-md">
-          {GLOSSARY_ITEMS.map((g) => (
-            <div key={g.term} className="glossary-item">
-              <dt>{g.term}</dt>
-              <dd>{g.desc}</dd>
+          {items.map((g) => (
+            <div key={g.id} className="glossary-item">
+              <dt>
+                {g.category && <span className="mini-tag">{g.category}</span>}{' '}
+                {g.term}
+              </dt>
+              <dd>{g.description}</dd>
             </div>
           ))}
         </dl>
