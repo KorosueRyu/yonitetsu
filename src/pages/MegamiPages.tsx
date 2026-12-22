@@ -12,6 +12,7 @@ import { useApp } from '../context/AppContext'
 import {
   cardKindLabel,
   cardTypeLabel,
+  computeVariantBestRange,
   formatDamage,
   formatLabel,
   formatMegamiDisplayName,
@@ -162,7 +163,7 @@ export function MegamiListPage() {
                     </td>
                     <td>{variantTypeLabel(v.variantType)}</td>
                     <td>{v.weapon ?? '-'}</td>
-                    <td className="mono">{v.bestRange ?? '-'}</td>
+                    <td className="mono">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
                     <td>{v.roleLabel ?? '-'}</td>
                     <td>{v.difficulty ?? '-'}</td>
                     <td>
@@ -208,7 +209,7 @@ function isFormatCode(v: string | undefined): v is FormatCode {
 }
 
 export function FormatPage({ formatSlug }: { formatSlug?: string }) {
-  const { catalog, format } = useApp()
+  const { catalog, format, seasonCode } = useApp()
   const targetFormat: FormatCode = isFormatCode(formatSlug) ? formatSlug : format
   const latestSeasonCode = getCurrentSeasonCode(catalog)
   const meta = FORMAT_META[targetFormat]
@@ -306,7 +307,7 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
                     </td>
                     <td>{variantTypeLabel(v.variantType)}</td>
                     <td>{v.weapon ?? '-'}</td>
-                    <td className="mono">{v.bestRange ?? '-'}</td>
+                    <td className="mono">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
                     <td>{v.roleLabel ?? '-'}</td>
                     <td>{v.setName ?? '-'}</td>
                     <td>{v.poolSeries === 'shinmaku' ? '新幕' : '再演'}</td>
@@ -470,7 +471,6 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
     format,
     seasonCode,
     posts,
-    vsVotes,
   } = useApp()
 
   const latestSeasonCode = getCurrentSeasonCode(catalog)
@@ -529,10 +529,6 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
 
   const relatedUpdates = catalog.cardUpdates.filter((u) =>
     latestCards.some((c) => c.card.slug === u.cardSlug)
-  )
-
-  const relatedVs = vsVotes.filter(
-    (v) => v.variantA === variant.slug || v.variantB === variant.slug
   )
 
   const availablePool = catalog.variants.filter((v) =>
@@ -606,7 +602,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
               早見表で見る
             </AppLink>
             <AppLink to={`/build/new?s1=${variant.slug}`} className="btn btn-sm">
-              デッキ作成・投稿
+              構築作成・投稿
             </AppLink>
           </div>
         </div>
@@ -635,7 +631,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
               <tbody>
                 <tr>
                   <th>得意間合</th>
-                  <td className="mono">{variant.bestRange ?? '-'}</td>
+                  <td className="mono">{computeVariantBestRange(catalog, variant, format, cardListSeasonCode)}</td>
                 </tr>
                 <tr>
                   <th>戦術タイプ</th>
@@ -914,7 +910,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
         })()}
       </section>
 
-      {/* 6. 自動欄（関連投稿・相性投票・更新履歴） */}
+      {/* 6. 自動欄（関連投稿・更新履歴） */}
       <section className="grid-2">
         <div className="panel">
           <div className="panel-header">
@@ -927,7 +923,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
             <ul className="compact-list">
               {relatedPosts.map((p) => (
                 <li key={p.id}>
-                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : '構築案'}</span>{' '}
+                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨' : '構築'}</span>{' '}
                   <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
                 </li>
               ))}
@@ -937,28 +933,10 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
 
         <div className="panel">
           <div className="panel-header">
-            <h2>相性投票集計・更新履歴</h2>
+            <h2>更新履歴</h2>
             <span className="auto-label">自動集計</span>
           </div>
-          {relatedVs.length > 0 && (
-            <ul className="compact-list">
-              {relatedVs.map((vs, idx) => {
-                const isA = vs.variantA === variant.slug
-                const otherSlug = isA ? vs.variantB : vs.variantA
-                const other = catalog.variants.find((x) => x.slug === otherSlug)
-                const otherMegami = other ? megamiMap.get(other.megamiSlug) : null
-                const myWins = isA ? vs.aWins : vs.bWins
-                const oppWins = isA ? vs.bWins : vs.aWins
-                return (
-                  <li key={idx}>
-                    対 <AppLink to={`/megami/${otherSlug}`}>{otherMegami?.name ?? otherSlug}</AppLink>：
-                    有利 {myWins} / 五分 {vs.even} / 不利 {oppWins}
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-          {relatedUpdates.length > 0 && (
+          {relatedUpdates.length > 0 ? (
             <ul className="compact-list mt-sm">
               {relatedUpdates.map((u) => (
                 <li key={u.id}>
@@ -967,9 +945,8 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                 </li>
               ))}
             </ul>
-          )}
-          {relatedVs.length === 0 && relatedUpdates.length === 0 && (
-            <p className="muted">集計データはまだありません。</p>
+          ) : (
+            <p className="muted">更新履歴はまだありません。</p>
           )}
         </div>
       </section>
@@ -1000,7 +977,7 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
 }
 
 export function SetListPage() {
-  const { catalog } = useApp()
+  const { catalog, format, seasonCode } = useApp()
   const latestSeasonCode = getCurrentSeasonCode(catalog)
 
   useEffect(() => {
@@ -1085,7 +1062,7 @@ export function SetListPage() {
                       </td>
                       <td>{variantTypeLabel(v.variantType)}</td>
                       <td>{v.weapon ?? '-'}</td>
-                      <td className="mono">{v.bestRange ?? '-'}</td>
+                      <td className="mono">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
                       <td>{v.roleLabel ?? '-'}</td>
                       <td>
                         <div className="format-avail-list">
@@ -1113,7 +1090,7 @@ export function SetListPage() {
 }
 
 export function PrereleasePage() {
-  const { catalog } = useApp()
+  const { catalog, format, seasonCode } = useApp()
   const hasPrerelease = hasPrereleaseContent(catalog)
 
   useEffect(() => {
@@ -1197,7 +1174,7 @@ export function PrereleasePage() {
                             </td>
                             <td>{variantTypeLabel(v.variantType)}</td>
                             <td>{v.weapon ?? '-'}</td>
-                            <td className="mono">{v.bestRange ?? '-'}</td>
+                            <td className="mono">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
                             <td>{v.roleLabel ?? '-'}</td>
                             <td>
                               {m.keywordAbility ? <KeywordText text={m.keywordAbility} /> : '-'}

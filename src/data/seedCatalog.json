@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T17:41:39.450Z",
+  "generatedAt": "2026-12-22T05:46:27.707Z",
   "seasons": [
     {
       "code": "re-s1-1",
-      "name": "再演シーズン1-1",
+      "name": "シーズン1-1",
       "startsOn": "2025-04-01",
       "isCurrent": false,
       "isUnreleased": false,
@@ -11,7 +11,7 @@
     },
     {
       "code": "re-s1-2",
-      "name": "再演シーズン1-2",
+      "name": "シーズン1-2",
       "startsOn": "2026-04-01",
       "isCurrent": true,
       "isUnreleased": false,
@@ -19,7 +19,7 @@
     },
     {
       "code": "re-s2-1",
-      "name": "再演シーズン2-1（プレリリース）",
+      "name": "シーズン2-1（プレリリース）",
       "startsOn": "2026-10-01",
       "isCurrent": false,
       "isUnreleased": true,
@@ -209,13 +209,12 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "刀",
-      "roleLabel": "近距離高火力・決闘者",
-      "bestRange": "2～4",
+      "roleLabel": "近距離ビートダウン",
       "difficulty": "初心者向け",
       "setName": "基本セット",
       "poolSeries": "re",
       "releasedSeasonCode": "re-s1-1",
-      "loreIntro": "桜降る代の中心に立つ刀のメガミ。",
+      "loreIntro": "「桜降る代に決闘を」の基本となる刀のメガミ。",
       "tarotImagePath": "/images/megami/tarot/tarot_01_yurina.png",
       "sdImagePath": "/images/megami/sd/sd_yurina.png",
       "status": "active"
@@ -226,8 +225,7 @@
       "variantType": "another1",
       "title": "第一章",
       "weapon": "古刀",
-      "roleLabel": "中近距離・柔軟打点",
-      "bestRange": "2～3",
+      "roleLabel": "近距離決死ワンショット",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -243,8 +241,7 @@
       "variantType": "another2",
       "title": "調停者",
       "weapon": "心",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～5",
+      "roleLabel": "近距離ビートダウン",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -260,8 +257,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "薙刀",
-      "roleLabel": "中距離コントロール・八相",
-      "bestRange": "3～5",
+      "roleLabel": "中距離ビートダウン・八相コントロール",
       "difficulty": "初心者向け",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -277,8 +273,7 @@
       "variantType": "another1",
       "title": "第二章",
       "weapon": "琵琶",
-      "roleLabel": "中距離・八相（※暫定）",
-      "bestRange": "3～5",
+      "roleLabel": "中距離八相コントロール・ライフダメージバフ",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -294,8 +289,7 @@
       "variantType": "another2",
       "title": "徒神",
       "weapon": "拒絶",
-      "roleLabel": "中距離・八相（※暫定）",
-      "bestRange": "3～5",
+      "roleLabel": "中距離八相コントロール・フェイズ終了",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -311,8 +305,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "銃",
-      "roleLabel": "遠距離速攻・連射",
-      "bestRange": "5～8",
+      "roleLabel": "遠距離アグロ・連火ワンショット",
       "difficulty": "初心者向け",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -328,8 +321,7 @@
       "variantType": "another1",
       "title": "原初",
       "weapon": "炎",
-      "roleLabel": "遠距離・連火（※暫定）",
-      "bestRange": "1～8",
+      "roleLabel": "近距離炎天ワンショット",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -345,8 +337,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "扇",
-      "roleLabel": "境地・対応と制御",
-      "bestRange": "2～4",
+      "roleLabel": "中距離クロック・対応コントロール",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -362,8 +353,7 @@
       "variantType": "another1",
       "title": "旅芸人",
       "weapon": "笛",
-      "roleLabel": "境地（※暫定）",
-      "bestRange": "2～5",
+      "roleLabel": "中距離対応不可クロック・対応コントロール",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -379,8 +369,7 @@
       "variantType": "another2",
       "title": "徒神",
       "weapon": "恐怖",
-      "roleLabel": "境地（※暫定）",
-      "bestRange": "2～4",
+      "roleLabel": "中近距離クロック・オーラ上限拡張",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -396,8 +385,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "忍",
-      "roleLabel": "設置・リソース干渉",
-      "bestRange": "2～5",
+      "roleLabel": "中近距離設置ビートダウン・テンポ",
       "difficulty": "初心者向け",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -413,8 +401,7 @@
       "variantType": "another1",
       "title": "第三章",
       "weapon": "戦略",
-      "roleLabel": "設置（※暫定）",
-      "bestRange": "3～5",
+      "roleLabel": "中距離設置・敗北回避",
       "difficulty": "初心者向け",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -430,8 +417,7 @@
       "variantType": "another2",
       "title": "消失",
       "weapon": "電子",
-      "roleLabel": "設置（※暫定）",
-      "bestRange": "1～5",
+      "roleLabel": "中近距離デジ設置ビートダウン",
       "difficulty": "標準",
       "setName": "基本セット",
       "poolSeries": "re",
@@ -447,8 +433,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "傘/簪",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "0～6",
+      "roleLabel": "中距離クロックコントロール・至近距離ワンショット・遠近レンジロック",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -464,8 +449,7 @@
       "variantType": "another1",
       "title": "社交界",
       "weapon": "社交",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "0～6",
+      "roleLabel": "中距離クロックコントロール・中近距離テンポ",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -481,8 +465,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "書",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～8",
+      "roleLabel": "判証コントロール・カード封印",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -498,8 +481,7 @@
       "variantType": "another1",
       "title": "教主",
       "weapon": "経典",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～6",
+      "roleLabel": "全知経典ワンショット",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -515,8 +497,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "鎚",
-      "roleLabel": "遠心・一撃重量級",
-      "bestRange": "0～6",
+      "roleLabel": "遠心・一撃重量級・近距離レンジロック",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -532,8 +513,7 @@
       "variantType": "another1",
       "title": "鍛冶師",
       "weapon": "金床",
-      "roleLabel": "遠心（※暫定）",
-      "bestRange": "0～6",
+      "roleLabel": "攻撃カード強化",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -549,8 +529,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "毒",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～5",
+      "roleLabel": "中距離毒コントロール",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -566,8 +545,7 @@
       "variantType": "another1",
       "title": "第四章",
       "weapon": "絆",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "0～5",
+      "roleLabel": "中距離ビートダウン",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -583,8 +561,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "絡繰",
-      "roleLabel": "機構・機巧連携",
-      "bestRange": "0～10",
+      "roleLabel": "確定ダメージクロック・条件付きパワーカード",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -600,8 +577,7 @@
       "variantType": "another1",
       "title": "探索者",
       "weapon": "機器",
-      "roleLabel": "機巧（※暫定）",
-      "bestRange": "0～10",
+      "roleLabel": "確定ダメージクロック・クイズ",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -617,8 +593,7 @@
       "variantType": "another2",
       "title": "徒神",
       "weapon": "友情",
-      "roleLabel": "機巧（※暫定）",
-      "bestRange": "0～10",
+      "roleLabel": "ビートダウン・機巧効果2倍",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -634,8 +609,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "乗騎",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～7",
+      "roleLabel": "広範囲ビートダウン・追加リソース",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -651,8 +625,7 @@
       "variantType": "another1",
       "title": "帰還",
       "weapon": "新型",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～7",
+      "roleLabel": "広範囲ビートダウン・多重変形",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -668,8 +641,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "爪",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～2",
+      "roleLabel": "近距離ビートダウン・天雷ワンショット",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -685,8 +657,7 @@
       "variantType": "another1",
       "title": "祈祷師",
       "weapon": "嵐",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～3",
+      "roleLabel": "近距離嵐ビートダウン・テンポ",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -702,8 +673,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "鎌",
-      "roleLabel": "ダスト操作・リソース削り",
-      "bestRange": "4～7",
+      "roleLabel": "中遠距離コントロール・リソース剥奪",
       "difficulty": "上級者向け",
       "setName": "第壱拡張",
       "poolSeries": "re",
@@ -719,8 +689,7 @@
       "variantType": "another1",
       "title": "終章",
       "weapon": "塵",
-      "roleLabel": "灰塵（※暫定）",
-      "bestRange": "4～7",
+      "roleLabel": "中遠距離コントロール・魔王変身",
       "difficulty": "上級者向け",
       "setName": "第壱拡張",
       "poolSeries": "re",
@@ -736,8 +705,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "旗",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～5",
+      "roleLabel": "近中距離テンポ・回復",
       "difficulty": "標準",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -753,8 +721,7 @@
       "variantType": "another1",
       "title": "桜花拝",
       "weapon": "勾玉",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～5",
+      "roleLabel": "近中距離テンポ・特殊切札",
       "difficulty": "標準",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -770,8 +737,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "橇",
-      "roleLabel": "凍結・連撃（新幕枠）",
-      "bestRange": "2～5",
+      "roleLabel": "中距離ビートダウン・オーラロック・遠距離レンジロック",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -787,8 +753,7 @@
       "variantType": "another1",
       "title": "徒神",
       "weapon": "試練",
-      "roleLabel": "凍結（※暫定）",
-      "bestRange": "2～5",
+      "roleLabel": "近中距離ビートダウン・自己凍結特殊勝利",
       "difficulty": "上級者向け",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -804,8 +769,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "鏡",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "3～4",
+      "roleLabel": "近中距離ビートダウン・自傷つき高火力",
       "difficulty": "標準",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -821,8 +785,7 @@
       "variantType": "another1",
       "title": "完全体",
       "weapon": "華",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "3～5",
+      "roleLabel": "近中距離ビートダウン・カード強化",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -838,8 +801,7 @@
       "variantType": "another2",
       "title": "自我",
       "weapon": "魂",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "3～4",
+      "roleLabel": "近中距離ビートダウン・カード強化",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -855,8 +817,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "櫂",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "3～6",
+      "roleLabel": "中遠距離ビートダウン・",
       "difficulty": "標準",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -872,8 +833,7 @@
       "variantType": "another1",
       "title": "徒神",
       "weapon": "信頼",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "3～6",
+      "roleLabel": "クロック・潜水回避",
       "difficulty": "標準",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -889,8 +849,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "兜",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～2",
+      "roleLabel": "対応コントロール・追加手札枠",
       "difficulty": "標準",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -906,8 +865,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "唐棹",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "3～8",
+      "roleLabel": "中遠距離ビートダウン・付与延長",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -923,8 +881,7 @@
       "variantType": "another1",
       "title": "仮想樹",
       "weapon": "端末",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "5～8",
+      "roleLabel": "遠距離クロック・遠距離レンジロック・追加リソース",
       "difficulty": "標準",
       "setName": "達人セット",
       "poolSeries": "re",
@@ -940,8 +897,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "仮面",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～10",
+      "roleLabel": "終幕特殊勝利・確定ダメージクロック",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -957,8 +913,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "剣",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～4",
+      "roleLabel": "近距離ビートダウン・時限敗北・超強力カード",
       "difficulty": "初心者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -974,8 +929,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "衣",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～5",
+      "roleLabel": "近距離ビートダウン・偽証",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -991,8 +945,7 @@
       "variantType": "another1",
       "title": "歴史家",
       "weapon": "遺物",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～5",
+      "roleLabel": "近距離ビートダウン・偽証",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -1008,8 +961,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "算盤",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～4",
+      "roleLabel": "クロック・投資回収リソース剥奪・切取法ワンショット",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -1025,8 +977,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "鋸",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～4",
+      "roleLabel": "近距離ビートダウン・遅延ダメージ",
       "difficulty": "初心者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -1042,8 +993,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "弓",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "2～7",
+      "roleLabel": "中遠距離クロック",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -1057,10 +1007,9 @@
       "megamiSlug": "innealra",
       "slug": "innealra",
       "variantType": "origin1",
-      "title": "イヌル：過去",
-      "weapon": "槍",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "3～8",
+      "title": "イヌル",
+      "weapon": "過去",
+      "roleLabel": "中遠距離クロック・妨害系コントロール",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -1074,10 +1023,9 @@
       "megamiSlug": "innealra",
       "slug": "innealra-o2",
       "variantType": "origin2",
-      "title": "マヒル：現在",
-      "weapon": "槍",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "4～6",
+      "title": "マヒル",
+      "weapon": "現在",
+      "roleLabel": "中距離ビートダウン",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -1091,10 +1039,9 @@
       "megamiSlug": "innealra",
       "slug": "innealra-o3",
       "variantType": "origin3",
-      "title": "アクル：未来",
-      "weapon": "槍",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "0～3",
+      "title": "アクル",
+      "weapon": "未来",
+      "roleLabel": "至近距離レンジロック",
       "difficulty": "上級者向け",
       "setName": "新幕",
       "poolSeries": "shinmaku",
@@ -1110,8 +1057,7 @@
       "variantType": "origin",
       "title": "オリジン",
       "weapon": "鉄道",
-      "roleLabel": "未設定（※暫定）",
-      "bestRange": "1～9",
+      "roleLabel": "プレリリース中・固有効果不明",
       "difficulty": "標準",
       "setName": "第壱拡張",
       "poolSeries": "re",
@@ -1128,7 +1074,6 @@
       "title": "オリジン",
       "weapon": "鉄拳",
       "roleLabel": "設定公開のみ（未実装）",
-      "bestRange": null,
       "difficulty": null,
       "setName": null,
       "poolSeries": "re",
@@ -1145,7 +1090,6 @@
       "title": "オリジン",
       "weapon": "長巻",
       "roleLabel": "設定公開のみ（未実装）",
-      "bestRange": null,
       "difficulty": null,
       "setName": null,
       "poolSeries": "re",
@@ -1369,7 +1313,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1：八相\n後ステップ数：1：八相"
+      "counterText": "前ステップ数：1：八相\r\n後ステップ数：1：八相"
     },
     {
       "slug": "keniki",
@@ -1431,7 +1375,7 @@
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "オーラ軽減数：1\nライフ軽減数：1"
+      "counterText": "オーラ軽減数：1\r\nライフ軽減数：1"
     },
     {
       "slug": "hisamesainenohatenohate",
@@ -1452,7 +1396,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "後ステップ数：1：八相/境地\nオーラ回復数：1：トコヨの切り札が使用済"
+      "counterText": "後ステップ数：1：八相/境地\r\nオーラ回復数：1：トコヨの切り札が使用済"
     },
     {
       "slug": "bansou",
@@ -1685,7 +1629,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "後ステップ数：1：オーラ1以上\nオーラ回復数：1：フレア1以上"
+      "counterText": "後ステップ数：1：オーラ1以上\r\nオーラ回復数：1：フレア1以上"
     },
     {
       "slug": "kanamegaeshi",
@@ -1786,7 +1730,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "オーラ軽減数：2：境地、オーラで受けた\nライフ軽減数：1：境地、ライフで受けた"
+      "counterText": "オーラ軽減数：2：境地、オーラで受けた\r\nライフ軽減数：1：境地、ライフで受けた"
     },
     {
       "slug": "yuukyuunoyuki",
@@ -1897,7 +1841,8 @@
       "reading": "とびかげ",
       "kind": "trump",
       "isExtra": false,
-      "obtainFrom": null
+      "obtainFrom": null,
+      "counterText": "前ステップ数：：伏せ札による\r\n後ステップ数：：伏せ札による\r\nオーラ軽減数：：伏せ札による\r\nライフ軽減数：：伏せ札による\r\nオーラ回復数：：伏せ札による\r\n打ち消し：伏せ札による"
     },
     {
       "slug": "urouo",
@@ -2118,7 +2063,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1：傘：開\n後ステップ数：1：傘：閉"
+      "counterText": "前ステップ数：1：傘：開\r\n後ステップ数：1：傘：閉"
     },
     {
       "slug": "enmusubi",
@@ -2251,7 +2196,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1：鬼謀、相手のオーラに空きがある\n後ステップ数：1：神算"
+      "counterText": "前ステップ数：1：鬼謀、相手のオーラに空きがある\r\n後ステップ数：1：神算"
     },
     {
       "slug": "sougo",
@@ -2412,7 +2357,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1\nオーラ回復数：1"
+      "counterText": "前ステップ数：1\r\nオーラ回復数：1"
     },
     {
       "slug": "daitenkuukurasshu",
@@ -2433,7 +2378,7 @@
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1：他の切札が全て使用済\nライフ回復数：1：他の切札が全て使用済"
+      "counterText": "前ステップ数：1：他の切札が全て使用済\r\nライフ回復数：1：他の切札が全て使用済"
     },
     {
       "slug": "daijuuryokuatorakuto",
@@ -2938,7 +2883,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1：造花結晶2個\n後ステップ数：1：造花結晶2個"
+      "counterText": "前ステップ数：1：造花結晶2個\r\n後ステップ数：1：造花結晶2個"
     },
     {
       "slug": "arufaejji",
@@ -3210,7 +3155,7 @@
       "kind": "trump",
       "isExtra": true,
       "obtainFrom": "fuumashouraikou",
-      "counterText": "前ステップ数：5\n後ステップ数：5"
+      "counterText": "前ステップ数：5\r\n後ステップ数：5"
     },
     {
       "slug": "boufuu",
@@ -3777,7 +3722,7 @@
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1：相手のオーラに空きがある\n打ち消し：相手のオーラに空きがない"
+      "counterText": "前ステップ数：1：相手のオーラに空きがある\r\n打ち消し：相手のオーラに空きがない"
     },
     {
       "slug": "upashitumu",
@@ -3798,7 +3743,7 @@
       "kind": "trump",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1\n後ステップ数：1"
+      "counterText": "前ステップ数：1\r\n後ステップ数：1"
     },
     {
       "slug": "tsurarabusuma",
@@ -4001,7 +3946,7 @@
       "kind": "normal",
       "isExtra": true,
       "obtainFrom": "yatsuhakagaminoadazakura,kanojonitottenosakurafuruyo",
-      "counterText": "オーラ回復数：1\n打ち消し：オーラダメージが「鏡映数＋1」以下"
+      "counterText": "オーラ回復数：1\r\n打ち消し：オーラダメージが「鏡映数＋1」以下"
     },
     {
       "slug": "meiyaku",
@@ -4061,7 +4006,7 @@
       "name": "彼女にとっての自我と決意",
       "reading": "かのじょにとってのじがとけつい",
       "kind": "trump",
-      "isExtra": true,
+      "isExtra": false,
       "obtainFrom": null
     },
     {
@@ -4608,7 +4553,8 @@
       "reading": "そっきょう",
       "kind": "normal",
       "isExtra": false,
-      "obtainFrom": null
+      "obtainFrom": null,
+      "counterText": "前ステップ数：：手札による\r\n後ステップ数：：手札による\r\nオーラ軽減数：：手札による\r\nオーラ回復数：：手札による\r\n打ち消し：手札による"
     },
     {
       "slug": "fuusatsu",
@@ -4929,7 +4875,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "オーラ軽減数：1：ターン中にダストから桜花結晶が移動している、オーラダメージが3以上\nライフ軽減数：1：ターン中にダストから桜花結晶が移動している、オーラダメージが3以上でない"
+      "counterText": "オーラ軽減数：1：ターン中にダストから桜花結晶が移動している、オーラダメージが3以上\r\nライフ軽減数：1：ターン中にダストから桜花結晶が移動している、オーラダメージが3以上でない"
     },
     {
       "slug": "aoritate",
@@ -5054,7 +5000,7 @@
     {
       "slug": "rorureroraruro",
       "variantSlug": "renri-a1",
-      "slot": "S4",
+      "slot": "S1",
       "name": "ロルレロラルロ",
       "reading": "ろるれろらるろ",
       "kind": "trump",
@@ -5344,7 +5290,7 @@
       "kind": "normal",
       "isExtra": false,
       "obtainFrom": null,
-      "counterText": "前ステップ数：1：現在の間合＞照準\n後ステップ数：1：現在の間合＜照準\nオーラ回復数：1：現在の間合＝照準"
+      "counterText": "前ステップ数：1：現在の間合＞照準\r\n後ステップ数：1：現在の間合＜照準\r\nオーラ回復数：1：現在の間合＝照準"
     },
     {
       "slug": "hayaotoya",
@@ -6121,6 +6067,26 @@
       "kind": "object",
       "isExtra": false,
       "obtainFrom": "gigasuke"
+    },
+    {
+      "slug": "shito-obj1",
+      "variantSlug": "sinra-a1",
+      "slot": "N7_OBJ1",
+      "name": "使徒（神算効果）",
+      "reading": "しとしんさんこうか",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shito"
+    },
+    {
+      "slug": "shito-obj2",
+      "variantSlug": "sinra-a1",
+      "slot": "N7_OBJ2",
+      "name": "使徒（鬼謀効果）",
+      "reading": "しときぼうこうか",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shito"
     },
     {
       "slug": "burasuta-obj1",
@@ -7226,7 +7192,7 @@
       "effectText": "【常時】八相-あなたのオーラが1以下ならば、このカードを《対応》を持つかのように相手の《攻撃》に割り込んで使用できる。間合⇔ダスト：1",
       "sourceRef": null,
       "imagePath": "/images/cards/02_saine_o_n_4.png",
-      "counterText": "前ステップ数：1：八相\n後ステップ数：1：八相"
+      "counterText": "前ステップ数：1：八相\r\n後ステップ数：1：八相"
     },
     {
       "id": "keniki::re-s1-1::re",
@@ -7406,7 +7372,7 @@
       "effectText": "【攻撃後】対応した《攻撃》は-1/-1となる。",
       "sourceRef": null,
       "imagePath": "/images/cards/02_saine_o_s_3.png",
-      "counterText": "オーラ軽減数：1\nライフ軽減数：1"
+      "counterText": "オーラ軽減数：1\r\nライフ軽減数：1"
     },
     {
       "id": "hisamesainenohatenohate::re-s1-1::re",
@@ -7472,10 +7438,10 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "相オーラ→ダスト：1このカードを対応で使用したならば、さらに相オーラ→ダスト：1",
+      "effectText": "【攻撃後】サイネの切札が使用済ならば、相オーラ→ダスト：1【攻撃後】八相/境地 - ダスト→間合：1【攻撃後】トコヨの切札が使用済ならば、ダスト→自オーラ：1 (このカードはサイネとトコヨのカードである)",
       "sourceRef": null,
       "imagePath": "/images/cards/02_saine_a1_n_1.png",
-      "counterText": "後ステップ数：1：八相/境地\nオーラ回復数：1：トコヨの切り札が使用済"
+      "counterText": "後ステップ数：1：八相/境地\r\nオーラ回復数：1：トコヨの切り札が使用済"
     },
     {
       "id": "bansou::re-s1-1::re",
@@ -7745,12 +7711,13 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        4,
         5,
         6,
         7,
         8
       ],
-      "rangeMin": 5,
+      "rangeMin": 4,
       "rangeMax": 8,
       "auraDamage": 3,
       "lifeDamage": 2,
@@ -8136,15 +8103,20 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 0,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "現在の間合が3以下ならば、ダスト→間合：2",
+      "effectText": "【常時】境地 - あなたの集中力が2ならば、この《攻撃》は+0/+1となる。【攻撃後】ダスト→間合：2",
       "sourceRef": null,
       "imagePath": "/images/cards/04_tokoyo_o_n_2.png",
       "counterText": null
@@ -8209,7 +8181,7 @@
       "effectText": "集中力を1得て、以下から1つを選ぶ。・自フレア→自オーラ：1・自オーラ→間合：1",
       "sourceRef": null,
       "imagePath": "/images/cards/04_tokoyo_o_n_4.png",
-      "counterText": "後ステップ数：1：オーラ1以上\nオーラ回復数：1：フレア1以上"
+      "counterText": "後ステップ数：1：オーラ1以上\r\nオーラ回復数：1：フレア1以上"
     },
     {
       "id": "kanamegaeshi::re-s1-1::re",
@@ -8484,10 +8456,10 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "相オーラ→ダスト：1このカードを対応で使用したならば、さらに相オーラ→ダスト：1",
+      "effectText": "【攻撃後】サイネの切札が使用済ならば、相オーラ→ダスト：1【攻撃後】八相/境地 - ダスト→間合：1【攻撃後】トコヨの切札が使用済ならば、ダスト→自オーラ：1 (このカードはサイネとトコヨのカードである)",
       "sourceRef": null,
       "imagePath": "/images/cards/02_saine_a1_n_1.png",
-      "counterText": "後ステップ数：1：八相/境地\nオーラ回復数：1：トコヨの切り札が使用済"
+      "counterText": "後ステップ数：1：八相/境地\r\nオーラ回復数：1：トコヨの切り札が使用済"
     },
     {
       "id": "nijuusousuidanyoumei::re-s1-1::re",
@@ -8511,7 +8483,7 @@
       "flareCost": 1,
       "rechargeCondition": "あなたが《攻撃》によりライフに1以上のダメージを受ける。",
       "chargeCost": null,
-      "effectText": "【常時】境地―あなたの集中力が2ならば、このカードの消費は1小さくなる。このターン中、あなたは集中力を支払えない。【使用済】あなたが他のメガミのカードで対応した時、捨て札か伏せ札のカードを1枚選び、それを山札の底に置いてもよい。",
+      "effectText": "【常時】境地―あなたの集中力が2ならば、このカードの消費は1小さくなる。このターン中、あなたは集中力を支払えない。【使用済】あなたが他のメガミの《対応》カードを使用した時、あなたのターンなら基本動作《後退》か《離脱》を1回行ってもよい。相手のターンなら相手を畏縮させる。",
       "sourceRef": null,
       "imagePath": "/images/cards/04_tokoyo_a1_s_3.png",
       "counterText": null
@@ -8546,7 +8518,7 @@
       "effectText": "【常時】相手の集中力が0ならば、この《攻撃》のダメージはあなたが選ぶ。【攻撃後】境地―あなたの集中力が2ならば、対応した切札でない《攻撃》は-X/-Yとなる。Xはこの《攻撃》が与えたオーラへのダメージ、Yはライフへのダメージに等しい。",
       "sourceRef": null,
       "imagePath": "/images/cards/04_tokoyo_a2_n_3.png",
-      "counterText": "オーラ軽減数：2：境地、オーラで受けた\nライフ軽減数：1：境地、ライフで受けた"
+      "counterText": "オーラ軽減数：2：境地、オーラで受けた\r\nライフ軽減数：1：境地、ライフで受けた"
     },
     {
       "id": "yuukyuunoyuki::re-s1-1::re",
@@ -8622,16 +8594,17 @@
       "subtypes": [],
       "ranges": [
         3,
-        4
+        4,
+        5
       ],
       "rangeMin": 3,
-      "rangeMax": 4,
+      "rangeMax": 5,
       "auraDamage": 2,
-      "lifeDamage": 2,
+      "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "設置",
+      "effectText": "設置　【常時】このカードを伏せ札から使用したならば、この攻撃は+0/+1となる。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_o_n_1.png",
       "counterText": null
@@ -8660,7 +8633,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "設置対応不可【攻撃後】このカードを伏せ札から使用したならば、相手の手札を見てその中から1枚を選び、それを伏せ札にする。",
+      "effectText": "設置　対応不可【攻撃後】このカードを伏せ札から使用したならば、相手を畏縮させる。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_o_n_2.png",
       "counterText": null
@@ -8679,15 +8652,18 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4
+      ],
+      "rangeMin": 3,
+      "rangeMax": 4,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "伏せ札から《全力》でないカードを1枚選び、そのカードを使用する。その後、そのカードが捨て札にあるならば捨て札からもう1回使用する。《攻撃》カードが使用されたならばそれらの《攻撃》は対応不可を得る（2回ともに対応不可を得る）。",
+      "effectText": "【攻撃後】手札を1枚伏せ札にしてもよい。そうした場合、攻撃「適性距離3-4、1/1」を行い、基本動作《纏い》を1回行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_o_n_3.png",
       "counterText": null
@@ -8830,7 +8806,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": 4,
-      "effectText": "隙設置【破棄時】あなたの使用済の切札を1枚選び、それを未使用に戻す。",
+      "effectText": "隙　設置【展開中】あなたの開始フェイズにあなたが行う《攻撃》は+1/+0となる。【破棄時】あなたの使用済の切札を1枚選び、それを未使用に戻す。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_o_n_7_s1_2.png",
       "counterText": null
@@ -8894,7 +8870,7 @@
       "effectText": "伏せ札から《全力》でないカードを１枚まで選び、それを使用してもよい。この際、このカードが対応している《攻撃》があるならば、使用されたカードはそれに対応しているものと扱う。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_o_s_2.png",
-      "counterText": null
+      "counterText": "前ステップ数：：伏せ札による\r\n後ステップ数：：伏せ札による\r\nオーラ軽減数：：伏せ札による\r\nライフ軽減数：：伏せ札による\r\nオーラ回復数：：伏せ札による\r\n打ち消し：伏せ札による"
     },
     {
       "id": "urouo::re-s1-1::re",
@@ -9128,11 +9104,11 @@
       "rangeMin": 3,
       "rangeMax": 4,
       "auraDamage": 2,
-      "lifeDamage": 1,
+      "lifeDamage": 2,
       "flareCost": 16,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "【常時】このカードの消費はあなたの伏せ札の枚数と組み立てられたパーツの数の合計だけ少なくなる。【攻撃後】攻撃『適正距離3-4、2/1』を3回行う。",
+      "effectText": "対応不可【常時】このカードの消費はあなたの伏せ札の枚数と組み立てられたパーツの数の合計だけ少なくなる。【攻撃後】攻撃『適正距離3-4、2/2』を2回行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_a2_s_1.png",
       "counterText": null
@@ -9188,7 +9164,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<壱>対応不可（《付与》）--------<弐>対応不可（《攻撃》）--------<参>対応不可（《行動》）--------<肆>対応不可（通常札）",
+      "effectText": "<壱>対応不可《付与》　<弐>対応不可《攻撃》　<参>対応不可《行動》　<肆>対応不可（通常札）",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_a2_cp_1.png",
       "counterText": null
@@ -9215,7 +9191,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<壱>【常時】この《攻撃》は+0/+0となる。--------<弐>【常時】この《攻撃》は+0/+1となる。--------<参>【常時】この《攻撃》は+1/+0となる。--------<肆>【常時】この《攻撃》は+1/+1となる。",
+      "effectText": "<壱>【常時】この《攻撃》は+0/+0となる。　<弐>【常時】この《攻撃》は+0/+1となる。　<参>【常時】この《攻撃》は+1/+0となる。　<肆>【常時】この《攻撃》は+1/+1となる。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_a2_cp_2.png",
       "counterText": null
@@ -9242,7 +9218,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<壱>【攻撃後】ダスト→間合：1--------<弐>【攻撃後】ダスト⇔間合：1--------<参>【攻撃後】ダスト⇔間合：1--------<肆>【攻撃後】ダスト⇔間合：1 あなたは集中力を1得る。",
+      "effectText": "<壱>【攻撃後】ダスト→間合：1　<弐>【攻撃後】ダスト⇔間合：1　<参>【攻撃後】ダスト⇔間合：1　<肆>【攻撃後】ダスト⇔間合：1 あなたは集中力を1得る。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_a2_cp_3.png",
       "counterText": null
@@ -9269,7 +9245,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<壱>【攻撃後】捨て札を1枚まで選び、それを伏せ札にする。--------<弐>【攻撃後】伏せ札からカードを1枚まで選び、それを山札の底に置く。--------<参>【攻撃後】伏せ札からカードを2枚まで選び、それらを好きな順で山札の底に置く。--------<肆>【攻撃後】捨て札か伏せ札からカードを2枚まで選び、それらを好きな順で山札の底に置く。",
+      "effectText": "<壱>【攻撃後】捨て札を1枚まで選び、それを伏せ札にする。　<弐>【攻撃後】伏せ札からカードを1枚まで選び、それを山札の底に置く。　<参>【攻撃後】伏せ札からカードを2枚まで選び、それらを好きな順で山札の底に置く。　<肆>【攻撃後】捨て札か伏せ札からカードを2枚まで選び、それらを好きな順で山札の底に置く。",
       "sourceRef": null,
       "imagePath": "/images/cards/05_oboro_a2_cp_4.png",
       "counterText": null
@@ -9369,22 +9345,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "通常札(閉)適正距離4-6、3/1(開)適正距離0-2、1/2",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_o_n_1.png",
       "counterText": null,
@@ -9405,7 +9374,7 @@
           "auraDamage": 3,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(閉)適正距離4-6、3/1"
+          "effectText": ""
         },
         {
           "mode": "open",
@@ -9423,7 +9392,7 @@
           "auraDamage": 1,
           "lifeDamage": 2,
           "chargeCost": null,
-          "effectText": "(開)適正距離0-2、1/2"
+          "effectText": ""
         }
       ]
     },
@@ -9441,21 +9410,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "通常札(閉)適正距離4-6、1/1【攻撃後】傘の開閉を行ってもよい。(開)適正距離0-1、1/1【攻撃後】傘の開閉を行ってもよい。",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_o_n_2.png",
       "counterText": null,
@@ -9467,16 +9430,15 @@
           "cardType": "attack",
           "subtypes": null,
           "ranges": [
-            4,
             5,
             6
           ],
-          "rangeMin": 4,
+          "rangeMin": 5,
           "rangeMax": 6,
           "auraDamage": 1,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(閉)適正距離4-6、1/1【攻撃後】傘の開閉を行ってもよい。"
+          "effectText": "【攻撃後】傘の開閉を行う。"
         },
         {
           "mode": "open",
@@ -9486,14 +9448,15 @@
           "subtypes": null,
           "ranges": [
             0,
-            1
+            1,
+            2
           ],
           "rangeMin": 0,
-          "rangeMax": 1,
+          "rangeMax": 2,
           "auraDamage": 1,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(開)適正距離0-1、1/1【攻撃後】傘の開閉を行ってもよい。"
+          "effectText": ""
         }
       ]
     },
@@ -9511,22 +9474,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 0,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "通常札(閉)適正距離2-5、1/1【攻撃後】ダスト⇔間合：1(開)適正距離0-2、1/1【攻撃後】間合→ダスト：2",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_o_n_3.png",
       "counterText": null,
@@ -9548,7 +9504,7 @@
           "auraDamage": 1,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(閉)適正距離2-5、1/1【攻撃後】ダスト⇔間合：1"
+          "effectText": "【攻撃後】ダスト⇔間合：1"
         },
         {
           "mode": "open",
@@ -9566,7 +9522,7 @@
           "auraDamage": 1,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(開)適正距離0-2、1/1【攻撃後】間合→ダスト：2"
+          "effectText": "【攻撃後】間合→ダスト：2"
         }
       ]
     },
@@ -9586,22 +9542,15 @@
       "subtypes": [
         "full_power"
       ],
-      "ranges": [
-        0,
-        1,
-        2,
-        4,
-        5,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "通常札(閉)適正距離4-6、5/-(開)適正距離0-2、-/2",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_o_n_4.png",
       "counterText": null,
@@ -9624,7 +9573,7 @@
           "auraDamage": 5,
           "lifeDamage": null,
           "chargeCost": null,
-          "effectText": "(閉)適正距離4-6、5/-"
+          "effectText": ""
         },
         {
           "mode": "open",
@@ -9644,7 +9593,7 @@
           "auraDamage": null,
           "lifeDamage": 2,
           "chargeCost": null,
-          "effectText": "(開)適正距離0-2、-/2"
+          "effectText": ""
         }
       ]
     },
@@ -9699,10 +9648,10 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "通常札(閉)ダスト→間合：1(開)間合→ダスト：1",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_o_n_6.png",
-      "counterText": "前ステップ数：1：傘：開\n後ステップ数：1：傘：閉",
+      "counterText": "前ステップ数：1：傘：開\r\n後ステップ数：1：傘：閉",
       "modes": [
         {
           "mode": "closed",
@@ -9718,7 +9667,7 @@
           "auraDamage": null,
           "lifeDamage": null,
           "chargeCost": null,
-          "effectText": "(閉)ダスト→間合：1"
+          "effectText": "ダスト→間合：1"
         },
         {
           "mode": "open",
@@ -9734,7 +9683,7 @@
           "auraDamage": null,
           "lifeDamage": null,
           "chargeCost": null,
-          "effectText": "(開)間合→ダスト：1"
+          "effectText": "間合→ダスト：1"
         }
       ]
     },
@@ -9809,21 +9758,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        4,
-        5
-      ],
-      "rangeMin": 0,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 2,
       "rechargeCondition": "あなたが傘の開閉を行う。",
       "chargeCost": null,
-      "effectText": "(閉)適正距離4-5、3/1【攻撃後】あなたは集中力を1得る。(開)適正距離0-2、0/0",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_o_s_1.png",
       "counterText": null,
@@ -9843,7 +9786,7 @@
           "auraDamage": 3,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(閉)適正距離4-5、3/1【攻撃後】あなたは集中力を1得る。"
+          "effectText": "【攻撃後】あなたは集中力を1得る。"
         },
         {
           "mode": "open",
@@ -9861,7 +9804,7 @@
           "auraDamage": 0,
           "lifeDamage": 0,
           "chargeCost": null,
-          "effectText": "(開)適正距離0-2、0/0"
+          "effectText": ""
         }
       ]
     },
@@ -9879,19 +9822,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        0,
-        4,
-        6
-      ],
-      "rangeMin": 0,
-      "rangeMax": 6,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
       "flareCost": 5,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "(閉)適正距離4-6、0/0(開)適正距離0、4/5",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_o_s_2.png",
       "counterText": null,
@@ -9912,7 +9851,7 @@
           "auraDamage": 0,
           "lifeDamage": 0,
           "chargeCost": null,
-          "effectText": "(閉)適正距離4-6、0/0"
+          "effectText": ""
         },
         {
           "mode": "open",
@@ -9928,7 +9867,7 @@
           "auraDamage": 4,
           "lifeDamage": 5,
           "chargeCost": null,
-          "effectText": "(開)適正距離0、4/5"
+          "effectText": ""
         }
       ]
     },
@@ -9945,9 +9884,7 @@
       "isExtra": false,
       "obtainFrom": null,
       "cardType": "grant",
-      "subtypes": [
-        "full_power"
-      ],
+      "subtypes": [],
       "ranges": [],
       "rangeMin": null,
       "rangeMax": null,
@@ -9956,7 +9893,7 @@
       "flareCost": 3,
       "rechargeCondition": null,
       "chargeCost": 7,
-      "effectText": "【展開中】あなたのユキヒの《攻撃》は傘を開いた状態と傘を閉じた状態両方の適正距離を持つ。",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_o_s_3.png",
       "counterText": null,
@@ -9975,7 +9912,7 @@
           "auraDamage": null,
           "lifeDamage": null,
           "chargeCost": 7,
-          "effectText": "(閉)【展開中】あなたのユキヒの《攻撃》は傘を開いた状態と傘を閉じた状態両方の適正距離を持つ。"
+          "effectText": "終端【展開中】あなたのターンにあなたが初めて行う《攻撃》は距離拡大（近1）を得て、+0/+1となる。"
         },
         {
           "mode": "open",
@@ -9991,7 +9928,7 @@
           "auraDamage": null,
           "lifeDamage": null,
           "chargeCost": 7,
-          "effectText": "(開)【展開中】あなたのユキヒの《攻撃》は傘を開いた状態と傘を閉じた状態両方の適正距離を持つ。"
+          "effectText": "終端【展開中】あなたのターンにあなたが初めて行う《攻撃》は距離拡大（遠1）を得て、+1/+0となる。"
         }
       ]
     },
@@ -10038,21 +9975,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "rangeMin": 1,
-      "rangeMax": 5,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 0,
       "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "(閉)適正距離3-5、2/1【常時】あなたの付与札に合計4つ以上の桜花結晶があるならば、この《攻撃》は+0/+1となる。(開)適正距離1-2、1/2【常時】あなたの付与札に合計4つ以上の桜花結晶があるならば、この《攻撃》は+1/+0となる。",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_a1_n_2.png",
       "counterText": null,
@@ -10073,7 +10004,7 @@
           "auraDamage": 2,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(閉)適正距離3-5、2/1【常時】あなたの付与札に合計4つ以上の桜花結晶があるならば、この《攻撃》は+0/+1となる。"
+          "effectText": "【常時】あなたの付与札に合計4つ以上の桜花結晶があるならば、この《攻撃》は+0/+1となる。"
         },
         {
           "mode": "open",
@@ -10090,7 +10021,7 @@
           "auraDamage": 1,
           "lifeDamage": 2,
           "chargeCost": null,
-          "effectText": "(開)適正距離1-2、1/2【常時】あなたの付与札に合計4つ以上の桜花結晶があるならば、この《攻撃》は+1/+0となる。"
+          "effectText": "【常時】あなたの付与札に合計4つ以上の桜花結晶があるならば、この《攻撃》は+1/+0となる。"
         }
       ]
     },
@@ -10108,25 +10039,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8
-      ],
-      "rangeMin": 0,
-      "rangeMax": 8,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "(閉)適正距離2-8、1/1【攻撃後】このターンにあなたが次に行う他のメガミによる《攻撃》は距離拡大（遠1）と距離拡大（近1）を得る。このカードを山札の底に置く。(開)適正距離0-4、0/0【攻撃後】このターン中にあなたが他のカードを使用していないならば、あなたの捨て札にある他のメガミの《全カ》でないカード1枚を使用する。",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_a1_n_4.png",
       "counterText": null,
@@ -10151,7 +10072,7 @@
           "auraDamage": 1,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(閉)適正距離2-8、1/1【攻撃後】このターンにあなたが次に行う他のメガミによる《攻撃》は距離拡大（遠1）と距離拡大（近1）を得る。このカードを山札の底に置く。"
+          "effectText": "【攻撃後】このターンにあなたが次に行う他のメガミによる《攻撃》は距離拡大（遠1）と距離拡大（近1）を得る。このカードを山札の底に置く。"
         },
         {
           "mode": "open",
@@ -10171,7 +10092,7 @@
           "auraDamage": 0,
           "lifeDamage": 0,
           "chargeCost": null,
-          "effectText": "(開)適正距離0-4、0/0【攻撃後】このターン中にあなたが他のカードを使用していないならば、あなたの捨て札にある他のメガミの《全カ》でないカード1枚を使用する。"
+          "effectText": "【攻撃後】このターン中にあなたが他のカードを使用していないならば、あなたの捨て札にある他のメガミの《全カ》でないカード1枚を使用する。"
         }
       ]
     },
@@ -10189,25 +10110,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8
-      ],
-      "rangeMin": 0,
-      "rangeMax": 8,
+      "ranges": [],
+      "rangeMin": null,
+      "rangeMax": null,
       "auraDamage": 1,
       "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "(閉)適正距離2-8、1/1【攻撃後】このターンにあなたが次に行う他のメガミによる《攻撃》は距離拡大（遠1）と距離拡大（近1）を得る。このカードを山札の底に置く。(開)適正距離0-4、0/0【攻撃後】このターン中にあなたが他のカードを使用していないならば、あなたの捨て札にある他のメガミの《全カ》でないカード1枚を使用する。",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_a1_n_4_s1_2.png",
       "counterText": null,
@@ -10232,7 +10143,7 @@
           "auraDamage": 1,
           "lifeDamage": 1,
           "chargeCost": null,
-          "effectText": "(閉)適正距離2-8、1/1【攻撃後】このターンにあなたが次に行う他のメガミによる《攻撃》は距離拡大（遠1）と距離拡大（近1）を得る。このカードを山札の底に置く。"
+          "effectText": "【攻撃後】このターンにあなたが次に行う他のメガミによる《攻撃》は距離拡大（遠1）と距離拡大（近1）を得る。このカードを山札の底に置く。"
         },
         {
           "mode": "open",
@@ -10252,7 +10163,7 @@
           "auraDamage": 0,
           "lifeDamage": 0,
           "chargeCost": null,
-          "effectText": "(開)適正距離0-4、0/0【攻撃後】このターン中にあなたが他のカードを使用していないならば、あなたの捨て札にある他のメガミの《全カ》でないカード1枚を使用する。"
+          "effectText": "【攻撃後】このターン中にあなたが他のカードを使用していないならば、傘の開閉を行い、あなたの捨て札にある他のメガミの《全カ》でないカード1枚を使用する。"
         }
       ]
     },
@@ -10278,7 +10189,7 @@
       "flareCost": 4,
       "rechargeCondition": null,
       "chargeCost": 1,
-      "effectText": "(閉)【展開中】あなたが他のメガミの通常札をあなたの各ターンに初めて使用した時、その解決後にあなたは集中力を1得て、ダストからこのカードの上に桜花結晶を3つ置いてもよい。(開)【展開中】あなたの開始フェイズの開始時に攻撃『適正距離0-5、2/2』を行う",
+      "effectText": "",
       "sourceRef": null,
       "imagePath": "/images/cards/06_yukihi_a1_s_2.png",
       "counterText": null,
@@ -10294,8 +10205,8 @@
           "rangeMax": null,
           "auraDamage": null,
           "lifeDamage": 1,
-          "chargeCost": null,
-          "effectText": ""
+          "chargeCost": 1,
+          "effectText": "【展開中】あなたが他のメガミの通常札をあなたの各ターンに初めて使用した時、その解決後にあなたは集中力を1得て、ダストからこのカードの上に桜花結晶を3つ置いてもよい。"
         },
         {
           "mode": "open",
@@ -10308,8 +10219,8 @@
           "rangeMax": null,
           "auraDamage": null,
           "lifeDamage": 1,
-          "chargeCost": null,
-          "effectText": ""
+          "chargeCost": 1,
+          "effectText": "【展開中】あなたの開始フェイズの開始時に攻撃『適正距離0-5、2/2』を行う"
         }
       ]
     },
@@ -10473,7 +10384,7 @@
       "effectText": "計略を実行し、次の計略を準備する。[神算]ダスト→間合：1[鬼謀]間合→相オーラ：1",
       "sourceRef": null,
       "imagePath": "/images/cards/07_shinra_o_n_5.png",
-      "counterText": "前ステップ数：1：鬼謀、相手のオーラに空きがある\n後ステップ数：1：神算"
+      "counterText": "前ステップ数：1：鬼謀、相手のオーラに空きがある\r\n後ステップ数：1：神算"
     },
     {
       "id": "sougo::re-s1-1::re",
@@ -10525,8 +10436,8 @@
       "lifeDamage": null,
       "flareCost": null,
       "rechargeCondition": null,
-      "chargeCost": 4,
-      "effectText": "【展開時】相手の捨て札にあるカード1枚を選び、このカードの下に封印する。【破棄時】このカードに封印されたカードを相手の捨て札に戻す。",
+      "chargeCost": 3,
+      "effectText": "【展開時】相手の山札の上から1枚を捨て札にする。相手の捨て札にあるカード1枚を選び、このカードの下に封印する。【破棄時】このカードに封印されたカードを相手の捨て札に戻す。",
       "sourceRef": null,
       "imagePath": "/images/cards/07_shinra_o_n_7.png",
       "counterText": null
@@ -10763,7 +10674,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "終端",
+      "effectText": "遠心 終端",
       "sourceRef": null,
       "imagePath": "/images/cards/08_hagane_o_n_1.png",
       "counterText": null
@@ -10823,13 +10734,10 @@
         0,
         1,
         2,
-        3,
-        4,
-        5,
-        6
+        3
       ],
       "rangeMin": 0,
-      "rangeMax": 6,
+      "rangeMax": 3,
       "auraDamage": 2,
       "lifeDamage": null,
       "flareCost": null,
@@ -10998,7 +10906,9 @@
       "isExtra": false,
       "obtainFrom": null,
       "cardType": "grant",
-      "subtypes": [],
+      "subtypes": [
+        "reaction"
+      ],
       "ranges": [],
       "rangeMin": null,
       "rangeMax": null,
@@ -11007,10 +10917,10 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": 2,
-      "effectText": "全力化：【常時】このカードの持つ矢印（→）で動く桜花結晶は1つ多くなる。【展開時】間合→自オーラ：1【展開中】達人の間合は1小さくなる。",
+      "effectText": "【展開時】間合→自オーラ：1【破棄時】自オーラ→間合：1",
       "sourceRef": null,
       "imagePath": "/images/cards/08_hagane_o_n_7.png",
-      "counterText": "前ステップ数：1\nオーラ回復数：1"
+      "counterText": "前ステップ数：1\r\nオーラ回復数：1"
     },
     {
       "id": "daitenkuukurasshu::re-s1-1::re",
@@ -11076,7 +10986,7 @@
       "effectText": "あなたの他の切札が全て使用済ならば、ダスト→自ライフ：1　このカードを取り除く。",
       "sourceRef": null,
       "imagePath": "/images/cards/08_hagane_o_s_2.png",
-      "counterText": "前ステップ数：1：他の切札が全て使用済\nライフ回復数：1：他の切札が全て使用済"
+      "counterText": "前ステップ数：1：他の切札が全て使用済\r\nライフ回復数：1：他の切札が全て使用済"
     },
     {
       "id": "daijuuryokuatorakuto::re-s1-1::re",
@@ -11235,7 +11145,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "【常時】このカードは名前、使用者とこの効果を除き金床にあるカードの複製になる。このカードは封印されず、手札にあるなら相手の効果で相手によって選ばれず、手札か伏せ札にないなら山札の再構成以外で山札や手札に戻らない。金床にある桜花結晶の個数に応じて以下の効果を得る。0以上…+1/+0となり、距離拡大（遠1）を得る。1以上…+1/+1となり、距離拡大（遠1）を得る。2以上…+1/+1となり、距離拡大（遠1）を得て、打ち消されない。",
+      "effectText": "【常時】このカードは名前、使用者とこの効果を除き金床にあるカードの複製になる。このカードは封印されず、手札にあるなら相手の効果で相手によって選ばれず、手札か伏せ札にないなら山札の再構成以外で山札や手札に戻らない。金床にある桜花結晶の個数に応じて以下の効果を得る。0以上…+1/+0となり、距離拡大（遠1）を得る。1以上…+0/+1となり、距離拡大（遠1）を得る。2以上…+1/+1となり、距離拡大（遠1）を得て、打ち消されない。",
       "sourceRef": null,
       "imagePath": "/images/cards/08_hagane_a1_s_1_ex1.png",
       "counterText": null
@@ -11315,9 +11225,13 @@
       "subtypes": [
         "reaction"
       ],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 1,
       "lifeDamage": null,
       "flareCost": null,
@@ -11384,9 +11298,7 @@
           "modeLabel": "全力化",
           "sortOrder": 2,
           "cardType": "attack",
-          "subtypes": [
-            "reaction"
-          ],
+          "subtypes": null,
           "ranges": [
             1,
             2,
@@ -11562,7 +11474,7 @@
       "flareCost": 4,
       "rechargeCondition": null,
       "chargeCost": 3,
-      "effectText": "【展開中】相手によるオーラへのダメージかライフへのダメージのどちらかが「-」である《攻撃》は打ち消される。",
+      "effectText": "【展開中】ライフへのダメージが「-」でないお互いの《攻撃》において、オーラへのダメージはライフへのダメージの値に等しくなる。（例えば3/1は1/1として、1/2は2/2として、-/1は1/1として扱う。代入が重複するならば、その《攻撃》自体の代入する効果を先に適用する）",
       "sourceRef": null,
       "imagePath": "/images/cards/09_chikage_o_s_2_s1_2.png",
       "counterText": null
@@ -11581,9 +11493,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 1,
       "lifeDamage": 2,
       "flareCost": 1,
@@ -11645,7 +11563,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "【常時】このターン中にあなたが基本動作を行ったならば、このカードは使用できない。このカードを相手の毒袋に戻す。その後、このフェイズを終了する。",
+      "effectText": "終端【常時】このターン中にあなたが基本動作を行ったならば、このカードは使用できない。このカードを相手の毒袋に戻す。",
       "sourceRef": null,
       "imagePath": "/images/cards/09_chikage_o_p_1.png",
       "counterText": null
@@ -11801,9 +11719,12 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        0,
+        1
+      ],
+      "rangeMin": 0,
+      "rangeMax": 1,
       "auraDamage": 4,
       "lifeDamage": null,
       "flareCost": 4,
@@ -11836,7 +11757,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<行行行対対>相手のライフに1ダメージを与える。",
+      "effectText": "<行行行対対>相手のライフに1ダメージを与える。",
       "sourceRef": null,
       "imagePath": "/images/cards/10_kururu_o_n_1.png",
       "counterText": null
@@ -11863,7 +11784,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<行行付>あなたの手札から《全力》カードを1枚選び、そのカードを使用してもよい。(フェイズは終了しない)",
+      "effectText": "----<行行付>あなたの手札から《全力》カードを1枚選び、そのカードを使用してもよい。(フェイズは終了しない)----",
       "sourceRef": null,
       "imagePath": "/images/cards/10_kururu_o_n_2.png",
       "counterText": null
@@ -11921,7 +11842,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<攻攻>相手のオーラに5ダメージを与える。----<付付>相手のライフに1ダメージを与える。",
+      "effectText": "----<攻攻>相手のオーラに5ダメージを与える。<行行>相手のフレアに1ダメージを与える。<付付>相手のライフに1ダメージを与える。----",
       "sourceRef": null,
       "imagePath": "/images/cards/10_kururu_o_n_4.png",
       "counterText": null
@@ -12030,7 +11951,7 @@
       "rangeMax": null,
       "auraDamage": null,
       "lifeDamage": null,
-      "flareCost": 2,
+      "flareCost": 3,
       "rechargeCondition": null,
       "chargeCost": null,
       "effectText": "相オーラ→自オーラ：1【使用済】あなたの使用済の切札が未使用に戻った時、このカードを消費を支払わずに使用してもよい。",
@@ -12114,7 +12035,7 @@
       "flareCost": 3,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<攻攻行行行付付>相手の切札を見て、その中から1枚選び、それを使用済にしてもよい。----相手の使用済の切札を１枚まで選び、消費を支払わずにそれを使用してもよい。その後、このカードを取り除く。",
+      "effectText": "----<攻攻行行行付付>相手の切札を見て、その中から1枚選び、それを使用済にしてもよい。----相手の使用済の切札を１枚まで選び、消費を支払わずにそれを使用してもよい。（《全力》カードでもよい）その後、このカードを取り除く。",
       "sourceRef": null,
       "imagePath": "/images/cards/10_kururu_o_s_4.png",
       "counterText": null
@@ -12141,7 +12062,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "",
+      "effectText": "【常時】このカードはあなたの「いんだすとりあ」に封印されたカードの複製となる。ただし、名前は変更されない。（「いんだすとりあ」が未使用なら複製とならないので使用できない）",
       "sourceRef": null,
       "imagePath": "/images/cards/10_kururu_o_s_3_ex1.png",
       "counterText": null
@@ -12268,15 +12189,21 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 2,
+      "rangeMax": 6,
       "auraDamage": 0,
       "lifeDamage": 0,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "対応不可（通常札）----<付>【攻撃後】他のメガミのカードで組み立てたならば、攻撃『適正距離0-6、1/1』を行う。--------<行対>【攻撃後】他のメガミのカードで組み立てたならば、攻撃『適正距離0-6、1/1』を行う。",
+      "effectText": "対応不可（通常札）----<付>【攻撃後】他のメガミのカードで組み立てたならば、攻撃『適正距離0-6、1/1』を行う。<行対>【攻撃後】他のメガミのカードで組み立てたならば、攻撃『適正距離0-6、1/1』を行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/10_kururu_a2_n_1.png",
       "counterText": null
@@ -12295,15 +12222,21 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rangeMin": 2,
+      "rangeMax": 6,
       "auraDamage": 1,
-      "lifeDamage": 1,
+      "lifeDamage": 2,
       "flareCost": 2,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "----<攻攻>【常時】この《攻撃》が行われた時、この《攻撃》は+2/+0となる。--------<全>終端【常時】この《攻撃》が行われた時、この《攻撃》は+0/+1となり、打ち消されない。",
+      "effectText": "----<攻攻>【常時】この《攻撃》が行われた時、この《攻撃》は+2/+0となる。<全>終端【常時】この《攻撃》が行われた時、この《攻撃》は+0/+1となり、打ち消されない。",
       "sourceRef": null,
       "imagePath": "/images/cards/10_kururu_a2_n_2.png",
       "counterText": null
@@ -12350,10 +12283,13 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
+        3,
+        4,
+        5,
         6,
         7
       ],
-      "rangeMin": 6,
+      "rangeMin": 3,
       "rangeMax": 7,
       "auraDamage": 2,
       "lifeDamage": 1,
@@ -12379,15 +12315,19 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        1,
+        2,
+        3
+      ],
+      "rangeMin": 1,
+      "rangeMax": 3,
       "auraDamage": 3,
       "lifeDamage": 1,
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "燃焼【攻撃後】基本動作を1回まで行い、騎動を行う。",
+      "effectText": "燃焼【攻撃後】騎動を行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/11_thallya_o_n_2.png",
       "counterText": null
@@ -12494,7 +12434,7 @@
           "auraDamage": 3,
           "lifeDamage": 3,
           "chargeCost": null,
-          "effectText": "燃焼（全力化：距離拡大(近1)(遠1)、+2/+2）"
+          "effectText": "燃焼【攻撃後】あなたの燃焼済の造花結晶を2つ回復する。"
         }
       ]
     },
@@ -12529,7 +12469,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "未入力",
+      "effectText": "【攻撃後】騎動を行ってもよい。その後、捨て札から他のメガミの《全力》でない《攻撃》カードを1枚まで選び、それを使用してもよい。",
       "sourceRef": null,
       "imagePath": "/images/cards/11_thallya_o_n_5.png",
       "counterText": null
@@ -12585,10 +12525,10 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "燃焼騎動を行う。",
+      "effectText": "燃焼　騎動を行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/11_thallya_o_n_7.png",
-      "counterText": "前ステップ数：1：造花結晶2個\n後ステップ数：1：造花結晶2個"
+      "counterText": "前ステップ数：1：造花結晶2個\r\n後ステップ数：1：造花結晶2個"
     },
     {
       "id": "arufaejji::re-s1-1::re",
@@ -13098,7 +13038,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "風神ゲージと雷神ゲージの合計が4以上ならば、あなたの捨て札にある他のメガミのカード1枚を選び、山札の一番上に置いてもよい。風神ゲージか雷神ゲージを1上げる。",
+      "effectText": "集中力を1得る。風神ゲージと雷神ゲージの合計が4以上ならば、あなたの捨て札にある他のメガミのカード1枚を選び、山札の一番上に置いてもよい。12以上ならば、山札を再構成してカードを1枚引き、このカードを取り除く",
       "sourceRef": null,
       "imagePath": "/images/cards/12_raira_o_n_5.png",
       "counterText": null
@@ -13127,7 +13067,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "以下から1つを選ぶ。・相手を畏縮させ、風神ゲージと雷神ゲージを1ずつ上げる。・雷神ゲージを2倍にする。その後、風神ゲージか雷神ゲージが7以上ならば、相手のオーラに1ダメージを与え、基本動作を2回まで行う。",
+      "effectText": "以下から1つを選ぶ。・相手を畏縮させ、風神ゲージと雷神ゲージを1ずつ上げる。・雷神ゲージを2倍にする。その後、風神ゲージか雷神ゲージが12以上ならば、基本動作を2回まで行う。",
       "sourceRef": null,
       "imagePath": "/images/cards/12_raira_o_n_6.png",
       "counterText": null
@@ -13361,7 +13301,7 @@
       "effectText": "ダスト⇔間合：5あなたはこの効果で本来より少ない個数の桜花結晶を動かしてもよい。その後、このカードを取り除く。",
       "sourceRef": null,
       "imagePath": "/images/cards/12_raira_o_s_3_ex3.png",
-      "counterText": "前ステップ数：5\n後ステップ数：5"
+      "counterText": "前ステップ数：5\r\n後ステップ数：5"
     },
     {
       "id": "boufuu::re-s1-1::re",
@@ -13836,9 +13776,18 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rangeMin": 3,
+      "rangeMax": 10,
       "auraDamage": 2,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -14221,9 +14170,15 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rangeMin": 3,
+      "rangeMax": 7,
       "auraDamage": 3,
       "lifeDamage": 2,
       "flareCost": 4,
@@ -15028,7 +14983,7 @@
       "effectText": "相手のオーラに空きがないならば、対応した《攻撃》を打ち消す。そうでなければ、間合→相オーラ：1",
       "sourceRef": null,
       "imagePath": "/images/cards/15_korunu_o_s_2.png",
-      "counterText": "前ステップ数：1：相手のオーラに空きがある\n打ち消し：相手のオーラに空きがない"
+      "counterText": "前ステップ数：1：相手のオーラに空きがある\r\n打ち消し：相手のオーラに空きがない"
     },
     {
       "id": "upashitumu::re-s1-1::re",
@@ -15087,7 +15042,7 @@
       "effectText": "【常時】このカードを消費4で《対応》を持つかのように相手の《攻撃》に割り込んで使用してもよい。【展開時】間合⇔ダスト：1相手は1回凍結する。【破棄時】このカードを納4として使用してもよい。（消費は支払う）",
       "sourceRef": null,
       "imagePath": "/images/cards/15_korunu_o_s_4.png",
-      "counterText": "前ステップ数：1\n後ステップ数：1"
+      "counterText": "前ステップ数：1\r\n後ステップ数：1"
     },
     {
       "id": "tsurarabusuma::re-s1-1::re",
@@ -15677,7 +15632,7 @@
       "effectText": "以下のどちらかまたは両方を行う。・自オーラ⇔自フレア：1・対応した切札でない《攻撃》のオーラへのダメージがX以下ならば、その《攻撃》を打ち消す。Xは鏡映数に1を足した値に等しい。",
       "sourceRef": null,
       "imagePath": "/images/cards/na_16_yatsuha_a1_n_5_ex1.png",
-      "counterText": "オーラ回復数：1\n打ち消し：オーラダメージが「鏡映数＋1」以下"
+      "counterText": "オーラ回復数：1\r\n打ち消し：オーラダメージが「鏡映数＋1」以下"
     },
     {
       "id": "meiyaku::re-s1-2::shinmaku",
@@ -15826,7 +15781,7 @@
       "name": "彼女にとっての自我と決意",
       "reading": "かのじょにとってのじがとけつい",
       "kind": "trump",
-      "isExtra": true,
+      "isExtra": false,
       "obtainFrom": null,
       "cardType": "action",
       "subtypes": [],
@@ -17514,7 +17469,7 @@
       "effectText": "手札から他のメガミの全力でない《攻撃》カードを1枚使用してもよい。このカードが対応している《攻撃》があるならば、使用されたカードはそれに対応しているものと扱う。その後、現在の幕の色が緑かつそのカードが捨て札にあるならば、そのカードを手札に戻す。",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_n_6.png",
-      "counterText": null
+      "counterText": "前ステップ数：：手札による\r\n後ステップ数：：手札による\r\nオーラ軽減数：：手札による\r\nオーラ回復数：：手札による\r\n打ち消し：手札による"
     },
     {
       "id": "fuusatsu::re-s1-2::shinmaku",
@@ -17708,7 +17663,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "未入力",
+      "effectText": "未入力このターンに《攻撃》か対応が合計5回以上行われた。（達成回数：1）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_1_w.png",
       "counterText": null
@@ -17735,7 +17690,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "このターンに5個以上の桜花結晶が一度に移動した。（達成回数：1）",
+      "effectText": "このターンに3個以上の桜花結晶が付与札以外の領域へ一度に移動した。（達成回数：1）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_2.png",
       "counterText": null
@@ -17762,7 +17717,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "未入力",
+      "effectText": "このターンに5個以上の桜花結晶が一度に移動した。（達成回数：1）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_2_w.png",
       "counterText": null
@@ -17789,7 +17744,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "このターンにライフが一度に2以上変化した。（達成回数：1）",
+      "effectText": "このターンにライフが1以上変化した。（達成回数：2）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_3.png",
       "counterText": null
@@ -17816,7 +17771,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "未入力",
+      "effectText": "このターンにライフが一度に2以上変化した。（達成回数：1）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_3_w.png",
       "counterText": null
@@ -17870,7 +17825,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "未入力",
+      "effectText": "このターンに矢印効果を2回以上解決した。（達成回数：2）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_4_w.png",
       "counterText": null
@@ -17924,7 +17879,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "未入力",
+      "effectText": "このターンに準備されたのでなく、このターンに《全力》カードが使用された。（達成回数：2）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_5_w.png",
       "counterText": null
@@ -17951,7 +17906,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "現在の間合がターン開始時の間合から5以上変化している。（達成回数：1）",
+      "effectText": "現在の間合がターン開始時の間合から2以上変化し、かつ8以下である。（達成回数：2）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_6.png",
       "counterText": null
@@ -17978,7 +17933,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "未入力",
+      "effectText": "現在の間合がターン開始時の間合から5以上変化している。（達成回数：1）",
       "sourceRef": null,
       "imagePath": "/images/cards/na_20_kanawe_o_p_6_w.png",
       "counterText": null
@@ -18473,7 +18428,7 @@
       "effectText": "偽証（偽証は対応では行えない）【攻撃後】このターン中にダストから桜花結晶が移動しているならば、対応した《攻撃》に以下を行う。その《攻撃》はオーラへのダメージが3以上ならば-1/+0、そうでないならば+0/-1となる。",
       "sourceRef": null,
       "imagePath": "/images/cards/na_22_renri_o_n_3.png",
-      "counterText": "オーラ軽減数：1：ターン中にダストから桜花結晶が移動している、オーラダメージが3以上\nライフ軽減数：1：ターン中にダストから桜花結晶が移動している、オーラダメージが3以上でない"
+      "counterText": "オーラ軽減数：1：ターン中にダストから桜花結晶が移動している、オーラダメージが3以上\r\nライフ軽減数：1：ターン中にダストから桜花結晶が移動している、オーラダメージが3以上でない"
     },
     {
       "id": "aoritate::re-s1-2::shinmaku",
@@ -18822,7 +18777,7 @@
       "id": "rorureroraruro::re-s1-2::shinmaku",
       "cardSlug": "rorureroraruro",
       "variantSlug": "renri-a1",
-      "slot": "S4",
+      "slot": "S1",
       "seasonCode": "re-s1-2",
       "poolSeries": "shinmaku",
       "name": "ロルレロラルロ",
@@ -18842,7 +18797,7 @@
       "chargeCost": null,
       "effectText": "【使用済】あなたの終了フェイズに納3として、そのうちの1つをライフから納める形でこのカードを使用してもよい。【展開中】あなたのメインフェイズの開始時にカードを1枚引いてもよい。【展開中】相手が焦燥で受けるダメージが2/1になる。【展開中】あなたの偽証が反証されなかったならば、そのカードを公開してもよい。それが偽物だったならば、集中力を1得る。",
       "sourceRef": null,
-      "imagePath": "/images/cards/na_22_renri_o_s_4.png",
+      "imagePath": "/images/cards/na_22_renri_a1_s_1.png.png",
       "counterText": null
     },
     {
@@ -19704,7 +19659,7 @@
       "effectText": "【攻撃後】現在の間合と照準を比べて以下のいずれかを行う。・現在の間合＞照準…間合→ダスト：1・現在の間合＝照準…ダスト→自オーラ：1・現在の間合＜照準…ダスト→間合：1",
       "sourceRef": null,
       "imagePath": "/images/cards/na_25_misora_o_n_3.png",
-      "counterText": "前ステップ数：1：現在の間合＞照準\n後ステップ数：1：現在の間合＜照準\nオーラ回復数：1：現在の間合＝照準"
+      "counterText": "前ステップ数：1：現在の間合＞照準\r\n後ステップ数：1：現在の間合＜照準\r\nオーラ回復数：1：現在の間合＝照準"
     },
     {
       "id": "hayaotoya::re-s1-2::shinmaku",
@@ -19847,9 +19802,17 @@
       "obtainFrom": null,
       "cardType": "attack",
       "subtypes": [],
-      "ranges": [],
-      "rangeMin": null,
-      "rangeMax": null,
+      "ranges": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "rangeMin": 3,
+      "rangeMax": 15,
       "auraDamage": null,
       "lifeDamage": 1,
       "flareCost": 2,
@@ -21960,6 +21923,68 @@
       "counterText": null
     },
     {
+      "id": "shito-obj1::re-s1-1::re",
+      "cardSlug": "shito-obj1",
+      "variantSlug": "sinra-a1",
+      "slot": "N7_OBJ1",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "使徒（神算効果）",
+      "reading": "しとしんさんこうか",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shito",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        1,
+        3,
+        5
+      ],
+      "rangeMin": 1,
+      "rangeMax": 5,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "不可避　【攻撃後】相手は相手の手札から1枚を選び、山札の底に置く",
+      "sourceRef": null,
+      "imagePath": "/images/cards/07_shinra_a1_n_7.png",
+      "counterText": null
+    },
+    {
+      "id": "shito-obj2::re-s1-1::re",
+      "cardSlug": "shito-obj2",
+      "variantSlug": "sinra-a1",
+      "slot": "N7_OBJ2",
+      "seasonCode": "re-s1-1",
+      "poolSeries": "re",
+      "name": "使徒（鬼謀効果）",
+      "reading": "しときぼうこうか",
+      "kind": "object",
+      "isExtra": false,
+      "obtainFrom": "shito",
+      "cardType": "attack",
+      "subtypes": [],
+      "ranges": [
+        0,
+        2,
+        4
+      ],
+      "rangeMin": 0,
+      "rangeMax": 4,
+      "auraDamage": 2,
+      "lifeDamage": 2,
+      "flareCost": null,
+      "rechargeCondition": null,
+      "chargeCost": null,
+      "effectText": "不可避　【攻撃後】相手の山札の上から1枚を捨て札にして、1枚を伏せ札にする",
+      "sourceRef": null,
+      "imagePath": "/images/cards/07_shinra_a1_n_7.png",
+      "counterText": null
+    },
+    {
       "id": "burasuta-obj1::re-s1-1::re",
       "cardSlug": "burasuta-obj1",
       "variantSlug": "kururu-a2",
@@ -22056,7 +22081,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "",
+      "effectText": "【攻撃後】騎動を行う",
       "sourceRef": null,
       "imagePath": "/images/cards/11_thallya_o_tf_1.png",
       "counterText": null
@@ -22117,7 +22142,7 @@
       "flareCost": null,
       "rechargeCondition": null,
       "chargeCost": null,
-      "effectText": "この基本動作は1ターンに1回だけ行える。",
+      "effectText": "この基本動作は1ターンに1回だけ行える。　【攻撃後】あなたは畏縮する。",
       "sourceRef": null,
       "imagePath": "/images/cards/11_thallya_a1_tf_3.png",
       "counterText": null
@@ -23240,10 +23265,20 @@
       "cardType": "attack",
       "subtypes": [],
       "ranges": [
-        0
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
       ],
       "rangeMin": 0,
-      "rangeMax": 0,
+      "rangeMax": 10,
       "auraDamage": 3,
       "lifeDamage": 5,
       "flareCost": null,
@@ -24112,6 +24147,22 @@
       "code": "shrink_range_near",
       "parentCode": "range_adjust",
       "name": "距離縮小（近）",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "effect",
+      "code": "range_adjust_self",
+      "parentCode": "range_adjust",
+      "name": "距離拡大・縮小（この攻撃）",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "effect",
+      "code": "range_adjust_other",
+      "parentCode": "range_adjust",
+      "name": "距離拡大・縮小（他の攻撃）",
       "description": null,
       "variantSlugs": []
     },
@@ -26807,6 +26858,12 @@
     },
     {
       "cardVersionId": "taisabaki::re-s1-1::re",
+      "tagCode": "range_adjust_other",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "taisabaki::re-s1-1::re",
       "tagCode": "any_basic_action",
       "params": {},
       "timing": null
@@ -26915,6 +26972,12 @@
     },
     {
       "cardVersionId": "kanenarashi::re-s1-2::re",
+      "tagCode": "range_adjust_other",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanenarashi::re-s1-2::re",
       "tagCode": "enshin",
       "params": {},
       "timing": null
@@ -27006,12 +27069,6 @@
     {
       "cardVersionId": "tsukauchi::re-s1-1::re",
       "tagCode": "arrow",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "daihaganemegaroberu::re-s1-1::re",
-      "tagCode": "unblockable",
       "params": {},
       "timing": null
     },
@@ -29501,12 +29558,6 @@
     },
     {
       "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
-      "tagCode": "always_active",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
       "tagCode": "henbou",
       "params": {},
       "timing": null
@@ -30095,6 +30146,12 @@
     },
     {
       "cardVersionId": "kanenarashi::re-s1-1::re",
+      "tagCode": "range_adjust_other",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanenarashi::re-s1-1::re",
       "tagCode": "enshin",
       "params": {},
       "timing": null
@@ -30323,13 +30380,13 @@
     },
     {
       "cardVersionId": "renseikougeki::re-s1-1::re",
-      "tagCode": "reconstruct",
+      "tagCode": "expand_range_far",
       "params": {},
       "timing": null
     },
     {
       "cardVersionId": "renseikougeki::re-s1-1::re",
-      "tagCode": "expand_range_far",
+      "tagCode": "range_adjust_self",
       "params": {},
       "timing": null
     },
@@ -30875,6 +30932,12 @@
       "timing": null
     },
     {
+      "cardVersionId": "shikakebangasa::re-s1-1::re",
+      "tagCode": "range_adjust_self",
+      "params": {},
+      "timing": null
+    },
+    {
       "cardVersionId": "funjin::re-s1-1::re",
       "tagCode": "ref_opp_hand_count",
       "params": {},
@@ -31327,12 +31390,6 @@
     {
       "cardVersionId": "gurangariba::re-s1-1::re",
       "tagCode": "quiz",
-      "params": {},
-      "timing": null
-    },
-    {
-      "cardVersionId": "burasuta::re-s1-1::re",
-      "tagCode": "unblockable",
       "params": {},
       "timing": null
     },
@@ -32607,6 +32664,12 @@
     },
     {
       "cardVersionId": "engetsu::re-s1-2::re",
+      "tagCode": "range_adjust_self",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "engetsu::re-s1-2::re",
       "tagCode": "kaijin",
       "params": {},
       "timing": null
@@ -33400,6 +33463,12 @@
     {
       "cardVersionId": "oikaze::re-s1-2::shinmaku",
       "tagCode": "expand_range_far",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "oikaze::re-s1-2::shinmaku",
+      "tagCode": "range_adjust_other",
       "params": {},
       "timing": null
     },
@@ -38424,6 +38493,12 @@
     },
     {
       "cardVersionId": "sanpou::re-s1-2::shinmaku",
+      "tagCode": "range_adjust_other",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sanpou::re-s1-2::shinmaku",
       "tagCode": "shrink_range_far",
       "params": {},
       "timing": null
@@ -39582,6 +39657,12 @@
     },
     {
       "cardVersionId": "juso::re-s1-2::shinmaku",
+      "tagCode": "range_adjust_self",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "juso::re-s1-2::shinmaku",
       "tagCode": "other_megami",
       "params": {},
       "timing": null
@@ -39757,6 +39838,12 @@
     {
       "cardVersionId": "supierusarabaeru::re-s1-2::shinmaku",
       "tagCode": "expand_range_near",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "supierusarabaeru::re-s1-2::shinmaku",
+      "tagCode": "range_adjust_self",
       "params": {},
       "timing": null
     },
@@ -41196,6 +41283,20 @@
     },
     {
       "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "range_adjust_other",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "range_adjust_other",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
       "tagCode": "grant_to_next_attack",
       "mode": "open",
       "params": {},
@@ -41259,6 +41360,13 @@
     },
     {
       "cardVersionId": "yokoito-tateito::re-s1-1::re",
+      "tagCode": "range_adjust_other",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-1::re",
       "tagCode": "interact_discard",
       "mode": "open",
       "params": {},
@@ -41288,6 +41396,13 @@
     {
       "cardVersionId": "yokoito-tateito::re-s1-2::re",
       "tagCode": "expand_range_near",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "range_adjust_other",
       "mode": "closed",
       "params": {},
       "timing": null
@@ -41861,6 +41976,635 @@
     {
       "cardVersionId": "daihaganemegaroberu::re-s1-1::re",
       "tagCode": "shift_range",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tobikage::re-s1-1::re",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tobikage::re-s1-1::re",
+      "tagCode": "shift_range",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tobikage::re-s1-1::re",
+      "tagCode": "reduction",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tobikage::re-s1-1::re",
+      "tagCode": "recovery",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "def_target_all",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "def_target_full",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "def_target_non_full",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "def_target_normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "def_target_trump",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "def_target_object",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "negate_attack",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "shift_range",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "reduction",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "recovery",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "haneusagi::re-s1-1::re",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "gassou::re-s1-1::re",
+      "tagCode": "dust_minus",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "koushi::re-s1-1::re",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "seitaikassei::re-s1-2::re",
+      "tagCode": "while_deployed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "seitaikassei::re-s1-2::re",
+      "tagCode": "grant_reprise",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "gigasuke::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "terminal",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "while_deployed",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "terminal",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dororiura::re-s1-1::re",
+      "tagCode": "while_deployed",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-2::re",
+      "tagCode": "other_megami",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yokoito-tateito::re-s1-1::re",
+      "tagCode": "other_megami",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
+      "tagCode": "always_active",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "chikarazoe-odoshitsuke::re-s1-1::re",
+      "tagCode": "always_active",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori::re-s1-1::re",
+      "tagCode": "while_deployed",
+      "mode": "closed",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori::re-s1-1::re",
+      "tagCode": "while_deployed",
+      "mode": "open",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "inryokuba::re-s1-1::re",
+      "tagCode": "on_discard",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "inryokuba::re-s1-1::re",
+      "tagCode": "self_aura_minus",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "inryokuba::re-s1-1::re",
+      "tagCode": "move_resource",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "inryokuba::re-s1-1::re",
+      "tagCode": "range_minus",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "deyupurigia::re-s1-1::re",
+      "tagCode": "always_active",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "rerugan::re-s1-1::re",
+      "tagCode": "aura_less_than_life",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "burasuta::re-s1-1::re",
+      "tagCode": "unblockable_normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "fuurainochie::re-s1-1::re",
+      "tagCode": "exile",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "randa::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kamukurawatashi::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "mikiri::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "rapiddofaia::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "entenkurenaihimika::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sukinagashi::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "mukyuunokaze::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanadenagashi::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "osoregasume::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "koushi::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "meinpatsuekkusu-obj::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "gigasuke::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "furiharai-taguriyose::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hirariori::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "inyou::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanzenronpa::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "dokubari::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zanshinokizunadoku::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "rigeina::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "rifurekuta::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "rerugan::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tenraishoukanjin-obj::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "arashinochikara::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kaniettsu::re-s1-2::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "konohatanonanomotoni::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "oukamabayukukagayakan::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "futarifuruerutewotorou::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "furukiutsurowoayumiyuku::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tsuruginomai::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "zettaireido::re-s1-1::re",
+      "tagCode": "watch_card",
+      "mode": "normal",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "porucharuto::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "upashitumu::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kajikami::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kuraiagito::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "futabakagaminotatarigami::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ketsui::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanojonitottenojigatoketsui::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "uchiotoshi::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ikusaba::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "saougachi::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kanouseinoeda::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hitomakunoha::re-s1-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kyakuhonka::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sokkyou::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hokagekiraboshi::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "katashiro::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "gimannokiri::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yaibanohonshitsu::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "sanpou::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kizamiyaiba::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "ubarazaki::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kuwahatashisuinoshinidokoro::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "yuminagashi::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tsuibigeki::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "mihatenuhate::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "kakagerukage::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "hoshizoratsutsumi::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "tekihatsu::re-s2-1::re",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "mitsurugikirikonomikokagura::re-s1-2::shinmaku",
+      "tagCode": "watch_card",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shito-obj1::re-s1-1::re",
+      "tagCode": "unavoidable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shito-obj1::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shito-obj1::re-s1-1::re",
+      "tagCode": "destroy_hand",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shito-obj2::re-s1-1::re",
+      "tagCode": "dmg_2_2",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shito-obj2::re-s1-1::re",
+      "tagCode": "unavoidable",
+      "params": {},
+      "timing": null
+    },
+    {
+      "cardVersionId": "shito-obj2::re-s1-1::re",
+      "tagCode": "destroy_deck",
       "params": {},
       "timing": null
     }

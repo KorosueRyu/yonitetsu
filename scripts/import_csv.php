@@ -290,9 +290,9 @@ try {
 
     // 3. megami_variants
     $stmt = $pdo->prepare(
-        'INSERT INTO megami_variants (megami_id, slug, variant_type, title, weapon, role_label, best_range, difficulty, set_name, pool_series, released_season_id, lore_intro, tarot_image_path, sd_image_path, status)
-         VALUES (:megami_id, :slug, :variant_type, :title, :weapon, :role_label, :best_range, :difficulty, :set_name, :pool_series, :released_season_id, :lore_intro, :tarot_image_path, :sd_image_path, :status)
-         ON DUPLICATE KEY UPDATE megami_id = VALUES(megami_id), variant_type = VALUES(variant_type), title = VALUES(title), weapon = VALUES(weapon), role_label = VALUES(role_label), best_range = VALUES(best_range), difficulty = VALUES(difficulty), set_name = VALUES(set_name), pool_series = VALUES(pool_series), released_season_id = VALUES(released_season_id), lore_intro = VALUES(lore_intro), tarot_image_path = VALUES(tarot_image_path), sd_image_path = VALUES(sd_image_path), status = VALUES(status)'
+        'INSERT INTO megami_variants (megami_id, slug, variant_type, title, weapon, role_label, difficulty, set_name, pool_series, released_season_id, lore_intro, tarot_image_path, sd_image_path, status)
+         VALUES (:megami_id, :slug, :variant_type, :title, :weapon, :role_label, :difficulty, :set_name, :pool_series, :released_season_id, :lore_intro, :tarot_image_path, :sd_image_path, :status)
+         ON DUPLICATE KEY UPDATE megami_id = VALUES(megami_id), variant_type = VALUES(variant_type), title = VALUES(title), weapon = VALUES(weapon), role_label = VALUES(role_label), difficulty = VALUES(difficulty), set_name = VALUES(set_name), pool_series = VALUES(pool_series), released_season_id = VALUES(released_season_id), lore_intro = VALUES(lore_intro), tarot_image_path = VALUES(tarot_image_path), sd_image_path = VALUES(sd_image_path), status = VALUES(status)'
     );
     foreach (read_csv_assoc("{$csvDir}/megami_variants.csv") as $r) {
         $relCode = null_str($r['released_season_code'] ?? '');
@@ -308,7 +308,6 @@ try {
             ':title' => null_str($r['title'] ?? ''),
             ':weapon' => null_str($r['weapon'] ?? ''),
             ':role_label' => null_str($r['role_label'] ?? ''),
-            ':best_range' => null_str($r['best_range'] ?? ''),
             ':difficulty' => null_str($r['difficulty'] ?? ''),
             ':set_name' => null_str($r['set_name'] ?? ''),
             ':pool_series' => trim($r['pool_series']),

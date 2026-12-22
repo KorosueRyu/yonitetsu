@@ -136,6 +136,72 @@ export function isVariantAvailable(
   return true
 }
 
+/** メガミの得意間合（攻撃を2枚以上持つ間合）を自動算出する */
+export function computeVariantBestRange(
+  catalog: CatalogData,
+  variant: MegamiVariant,
+  format: FormatCode,
+  seasonCode: string
+): string {
+  const originVariant = isOriginVariant(variant.variantType)
+    ? null
+    : catalog.variants.find(
+        (v) => v.megamiSlug === variant.megamiSlug && isOriginVariant(v.variantType)
+      )
+
+  const usableCards = catalog.cards.filter((c) => {
+    if (cardHasVariant(c, variant.slug)) return true
+    if (
+      originVariant &&
+      cardHasVariant(c, originVariant.slug) &&
+      isOriginCardUsableInAnother(catalog, c, originVariant.slug, variant.slug)
+    ) {
+      return true
+    }
+    return false
+  })
+
+  const counts = new Map<number, number>()
+  for (const c of usableCards) {
+    const targetSlug = cardHasVariant(c, variant.slug) ? variant.slug : originVariant?.slug
+    const version = resolveCardVersion(catalog, c, format, seasonCode, targetSlug)
+    if (!version) continue
+    const ban = catalog.cardBans.find(
+      (b) => b.cardSlug === c.slug && b.seasonCode === seasonCode && b.format === format
+    )
+    if (ban) continue
+    const ranges = getVersionRanges(version)
+    const uniqueRanges = [...new Set(ranges)].filter((r) => r >= 0 && r <= 10)
+    // 0-10の全間合を持つカード（浦波嵐・音無砕氷など）は得意間合の集計対象から除外する
+    if (uniqueRanges.length === 0 || uniqueRanges.length === 11) continue
+    for (const r of uniqueRanges) {
+      counts.set(r, (counts.get(r) ?? 0) + 1)
+    }
+  }
+
+  const best = [...counts.entries()]
+    .filter(([, cnt]) => cnt >= 2)
+    .map(([r]) => r)
+    .sort((a, b) => a - b)
+
+  if (best.length === 0) return '-'
+
+  const parts: string[] = []
+  let start = best[0]
+  let prev = best[0]
+  for (let i = 1; i < best.length; i++) {
+    if (best[i] === prev + 1) {
+      prev = best[i]
+    } else {
+      parts.push(start === prev ? `${start}` : `${start}-${prev}`)
+      start = best[i]
+      prev = best[i]
+    }
+  }
+  parts.push(start === prev ? `${start}` : `${start}-${prev}`)
+  return parts.join(', ')
+}
+
 export function cardHasVariant(card: Card, variantSlug: string): boolean {
   return card.appearances
     ? card.appearances.some((a) => a.variantSlug === variantSlug)
@@ -152,6 +218,14 @@ export function isOriginCardUsableInAnother(
 ): boolean {
   if (visited.has(card.slug)) return false
   visited.add(card.slug)
+
+  // ヤツハA1（完全体）・ヤツハAA（自我）はS4以外の切札を除外し、自身のS4のみを使用する
+  if (
+    (anotherVariantSlug === 'yatsuha-a1' || anotherVariantSlug === 'yatsuha-aa1') &&
+    card.kind === 'trump'
+  ) {
+    return false
+  }
 
   const avOwnCards = catalog.cards.filter((c) => cardHasVariant(c, anotherVariantSlug))
   const avOwnSlots = new Set(avOwnCards.map((c) => c.slot))
@@ -352,10 +426,9 @@ export interface AttackCountersResult {
   attackNotes: CounterOverride[]
 }
 
-export const COUNTER_LEVEL_LABELS: Record<1 | 2 | 3 | 4 | 5 | 6, string> = {
+export const COUNTER_LEVEL_LABELS: Record<1 | 2 | 4 | 5 | 6, string> = {
   1: '打ち消し',
   2: '回避',
-  3: '回避',
   4: '0ダメージ化',
   5: '軽減',
   6: '回復',
@@ -417,14 +490,32 @@ function parseCardCounterPerf(text: string | null | undefined): ParsedCounterPer
 
 function doesReactionTargetAttack(attack: ResolvedCard, cand: ResolvedCard): boolean {
   if (
-    attack.card.kind === 'normal' &&
+    cand.card.kind === 'normal' &&
     attack.tags.some((t) => t.tagCode === 'unblockable_normal')
   ) {
     return false
   }
   if (
-    attack.card.kind === 'trump' &&
+    cand.card.kind === 'trump' &&
     attack.tags.some((t) => t.tagCode === 'unblockable_trump')
+  ) {
+    return false
+  }
+  if (
+    cand.version.cardType === 'attack' &&
+    attack.tags.some((t) => t.tagCode === 'unblockable_attack')
+  ) {
+    return false
+  }
+  if (
+    cand.version.cardType === 'action' &&
+    attack.tags.some((t) => t.tagCode === 'unblockable_action')
+  ) {
+    return false
+  }
+  if (
+    cand.version.cardType === 'grant' &&
+    attack.tags.some((t) => t.tagCode === 'unblockable_grant')
   ) {
     return false
   }
@@ -466,6 +557,7 @@ export function generateAttackCounters(
   const isUnblockable =
     attack.version.subtypes.includes('unblockable') ||
     attack.tags.some((t) => t.tagCode === 'unblockable')
+  const isUnavoidable = attack.tags.some((t) => t.tagCode === 'unavoidable')
 
   const attackNotes = catalog.counterOverrides.filter(
     (o) => o.attackVersionId === attack.version.id && o.reactionVersionId === null
@@ -501,12 +593,25 @@ export function generateAttackCounters(
 
   for (const cand of availableCards) {
     if (cand.isBanned) continue
-    if (
-      filterSet &&
-      !cand.card.appearances?.some((a) => filterSet.has(a.variantSlug)) &&
-      !filterSet.has(cand.variant.slug)
-    ) {
-      continue
+    if (filterSet) {
+      const directMatch =
+        Boolean(cand.card.appearances?.some((a) => filterSet.has(a.variantSlug))) ||
+        filterSet.has(cand.variant.slug)
+      const inheritedMatch =
+        !directMatch &&
+        isOriginVariant(cand.variant.variantType) &&
+        [...filterSet].some((fs) => {
+          const fv = catalog.variants.find((v) => v.slug === fs)
+          return (
+            fv &&
+            fv.megamiSlug === cand.variant.megamiSlug &&
+            !isOriginVariant(fv.variantType) &&
+            isOriginCardUsableInAnother(catalog, cand.card, cand.variant.slug, fv.slug)
+          )
+        })
+      if (!directMatch && !inheritedMatch) {
+        continue
+      }
     }
 
     const isReaction =
@@ -581,9 +686,9 @@ export function generateAttackCounters(
       addedAny = true
     }
 
-    // Level 2 & 3: ステップ対応（前ステップ・後ステップのいずれか一方のみ使用可能）
+    // Level 2 & 3: ステップ対応（不可避を持つ攻撃には無効、前ステップ・後ステップのいずれか一方のみ使用可能）
     const hasStepPerf = Boolean(perf.forwardStep || perf.backwardStep)
-    if (attackRanges.length > 0 && (hasStepPerf || shiftTag)) {
+    if (!isUnavoidable && attackRanges.length > 0 && (hasStepPerf || shiftTag)) {
       let fwd = perf.forwardStep?.num ?? 0
       let bwd = perf.backwardStep?.num ?? 0
       if (!hasStepPerf) {
@@ -654,7 +759,7 @@ export function generateAttackCounters(
             : '回避不可（移動幅では間合外に出ない）'
         rows.push({
           reaction: cand,
-          counterLevel: 3,
+          counterLevel: 2,
           outcomeType: 'evade',
           conditionsText: buildCondText(stepCondLines),
           resultText: override ? `${text}\n${override.note}` : text,
@@ -855,25 +960,33 @@ export function generateReactionNegations(
     })
   }
 
+  const isPartsCard = (c: ResolvedCard) =>
+    c.card.slot.startsWith('CP') || c.card.slot.startsWith('MP')
+
   for (const cand of availableCards) {
     if (cand.isBanned) continue
     if (cand.card.slug === reaction.card.slug) continue
+
+    const isActionOrGrant =
+      (cand.version.cardType === 'action' || cand.version.cardType === 'grant') &&
+      cand.card.kind !== 'object'
+    const canApplyUnblockable =
+      isActionOrGrant && (!isPartsCard(cand) || isPartsCard(reaction))
 
     for (const tag of cand.tags) {
       const timing: TimingKind = tag.timing ?? 'before_attack'
       const p = tag.params
       const summary = typeof p.summary === 'string' ? p.summary : ''
 
-      if (
-        [
-          'unblockable',
-          'unblockable_normal',
-          'unblockable_trump',
-          'unblockable_attack',
-          'unblockable_action',
-          'unblockable_grant',
-        ].includes(tag.tagCode)
-      ) {
+      const matchesUnblockableTag =
+        tag.tagCode === 'unblockable' ||
+        (tag.tagCode === 'unblockable_normal' && reaction.card.kind === 'normal') ||
+        (tag.tagCode === 'unblockable_trump' && reaction.card.kind === 'trump') ||
+        (tag.tagCode === 'unblockable_attack' && reaction.version.cardType === 'attack') ||
+        (tag.tagCode === 'unblockable_action' && reaction.version.cardType === 'action') ||
+        (tag.tagCode === 'unblockable_grant' && reaction.version.cardType === 'grant')
+
+      if (matchesUnblockableTag && canApplyUnblockable) {
         pushRow(
           cand,
           tag.timing ?? 'before_attack',
@@ -882,7 +995,7 @@ export function generateReactionNegations(
         )
       }
 
-      if ((tag.tagCode === 'expand_range_far' || tag.tagCode === 'expand_range_near') && (hasShift || hasRangeReq)) {
+      if (tag.tagCode === 'range_adjust_other' && (hasShift || hasRangeReq)) {
         pushRow(
           cand,
           tag.timing ?? 'on_attack',
@@ -911,7 +1024,7 @@ export function generateReactionNegations(
 
       if (tag.tagCode === 'grant_to_next_attack') {
         const grant = String(p.grant ?? '')
-        if (grant === 'unblockable') {
+        if (grant === 'unblockable' && canApplyUnblockable) {
           pushRow(
             cand,
             tag.timing ?? 'before_attack',
@@ -1183,6 +1296,32 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
     .toLowerCase()
     .split(/\s+/)
     .filter(Boolean)
+
+  const tagNameToCodes = new Map<string, Set<string>>()
+  if (filter.availableTags && filter.availableTags.length > 0) {
+    const childrenByParent = new Map<string, string[]>()
+    for (const t of filter.availableTags) {
+      if (t.parentCode) {
+        const list = childrenByParent.get(t.parentCode) ?? []
+        list.push(t.code)
+        childrenByParent.set(t.parentCode, list)
+      }
+    }
+    const collectDescendants = (code: string, acc: Set<string>) => {
+      if (acc.has(code)) return
+      acc.add(code)
+      for (const child of childrenByParent.get(code) ?? []) {
+        collectDescendants(child, acc)
+      }
+    }
+    for (const t of filter.availableTags) {
+      const key = t.name.trim().toLowerCase()
+      if (!key) continue
+      const set = tagNameToCodes.get(key) ?? new Set<string>()
+      collectDescendants(t.code, set)
+      tagNameToCodes.set(key, set)
+    }
+  }
   const rangeMinFilter = filter.rangeMin ?? null
   const rangeMaxFilter = filter.rangeMax ?? rangeMinFilter
   const filterRanges: number[] | null =
@@ -1227,6 +1366,7 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
       rangeMax: number | null
       auraDamage: number | null
       lifeDamage: number | null
+      chargeCost: number | null
       effectText: string
       tags: CardVersionTag[]
     }
@@ -1258,8 +1398,20 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
     if (filter.minAuraDamage !== null && filter.minAuraDamage !== undefined) {
       if (slice.auraDamage === null || slice.auraDamage < filter.minAuraDamage) return false
     }
+    if (filter.maxAuraDamage !== null && filter.maxAuraDamage !== undefined) {
+      if (slice.auraDamage === null || slice.auraDamage > filter.maxAuraDamage) return false
+    }
     if (filter.minLifeDamage !== null && filter.minLifeDamage !== undefined) {
       if (slice.lifeDamage === null || slice.lifeDamage < filter.minLifeDamage) return false
+    }
+    if (filter.maxLifeDamage !== null && filter.maxLifeDamage !== undefined) {
+      if (slice.lifeDamage === null || slice.lifeDamage > filter.maxLifeDamage) return false
+    }
+    if (filter.minChargeCost !== null && filter.minChargeCost !== undefined) {
+      if (slice.chargeCost === null || slice.chargeCost < filter.minChargeCost) return false
+    }
+    if (filter.maxChargeCost !== null && filter.maxChargeCost !== undefined) {
+      if (slice.chargeCost === null || slice.chargeCost > filter.maxChargeCost) return false
     }
 
     if (filter.tagCodes && filter.tagCodes.length > 0) {
@@ -1318,7 +1470,12 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
           return expected.every((n) => rSet.has(n))
         }
 
-        return hay.includes(term)
+        if (hay.includes(term)) return true
+        const matchedTagCodes = tagNameToCodes.get(term)
+        if (matchedTagCodes && slice.tags.some((t) => matchedTagCodes.has(t.tagCode))) {
+          return true
+        }
+        return false
       }
 
       if (!queryTerms.every(matchesTerm)) return false
@@ -1329,7 +1486,11 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
 
   const filtered = cards.filter((item) => {
     const v = item.version
-    if (filter.variantSlug && !cardHasVariant(item.card, filter.variantSlug)) return false
+    if (filter.variantSlugs && filter.variantSlugs.length > 0) {
+      if (!filter.variantSlugs.some((vs) => cardHasVariant(item.card, vs))) return false
+    } else if (filter.variantSlug && !cardHasVariant(item.card, filter.variantSlug)) {
+      return false
+    }
     if (
       !filter.includeObjects &&
       !kindFilters.has('object') &&
@@ -1343,8 +1504,11 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
         (kindFilters.has('extra') && Boolean(item.card.isExtra || v.isExtra))
       if (!matchKind) return false
     }
+    if (filter.minFlareCost !== null && filter.minFlareCost !== undefined) {
+      if (v.flareCost === null || v.flareCost < filter.minFlareCost) return false
+    }
     if (filter.maxFlareCost !== null && filter.maxFlareCost !== undefined) {
-      if (v.flareCost !== null && v.flareCost > filter.maxFlareCost) return false
+      if (v.flareCost === null || v.flareCost > filter.maxFlareCost) return false
     }
 
     const modes = v.modes ?? []
@@ -1361,6 +1525,7 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
           rangeMax: m.rangeMax,
           auraDamage: m.auraDamage,
           lifeDamage: m.lifeDamage,
+          chargeCost: m.chargeCost ?? v.chargeCost,
           effectText: m.effectText,
           tags: getEffectiveTagsForMode(item.tags, m.mode),
         })
@@ -1376,6 +1541,7 @@ export function searchCards(cards: ResolvedCard[], filter: CardSearchFilter): Re
       rangeMax: v.rangeMax,
       auraDamage: v.auraDamage,
       lifeDamage: v.lifeDamage,
+      chargeCost: v.chargeCost,
       effectText: v.effectText,
       tags: item.tags,
     })
@@ -1456,6 +1622,33 @@ export function formatRange(v: CardVersion): string {
   return formatRangeList(getVersionRanges(v))
 }
 
+export function formatSimpleRange(v: CardVersion): string {
+  const formatCompact = (list: number[]) => formatRangeList(list).replace(/,\s+/g, ',')
+  if (v.modes && v.modes.length > 0) {
+    const validModes = v.modes.filter(
+      (m) => m.ranges.length > 0 || (m.rangeMin !== null && m.rangeMax !== null)
+    )
+    const allModesIdentical =
+      validModes.length > 1 &&
+      validModes.every((m) => {
+        const a = getVersionRanges(validModes[0])
+        const b = getVersionRanges(m)
+        return a.length === b.length && a.every((val, idx) => val === b[idx])
+      })
+    if (allModesIdentical) {
+      return formatCompact(getVersionRanges(validModes[0]))
+    }
+    const parts = validModes
+      .map((m) => {
+        const r = formatCompact(getVersionRanges(m))
+        return r === '-' ? null : `${shortModeLabel(m.modeLabel)}:${r}`
+      })
+      .filter((x): x is string => x !== null)
+    return parts.length > 0 ? parts.join(' / ') : '-'
+  }
+  return formatCompact(getVersionRanges(v))
+}
+
 export function shortModeLabel(modeLabel: string): string {
   return modeLabel === '全力化' ? '全力' : modeLabel
 }
@@ -1498,12 +1691,71 @@ export function cardKindLabel(kind: Card['kind']): string {
   return 'その他'
 }
 
+export function cardKindSimpleLabel(kind: Card['kind'], flareCost?: number | null): string {
+  if (kind === 'normal') return '通常'
+  if (kind === 'trump') {
+    return flareCost !== null && flareCost !== undefined ? `切札：${flareCost}` : '切札'
+  }
+  if (kind === 'object') return '生成'
+  return '他'
+}
+
 export function cardTypeLabel(type: CardVersion['cardType']): string {
   if (type === 'attack') return '攻撃'
   if (type === 'action') return '行動'
   if (type === 'grant') return '付与'
   if (type === 'variable') return '不定'
   return 'その他'
+}
+
+export function formatSimpleAttackSummary(v: CardVersion): string {
+  const formatCompact = (list: number[]) => formatRangeList(list).replace(/,\s+/g, ',')
+  const dmgOf = (aura: number | null, life: number | null) =>
+    `${aura !== null ? String(aura) : '-'}/${life !== null ? String(life) : '-'}`
+
+  if (v.modes && v.modes.length > 0) {
+    const attackModes = v.modes.filter((m) => (m.cardType ?? v.cardType) === 'attack')
+    if (attackModes.length > 0) {
+      const modeRanges = attackModes.map((m) => formatCompact(getVersionRanges(m)))
+      const allRangesIdentical =
+        attackModes.length > 1 && modeRanges.every((r) => r === modeRanges[0])
+      if (allRangesIdentical) {
+        const sharedRange = modeRanges[0]
+        const dmgParts = attackModes
+          .map((m) => `${shortModeLabel(m.modeLabel)} ${dmgOf(m.auraDamage, m.lifeDamage)}`)
+          .join(' ｜ ')
+        return sharedRange !== '-' ? `${sharedRange} ${dmgParts}` : dmgParts
+      }
+      return attackModes
+        .map((m, idx) => {
+          const r = modeRanges[idx]
+          const dmg = dmgOf(m.auraDamage, m.lifeDamage)
+          const label = shortModeLabel(m.modeLabel)
+          return r !== '-' ? `${label} ${r} ${dmg}` : `${label} ${dmg}`
+        })
+        .join(' ｜ ')
+    }
+  }
+
+  const r = formatSimpleRange(v)
+  const dmg = dmgOf(v.auraDamage, v.lifeDamage)
+  return r !== '-' ? `${r} ${dmg}` : dmg
+}
+
+export function cardTypeSimpleLabel(
+  type: CardVersion['cardType'],
+  chargeCost?: number | null,
+  rangeText?: string | null
+): string {
+  if (type === 'attack') {
+    return rangeText && rangeText !== '-' ? `攻：${rangeText}` : '攻'
+  }
+  if (type === 'action') return '行'
+  if (type === 'grant') {
+    return chargeCost !== null && chargeCost !== undefined ? `付：${chargeCost}` : '付'
+  }
+  if (type === 'variable') return '不'
+  return '他'
 }
 
 export function subtypeLabel(sub: string): string {
@@ -1516,6 +1768,15 @@ export function subtypeLabel(sub: string): string {
     terminal: '終端',
   }
   return map[sub] ?? sub
+}
+
+export function subtypeSimpleLabel(sub: string): string {
+  const map: Record<string, string> = {
+    reaction: '対',
+    full_power: '全',
+    variable: '不',
+  }
+  return map[sub] ?? subtypeLabel(sub)
 }
 
 export function formatLabel(fmt: FormatCode): string {

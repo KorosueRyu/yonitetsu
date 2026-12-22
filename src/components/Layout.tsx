@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useApp } from '../context/AppContext'
 import {
   formatLabel,
@@ -22,9 +22,11 @@ export interface BreadcrumbItem {
 
 export function Layout({
   breadcrumbs,
+  activeNav,
   children,
 }: {
   breadcrumbs?: BreadcrumbItem[]
+  activeNav?: 'build' | 'sanjitsu'
   children: ReactNode
 }) {
   const {
@@ -35,6 +37,8 @@ export function Layout({
     setSeasonCode,
     theme,
     toggleTheme,
+    simpleCardView,
+    toggleSimpleCardView,
     user,
     authMode,
     authProviders,
@@ -59,6 +63,31 @@ export function Layout({
   const [authPassword, setAuthPassword] = useState('')
   const [authSubmitting, setAuthSubmitting] = useState(false)
   const [localAuthError, setLocalAuthError] = useState<string | null>(null)
+  const [mobileFloating, setMobileFloating] = useState(false)
+  const [slotHeight, setSlotHeight] = useState<number>(0)
+  const controlsRef = useRef<HTMLDivElement | null>(null)
+  const lastScrollYRef = useRef(0)
+
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      const prev = lastScrollYRef.current
+      if (window.innerWidth > 720 || y <= 140) {
+        setMobileFloating(false)
+      } else if (y < prev - 4) {
+        if (controlsRef.current && !mobileFloating) {
+          setSlotHeight(controlsRef.current.offsetHeight)
+        }
+        setMobileFloating(true)
+      } else if (y > prev + 4) {
+        setMobileFloating(false)
+      }
+      lastScrollYRef.current = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [mobileFloating])
 
   const availableVariants = catalog.variants.filter((v) =>
     isVariantAvailable(catalog, v.slug, format, seasonCode)
@@ -84,64 +113,97 @@ export function Layout({
             </AppLink>
           </div>
 
-          <div className="header-controls">
-            <div className="format-tabs" role="tablist" aria-label="対戦フォーマット切替">
-              {FORMAT_LIST.map((f) => (
-                <button
-                  key={f.code}
-                  type="button"
-                  role="tab"
-                  aria-selected={format === f.code}
-                  title={f.desc}
-                  className={`format-tab ${format === f.code ? 'active' : ''}`}
-                  onClick={() => setFormat(f.code)}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-
-            <label className="season-select-wrap">
-              <span className="sr-only">シーズン選択</span>
-              <select
-                value={seasonCode}
-                onChange={(e) => setSeasonCode(e.target.value)}
-                aria-label="シーズン"
-                className="select-compact"
-              >
-                {releasedSeasons.map((s) => (
-                  <option key={s.code} value={s.code}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={toggleTheme}
-              title="ライト／ダーク表示切替"
+          <div
+            className="mobile-controls-slot"
+            style={mobileFloating && slotHeight > 0 ? { minHeight: slotHeight } : undefined}
+          >
+            <div
+              ref={controlsRef}
+              className={`header-controls${mobileFloating ? ' is-mobile-floating' : ''}`}
             >
-              {theme === 'dark' ? '☀ ライト' : '🌙 ダーク'}
-            </button>
-
-            {user ? (
-              <div className="user-pill">
-                <AppLink to={`/user/${user.id}`}>{user.name}</AppLink>
-                <button type="button" className="btn-link" onClick={logout}>
-                  ログアウト
-                </button>
+              <div className="format-tabs" role="tablist" aria-label="対戦フォーマット切替">
+                {FORMAT_LIST.map((f) => (
+                  <button
+                    key={f.code}
+                    type="button"
+                    role="tab"
+                    aria-selected={format === f.code}
+                    title={f.desc}
+                    className={`format-tab ${format === f.code ? 'active' : ''}`}
+                    onClick={() => setFormat(f.code)}
+                  >
+                    {f.label}
+                  </button>
+                ))}
               </div>
-            ) : (
+
+              <label className="season-select-wrap">
+                <span className="sr-only">シーズン選択</span>
+                <select
+                  value={seasonCode}
+                  onChange={(e) => setSeasonCode(e.target.value)}
+                  aria-label="シーズン"
+                  className="select-compact"
+                >
+                  {releasedSeasons.map((s) => (
+                    <option key={s.code} value={s.code}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
               <button
                 type="button"
-                className="btn btn-sm btn-primary"
-                onClick={() => (authModalOpen ? closeAuthModal() : openAuthModal())}
+                className="btn btn-sm btn-theme-toggle"
+                onClick={toggleTheme}
+                title="ライト／ダーク表示切替"
               >
-                ログイン / 新規登録
+                {theme === 'dark' ? '☀ ライト' : '🌙 ダーク'}
               </button>
-            )}
+
+              <button
+                type="button"
+                className={`btn btn-sm btn-simple-toggle ${simpleCardView ? 'btn-primary' : ''}`}
+                onClick={toggleSimpleCardView}
+                aria-pressed={simpleCardView}
+                title="カードリストのシンプル表示切替"
+              >
+                <span className="mobile-hide">{simpleCardView ? 'シンプル:ON' : 'シンプル表示'}</span>
+                <span className="mobile-only-inline">{simpleCardView ? 'シンプルON' : 'シンプル'}</span>
+              </button>
+
+              <form className="header-search mobile-only-search" onSubmit={handleSearch}>
+                <input
+                  type="search"
+                  value={headerQuery}
+                  onChange={(e) => setHeaderQuery(e.target.value)}
+                  placeholder="カード名検索"
+                  aria-label="カード名・メガミ名で検索"
+                />
+                <button type="submit" className="btn btn-primary btn-sm">
+                  検索
+                </button>
+              </form>
+
+              {user ? (
+                <div className="user-pill">
+                  <AppLink to={`/user/${user.id}`}>{user.name}</AppLink>
+                  <button type="button" className="btn-link" onClick={logout}>
+                    ログアウト
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary btn-auth-toggle"
+                  onClick={() => (authModalOpen ? closeAuthModal() : openAuthModal())}
+                >
+                  <span className="mobile-hide">ログイン / 新規登録</span>
+                  <span className="mobile-only-inline">ログイン</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -161,32 +223,48 @@ export function Layout({
               <AppLink to="/quick/" className={pathname.startsWith('/quick') ? 'active' : ''}>
                 対戦早見表
               </AppLink>
-              <AppLink to="/build/" className={pathname === '/build' || pathname === '/build/' ? 'active' : ''}>
-                構築案
-              </AppLink>
-              <AppLink to="/sanjitsu/" className={pathname.startsWith('/sanjitsu') ? 'active' : ''}>
-                三拾一捨選出案
+              <AppLink
+                to="/build/"
+                className={
+                  activeNav
+                    ? activeNav === 'build'
+                      ? 'active'
+                      : ''
+                    : pathname.startsWith('/build') || pathname.startsWith('/tool/simulator')
+                      ? 'active'
+                      : ''
+                }
+              >
+                構築
               </AppLink>
               <AppLink
-                to="/build/new"
-                className={pathname === '/build/new' || pathname.startsWith('/tool/simulator') ? 'active' : ''}
+                to="/sanjitsu/"
+                className={
+                  activeNav
+                    ? activeNav === 'sanjitsu'
+                      ? 'active'
+                      : ''
+                    : pathname.startsWith('/sanjitsu')
+                      ? 'active'
+                      : ''
+                }
               >
-                投稿
+                三拾一捨
+              </AppLink>
+              <AppLink to="/pair/" className={pathname.startsWith('/pair') ? 'active' : ''}>
+                ペア集約
               </AppLink>
               {showPrerelease && (
                 <AppLink to="/prerelease/" className={pathname.startsWith('/prerelease') ? 'active' : ''}>
                   プレリリース
                 </AppLink>
               )}
-              <AppLink to="/vs/" className={pathname.startsWith('/vs') ? 'active' : ''}>
-                相性投票
-              </AppLink>
               <AppLink to="/guide/" className={pathname.startsWith('/guide') || pathname.startsWith('/qa') ? 'active' : ''}>
                 初心者・Q&A
               </AppLink>
             </nav>
 
-            <form className="header-search" onSubmit={handleSearch}>
+            <form className="header-search mobile-hide" onSubmit={handleSearch}>
               <input
                 type="search"
                 value={headerQuery}
@@ -221,7 +299,7 @@ export function Layout({
               </button>
             </div>
             <p className="muted">
-              閲覧はログイン不要で自由に行えます。投稿・評価・コメント・相性投票にはアカウント連携が必要です。
+              閲覧はログイン不要で自由に行えます。投稿・評価・コメントにはアカウント連携が必要です。
               {authMode === 'demo' && '（※現在はPHP API未接続のためローカル検証モードで動作します）'}
             </p>
 
@@ -376,9 +454,6 @@ export function Layout({
           >
             {sidebarOpen ? '▲ 目次を閉じる' : '▼ サイト目次・メガミ一覧を開く'}
           </button>
-          <span className="format-indicator">
-            現在: <strong>{formatLabel(format)}</strong>
-          </span>
         </div>
 
         <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} aria-label="カテゴリ目次">
@@ -444,7 +519,10 @@ export function Layout({
                 <AppLink to="/quick/">対戦早見表</AppLink>
               </li>
               <li>
-                <AppLink to="/build/new">構築作成・投稿</AppLink>
+                <AppLink to="/build/new">構築案を作成・投稿</AppLink>
+              </li>
+              <li>
+                <AppLink to="/sanjitsu/new">三拾一捨選出を投稿</AppLink>
               </li>
               <li>
                 <AppLink to="/build/">構築案検索</AppLink>
@@ -452,15 +530,15 @@ export function Layout({
               <li>
                 <AppLink to="/sanjitsu/">三拾一捨検索</AppLink>
               </li>
+              <li>
+                <AppLink to="/pair/">ペア集約</AppLink>
+              </li>
             </ul>
           </section>
 
           <section className="side-box">
             <h2 className="side-title">データ・Q&A</h2>
             <ul className="side-list">
-              <li>
-                <AppLink to="/vs/">相性投票マトリクス</AppLink>
-              </li>
               <li>
                 <AppLink to={`/season/${seasonCode}`}>シーズン更新・禁止改定</AppLink>
               </li>
@@ -533,7 +611,7 @@ export function Layout({
             <AppLink to="/terms/">利用規約</AppLink>
             <AppLink to="/privacy/">プライバシーポリシー</AppLink>
             <AppLink to="/credits/">権利表記</AppLink>
-            <AppLink to="/contact/">お問い合わせ</AppLink>
+            <AppLink to="/contact/">お問い合わせ・ご要望</AppLink>
           </nav>
         </div>
       </footer>

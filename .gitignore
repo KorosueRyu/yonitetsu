@@ -15,3 +15,7 @@ api/config.php
 *.log
 .DS_Store
 Thumbs.db
+
+# Generated OGP cache
+ogp/*.png
+api/ogp_meta/*.json
