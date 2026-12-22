@@ -172,6 +172,14 @@ export interface Ruling {
   sourceUrl: string | null
 }
 
+export interface GuideItem {
+  id: number
+  sortOrder: number
+  category: string
+  term: string
+  description: string
+}
+
 export interface CardUpdate {
   id: number
   cardSlug: string
@@ -193,6 +201,7 @@ export interface CatalogData {
   megamiEditorials: MegamiEditorial[]
   cardEditorials: CardEditorial[]
   rulings: Ruling[]
+  guideItems?: GuideItem[]
   cardUpdates: CardUpdate[]
 }
 

@@ -252,15 +252,18 @@ export function Layout({
                 三拾一捨
               </AppLink>
               <AppLink to="/pair/" className={pathname.startsWith('/pair') ? 'active' : ''}>
-                ペア集約
+                組み合わせ
               </AppLink>
               {showPrerelease && (
                 <AppLink to="/prerelease/" className={pathname.startsWith('/prerelease') ? 'active' : ''}>
                   プレリリース
                 </AppLink>
               )}
-              <AppLink to="/guide/" className={pathname.startsWith('/guide') || pathname.startsWith('/qa') ? 'active' : ''}>
-                初心者・Q&A
+              <AppLink to="/guide/" className={pathname.startsWith('/guide') ? 'active' : ''}>
+                初心者
+              </AppLink>
+              <AppLink to="/qa/" className={pathname.startsWith('/qa') ? 'active' : ''}>
+                Q&A
               </AppLink>
             </nav>
 
@@ -531,7 +534,7 @@ export function Layout({
                 <AppLink to="/sanjitsu/">三拾一捨検索</AppLink>
               </li>
               <li>
-                <AppLink to="/pair/">ペア集約</AppLink>
+                <AppLink to="/pair/">組み合わせ</AppLink>
               </li>
             </ul>
           </section>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T05:46:27.707Z",
+  "generatedAt": "2026-12-22T06:27:00.046Z",
   "seasons": [
     {
       "code": "re-s1-1",
@@ -25688,17 +25688,17 @@
     },
     {
       "category": "style",
-      "code": "range_lock_near",
+      "code": "beatdown",
       "parentCode": "style",
-      "name": "レンジロック（近）",
+      "name": "ビートダウン",
       "description": null,
       "variantSlugs": []
     },
     {
       "category": "style",
-      "code": "range_lock_far",
+      "code": "one_shot",
       "parentCode": "style",
-      "name": "レンジロック（遠）",
+      "name": "ワンショット",
       "description": null,
       "variantSlugs": []
     },
@@ -25712,14 +25712,6 @@
     },
     {
       "category": "style",
-      "code": "beatdown",
-      "parentCode": "style",
-      "name": "ビートダウン",
-      "description": null,
-      "variantSlugs": []
-    },
-    {
-      "category": "style",
       "code": "control",
       "parentCode": "style",
       "name": "コントロール",
@@ -25728,9 +25720,17 @@
     },
     {
       "category": "style",
-      "code": "one_shot",
+      "code": "range_lock_near",
       "parentCode": "style",
-      "name": "ワンショット",
+      "name": "レンジロック（近）",
+      "description": null,
+      "variantSlugs": []
+    },
+    {
+      "category": "style",
+      "code": "range_lock_far",
+      "parentCode": "style",
+      "name": "レンジロック（遠）",
       "description": null,
       "variantSlugs": []
     },
@@ -42776,24 +42776,3484 @@
   "rulings": [
     {
       "id": 1,
-      "cardSlug": "tsukikage-otoshi",
-      "question": "間合3で《月影落》（適正間合3-4）が打たれたとき、間合を1つ遠ざける《バックステップ》や《跳ね兎》で回避できますか？",
-      "answer": "間合3から1つ遠ざかると間合4になりますが、適正間合3-4に含まれているため不発にならず命中します。間合4で打たれた場合のみ、間合5へ逃げて不発にできます（※暫定サンプル裁定）。",
-      "sourceUrl": "https://furuyoni.sekiseiro.com/"
+      "cardSlug": null,
+      "question": "オーラに5つの桜花結晶が置かれています。基本動作により前進できますか？",
+      "answer": "いいえ、できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r01"
     },
     {
       "id": 2,
-      "cardSlug": "mikiri",
-      "question": "攻撃前に相手が《誘導》で自分のオーラを2にした場合、《見切り》は対応として使用できますか？",
-      "answer": "《見切り》は《八相》（オーラ1以下）が条件のため、オーラが2以上になっている場合は条件を満たさず、その攻撃に対して《見切り》を使用できません（※暫定サンプル裁定）。",
-      "sourceUrl": "https://furuyoni.sekiseiro.com/"
+      "cardSlug": null,
+      "question": "基本動作のコスト(手札か集中力)を支払って、桜花結晶の動かない「基本動作」を選ぶことはできますか？　例えば私のオーラが0のときに宿しは行えますか？",
+      "answer": "いいえ、できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r01"
     },
     {
       "id": 3,
+      "cardSlug": null,
+      "question": "相手のボードの間合にある桜花結晶を動かすことはできますか？　また、間合の私側の飛び石に空きがない時でも、離脱や後退を行うことはできますか？",
+      "answer": "どちらもできます。間合に置かれている桜花結晶は個数しか参照せず、どの飛び石におかれているかは意味を持ちません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r01"
+    },
+    {
+      "id": 4,
+      "cardSlug": null,
+      "question": "使用済みの切札は捨て札になりますか？",
+      "answer": "いいえ、使用した切札は捨て札にはならず使用済の切札として表向きのままになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r02"
+    },
+    {
+      "id": 5,
+      "cardSlug": null,
+      "question": "メインフェイズに私の《攻撃》カードに対して対応が行われ《攻撃》が失敗しました。このとき同一ターンに《全力》カードを使用することはできますか？",
+      "answer": "いいえ、できません。他にカードを使用しているためすでに標準行動を選んでいます。そこから全力行動に変更することはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r02"
+    },
+    {
+      "id": 6,
+      "cardSlug": null,
+      "question": "間合が合っていない《攻撃》カードや効果を解決できない《行動》カードを使用することはできますか？",
+      "answer": "《攻撃》カードは使用できません。《攻撃》カードは間合が合っていない場合、使用できなくなります。一方、《行動》カードなどで「風走り」のように条件のあるものについては効果が解決されませんが使用することができます。ただし遠心や燃焼については使用条件であるため、その条件を満たしていないとそれらのカードは使用できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r02"
+    },
+    {
+      "id": 7,
+      "cardSlug": null,
+      "question": "《対応》を持つカードを、対応でなく私のメインフェイズに使うことはできますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r02"
+    },
+    {
+      "id": 8,
+      "cardSlug": "shibu",
+      "question": "「詩舞」や「誘導」などの効果を選択することができるカードは、効果を解決できないものを選んで使用する事はできますか？　それとも強制的に解決できるものを選ぶことになりますか？",
+      "answer": "選択する効果を選ぶ際に制限はありません。そのため選んだ結果何も起こらないとしても選ぶことはできます。たとえば「詩舞」を使用した時にあなたのオーラがなくてフレアがあったとしても、「オーラ→間合」の効果を選ぶことができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r02"
+    },
+    {
+      "id": 9,
+      "cardSlug": null,
+      "question": "カードが＜使用中＞に移動する場合、どのプレイヤーに紐付けられた＜使用中＞に移動するのでしょうか？",
+      "answer": "そのカードを使用するプレイヤーの＜使用中＞に移動します。「引用」で相手のカードを使用する場合、「引用」を使用したプレイヤーの＜使用中＞に移動することになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r02"
+    },
+    {
+      "id": 10,
+      "cardSlug": null,
+      "question": "カードを「通常の方法で使用する」とはどういうことですか？",
+      "answer": "カードの使用方法は「通常の方法での使用」「対応での使用」「効果での使用」の3種類に分けられます。\n「通常の方法での使用」はメインフェイズのルールに従ってカードを使用することを指します。\nメインフェイズ中であっても、なんらかの効果で使用されたカードは「通常の方法での使用」ではなく「効果での使用」となります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r02"
+    },
+    {
+      "id": 11,
+      "cardSlug": null,
+      "question": "打ち消された《攻撃》の【攻撃後】効果は解決されますか？",
+      "answer": "《攻撃》が打ち消された場合、【攻撃後】効果は解決されません。《攻撃》のダメージが打ち消された場合は【攻撃後】効果は解決します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r03"
+    },
+    {
+      "id": 12,
+      "cardSlug": null,
+      "question": "私のターンにカードの効果により相手の《攻撃》が生成されました。それに対して対応できますか？",
+      "answer": "はい、可能です。対応は相手のターンにしか行えないというルールはありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r03"
+    },
+    {
+      "id": 13,
+      "cardSlug": null,
+      "question": "《攻撃》《対応》のカードは間合が合ってないと使えませんか？",
+      "answer": "はい、その通りです。《対応》はあくまで、相手の攻撃に割り込んで使用できる権利があるというだけであり、カードの使用条件は他のカードと変わりません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r03"
+    },
+    {
+      "id": 14,
+      "cardSlug": null,
+      "question": "《攻撃》《対応》のカードを対応で使用した場合、攻撃によるダメージも相手に与えられますか？",
+      "answer": "はい、与えられます。《対応》はあくまで、相手の攻撃に割り込んで使用できる権利があるというだけであり、カードの解決手順は他のカードと変わりません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r03"
+    },
+    {
+      "id": 15,
+      "cardSlug": null,
+      "question": "《攻撃》《対応》のカードを対応で使用された場合、これに対応はできますか？",
+      "answer": "《攻撃》に対応して使用した《攻撃》にさらに対応することはできません。また1つの《攻撃》に複数枚の対応カードを使用することもできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r03"
+    },
+    {
+      "id": 16,
+      "cardSlug": null,
+      "question": "「《攻撃》を行う」という効果を解決しましたが、間合が合っていませんでした。《攻撃》をしたことになりますか？",
+      "answer": "なりません。ただし、最初に間合があっている状態から、対応で間合が変化した場合は《攻撃》をしたことになります。\n《攻撃》を行った回数にも数えません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r03"
+    },
+    {
+      "id": 17,
+      "cardSlug": null,
+      "question": "私のオーラとダストの桜花結晶が納の数よりも少ない場合、《付与》カードは使用できますか？",
+      "answer": "使用できます。付与を使用するとき、オーラとダストの桜花結晶の合計が納の数未満である場合、可能な限り付与の上に桜花結晶を乗せます。例えばダストに1個、オーラに0個の桜花結晶があるときに「風舞台」を使用した場合、「風舞台」には1個の桜花結晶が乗ることになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r04"
+    },
+    {
+      "id": 18,
+      "cardSlug": null,
+      "question": "ダストならびに私のオーラに一切の桜花結晶がない場合、《付与》のカードを使用できますか？　使用できるならば、どのような処理になりますか？",
+      "answer": "はい、可能です。その場合、カードを出し、その【展開時】効果をまず解決します。その後、直ちに捨て札になり、その【破棄時】効果を解決します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r04"
+    },
+    {
+      "id": 19,
+      "cardSlug": null,
+      "question": "切札の《付与》カードを使用する場合、消費として支払ったフレアの桜花結晶をその付与札の上に置くことができますか？",
+      "answer": "はい、可能です。先に消費としてフレアをダストへと送り、その後に付与札の解決手順として納の数だけダスト（またはあなたのオーラ）の桜花結晶をカードへと置きます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r04"
+    },
+    {
+      "id": 20,
+      "cardSlug": null,
+      "question": "付与札の上に桜花結晶がまだ残っている状態で山札の再構成を行った場合、再構成はどのように行われますか？",
+      "answer": "付与札の上に桜花結晶がある場合、付与札はそのまま残り、捨て札、伏せ札、残りの山札を混ぜて切りなおします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r05"
+    },
+    {
+      "id": 21,
+      "cardSlug": null,
+      "question": "開始フェイズでカードを引くとき、山札にカードが残っている状態でカードを引かないことを選択することはできますか？",
+      "answer": "いいえ、できません。山札にカードがある場合カードを必ず引く必要があり、あえて引かないことを選択することはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r05"
+    },
+    {
+      "id": 22,
+      "cardSlug": null,
+      "question": "山札が1枚の状態で残りの1枚を引いてから山札の再構成を行うことはできますか？",
+      "answer": "いいえ、できません。ターン開始時における山札の再構成はカードを2枚引く前に行います。従って、山札の残り1枚を引く場合は残る1枚分の焦燥を受ける必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r05"
+    },
+    {
+      "id": 23,
+      "cardSlug": null,
+      "question": "山札が0枚の時にカードを2枚引きます。焦燥はライフに1点、オーラに1点と言ったように分割して受けることができますか？",
+      "answer": "はい、可能です。焦燥は1枚1枚別に解決します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r05"
+    },
+    {
+      "id": 24,
+      "cardSlug": null,
+      "question": "捨て札や伏せ札がなくても再構成はできますか？",
+      "answer": "捨て札や伏せ札がなくても山札の再構成を行うことはできます。同様に山札がないときに再構成を行わないこともできます（ただし第1ターンのみ開始フェイズの処理を飛ばすため、山札の再構成を行うことはできません）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r05"
+    },
+    {
+      "id": 25,
+      "cardSlug": "fuuraigeki",
+      "question": "雷ゲージと風ゲージがそれぞれ7の状態で「風雷撃」を使用し、「浦波嵐」で対応されました。「風雷撃」のダメージはどうなりますか？",
+      "answer": "5/2になります。\nオーラダメージは対応される前はX=7が代入され、適正化で5となっています。対応された際はX=7の代入、-2の減算の順で適用され、5となります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r06"
+    },
+    {
+      "id": 26,
+      "cardSlug": null,
+      "question": "開始フェイズ以外でカードを引く際に山札が0枚でした。焦燥は発生しますか？",
+      "answer": "発生します。山札が0枚の時にカードを引く効果が発生した場合、フェイズによらず焦燥が発生しダメージを受けます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r07"
+    },
+    {
+      "id": 27,
+      "cardSlug": null,
+      "question": "同時に複数の効果が発生する場合、どの順で解決しますか？　（例えば、複数の付与札が同時に捨て札になる場合、その【破棄時】効果をどの順で解決するかなど）",
+      "answer": "現在ターンを進行中のプレイヤーが、好きな順で解決します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r07"
+    },
+    {
+      "id": 28,
+      "cardSlug": null,
+      "question": "相手のオーラに1つの桜花結晶が置かれています。その時、攻撃により相手に2/-のダメージが与えられました。どうなりますか？",
+      "answer": "相手のオーラにある1つの桜花結晶をダストに送ってください。十分な桜花結晶がない場合は、行える限りのことを行います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r07"
+    },
+    {
+      "id": 29,
+      "cardSlug": null,
+      "question": "伏せ札にした私のカードの表を見ることはできますか？",
+      "answer": "できます。あなたの伏せ札はそのカードを随時確認することができます。「立論」などの相手のカードの効果で伏せ札になったカードについても内容を確認することができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r07"
+    },
+    {
+      "id": 30,
+      "cardSlug": null,
+      "question": "一方のプレイヤーが先手を、もう一方が後手を希望している場合でも、先手後手は無作為に決めなくてはなりませんか？",
+      "answer": "はい、ルールにおいては無作為に選ぶ必要があり、大会ではそのように裁定します（カジュアルプレイでは自由にしても問題のないルールだと考えます）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r07"
+    },
+    {
+      "id": 31,
+      "cardSlug": null,
+      "question": "畏縮しており、集中力が2です。この状態で集中力を得る処理をした場合どうなりますか？",
+      "answer": "畏縮状態ではなくなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k01"
+    },
+    {
+      "id": 32,
+      "cardSlug": null,
+      "question": "自分のカードの効果によって自分のライフに1以上のダメージを受けました。 隙を持つ付与札は伏せ札になりますか？",
+      "answer": "なります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k02"
+    },
+    {
+      "id": 33,
+      "cardSlug": "arufaejji",
+      "question": "「Alpha-Edge」に、傘を開いている状態の「どろりうら」の効果が適用されました。「Alpha-Edge」の適正距離はどうなりますか？",
+      "answer": "「どろりうら」によって距離拡大(遠1)を得るため、1,3,5,7-8になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k04"
+    },
+    {
+      "id": 34,
+      "cardSlug": null,
+      "question": "適正距離を持たない《攻撃》に距離拡大を適用した場合、適正距離は追加されますか？",
+      "answer": "追加されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k04"
+    },
+    {
+      "id": 35,
+      "cardSlug": null,
+      "question": "距離縮小と距離拡大が同時に適用された場合どのように解決しますか？",
+      "answer": "距離拡大をすべて先に適用し、その後距離縮小をすべて適用します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k05"
+    },
+    {
+      "id": 36,
+      "cardSlug": "tobikage",
+      "question": "対応不可（通常札）の《攻撃》に対して「鳶影」を使用しました。伏せ札にあるカードを使用できますか？",
+      "answer": "使用できます。あくまで対応不可（通常札）は対応によるカードの使用において通常札の使用を禁止しています。「鳶影」のカード効果によって通常札を使用することは禁止されていません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k07"
+    },
+    {
+      "id": 37,
+      "cardSlug": null,
+      "question": "1つの《攻撃》に『対応不可を得る』効果と『対応不可を失う』効果が同時に適用された場合、その《攻撃》に対応を行えますか？",
+      "answer": "対応を行えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k08"
+    },
+    {
+      "id": 38,
+      "cardSlug": null,
+      "question": "不可避を持つ《攻撃》が対応によって適正距離がなくなっても当たりますか？",
+      "answer": "当たります。不可避を持つ《攻撃》は対応によるカードの使用の後に間合のチェックを行いません。そのため適正距離がなくなったとしても《攻撃》は成功します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k09"
+    },
+    {
+      "id": 39,
+      "cardSlug": null,
+      "question": "では不可避を持つ《攻撃》は適正距離がない状態でも使えますか？",
+      "answer": "いいえ、できません。不可避はあくまでも対応の後に間合の再確認を行わないだけであり、最初に《攻撃》を行う際には現在の間合と適正距離があっているかを確認します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k09"
+    },
+    {
+      "id": 40,
+      "cardSlug": "rifurekuta",
+      "question": "「りふれくた」が付与札として展開されています。「りふれくた」によって打ち消される《攻撃》に対応はできますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k10"
+    },
+    {
+      "id": 41,
+      "cardSlug": null,
+      "question": "打ち消されない《攻撃》に《対応》することはできますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k11"
+    },
+    {
+      "id": 42,
+      "cardSlug": null,
+      "question": "打ち消されない《攻撃》への《対応》により、適正距離を外れた場合、どうなりますか？",
+      "answer": "その《攻撃》は失敗します。適正距離による《攻撃》の失敗は打ち消しではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k11"
+    },
+    {
+      "id": 43,
+      "cardSlug": "rifurekuta",
+      "question": "「りふれくた」の【展開中】に、このターンの2回目の《攻撃》として打ち消されない《攻撃》を行った場合どうなりますか？",
+      "answer": "その《攻撃》は打ち消されません。3回目として行う《攻撃》も「りふれくた」によっては打ち消されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k11"
+    },
+    {
+      "id": 44,
+      "cardSlug": "hanron",
+      "question": "打ち消されない《攻撃》に「反論」で対応し、ダメージを打ち消すことはできますか？",
+      "answer": "いいえ、できません。打ち消されない《攻撃》はそのダメージや【攻撃後】効果も打ち消されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k11"
+    },
+    {
+      "id": 45,
+      "cardSlug": "biggugoremu",
+      "question": "メインフェイズに終端を持つカードを使用しました。その後、終了フェイズに「びっぐごーれむ」による再構成の後、「いんだすとりあ」が再起しました。この時「どれーんでびる」は使用できますか？",
+      "answer": "できません。終端によるカードの使用禁止はターン終了時まで継続します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k12"
+    },
+    {
+      "id": 46,
+      "cardSlug": "mojuru",
+      "question": "「もじゅるー」の展開中に、終端を持つ《行動》カードを使用した時、「もじゅるー」の【展開中】効果によって基本動作を行えますか？",
+      "answer": "できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k12"
+    },
+    {
+      "id": 47,
+      "cardSlug": "biggugoremu",
+      "question": "「びっぐごーれむ」が使用済の時、「りげいなー」から「八葉鏡の向こう側」を使用しました。この時「びっぐごーれむ」の【使用済】効果によって基本動作を行えますか？",
+      "answer": "できません。「八葉鏡の向こう側」が終端を持つため、その後に基本動作を行うことはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k12"
+    },
+    {
+      "id": 48,
+      "cardSlug": null,
+      "question": "私が相手のターンに終端を持つカードを相手の《攻撃》への対応で使用した場合、相手はそれ以降カードの使用と基本動作が行えなくなりますか？",
+      "answer": "いいえ、終端による制限は、そのカードを使用したあなたに適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k12"
+    },
+    {
+      "id": 49,
+      "cardSlug": null,
+      "question": "全力化を持つカードを全力行動で使用した場合、《全力》カードを使用したことになりますか？",
+      "answer": "いいえ、なりません。全力化はカードのサブタイプに影響を与えません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k13"
+    },
+    {
+      "id": 50,
+      "cardSlug": null,
+      "question": "全力化を持つ《攻撃》カードを全力行動で使用した場合、生成される《攻撃》は《全力》ですか？",
+      "answer": "いいえ、《全力》でない《攻撃》です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k13"
+    },
+    {
+      "id": 51,
+      "cardSlug": null,
+      "question": "カードを使用する効果で全力化を持つカードを使用した時、全力化の効果を得ることはできますか？",
+      "answer": "いいえ、効果による使用では全力化の効果は得られません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k13"
+    },
+    {
+      "id": 52,
+      "cardSlug": "deyuaruakushon",
+      "question": "全力行動を選択し、《全力》カードを使用してその効果で(「Dual Action」など)全力化を持つカードを使用しました。どのように解決されますか？",
+      "answer": "全力化されていないものとして解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k13"
+    },
+    {
+      "id": 53,
+      "cardSlug": null,
+      "question": "「消費によるフレアの支払いと同じタイミング」ならば消費を持たない通常札の使用には追加コストを支払わなくても良いですか？",
+      "answer": "いいえ、支払います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k15"
+    },
+    {
+      "id": 54,
+      "cardSlug": null,
+      "question": "複数種類のコストが課せられたカードを使用しようとしましたが一部のコストが足りませんでした。他の一部のコストだけ支払うことは可能ですか？",
+      "answer": "いいえ、できません。複数種類のコストが課せられている場合まずそれらすべての支払いが可能かどうかを確認し、可能であった場合のみすべて一度に支払われます。使用できない場合でも一部のコストのみ支払うといったことはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k15"
+    },
+    {
+      "id": 55,
+      "cardSlug": null,
+      "question": "この種の効果を持つ切札であるカードによって通常札の《攻撃》カードを使用しました。行われる《攻撃》の分類は何になりますか？",
+      "answer": "通常札になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 56,
+      "cardSlug": null,
+      "question": "間合が合っていない《攻撃》カードを選び、使用することはできますか？",
+      "answer": "使用には至りませんが選ぶことは可能です。総合ルールの処理に従うと、その使用は不正とされ、カードは差し戻されますので一切の効果を得られません（カードを使用した枚数にも数えません）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 57,
+      "cardSlug": "sukinagashi",
+      "question": "この種の効果で相手の「梳流し」を使用した場合、カードはどうなりますか？",
+      "answer": "通常通り【攻撃後】効果が発生し、集中力が2であるならば持ち主（この場合は相手）の山札の一番上に戻ります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 58,
+      "cardSlug": null,
+      "question": "この種の効果で相手の《付与》カードを使用した場合どうなりますか？",
+      "answer": "あなたの付与札となります。それが破棄されるとき、相手の捨て札や切札へ使用済にして動かします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 59,
+      "cardSlug": "indasutoria",
+      "question": "この種の効果で相手の「いんだすとりあ」を使用した場合、「でゅーぷりぎあ」を山札の底に加えられますか？",
+      "answer": "あなたがクルルを宿しており、追加札に「でゅーぷりぎあ」があるならば可能です。そうでないなら加えられません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 60,
+      "cardSlug": "shikomibari-fukumibari",
+      "question": "私がシンラとユキヒを使用しており、傘は開いています。相手はユキヒを使用しており、傘が閉じています。この種の効果で相手の「しこみばり/ふくみばり」を使用する場合、どちらの効果が解決されますか？",
+      "answer": "「しこみばり」が解決されます。傘アイコンを持つユキヒのカードはすべて、持ち主の傘カードを参照します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 61,
+      "cardSlug": null,
+      "question": "この種の効果で遠心を持つカードを選択した場合、そのカードを使用することはできますか？",
+      "answer": "この種の効果を使用したプレイヤーが遠心の条件を満たしていれば使用することができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 62,
+      "cardSlug": null,
+      "question": "サリヤを宿していないプレイヤーがこの種の効果でサリヤを宿しているプレイヤーの手札にある燃焼や騎動を持つカードを選んだ場合、どのような処理になりますか？",
+      "answer": "まずサリヤを宿していない場合マシンが存在しません。そのため燃焼を持つカードは使用ができません。騎動については行えないため何も発生しません。相手のカードを使用した場合は基本的にはこの種の効果を使用したプレイヤーの領域を参照することになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 63,
+      "cardSlug": "shikandoku",
+      "question": "「弛緩毒」を展開中のプレイヤーがこの種の効果で《攻撃》カードを選択し、使用することはできますか？",
+      "answer": "選択することはできますが、使用はできません。「弛緩毒」の効果によって《攻撃》カードの使用は禁止されています。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k16"
+    },
+    {
+      "id": 64,
+      "cardSlug": null,
+      "question": "私が行った攻撃に対して、相手がこの種の効果を持つカードで対応し、《攻撃》カードを使用してきました。それに対して対応は行えますか？",
+      "answer": "できません。基本的にはこの種の効果は使用したカードについても対応しているものと扱う記述を持ちます。対応している《攻撃》に対応することはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k17"
+    },
+    {
+      "id": 65,
+      "cardSlug": "happo-buri",
+      "question": "オーラが1以下の状態でこの効果を持つカードから「八方振り」を使用しました。【攻撃後】効果によって発生する攻撃に対応できますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k17"
+    },
+    {
+      "id": 66,
+      "cardSlug": "shingon",
+      "question": "《攻撃》に対応してこの効果を持つカードから「真言」を使用した際に、『対応として使用したならば』の条件は満たせますか？",
+      "answer": "いいえ、満たせません。カードの効果により対応していると扱われていたとしても、対応で使用してはいません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k17"
+    },
+    {
+      "id": 67,
+      "cardSlug": null,
+      "question": "対応でしか使用できないカードを、対応として使用されたこの効果を持つカードの効果によって使用することはできますか？",
+      "answer": "いいえ、できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k17"
+    },
+    {
+      "id": 68,
+      "cardSlug": null,
+      "question": "現在の間合がX-Yの範囲外です。間合制限(X-Y)を持つカードの使用時の効果以外の効果は適用されますか？",
+      "answer": "はい、されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k18"
+    },
+    {
+      "id": 69,
+      "cardSlug": null,
+      "question": "間合制限(X-Y)を持つカードを間合Yで使用したところ、潜水後退によって現在の間合が制限の範囲から外れました。カードの使用は失敗しますか?",
+      "answer": "いいえ、カードはそのまま解決されます。間合制限(X-Y)はあくまでカードの使用に関する制限であり、解決時には影響しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#k18"
+    },
+    {
+      "id": 70,
+      "cardSlug": "issen",
+      "question": "ライフが4の時に「一閃」を使用し、それの対応で攻撃を使用されてライフにダメージが入りライフが3になりました。その後「一閃」のダメージは+1/+0されますか？",
+      "answer": "されます。「一閃」のダメージを解決するときにライフが3以下になっているため、+1/+0の効果を受けます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01n2"
+    },
+    {
+      "id": 71,
+      "cardSlug": null,
+      "question": "ダストならびに私のオーラに一切の桜花結晶がない時に使用した場合、【破棄時】効果をすぐに得ることは可能ですか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01n6"
+    },
+    {
+      "id": 72,
+      "cardSlug": null,
+      "question": "【破棄時】効果で発生した攻撃への対応は可能ですか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01n6"
+    },
+    {
+      "id": 73,
+      "cardSlug": "hanron",
+      "question": "【破棄時】効果の攻撃に「反論」で対応しました。「反論」のダメージはどうなりますか？",
+      "answer": "1/-です。【破棄時】の解決中はその付与札の【展開中】効果は有効ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01n6"
+    },
+    {
+      "id": 74,
+      "cardSlug": "ritsudoukogeki",
+      "question": "「律動弧戟」、「Beta-Edge」など、効果によって発生する攻撃も「気炎万丈」の効果を受けますか？",
+      "answer": "効果によって発生した《攻撃》についてもそのカードがユリナのカードでないならば、「気炎万丈」の効果を受けます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01n7"
+    },
+    {
+      "id": 75,
+      "cardSlug": "kien-banjo",
+      "question": "アナザー版のユリナの《攻撃》は「気炎万丈」の効果を受けますか？",
+      "answer": "アナザー版のユリナについてもユリナのカードなので「気炎万丈」の効果は受けません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01n7"
+    },
+    {
+      "id": 76,
+      "cardSlug": null,
+      "question": "対応した攻撃のオーラへのダメージが0となり、ダメージを受けなかった場合、その攻撃の【攻撃後】効果は誘発しますか？",
+      "answer": "はい、します。《攻撃》そのものは失敗していません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01s2"
+    },
+    {
+      "id": 77,
+      "cardSlug": null,
+      "question": "ライフが3から2になったときに未使用に戻りますか？",
+      "answer": "戻りません。ライフが3以下の状態から変化していないため即再起の条件を満たしません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01s3"
+    },
+    {
+      "id": 78,
+      "cardSlug": null,
+      "question": "対応によってライフが3以下になりましたが、どうなりますか？",
+      "answer": "ダメージが+0/+2され、2/3になります。また対応不可を持ちますが、すでに対応されているため特に意味はありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a1n1"
+    },
+    {
+      "id": 79,
+      "cardSlug": "kanshakudama",
+      "question": "相手が自身のターンに「癇癪玉」を使用しました。私は次のターン集中力を得られますか？",
+      "answer": "はい。開始フェイズは、集中力の獲得→付与札から桜花結晶を落とすという順で行われます。そのため集中力を得る時は「癇癪玉」は破棄されていません。その後「癇癪玉」が破棄されて畏縮するため、それ以降に集中力を得る代わりに畏縮が解除されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a1n6"
+    },
+    {
+      "id": 80,
+      "cardSlug": null,
+      "question": "【攻撃後】効果で選べる基本動作が無い場合どうなりますか？",
+      "answer": "あなたも相手も基本動作を行いません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a2n2"
+    },
+    {
+      "id": 81,
+      "cardSlug": null,
+      "question": "【攻撃後】効果で追加基本動作を選択できますか？",
+      "answer": "できます。その場合相手は同じ追加基本動作を選択可能な状態ならその基本動作を行えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a2n2"
+    },
+    {
+      "id": 82,
+      "cardSlug": null,
+      "question": "【攻撃後】効果で宿しを行うことを選び、凍結を解除しました。相手はどうなりますか？",
+      "answer": "凍結していないならば、通常の基本動作《宿し》を行います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a2n2"
+    },
+    {
+      "id": 83,
+      "cardSlug": null,
+      "question": "ダストが0です。【展開時】効果で上の効果を選択して宿しを行えますか？",
+      "answer": "行えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a2n7"
+    },
+    {
+      "id": 84,
+      "cardSlug": "aun",
+      "question": "「阿吽」を展開中に、相手が《攻撃》のダメージを「無音壁」の上の桜花結晶で受けました。【展開中】効果は発生しますか？",
+      "answer": "はい、相手のオーラが《攻撃》により変化したため発生します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a2n7"
+    },
+    {
+      "id": 85,
+      "cardSlug": "uranami-arashi",
+      "question": "「浦波嵐」のダメージによってこのカードの【展開中】効果が発生しました。上の効果で基本動作を行えますか？",
+      "answer": "できます。「浦波嵐」の《攻撃》の解決が終了した際に「阿吽」の効果が入れ子解決によって処理されます。このときまだ「浦波嵐」のカードとしての解決は終了していませんので終端は適用されていません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a2n7"
+    },
+    {
+      "id": 86,
+      "cardSlug": "fuumatenkai",
+      "question": "「風魔纏廻」が使用済でフレアが3つある状態でこのカードを使用しました。どうなりますか？",
+      "answer": "消費として支払われるフレアは2つですが、ダメージや【攻撃後】効果のXは3として解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m01a2s1"
+    },
+    {
+      "id": 87,
+      "cardSlug": null,
+      "question": "オーラに桜花結晶が1つある状態で使用しましたが、相手の対応によりオーラに桜花結晶が1つ加えられました。【攻撃後】効果により《攻撃》は発生しますか？",
+      "answer": "いいえ。【攻撃後】効果を解決する時点で、八相の条件を満たしていないため《攻撃》は発生しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02n1"
+    },
+    {
+      "id": 88,
+      "cardSlug": null,
+      "question": "では逆に、オーラに桜花結晶が2つ以上ある状態で使用し、相手の対応によりオーラの桜花結晶が1つ以下になりました。【攻撃後】効果により《攻撃》は発生しますか？",
+      "answer": "はい、発生します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02n1"
+    },
+    {
+      "id": 89,
+      "cardSlug": "mikiri",
+      "question": "オーラが1以下の時、相手の行った対応不可を持つ《攻撃》に「見切り」を使用することはできますか？",
+      "answer": "対応不可に対しては「見切り」でも割り込むことはできません。「見切り」はオーラが1以下のときに《対応》を持つものとして扱う効果であるため、他の《対応》カードと同様に処理します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02n4"
+    },
+    {
+      "id": 90,
+      "cardSlug": null,
+      "question": "間合に空きがないとき、このカードから桜花結晶が移動するならどうなりますか？",
+      "answer": "移動せずカードの上に留まります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02n5"
+    },
+    {
+      "id": 91,
+      "cardSlug": "rifurekuta",
+      "question": "相手が「りふれくた」を展開しており、このカードと「圧気」の上の桜花結晶が同時に0になり、「圧気」の破棄を先に解決しました。このカードの【破棄時】効果はどうなりますか？",
+      "answer": "攻撃は打ち消されますが、ダストから間合への桜花結晶の移動はそのまま行われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02n6"
+    },
+    {
+      "id": 92,
+      "cardSlug": "muonheki",
+      "question": "オーラに桜花結晶が1つ、「無音壁」の上に桜花結晶が2つあります。与えられた3/1のダメージをオーラで受けることを選べますか？",
+      "answer": "はい、可能です。そしてオーラの桜花結晶と「無音壁」の上の桜花結晶は全てダストへと送られ、「無音壁」は捨て札になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02n7"
+    },
+    {
+      "id": 93,
+      "cardSlug": "miyabiuchi",
+      "question": "それぞれの《攻撃》は「雅打ち」により打ち消せますか？",
+      "answer": "はい、可能です。カードの効果により生成された《攻撃》は切札ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02s1"
+    },
+    {
+      "id": 94,
+      "cardSlug": "ritsudoukogeki",
+      "question": "「律動弧戟」の《攻撃》に対応で「浦波嵐」を使用した場合、その効果を受けるのはどの《攻撃》になりますか？",
+      "answer": "どの《攻撃》に対応するかをあなたが選び、その《攻撃》が効果を受けます。例えば、最初の《攻撃》に対応して「浦波嵐」を使用した場合は、その影響を受けるのは最初の《攻撃》のみとなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02s1"
+    },
+    {
+      "id": 95,
+      "cardSlug": "ritsudoukogeki",
+      "question": "では「律動弧戟」の2回目や3回目の《攻撃》に対応で「浦波嵐」を使用することはできますか？",
+      "answer": "はい、できます。それぞれの《攻撃》に対して対応を行うことができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02s1"
+    },
+    {
+      "id": 96,
+      "cardSlug": "ritsudoukogeki",
+      "question": "「律動弧戟」を適正距離外(間合1や6)で使用した場合すべての《攻撃》が失敗しますが、その《攻撃》に対して対応を行うことはできますか？",
+      "answer": "いいえ、できません。『攻撃を行う』と記述された効果による《攻撃》の適正距離が現在の間合とあっていない場合、その《攻撃》は不正なものとして消去されます。そのため対応するタイミングはありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02s1"
+    },
+    {
+      "id": 97,
+      "cardSlug": "muonheki",
+      "question": "相手の「無音壁」にある桜花結晶によって消費は少なくなりますか？",
+      "answer": "消費は少なくなりません。「無音壁」にある桜花結晶はオーラではないため「響鳴共振」の消費には影響しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02s2"
+    },
+    {
+      "id": 98,
+      "cardSlug": "tobikage",
+      "question": "「鳶影」の効果によって使用された「鋼糸」に対応して「氷雨細音の果ての果て」を使用することはできますか？",
+      "answer": "いいえ、できません。「氷雨細音の果ての果て」は切札の《攻撃》カードにのみ対応できます。「鳶影」から使用した《攻撃》は切札ではないため使用することができません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02s4"
+    },
+    {
+      "id": 99,
+      "cardSlug": "hisamesainenohatenohate",
+      "question": "「氷雨細音の果ての果て」は「律動弧戟」の効果で発生する《攻撃》や「熊介」の【攻撃後】効果による《攻撃》に対応で使用することはできますか？",
+      "answer": "いいえ、できません。「律動弧戟」の効果で発生する《攻撃》や「熊介」の【攻撃後】効果による《攻撃》は切札ではないため「氷雨細音の果ての果て」を使用することができません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02s4"
+    },
+    {
+      "id": 100,
+      "cardSlug": "nijuusoudansouhyoumei",
+      "question": "「二重奏：弾奏氷瞑」が使用済です。このカードのダメージはどうなりますか？",
+      "answer": "3/1になります。\nこのカードはトコヨのカードでもあるため、他のメガミのカードです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n3"
+    },
+    {
+      "id": 101,
+      "cardSlug": "nijuusousuidanyoumei",
+      "question": "「二重奏：吹弾陽明」が使用済の状態でこのカードを使用しました。「使用済」効果は解決されますか？",
+      "answer": "はい。このカードはサイネのカードでもあるため、他のメガミのカードです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n3"
+    },
+    {
+      "id": 102,
+      "cardSlug": null,
+      "question": "サイネを宿しており、トコヨを宿していません。集中力が2、オーラが2の状態でこのカードを使用しました。2つ目の【攻撃後】効果の条件を満たしますか？",
+      "answer": "満たします。\nトコヨを宿していなくても境地の条件は有効です。\n同様にトコヨを宿していてサイネを宿していなかった場合でも八相の条件が有効です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n3"
+    },
+    {
+      "id": 103,
+      "cardSlug": "bansou",
+      "question": "「伴奏」が展開中でオーラが2です。《攻撃》を受けたので他のメガミの切札で対応しました。【展開中】効果によって-1/+0されますか？",
+      "answer": "されません。各ターン最初の《攻撃》が行われた時点で条件を満たしている必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n6"
+    },
+    {
+      "id": 104,
+      "cardSlug": "bansou",
+      "question": "「伴奏」を使用したときにサイネの切札が使用済ではありませんでした。その後サイネの切札が使用済になったなら、切札の消費は少なくなりますか？",
+      "answer": "なりません。\n【展開時/破棄時】効果が解決されたときにサイネの切札が使用済である必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n6"
+    },
+    {
+      "id": 105,
+      "cardSlug": "bansou",
+      "question": "サイネの切札が使用済で、開始フェイズに「伴奏」を破棄しました。メインフェイズに再び「伴奏」を展開した場合、切札の消費はどうなりますか？",
+      "answer": "-2されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n6"
+    },
+    {
+      "id": 106,
+      "cardSlug": null,
+      "question": "《攻撃》を行ったターンにこのカードを使用できますか？",
+      "answer": "使用できます。\n「《攻撃》を行えない」という効果はこのカードの使用後のみに適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1s2"
+    },
+    {
+      "id": 107,
+      "cardSlug": null,
+      "question": "このカードを使用した後に《攻撃》カードを使用できますか？",
+      "answer": "使用できません。\n「《攻撃》を行えない」という効果が適用されている場合《攻撃》カードの使用も行えません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1s2"
+    },
+    {
+      "id": 108,
+      "cardSlug": "ritsudoukogeki",
+      "question": "このカードを使用したターンに「律動弧戟」を使用しました。どうなりますか？",
+      "answer": "一切の《攻撃》が行われません。《攻撃》ができない場合、効果による《攻撃》も行えません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1s2"
+    },
+    {
+      "id": 109,
+      "cardSlug": null,
+      "question": "『この《攻撃》が行われた時』とはいつですか？",
+      "answer": "《攻撃》の解決が開始された時です。より細かくは追加コストの支払い・潜水の解決後で、対応の前です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a2n2"
+    },
+    {
+      "id": 110,
+      "cardSlug": "muonheki",
+      "question": "相手のオーラが1で、「無音壁」を展開しています。「裏斬り」による《攻撃》のダメージは入れ替わりますか？",
+      "answer": "はい、入れ替わります。 《攻撃》を行った段階では「無音壁」の上の桜花結晶はオーラに数えられません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a2n2"
+    },
+    {
+      "id": 111,
+      "cardSlug": "ikyouheki",
+      "question": "「遺響壁」の展開中に《攻撃》を行ったところ、それへの対応によって「遺響壁」が破棄されました。「遺響壁」の【破棄時】効果は今行っている《攻撃》に影響しますか？",
+      "answer": "しません。このターンあなたが次に《攻撃》を行う際に適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a2n7"
+    },
+    {
+      "id": 112,
+      "cardSlug": "furubasuto",
+      "question": "「フルバースト」や「クリムゾンゼロ」に「絶唱絶華」で対応した場合、どうなりますか？",
+      "answer": "『両方のダメージを受ける』はオーラとライフ両方のダメージを選んだものと扱うため、《攻撃》の解決後にオーラが0なら現在のフェイズが終了されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a2s3"
+    },
+    {
+      "id": 113,
+      "cardSlug": "uranami-arashi",
+      "question": "オーラが0の時に「浦波嵐」に「絶唱絶華」で対応した場合、どうなりますか？",
+      "answer": "オーラへのダメージが選ばれ、《攻撃》の解決後にオーラが0であるため、現在のフェイズが終了されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a2s3"
+    },
+    {
+      "id": 114,
+      "cardSlug": "yoribana",
+      "question": "オーラが2以下の時に「寄花」の【破棄時】による《攻撃》に「絶唱絶華」で対応し、オーラダメージを選んだ場合、どうなりますか？",
+      "answer": "《攻撃》のダメージを解決した時点でオーラが0でなくても、【攻撃後】効果の解決後にオーラが0なら現在のフェイズが終了されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a2s3"
+    },
+    {
+      "id": 115,
+      "cardSlug": null,
+      "question": "手札を1枚伏せ札にして、基本動作を行いました。それはカードを使用した枚数に含まれますか？",
+      "answer": "いいえ、含まれません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03sp"
+    },
+    {
+      "id": 116,
+      "cardSlug": null,
+      "question": "山札を再構成するに際して、設置を持つカードを使用しました。それはカードを使用した枚数に含まれますか？",
+      "answer": "はい、含まれます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03sp"
+    },
+    {
+      "id": 117,
+      "cardSlug": null,
+      "question": "使用した《攻撃》カードによる攻撃が打ち消されました。それはカードを使用した枚数に含まれますか？",
+      "answer": "はい、含まれます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03sp"
+    },
+    {
+      "id": 118,
+      "cardSlug": null,
+      "question": "カードを使用する効果を持つカードでカードを使用した場合、合計で2枚分のカードを使用したと数えますか？",
+      "answer": "はい、数えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03sp"
+    },
+    {
+      "id": 119,
+      "cardSlug": "shuto",
+      "question": "連火を持つカードを3枚目（例えば、「シュート」「バックステップ」「ラピッドファイア」の順で使う）に使用すれば、連火の効果を得られるということでよいですか？",
+      "answer": "はい、その通りです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03sp"
+    },
+    {
+      "id": 120,
+      "cardSlug": "dorendebiru",
+      "question": "「どれーんでびる」の【使用済】効果を使用した場合、連火の使用されたカードの枚数として数えられますか？",
+      "answer": "はい、連火の使用枚数として数えられます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03sp"
+    },
+    {
+      "id": 121,
+      "cardSlug": "rikoiruban",
+      "question": "私のライフが1のときに「マグナムカノン」を使用し相手のライフを0にした場合、勝敗はどのようになりますか？",
+      "answer": "「マグナムカノン」のダメージにより相手のライフが0になった瞬間に勝敗判定となり勝利します。これは【攻撃後】効果の解決前に行われるためあなたのライフが0になることはありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03n3"
+    },
+    {
+      "id": 122,
+      "cardSlug": "furubasuto",
+      "question": "相手のオーラが1、ライフが4の時に「フルバースト」を使用しました。この場合、相手へのダメージはどのようになるのでしょうか？",
+      "answer": "オーラへのダメージ、ライフへのダメージはそれぞれ別々に処理されます。そのためこの場合は相手のオーラが0、ライフが3になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03n4"
+    },
+    {
+      "id": 123,
+      "cardSlug": "bakkudorafuto",
+      "question": "連火を満たした「バックドラフト」の次に灰塵を満たしていない状態で「円月」を使用しました。その対応でダストが12以上になり、灰塵を満たした場合、「円月」のダメージはどうなりますか？",
+      "answer": "オーラへのダメージが-になったため、「バックドラフト」のダメージ修正は消え、-/2になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03n6"
+    },
+    {
+      "id": 124,
+      "cardSlug": "bakkudorafuto",
+      "question": "連火を満たした「バックドラフト」の次にオーラへのダメージが-である他のメガミの《攻撃》を行い、その次にさらに他のメガミの《攻撃》を行った場合、それに「バックドラフト」のダメージ修正は適用されますか？",
+      "answer": "はい、されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03n6"
+    },
+    {
+      "id": 125,
+      "cardSlug": null,
+      "question": "手札が1枚で終了フェイズに入り、何らかの方法で手札が0枚になったらどうなりますか？",
+      "answer": "カードを1枚引けます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03n7"
+    },
+    {
+      "id": 126,
+      "cardSlug": null,
+      "question": "毒が手札にある場合、効果はありますか？",
+      "answer": "手札にカードがあるため、使用しても特に効果はありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03a1n5"
+    },
+    {
+      "id": 127,
+      "cardSlug": null,
+      "question": "超克を持ちませんが、間合0でのダメージはどのようになりますか？",
+      "answer": "5/8になります。超克を持たない場合、オーラダメージのみ上限を持ちます。ライフダメージは超克を持たなくても6以上になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m03a1s2"
+    },
+    {
+      "id": 128,
+      "cardSlug": null,
+      "question": "オーラに一切の桜花結晶がない時に、オーラから間合に動かす方の効果を選択できますか？",
+      "answer": "はい、可能です。その場合、処理としては何も起こらないことになります。もちろん、もう一方の選択肢についても同様のことが言えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04n4"
+    },
+    {
+      "id": 129,
+      "cardSlug": null,
+      "question": "捨て札から1枚と伏せ札から1枚選んで戻すことはできますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04n5"
+    },
+    {
+      "id": 130,
+      "cardSlug": "kanamegaeshi",
+      "question": "「要返し」で山札の底に置くカードの順番は相手に分かるように戻す必要はありますか？",
+      "answer": "いいえ、どの順番で戻したかを相手に明示する必要はありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04n5"
+    },
+    {
+      "id": 131,
+      "cardSlug": null,
+      "question": "相手の伏せ札や捨て札を山札に戻せますか？",
+      "answer": "いいえ、できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04n5"
+    },
+    {
+      "id": 132,
+      "cardSlug": "kazabutai",
+      "question": "「風舞台」を展開中に相手の《攻撃》をオーラで受け風舞台の破棄時に間合へ移動させるオーラがない場合はどのような扱いになりますか？",
+      "answer": "その場合、何も起こりません。桜花結晶の移動は可能な限り行います。オーラがない場合は移動させる桜花結晶が存在しないため、間合への移動は行われません。オーラが1つしかない場合は、オーラから間合に1つだけ移動させることになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04n6"
+    },
+    {
+      "id": 133,
+      "cardSlug": "harebutai",
+      "question": "畏縮状態で「晴舞台」を使用しました。集中力は2になりますか？それとも畏縮が解除されるだけですか？",
+      "answer": "畏縮状態のまま集中力が2になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04n7"
+    },
+    {
+      "id": 134,
+      "cardSlug": null,
+      "question": "相手が《攻撃》でないカード2枚を持っている場合、【攻撃後】で捨てるカードを選ぶのはどちらですか？",
+      "answer": "相手が選んで捨て札にします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04s3"
+    },
+    {
+      "id": 135,
+      "cardSlug": "tokoyonotsuki",
+      "question": "畏縮状態で「常世ノ月」を使用しました。集中力は2になりますか？それとも畏縮が解除されるだけですか？",
+      "answer": "畏縮状態のまま集中力が2になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04s4"
+    },
+    {
+      "id": 136,
+      "cardSlug": null,
+      "question": "対応によって他のメガミの切札が使用済でも集中力が2でもなくなった場合、【攻撃後】効果で山札の上に戻りますか？",
+      "answer": "【攻撃後】効果の解決時に条件を満たしていないため、山札の上には戻りません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a1n1"
+    },
+    {
+      "id": 137,
+      "cardSlug": null,
+      "question": "集中力を支払ったターンにこのカードを使用できますか。",
+      "answer": "使用できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a1s2"
+    },
+    {
+      "id": 138,
+      "cardSlug": "gassou",
+      "question": "このカードが使用済の状態で、「合奏」を使用しました。どういう順番で解決しますか？",
+      "answer": "「二重奏：吹弾陽明」の【使用済】効果を先に解決し、その後「合奏」が解決されます。\nその結果として「合奏」の適正距離から外れた場合は、「合奏」の《攻撃》が失敗します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a1s2"
+    },
+    {
+      "id": 139,
+      "cardSlug": "mikiri",
+      "question": "このカードが使用済の状態で、「見切り」で対応しました。【使用済】効果の条件を満たしますか？",
+      "answer": "いいえ、満たしません。《対応》を持つかのように使用できるカードは《対応》カードではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a1s2"
+    },
+    {
+      "id": 140,
+      "cardSlug": null,
+      "question": "『ダメージはあなたが選ぶ』とはどういうことですか？",
+      "answer": "この《攻撃》によるダメージの解決において、オーラへのダメージを受けるかライフへのダメージを受けるかの選択を、ダメージを受けるプレイヤーの代わりにあなたが行います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a2n3"
+    },
+    {
+      "id": 141,
+      "cardSlug": null,
+      "question": "相手のオーラが1で、相手の集中力が0です。私はオーラへダメージを与えることを選べますか？",
+      "answer": "いいえ、選べません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a2n3"
+    },
+    {
+      "id": 142,
+      "cardSlug": "kiben",
+      "question": "「詭弁」により相手の「要返し」を使用しました。「徒寄ノ八重桜」によりオーラの上限は８と扱われますか？",
+      "answer": "いいえ、扱われません。『あなたのカード』にのみ適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a2s3"
+    },
+    {
+      "id": 143,
+      "cardSlug": "kiben",
+      "question": "相手が「詭弁」により私の「誘導」を使用しました。「徒寄ノ八重桜」によりオーラの上限は８として扱われますか？",
+      "answer": "はい、扱われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a2s3"
+    },
+    {
+      "id": 144,
+      "cardSlug": "retarurera",
+      "question": "私のオーラの桜花結晶と凍結トークンの合計値が5以上のときに相手が「レタルレラ」を使用しました。どうなりますか？",
+      "answer": "対応としての使用なら打ち消しが行われ、そうでないなら何も起きません。テキストは上から解決され、最初の「相手のオーラに空きが無いならば」の時点でのオーラの上限は5なため、その下の矢印効果は解決されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a2s3"
+    },
+    {
+      "id": 145,
+      "cardSlug": "aganai",
+      "question": "私が共鳴し、「あがない」の効果を解決しました。「徒寄ノ八重桜」により私のオーラの上限は8と扱われますか？",
+      "answer": "運命カードはカードなため、オーラの上限は8と扱われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a2s3"
+    },
+    {
+      "id": 146,
+      "cardSlug": "aganai",
+      "question": "相手が共鳴し、「あがない」の効果を解決しました。「徒寄ノ八重桜」により私のオーラの上限は8と扱われますか？",
+      "answer": "相手による共鳴は、相手のカードの効果なため、あなたのオーラの上限は5のままです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a2s3"
+    },
+    {
+      "id": 147,
+      "cardSlug": null,
+      "question": "設置を持つカードを手札から普通に使うことは可能ですか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05sp"
+    },
+    {
+      "id": 148,
+      "cardSlug": null,
+      "question": "開始フェイズに山札を再構成し、それに際して設置を持つカードを使用しました。そのターンのメインフェイズに全力行動を選び、《全力》を持つカードを使用できますか？",
+      "answer": "はい、可能です。メインフェイズに標準行動か全力行動のどちらを選ぶかが、開始フェイズの内容により決められることはありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05sp"
+    },
+    {
+      "id": 149,
+      "cardSlug": "koushi",
+      "question": "設置を持つカードの使用は山札の再構成の直前に行うとありますが、それはライフに1のダメージが与えられるより前ですか、後ですか？　例えば、私のライフが1で相手のライフが2の時、設置した「鋼糸」で相手のライフにダメージを与えれば勝利できますか？",
+      "answer": "前です。山札の再構成によるライフへのダメージは、コストではなく効果の一部と考えてください。例についても、お察しの通り勝利できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05sp"
+    },
+    {
+      "id": 150,
+      "cardSlug": "hanron",
+      "question": "設置により使用された《攻撃》カードに対応することはできますか？また、それが「反論」かつ山札が0枚ならば焦燥は発生しますか？",
+      "answer": "はい、可能です。そして焦燥も発生します。なぜなら設置が誘発している時点では山札の再構成は行われておらず、山札は0枚であるためです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05sp"
+    },
+    {
+      "id": 151,
+      "cardSlug": "chitosenotori",
+      "question": "「千歳ノ鳥」や「びっくごーれむ」などの効果で山札を再構成する場合でも、設置を持つカードは使用できますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05sp"
+    },
+    {
+      "id": 152,
+      "cardSlug": null,
+      "question": "伏せ札から使用した場合、攻撃後に相手を畏縮させないことを選べますか？",
+      "answer": "いいえ、必ず相手を畏縮させなければなりません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05n2"
+    },
+    {
+      "id": 153,
+      "cardSlug": "koushi",
+      "question": "開始フェイズで設置から「鋼糸」を使用し、対応で「浦波嵐」によりオーラに0ダメージが入りました。このターンのメインフェイズで「斬撃乱舞」を使用した場合ダメージはどうなりますか？",
+      "answer": "オーラへ0ダメージが与えられているため、4/3となります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05n4"
+    },
+    {
+      "id": 154,
+      "cardSlug": null,
+      "question": "相手のオーラに一切の桜花結晶がない時に、相手のオーラから相手のフレアに動かす方の効果を選択できますか？",
+      "answer": "はい、可能です。その場合、処理としては何も起こらないことになります。もちろん、もう一方の選択肢についても同様のことが言えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05n6"
+    },
+    {
+      "id": 155,
+      "cardSlug": null,
+      "question": "ダストならびに私のオーラに一切の桜花結晶がない時に使用した場合、【破棄時】効果をすぐに得ることは可能ですか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05n7"
+    },
+    {
+      "id": 156,
+      "cardSlug": null,
+      "question": "【攻撃後】効果で発生した攻撃への対応は可能ですか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s1"
+    },
+    {
+      "id": 157,
+      "cardSlug": "miyabiuchi",
+      "question": "それは「雅打ち」で対応すれば打ち消せますか？",
+      "answer": "はい。【攻撃後】効果で生成された攻撃は切札ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s1"
+    },
+    {
+      "id": 158,
       "cardSlug": "kuonnohana",
-      "question": "《久遠ノ花》を構えていましたが、相手が《鐘鳴らし》で対応不可を付与した攻撃をしてきました。打てますか？",
-      "answer": "《対応不可》を持つ攻撃に対しては対応タイミング自体が発生しないため、フレアが5以上あっても《久遠ノ花》を使用できません（※暫定サンプル裁定）。",
-      "sourceUrl": "https://furuyoni.sekiseiro.com/"
+      "question": "フレアに2個の桜花結晶がある時に使用されました。相手の伏せ札は6枚です。切札からの攻撃と、【攻撃後】効果による攻撃2回を受け、フレアが5になりました。その後、3回目の【攻撃後】効果による攻撃を「久遠ノ花」で打ち消すことはできますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s1"
+    },
+    {
+      "id": 159,
+      "cardSlug": null,
+      "question": "そのようにして打ち消した場合、残る3枚の【攻撃後】効果による攻撃はどうなりますか？",
+      "answer": "そのまま発生し、あなたにダメージを与えます。「熊介」そのものが打ち消されたわけではありませんので、【攻撃後】効果は変わらず有効であるためです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s1"
+    },
+    {
+      "id": 160,
+      "cardSlug": "uranami-arashi",
+      "question": "「浦波嵐」で「熊介」に対応した場合、【攻撃後】効果で発生する攻撃は2/2ですか？　0/2ですか？",
+      "answer": "2/2です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s1"
+    },
+    {
+      "id": 161,
+      "cardSlug": "kumasuke",
+      "question": "現在の間合が4の状態で使用された「熊介」の【攻撃後】効果により、2/2の攻撃が3回発生しました。そのうちの1回目を「詩舞」で対応し、現在の間合が5になりました。3回の追加攻撃はどうなりますか？",
+      "answer": "いずれも発生はしますが、適正距離から外れていますので失敗となります。結果、あなたは追加の攻撃からはダメージを受けません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s1"
+    },
+    {
+      "id": 162,
+      "cardSlug": null,
+      "question": "一度使用したら、山札の再構成を行う度に＜伏せ札＞から設置を持つ《攻撃》でないカードを追加で1枚使用できますか？",
+      "answer": "はい、「虚魚」は一度使用したらそれ以降(未使用に戻らない限り)、山札の再構成を行う度に伏せ札から設置を持つ《攻撃》でないカードを(ルールによる設置を持つカードの使用に追加して)1枚使用できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s3"
+    },
+    {
+      "id": 163,
+      "cardSlug": "urouo",
+      "question": "ルールによる設置を持つカードの使用と「虚魚」による設置を持つカードの使用はこの順でなければいけませんか？",
+      "answer": "いいえ、先に「虚魚」によるカードの使用を行っても構いません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s3"
+    },
+    {
+      "id": 164,
+      "cardSlug": "kagebishi",
+      "question": "山札の再構成の際、ルールによる設置で「影菱」を使用しました。その後「虚魚」の効果で「忍歩」を使用し、その効果で「鋼糸」を使用できますか？",
+      "answer": "はい、可能です。「虚魚」の効果で使用しているのは《攻撃》カードではない「忍歩」なので問題ありません。そこから《攻撃》カードを使用することは禁止されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05s3"
+    },
+    {
+      "id": 165,
+      "cardSlug": null,
+      "question": "手札へ戻す効果と手札上限の調整はどちらが先ですか？",
+      "answer": "手札へ戻す効果が先となります。手札へ戻した結果手札が3枚以上あるなら、2枚になるように伏せ札にする必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a1n2"
+    },
+    {
+      "id": 166,
+      "cardSlug": "kamishironoe",
+      "question": "「神渉装置：枢式」で相手の「神代枝」を使用しました。「最後の結晶」は得られますか？",
+      "answer": "あなたが「第三章」オボロを宿しているならば、あなたの追加札にある「最後の結晶」を得られます。そうでないならば、得られません。どちらの場合でも「神代枝」は取り除かれます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a1s4"
+    },
+    {
+      "id": 167,
+      "cardSlug": null,
+      "question": "ゲーム外の桜花結晶を既に4つ使っており、基本セット付属のものでは足りません。ゲーム外から桜花結晶を得ることは可能ですか？",
+      "answer": "はい、可能です。ゲーム外の桜花結晶は無限にあるものとして扱います。トークンが足りない場合はコイン等他の物で代用してください。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a1s4"
+    },
+    {
+      "id": 168,
+      "cardSlug": null,
+      "question": "デジ設置を持つパーツが組み立てられていません。山札の再構成を置換することはできますか？",
+      "answer": "できません。山札の再構成を置換するためにはデジ設置を持つパーツが組み立てられている必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a2sp"
+    },
+    {
+      "id": 169,
+      "cardSlug": null,
+      "question": "デジ設置を持つパーツが組み立てられています。しかし組み立てられているパーツに現在の間合と適正距離が合うパーツがありません。山札の再構成を置換することは出来ますか？",
+      "answer": "できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a2sp"
+    },
+    {
+      "id": 170,
+      "cardSlug": "chitosenotori",
+      "question": "「千歳ノ鳥」の【攻撃後】効果で山札を再構成しようとしています。これを置換してデジ設置を持つ《攻撃》を行なえますか？",
+      "answer": "できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a2sp"
+    },
+    {
+      "id": 171,
+      "cardSlug": "horokunai",
+      "question": "「ホロ苦無」を使用し、その《攻撃》が打ち消されました。この「ホロ苦無」を＜捨て札＞に移動させる代わりに＜伏せ札＞にできますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a2n1"
+    },
+    {
+      "id": 172,
+      "cardSlug": null,
+      "question": "山札の再構成をする際、設置によるカードの使用とこのカードの【使用済】効果はどの順で処理しますか？",
+      "answer": "ターンプレイヤーが選択します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a2s3"
+    },
+    {
+      "id": 173,
+      "cardSlug": null,
+      "question": "組み立てられているパーツが0個です。【使用済】効果で1つ以下になるように解体したとみなせますか？",
+      "answer": "はい、みなせます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a2s3"
+    },
+    {
+      "id": 174,
+      "cardSlug": "ritsudoukogeki",
+      "question": "「律動弧戟」の1つ目の《攻撃》によってライフが0になり「最後の結晶」を使用しました。残りの《攻撃》はどうなりますか？",
+      "answer": "そのまま残りの《攻撃》が解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a1s4ex1"
+    },
+    {
+      "id": 175,
+      "cardSlug": "saigonokesshou",
+      "question": "「神渉装置：枢式」によって「最後の結晶」が使用済にされました。その後最初に敗北をしたときに使用できますか？",
+      "answer": "できます。「最後の結晶」の【常時】効果は使用済であるかどうかの条件を見ていません。使用済であってもそのゲーム中に最初に敗北した時に【常時】効果によって使用できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a1s4ex1"
+    },
+    {
+      "id": 176,
+      "cardSlug": "shinrabanshou",
+      "question": "「森羅判証」などの効果によって敗北した場合でも「最後の結晶」を使用できますか？",
+      "answer": "できます。それが最初に敗北をしているならばどのような条件で敗北したかは問いません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a1s4ex1"
+    },
+    {
+      "id": 177,
+      "cardSlug": "yamikurachikagenoikirumichi",
+      "question": "「闇昏千影の生きる道」などの効果によって相手が勝利した場合でも「最後の結晶」を使用できますか？",
+      "answer": "できません。『勝利する』効果による敗北に効果を適用することはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a1s4ex1"
+    },
+    {
+      "id": 178,
+      "cardSlug": null,
+      "question": "使用する際に手札が0枚だった場合どうなりますか？",
+      "answer": "手札を1枚伏せ札にすることには失敗しますが、それ以外の効果は通常通り解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m05a1s4ex1"
+    },
+    {
+      "id": 179,
+      "cardSlug": "inyou",
+      "question": "ユキヒを宿していないプレイヤーが「引用」等で相手の傘アイコンを持つユキヒのカードを使用する場合、そのカードの効果はどのようになりますか？",
+      "answer": "相手の傘の状態を参照します。傘アイコンはカードの持ち主のものを参照するため、あなたがユキヒを宿していたとしても「引用」などで使用する場合は相手の傘の状態を参照します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06sp"
+    },
+    {
+      "id": 180,
+      "cardSlug": "gurangariba",
+      "question": "ユキヒを宿していないプレイヤーが、自身が保有者であるユキヒのカードを使用する場合、そのカードの効果はどのようになりますか？(「ぐらんがりばー」などで発生)",
+      "answer": "そのカードはテキストを持たないものとして扱われます。また、《攻撃》カードであるなら、オーラへのダメージとライフへのダメージは0であり、適正距離を持ちません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06sp"
+    },
+    {
+      "id": 181,
+      "cardSlug": null,
+      "question": "ユキヒを宿していた際の終了フェイズに手札が3枚以上だった場合、傘の開閉と手札を2枚にする処理の順番はどちらが先に行われますか？",
+      "answer": "傘の開閉は手札を2枚にするよりも先に行われます。終了フェイズに行う処理は手札の調整が最後に行われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06sp"
+    },
+    {
+      "id": 182,
+      "cardSlug": "furimawashi-tsukisashi",
+      "question": "傘を閉じている状態で「ふりまわし/つきさし」を使用しました。相手のオーラが4以下の場合、相手へのダメージはどのようになりますか？",
+      "answer": "可能な限りオーラからダストへ送ります。ダメージの一方が「-」の場合、必ずもう一方のダメージが選ばれます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06n4"
+    },
+    {
+      "id": 183,
+      "cardSlug": "kasamawashi",
+      "question": "終了フェイズに行った傘の開閉に際しても、「かさまわし」を公開して効果を得ることができますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06n5"
+    },
+    {
+      "id": 184,
+      "cardSlug": "kasamawashi",
+      "question": "「かさまわし」を使用して行った傘の開閉に際しても、「かさまわし」を公開して効果を得ることができますか？",
+      "answer": "いいえ、できません。傘を開閉する時点では「かさまわし」は＜使用中＞領域にあるため、『手札から公開』を行えません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06n5"
+    },
+    {
+      "id": 185,
+      "cardSlug": "kiben",
+      "question": "「詭弁」で相手の「えんむすび」を使用したらどうなりますか？",
+      "answer": "傘の開閉の情報を持たないため、書かれている通りの効果が解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06n7"
+    },
+    {
+      "id": 186,
+      "cardSlug": null,
+      "question": "傘が開いていたとしても、0/0の攻撃として使用できますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06s1"
+    },
+    {
+      "id": 187,
+      "cardSlug": null,
+      "question": "傘が閉じていたとしても、0/0の攻撃として使用できますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06s2"
+    },
+    {
+      "id": 188,
+      "cardSlug": "dororiura",
+      "question": "「どろりうら」を展開している状態で、私のターンで最初の《攻撃》の解決中に私の傘を開閉しました。どうなりますか？",
+      "answer": "その場合、傘の状態に合わせて【展開中】効果が変化します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06s3"
+    },
+    {
+      "id": 189,
+      "cardSlug": null,
+      "question": "付与札が複数存在する場合、それらの上の桜花結晶を合計して数えるということですか？",
+      "answer": "はい、その通りです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06a1n2"
+    },
+    {
+      "id": 190,
+      "cardSlug": "miobikikouro",
+      "question": "傘が開いている状態で、開始フェイズに「ミオビキ航路」や設置等でカードを使用した場合、【攻撃後】効果によって捨て札にある他のメガミのカードを使用できますか？",
+      "answer": "いいえ、使用できません。開始フェイズにカードを使用しています。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06a1n4"
+    },
+    {
+      "id": 191,
+      "cardSlug": "hirariori",
+      "question": "傘が閉じている状態で、他のメガミのカードを使用してから「ひらりおり」を使用し、改めて別の他のメガミのカードを使用した場合、集中力を得て桜花結晶をこの上に置くことはできますか？",
+      "answer": "いいえ、他のメガミのカードをはじめて使用した時にのみ効果が発生します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06a1s2"
+    },
+    {
+      "id": 192,
+      "cardSlug": null,
+      "question": "展開中、傘が閉じている状態で、他のメガミのカードをはじめて使用したときにダストが0だった場合、集中力を得られますか？",
+      "answer": "はい、得られます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06a1s2"
+    },
+    {
+      "id": 193,
+      "cardSlug": "hirariori",
+      "question": "「神渉装置：枢式」などの効果により相手の保有する「ひらりおり」を展開している場合、どうなりますか？",
+      "answer": "「ひらりおり」の保有者の傘の状態を参照します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06a1s2"
+    },
+    {
+      "id": 194,
+      "cardSlug": "hirariori",
+      "question": "「ひらりおり」の【展開中】効果による《攻撃》と、間合±1トークンを燃焼済にする処理や「魔食」の【使用済】はどういう順番で解決されますか？",
+      "answer": "それらは全て同時に発生するため、ターンプレイヤーが解決順を選択します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06a1s2"
+    },
+    {
+      "id": 195,
+      "cardSlug": null,
+      "question": "傘を開いていて、このカードの上の桜花結晶が1つの状態で私のターンを開始しました。【展開中】効果による《攻撃》は行われますか？",
+      "answer": "はい、行われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m06a1s2"
+    },
+    {
+      "id": 196,
+      "cardSlug": "inyou",
+      "question": "「引用」や「神渉装置：枢式」などで相手のシンラのカードを使用しました。その効果で計略を実行することはできますか？",
+      "answer": "シンラを宿している場合、あなたの計略ボードの計略トークンを表にして計略を実行することになります。シンラを宿していない場合、計略ボードがないため、計略を実行する効果では何も起こりません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07sp"
+    },
+    {
+      "id": 197,
+      "cardSlug": "ritsuron",
+      "question": "山札が2枚以上ある相手に、「立論」を使用しましたが、対応で「反論」が使用されダメージが打ち消されました。相手の山札はどうなりますか？",
+      "answer": "何も行われません。元のダメージが打ち消されているため、置き換える効果についても解決されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n1"
+    },
+    {
+      "id": 198,
+      "cardSlug": "ritsuron",
+      "question": "相手の山札が毒2枚のみの状態で私が「立論」を使用した場合、どうなりますか？",
+      "answer": "山札の枚数は2枚以上あるため山札の上から2枚を伏せ札にする効果になりますが、毒は伏せ札にならないため山札に残ります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n1"
+    },
+    {
+      "id": 199,
+      "cardSlug": "ritsuron",
+      "question": "相手の山札が2枚以上で一番上に毒があり、その状態で「立論」を使用した場合、毒を除いて上から何枚が伏せ札になりますか？",
+      "answer": "山札の上に毒が1枚ある場合はその下の1枚のみを伏せ札にすることになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n1"
+    },
+    {
+      "id": 200,
+      "cardSlug": null,
+      "question": "相手の山札が0枚の時に使用すれば、焦燥で相手にダメージを与えられますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n2"
+    },
+    {
+      "id": 201,
+      "cardSlug": null,
+      "question": "相手のオーラが0の時に使用しました。相手はカードを引きますか？",
+      "answer": "はい、引きます。攻撃が成功していますので、ダメージの処理に関わらず【攻撃後】効果は発生します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n2"
+    },
+    {
+      "id": 202,
+      "cardSlug": "kiben",
+      "question": "相手の捨て札がないときに「詭弁」を使用して、計略で鬼謀を選んでいました。どうなりますか？",
+      "answer": "相手の捨て札がないので特に何も起こりません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n3"
+    },
+    {
+      "id": 203,
+      "cardSlug": "kiben",
+      "question": "「詭弁」の鬼謀効果で相手の捨て札にあるシンラのカードを使用することになり、再度計略を実行することになりましたが、どうなりますか？",
+      "answer": "「詭弁」の計略が実行されている途中のため、鬼謀が計略として選ばれているはずです。ゆえに鬼謀の効果が解決されることになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n3"
+    },
+    {
+      "id": 204,
+      "cardSlug": "shinrabanshou",
+      "question": "「森羅判証」展開中に「詭弁」で使用した相手の付与札が破棄された場合、相手のライフに1ダメージを与えることはできますか？",
+      "answer": "はい、相手のライフに1ダメージを与えます。「詭弁」で使用したカードは「詭弁」を使用したプレイヤーが使用したものと扱われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n3"
+    },
+    {
+      "id": 205,
+      "cardSlug": "inyou",
+      "question": "相手のカードを伏せ札にすることを選んだ場合、そのカードはこちら（「引用」を使ったプレイヤー）の伏せ札に置くのでしょうか？",
+      "answer": "いいえ、相手の伏せ札に置きます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n4"
+    },
+    {
+      "id": 206,
+      "cardSlug": null,
+      "question": "《全力》の《攻撃》を選んで伏せ札にした場合でもフェイズは終了しますか？",
+      "answer": "終了します。「引用」で選んだカードが《全力》であるなら使用しても伏せ札にしてもフェイズが終了します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n4"
+    },
+    {
+      "id": 207,
+      "cardSlug": null,
+      "question": "カードを見たうえで選ばないことはできますか？",
+      "answer": "できます。《攻撃》カードが《全力》しかなかった場合には、選ばないことでフェイズの終了を避けることができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n4"
+    },
+    {
+      "id": 208,
+      "cardSlug": null,
+      "question": "鬼謀の効果で捨て札にするカードを選ぶのはどちらですか？",
+      "answer": "相手が捨て札にするカードを選ぶことができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n6"
+    },
+    {
+      "id": 209,
+      "cardSlug": null,
+      "question": "相手の伏せ札を封印することはできますか？",
+      "answer": "いいえ、できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n7"
+    },
+    {
+      "id": 210,
+      "cardSlug": null,
+      "question": "相手の捨て札がある状態で何も封印しないことを選べますか？",
+      "answer": "いいえ、捨て札があるなら必ず1枚選んで封印してください。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07n7"
+    },
+    {
+      "id": 211,
+      "cardSlug": null,
+      "question": "相手の伏せ札を封印することはできますか？",
+      "answer": "いいえ、できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s1"
+    },
+    {
+      "id": 212,
+      "cardSlug": "kanzenronpa",
+      "question": "相手の捨て札が無い状態で「完全論破」を使用することはできますか？",
+      "answer": "はい、使用することができます。《行動》カードや《付与》カードは使用するための条件はありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s1"
+    },
+    {
+      "id": 213,
+      "cardSlug": "kanzenronpa",
+      "question": "「完全論破」を「生体活性」で未使用に戻し、さらに使用した場合、複数枚のカードを封印できますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s1"
+    },
+    {
+      "id": 214,
+      "cardSlug": null,
+      "question": "鬼謀の効果で選ぶ付与札は、展開中のものに限られますか？",
+      "answer": "はい、展開中のもののみとなります。『付与札』と記述されている場合、それは桜花結晶の載っている《付与》カードのことを指します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s2"
+    },
+    {
+      "id": 215,
+      "cardSlug": "tenchihanbaku",
+      "question": "「天地反駁」はダメージの片方が「-」の場合でもダメージの入れ換えは発生しますか？",
+      "answer": "はい、入れ替えが発生します。例えば「反論」の場合はダメージが「1/-」から「-/1」となります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s3"
+    },
+    {
+      "id": 216,
+      "cardSlug": "tenchihanbaku",
+      "question": "「天地反駁」の展開中に「圧気」が破棄された場合、「-/3」の《攻撃》になりますか？",
+      "answer": "はい、そうなります。「天地反駁」によるダメージの入れ替えはあなたの行う《攻撃》全てに適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s3"
+    },
+    {
+      "id": 217,
+      "cardSlug": null,
+      "question": "『あなたの他の付与札が破棄された時』とは具体的にどのタイミングですか？",
+      "answer": "破棄される付与札の持つ【破棄時】効果を解決し終わった後になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s4"
+    },
+    {
+      "id": 218,
+      "cardSlug": "shinrabanshou",
+      "question": "隙を持つ付与札がある時に、相手からの攻撃でライフにダメージを受け、その付与札が伏せ札になりました。「森羅判証」によるダメージは発生しますか？",
+      "answer": "いいえ、発生しません。隙によって付与札が伏せ札になる処理は付与札の破棄ではありません。そのため「森羅判証」によるダメージもありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s4"
+    },
+    {
+      "id": 219,
+      "cardSlug": "shinrabanshou",
+      "question": "相手のライフが1の時、「森羅判証」と「壮語」の上に置かれた桜花結晶が同時に0になりました。勝利できますか？",
+      "answer": "それがもしあなたのターンに起こったことならば、付与札の破棄を解決する順序をあなたが決められるため勝利できます。それが相手のターンに起こったことならば、順序を相手が選択するため、おそらくあなたは敗北することとなるでしょう。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s4"
+    },
+    {
+      "id": 220,
+      "cardSlug": "shinrabanshou",
+      "question": "「森羅判証」が展開中に「弛緩毒」が破棄された場合、「森羅判証」によるダメージは与えられますか？",
+      "answer": "与えられます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07s4"
+    },
+    {
+      "id": 221,
+      "cardSlug": "shito",
+      "question": "「使徒」の【展開時】効果による《攻撃》に対応して「絶唱絶華」が使われ、現在のフェイズが終了した場合どうなりますか？",
+      "answer": "次の計略を準備する事ができません。終了フェイズに計略を準備することになります。なお、「使徒」はフェイズを終了する過程で＜付与札＞領域に移動します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07a1n7"
+    },
+    {
+      "id": 222,
+      "cardSlug": "shito",
+      "question": "「使徒」の【展開時】効果による《攻撃》に対応して「虚偽」が使われた場合、「使徒」の上に置かれる桜花結晶はいくつですか？",
+      "answer": "2つです。【展開時】効果による《攻撃》の時点で、既に2つの桜花結晶が「使徒」の上に置かれています。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07a1n7"
+    },
+    {
+      "id": 223,
+      "cardSlug": null,
+      "question": "1つ目の【展開時】効果によって計略を準備することを望まない場合、集中力を支払わなくてもいいですか？",
+      "answer": "はい、集中力の支払いは任意です。支払ったなら計略を準備できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07a1n7"
+    },
+    {
+      "id": 224,
+      "cardSlug": null,
+      "question": "【攻撃後】効果によって計略を実行したカードは、ライラを宿している場合ゲージは上昇しますか？",
+      "answer": "【攻撃後】効果による計略の実行はカードの使用ではないため、ゲージは上昇しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07a1s2"
+    },
+    {
+      "id": 225,
+      "cardSlug": null,
+      "question": "【攻撃後】効果の処理中に、新しく計略を持つカードが捨て札になりました。このカードの計略も実行できますか？",
+      "answer": "捨て札にあるため実行できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07a1s2"
+    },
+    {
+      "id": 226,
+      "cardSlug": null,
+      "question": "【攻撃後】効果の処理中に、一度計略を実行したカードが捨て札を離れ、また捨て札になりました。このカードの計略は実行できますか？",
+      "answer": "一時的に捨て札を離れていたとしても、一度計略を実行したカードについては計略を実行できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07a1s2"
+    },
+    {
+      "id": 227,
+      "cardSlug": "kiben",
+      "question": "【攻撃後】効果によって「詭弁」の計略を鬼謀で実行し、相手の計略を持つカードを使用するなどの方法で計略が変更されました。これよりあとの計略はどうなりますか？",
+      "answer": "次の計略からは変更後の計略として実行されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m07a1s2"
+    },
+    {
+      "id": 228,
+      "cardSlug": null,
+      "question": "《攻撃》が対応により間合が変化して失敗しました。このとき、間合がターン開始時よりも2以上離れていれば、攻撃を行っていないとみなし遠心の発動条件を満たすことはできますか？",
+      "answer": "いいえ、遠心の条件は満たされません。対応により《攻撃》が失敗した場合であってもそのフェイズ中に《攻撃》を行っているとみなされます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08sp"
+    },
+    {
+      "id": 229,
+      "cardSlug": "tsukauchi",
+      "question": "遠心の条件である『攻撃を行っていない』は遠心を持つカードを使うプレイヤーだけを参照しますか？　例えば、相手が間合2で「柄打ち」を使用し、続けて間合4まで後退して「斬」を使用した場合に、「斬」に対応で「鳶影」を使用し「遠心撃」を使用することはできますか？",
+      "answer": "はい、可能です。参照されるのは遠心を持つカードを使うプレイヤーだけです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08sp"
+    },
+    {
+      "id": 230,
+      "cardSlug": null,
+      "question": "開始フェイズに《攻撃》を行った場合に、メインフェイズに遠心の条件を満たすことはできますか？",
+      "answer": "できます。遠心は現在のフェイズで《攻撃》を行っているかのみを見るため、そのターン中の別のフェイズに《攻撃》を行っていても構いません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08sp"
+    },
+    {
+      "id": 231,
+      "cardSlug": "housenka",
+      "question": "メインフェイズ開始時に「鳳仙花」の【展開中】効果が発生しましたが、その時の間合が4でした。同一メインフェイズに遠心の条件を満たすことはできますか？",
+      "answer": "できます。効果によって発生した《攻撃》が適正距離の不正で（対応を挟まずに）失敗した場合、それは《攻撃》を行っているとはみなしません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08sp"
+    },
+    {
+      "id": 232,
+      "cardSlug": "tobikage",
+      "question": "遠心を持つカードを「鳶影」「引用」などといったカードの効果で使用できますか？",
+      "answer": "そのターン中にあなたが攻撃を行っておらず、現在の間合がターン開始時より2以上離れているなら可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08sp"
+    },
+    {
+      "id": 233,
+      "cardSlug": "hikiashi-mogurikomi",
+      "question": "ターン開始時の間合が2で、2歩後退して間合4で遠心撃を使用しました。これに対応して「ひきあし/もぐりこみ」を使用し、間合が3になりました。この場合、攻撃は失敗しますか？",
+      "answer": "いいえ、失敗しません。遠心はあくまでカードを使用するときの制限になります。よって、カードを使用した後に間合が変化したとしても影響しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08n1"
+    },
+    {
+      "id": 234,
+      "cardSlug": null,
+      "question": "間合が2以上変化するとは、近づいていても離れていてもどちらでもよいのでしょうか？",
+      "answer": "はい、どちらでも構いません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08n2"
+    },
+    {
+      "id": 235,
+      "cardSlug": "kanenarashi",
+      "question": "「鐘鳴らし」を使用した後、前進などをしてから攻撃した場合、ターン開始時の間合から2以上離れていなくても効果は適用されますか？",
+      "answer": "はい、されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08n6"
+    },
+    {
+      "id": 236,
+      "cardSlug": "kanenarashi",
+      "question": "「鐘鳴らし」の上の効果を使用したあと「律動弧戟」を使用した場合、ダメージはどのようになりますか？",
+      "answer": "最初の《攻撃》のみ「鐘鳴らし」の効果を受けます。そのため「3-4,2/2」「4-5,1/1」「3-5,2/2」の《攻撃》が発生します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08n6"
+    },
+    {
+      "id": 237,
+      "cardSlug": "daitenkuukurasshu",
+      "question": "「大天空クラッシュ」を使用する際、相手のオーラが5であっても間合の変化が6(X=6)であった場合、ダメージは6/3という扱いになりますが、オーラで受けることができないものとして解決されるのでしょうか？",
+      "answer": "相手に何も対応がなければオーラで受けることは不可能となります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s1"
+    },
+    {
+      "id": 238,
+      "cardSlug": "daitenkuukurasshu",
+      "question": "「大天空クラッシュ」を使用したときに対応の「詩舞」や「ひきあし/もぐりこみ」などにより間合の変化量が変わった場合、ダメージは変化するのでしょうか？",
+      "answer": "ダメージは変化します。対応によって間合の変化量が変わった場合、それに合わせて「大天空クラッシュ」のダメージも変化します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s1"
+    },
+    {
+      "id": 239,
+      "cardSlug": "tenchihanbaku",
+      "question": "「天地反駁」がある状態で「大天空クラッシュ」を使用したらダメージはどうなりますか？",
+      "answer": "総合ルールより数値の適用は、代入→入れ替えの順となります。まず「大天空クラッシュ」の効果によりダメージが決定され、その後「天地反駁」によりオーラとライフのダメージが入れ替わります(例えば、間合の変化が5の場合は、まず5/3となり、最終的に3/5となります)。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s1"
+    },
+    {
+      "id": 240,
+      "cardSlug": "daihaganemegaroberu",
+      "question": "《付与》の切札が付与札である状態で、「大破鐘メガロベル」を使用したらどうなりますか？",
+      "answer": "付与札であるカードはまだ使用済ではありませんので、効果は適用されません（珍しい例外ですが、その付与札が相手の切札である場合だけは、あなたの切札ではないので効果を適用できます）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s2"
+    },
+    {
+      "id": 241,
+      "cardSlug": "daihaganemegaroberu",
+      "question": "他の切札が使用済ではない状態で「大破鐘メガロベル」を使用しました。「大破鐘メガロベル」は取り除かれますか？",
+      "answer": "はい。「このカードの取り除く。」という効果は一文目の条件を達成しているかどうかに関わらず解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s2"
+    },
+    {
+      "id": 242,
+      "cardSlug": null,
+      "question": "最初に2回分の選択肢を選んでから1回目の解決をしますか？それとも1回目の選択肢が終わってから2回目の選択肢を選びますか？",
+      "answer": "1回目が終わってから2回目を選びます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s4"
+    },
+    {
+      "id": 243,
+      "cardSlug": "enshingeki",
+      "question": "1回目の選択でカードを使用し、その解決中にフェイズが終了した場合(「遠心撃」)、2回目はどうなりますか？",
+      "answer": "2回目の選択を行わずにフェイズを終了します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s4"
+    },
+    {
+      "id": 244,
+      "cardSlug": "rifurekuta",
+      "question": "「りふれくた」を機巧の完成条件を満たさずに使用しました。これはどうなりますか？",
+      "answer": "破棄され、捨て札になります。\nそのため、1回目の選択で「りふれくた」を使用したならば、2回目の選択で同じ「りふれくた」を使用することもできます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s4"
+    },
+    {
+      "id": 245,
+      "cardSlug": null,
+      "question": "捨て札の毒を使用しました。これはどうなりますか？",
+      "answer": "毒は伏せ札にできないため、捨て札になります。\nそのため、1回目の選択で毒を使用したならば、2回目の選択で同じ毒を使用することもできます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s4"
+    },
+    {
+      "id": 246,
+      "cardSlug": null,
+      "question": "現在の間合がターン開始時の間合から2以上変化していないときにこのカードを使用しました。集中力1は得られますか？",
+      "answer": "いいえ、得られません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1n7"
+    },
+    {
+      "id": 247,
+      "cardSlug": "renseikougeki",
+      "question": "相手の捨て札から「錬成攻撃」を使用しました。このターン私の「大錬成マテリアル」は再起しますか？",
+      "answer": "はい、します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1"
+    },
+    {
+      "id": 248,
+      "cardSlug": "renseikougeki",
+      "question": "相手のターンに対応で「錬成攻撃」を使用しました。「大錬成マテリアル」は再起しますか？",
+      "answer": "いいえ、しません。「大錬成マテリアル」を再起させるにはあなたのターンにあなたが「錬成攻撃」を使用する必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1"
+    },
+    {
+      "id": 249,
+      "cardSlug": "sukinagashi",
+      "question": "金床に「梳流し」があり、集中力が2です。「錬成攻撃」を使用したなら、それは山札の一番上に戻りますか？",
+      "answer": "いいえ、戻りません。＜使用中＞領域から＜山札＞領域へは移動しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 250,
+      "cardSlug": "inyou",
+      "question": "「引用」などにより相手の手札にある「錬成攻撃」を伏せ札にできますか？また、「黒き波動」などにより捨て札にできますか？",
+      "answer": "いいえ、できません。その効果で手札にある「錬成攻撃」を選ぶことはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 251,
+      "cardSlug": "renseikougeki",
+      "question": "「錬成攻撃」のみが手札にあるときに、相手が「砂風塵」を使用しました。「錬成攻撃」を捨て札にしますか？",
+      "answer": "はい、その場合は「錬成攻撃」を捨て札にします。\n「砂風塵」は相手の効果によってあなたが選んでいます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 252,
+      "cardSlug": "kiben",
+      "question": "「詭弁」により相手の捨て札にある「錬成攻撃」を使用できますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 253,
+      "cardSlug": "renseikougeki",
+      "question": "金床に桜花結晶が2つ存在するとき「錬成攻撃」が得るのは+2/+2と距離拡大(遠3)ですか？それとも+1/+1と距離拡大(遠1)ですか？",
+      "answer": "その場合+2/+2と距離拡大(遠3)です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 254,
+      "cardSlug": "renseikougeki",
+      "question": "金床に桜花結晶が2つ存在するときに「錬成攻撃」を使用し、「反論」で対応されました。ダメージは打ち消されますか？",
+      "answer": "いいえ、「この《攻撃》は打ち消されない」を持つ場合ダメージのみの打ち消しもされません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 255,
+      "cardSlug": "juusou",
+      "question": "ライラを宿していて、金床に「獣爪」があります。このカードを使用したときにゲージは上昇しますか？",
+      "answer": "はい、します。このカードは使用者を複製しないためハガネのカードです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 256,
+      "cardSlug": "uchiotoshi",
+      "question": "金床に「撃ち落とし」があります。「錬成攻撃」はコダマのカードですか？",
+      "answer": "いいえ、使用者を複製しないためハガネのカードです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 257,
+      "cardSlug": "renseikougeki",
+      "question": "相手の「錬成攻撃」を使用した場合、【常時】効果ではどちらのプレイヤーの金床を参照しますか？",
+      "answer": "カードは一部の情報を除き保有者の＜金床＞にあるカードの複製ですが、追加で得る効果では使用したプレイヤーの＜金床＞にある桜花結晶を参照します。ハガネA1を宿していないなら＜金床＞は存在しないため、0以上の効果のみ得ます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 258,
+      "cardSlug": "indasutoria",
+      "question": "「いんだすとりあ」に「ぶらすたー」が封印されており、「でゅーぷりぎあ」が金床にあります。「錬成攻撃」の使用者は誰ですか？",
+      "answer": "ハガネになります。したがって、クルルのカードが他のメガミのカードとなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
+    },
+    {
+      "id": 259,
+      "cardSlug": null,
+      "question": "毒が手札に3枚ある状態でターンを終了したらどうなりますか？",
+      "answer": "毒は伏せ札にできないので毒3枚を手札に持った状態で相手のターンになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09sp"
+    },
+    {
+      "id": 260,
+      "cardSlug": "kanamegaeshi",
+      "question": "捨て札にある毒を「要返し」などの効果で山札の底に置くことはできますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09sp"
+    },
+    {
+      "id": 261,
+      "cardSlug": "ritsuron",
+      "question": "山札が2枚以上あり、毒が山札の上に1枚ある相手に「立論」を使用したらどうなりますか？",
+      "answer": "毒の下にある1枚のカードを伏せ札にします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09sp"
+    },
+    {
+      "id": 262,
+      "cardSlug": null,
+      "question": "毒を相手の山札の上に置く際、表向きか裏向きかどちらで置けばよいですか？",
+      "answer": "山札にあるカードの状態は裏向きですので、裏向きで置いてください。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09n2"
+    },
+    {
+      "id": 263,
+      "cardSlug": "inyou",
+      "question": "「引用」により相手の「毒針」を使用しました。毒を相手の山札に加えることはできますか？",
+      "answer": "あなたがチカゲを宿しているならば可能です。そうでないならば、毒袋がありませんのでできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09n2"
+    },
+    {
+      "id": 264,
+      "cardSlug": "tonjutsu",
+      "question": "相手が対応として「遁術」を使用した後、私は「見切り」などのカードで間合を近づけることはできますか？",
+      "answer": "はい、可能です。禁止されるのは基本動作による前進だけとなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09n3"
+    },
+    {
+      "id": 265,
+      "cardSlug": null,
+      "question": "全力化を持つ効果を2つ持っていますが、全力行動で使用した場合片方を選ぶことになりますか？",
+      "answer": "いいえ、どちらも有効になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09n4"
+    },
+    {
+      "id": 266,
+      "cardSlug": "horobidoku",
+      "question": "全力化の【攻撃後】効果で相手は「滅灯毒」を選べますか？",
+      "answer": "はい、選べます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09n4"
+    },
+    {
+      "id": 267,
+      "cardSlug": "nukiashi",
+      "question": "「抜き足」が展開中で、間合に桜花結晶がありません。その際に離脱した場合、現在の間合はどうなりますか？",
+      "answer": "現在の間合は0のままです。離脱により間合に1つの桜花結晶が置かれることとなりましたが、そこから間合が2小さくなるため0となります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09n6"
+    },
+    {
+      "id": 268,
+      "cardSlug": "nukiashi",
+      "question": "「抜き足」が展開中で現在の間合が8（間合に桜花結晶が10個ある）のときに後退はできますか？",
+      "answer": "いいえ、できません。間合に置くことのできる桜花結晶の上限は10個なのでそれ以上置くような移動はできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09n6"
+    },
+    {
+      "id": 269,
+      "cardSlug": "deinei",
+      "question": "「泥濘」が付与札である間、「跳ね兎」などのカードで間合を離すことはできますか？",
+      "answer": "はい、可能です。禁止されるのは基本動作による離脱と後退だけとなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09n7"
+    },
+    {
+      "id": 270,
+      "cardSlug": "hankinomatoidoku",
+      "question": "「叛旗の纏毒」が展開中です。「風雷撃」や「大天空クラッシュ」のダメージはどうなりますか。",
+      "answer": "その《攻撃》自体が持つ代入効果が先に適用された後にこのカードの効果が適用されます。\nしたがって「風雷撃」は2/2、「大天空クラッシュ」はY/Yになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09s2"
+    },
+    {
+      "id": 271,
+      "cardSlug": "tenchihanbaku",
+      "question": "「天地反駁」が展開されているなら、どのようになりますか？",
+      "answer": "「叛旗の纏毒」の効果を適用した後、「天地反駁」の効果が適用されます。数値修正は代入→入れ替えの順で適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09s2"
+    },
+    {
+      "id": 272,
+      "cardSlug": "yamikurachikagenoikirumichi",
+      "question": "《付与》の切札が付与札である状態で、「闇昏千影の生きる道」の【破棄時】効果が解決されたらどうなりますか？",
+      "answer": "付与札であるカードはまだ使用済ではありませんので、効果は適用されません（未使用に戻ることもありません）（珍しい例外ですが、その付与札が相手の切札である場合だけは、あなたの切札ではないので効果を適用できます）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09s4"
+    },
+    {
+      "id": 273,
+      "cardSlug": null,
+      "question": "開始フェイズに行う山札の再構成でも失敗しますか？",
+      "answer": "はい、ライフへとダメージを受けているので失敗して未使用になります。隙と異なり再構成によるダメージでも失敗します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09s4"
+    },
+    {
+      "id": 274,
+      "cardSlug": "rikoiruban",
+      "question": "「リコイルバーン」を使用した場合はどうなりますか？",
+      "answer": "ライフへのダメージは受けていませんので失敗しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09s4"
+    },
+    {
+      "id": 275,
+      "cardSlug": "inyou",
+      "question": "現在の間合が2で手札が2枚の相手に「引用」を使用したら、「仕掛け番傘」がありました。これを使用することはできますか？",
+      "answer": "できます。「引用」を使用している時点で相手の手札は2枚ある状態です。攻撃カードを使用する際に間合の確認を行う場合、そのカードはまだ手札にある状態です。「仕掛け番傘」は相手の手札から使用しますが、《攻撃》を行うのは「引用」を使用したプレイヤーのため、この時の「相手の手札」は「引用」を使用したプレイヤーの相手の手札を指すことになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09a1n5"
+    },
+    {
+      "id": 276,
+      "cardSlug": "zanshinokizunadoku",
+      "question": "「残滓の絆毒」への対応の結果、手札の枚数が変化した場合、どうなりますか？",
+      "answer": "Xの値が再計算されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09a1s4"
+    },
+    {
+      "id": 277,
+      "cardSlug": "genkakudoku",
+      "question": "私のフレアが1以下であるときに「幻覚毒」を使用することはできますか？",
+      "answer": "はい、使用できます。「幻覚毒」に限らず矢印で記述されている効果は可能な限り解決します。移動元に充分な数がなくても使用でき、「幻覚毒」を使用したときにフレアに1つしかない場合はその1つをダストに動かすことになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09p2"
+    },
+    {
+      "id": 278,
+      "cardSlug": "shikandoku",
+      "question": "攻撃をした後に「弛緩毒」を使用することはできますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09p3"
+    },
+    {
+      "id": 279,
+      "cardSlug": "shikandoku",
+      "question": "「弛緩毒」を展開中に「圧気」や「律動弧戟」などの効果による《攻撃》はできますか？",
+      "answer": "はい、できます。「弛緩毒」は《攻撃》カードの使用を禁止し、「圧気」や「律動弧戟」などの効果による《攻撃》には影響しません。ただし設置からの「鋼糸」や「影菱」は《攻撃》カードであるため使用できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09p3"
+    },
+    {
+      "id": 280,
+      "cardSlug": "shikandoku",
+      "question": "「弛緩毒」と「圧気」の上の桜花結晶が同時に無くなった場合、「弛緩毒」を展開していたプレイヤーは「圧気」の効果による《攻撃》に対して対応で「反論」を使用することはできますか？",
+      "answer": "「弛緩毒」と「圧気」をどの順で破棄するかによります。「弛緩毒」の破棄を先に解決した場合、「圧気」の【破棄時】効果に対応で「反論」を使用することができます。逆に「圧気」を先に破棄した場合は、「弛緩毒」はまだ＜付与札＞にあるため【展開中】効果により「反論」は使用できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09p3"
+    },
+    {
+      "id": 281,
+      "cardSlug": "horobidoku",
+      "question": "「滅灯毒」は相手の毒袋に戻りませんが、どういうことでしょうか？",
+      "answer": "このゲーム中は、永久にあなたのデッキに加わったままです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09p4"
+    },
+    {
+      "id": 282,
+      "cardSlug": null,
+      "question": "機巧の完成にはカードタイプの数がちょうどでなくてはいけませんか？",
+      "answer": "機巧の完成に必要な数以上あればよいので、多くてもかまいません。（例 捨て札に《攻撃》カードが3枚以上ある場合でも「とるねーど」の上の歯車枠の効果は解決されます）",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10sp"
+    },
+    {
+      "id": 283,
+      "cardSlug": null,
+      "question": "使用しているカードそのものを機巧の完成条件に含めることはできますか？　また、表向きで封印されているカードを機巧の完成条件に含めることはできますか？",
+      "answer": "どちらもできません。使用するカードの機巧が完成されているかどうかは、その時点での捨て札、付与札、使用済の切札のカードを参照します。その際、使用されつつあるカードはまだ捨て札に置かれていません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10sp"
+    },
+    {
+      "id": 284,
+      "cardSlug": "tobikage",
+      "question": "カードの効果で歯車枠をもつカードを使用した場合（「鳶影」など）、最初に使用したカードのカードタイプを機巧の完成条件に数えることはできますか？",
+      "answer": "できません。カードの効果によってカードを使用している場合、元のカードはまだ捨て札や使用済の切札ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10sp"
+    },
+    {
+      "id": 285,
+      "cardSlug": null,
+      "question": "歯車枠の効果は条件を満たしていた場合、任意で使用できますか、それとも強制ですか？",
+      "answer": "条件を満たしている場合、効果は強制で発動します。例えば捨て札に「遁術」があるときに「りふれくた」を使用した場合、ダストに桜花結晶があれば4つまで「りふれくた」の上に乗せる必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10sp"
+    },
+    {
+      "id": 286,
+      "cardSlug": null,
+      "question": "機巧の条件を満たしていないカードを使用し、捨て札にすることはできますか？",
+      "answer": "はい、できます。機巧は条件を満たしていない場合、枠内のテキストが無効となっているだけであり使用を制限しているものではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10sp"
+    },
+    {
+      "id": 287,
+      "cardSlug": "shikandoku",
+      "question": "私がチカゲとクルルを宿しているとき、相手が使用した「弛緩毒」は私の機巧の条件に含まれますか？",
+      "answer": "いいえ、含まれません。相手が使用した「弛緩毒」は相手の付与札として数えられるため、あなたの機巧条件には数えられません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10sp"
+    },
+    {
+      "id": 288,
+      "cardSlug": null,
+      "question": "追加札にあるカードを機巧の条件として数えることはできますか？",
+      "answer": "いいえ、できません。機巧は捨て札、付与札、切札といった領域にあるカードだけを数えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10sp"
+    },
+    {
+      "id": 289,
+      "cardSlug": null,
+      "question": "『他のメガミのカードで組み立てたならば』と書かれた歯車枠の効果は他のメガミのカードとクルルのカードをそれぞれ含んで達成してもいいですか？",
+      "answer": "他のメガミのカードのみで条件を満たす必要があります。他のメガミのカードのみで条件を満たしている状態ならば、それに加えて対応するカードタイプのクルルのカードが捨て札・使用済・付与札であっても構いません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10sp"
+    },
+    {
+      "id": 290,
+      "cardSlug": "akusera",
+      "question": "「あくせらー」の効果で「りげいなー」を使用し切札を使用しました。このときのそれぞれのカードの状態はどのようになりますか？",
+      "answer": "「あくせらー」、「りげいなー」、切札はそれぞれ＜使用中＞領域になります。切札は＜使用中＞領域にある間は使用中状態となり、解決後に使用済となり＜切札＞領域に表向きで置かれます。その後「りげいなー」と「あくせらー」が＜捨て札＞領域に置かれます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n2"
+    },
+    {
+      "id": 291,
+      "cardSlug": "akusera",
+      "question": "「あくせらー」により手札から「りげいなー」を使用しました。「りげいなー」の解決をしている間、「あくせらー」「りげいなー」は機巧の条件に数えますか？",
+      "answer": "いいえ、数えません。「りげいなー」の解決をしている間、この効果を持つカードと「あくせらー」は＜使用中＞という領域にあるため機巧の条件として数えません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n2"
+    },
+    {
+      "id": 292,
+      "cardSlug": "kururun",
+      "question": "「くるるーん」を対応として使用した「鳶影」で伏せ札から使用できますか？",
+      "answer": "対応ではなく「鳶影」のカード効果としてカードを使用しているため、できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n3"
+    },
+    {
+      "id": 293,
+      "cardSlug": "kururun",
+      "question": "「くるるーん」で解決する効果を2つ選んだ後、それらはテキストにある上から順に解決するのでしょうか、それとも好きな順番で解決できるのでしょうか？",
+      "answer": "「くるるーん」の効果は2つの効果を選び、好きな順番で解決することができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n3"
+    },
+    {
+      "id": 294,
+      "cardSlug": null,
+      "question": "歯車枠が3つ書かれていますが、複数の条件を満たしてる場合はそれらが解決されますか？",
+      "answer": "条件を満たした全てが解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n4"
+    },
+    {
+      "id": 295,
+      "cardSlug": null,
+      "question": "フレアへのダメージとはなんですか？",
+      "answer": "フレアへダメージが与えられたなら、その数だけフレアをダストに送ります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n4"
+    },
+    {
+      "id": 296,
+      "cardSlug": "rigeina",
+      "question": "「りげいなー」で選んだ切札は、効果の処理を行う間は使用中の扱いになるのでしょうか？",
+      "answer": "はい、そうなります。効果によって使用されたカードについても手札などからカードを使用した時と同様に＜使用中＞領域に置かれることになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 297,
+      "cardSlug": "enkanrinkaisen",
+      "question": "使用済の「円環輪廻旋」のみが私の表側のカードである時に「りげいなー」を使用し歯車枠の効果で「円環輪廻旋」を選択し使用することは可能でしょうか？",
+      "answer": "「円環輪廻旋」のみで「りげいなー」の機巧の条件を満たしているため使用することができます。歯車枠の効果の解決中にその機巧の条件が満たされなくなったとしても、その効果が取り消されることはありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 298,
+      "cardSlug": "shikandoku",
+      "question": "「弛緩毒」を展開中のプレイヤーが「りげいなー」を使用し、切札の《攻撃》カードを選択することはできますか？",
+      "answer": "選択することはできますが、使用はできません。「弛緩毒」の効果によって《攻撃》カードの使用は禁止されています。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 299,
+      "cardSlug": "akusera",
+      "question": "「あくせらー」の効果で伏せ札のこのカードを使用できますか？",
+      "answer": "できません。カードの効果による使用は通常の方法ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 300,
+      "cardSlug": null,
+      "question": "コストを支払わずとはどういうことですか？",
+      "answer": "消費や追加コストの支払いを行わないことを意味します。燃焼や「尸」による追加コストも支払わずに使用可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 301,
+      "cardSlug": null,
+      "question": "《攻撃》カードのダメージを増減させて使用した場合、他のカードによってダメージに対して数値修正が行われるとどうなりますか？",
+      "answer": "「りげいなー」による増減と他の数値修正の加減算を同時に適用します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 302,
+      "cardSlug": "arufaejji",
+      "question": "適正距離を1増加させて「Alpha-Edge」を使用することを選択しました。「Alpha-Edge」の適正距離はどうなりますか？",
+      "answer": "2,4,6,8になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 303,
+      "cardSlug": "akusera",
+      "question": "離脱した後「あくせらー」からこのカードを使用し、「手裏剣」のオーラダメージを上げて使用しました。「玄塗り」に対応された場合ダメージはどうなりますか？",
+      "answer": "3/0になります。「玄塗り」によってオーラダメージを参照した時点では2/1なため、+0/-1されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 304,
+      "cardSlug": "konekutodaibu",
+      "question": "「こねくとだいぶ」の【使用済】効果を適用してこのカードを使用しました。2枚のカードを使用するにあたり、別々の領域からそれぞれ1枚ずつ選ぶことは可能ですか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 305,
+      "cardSlug": "konekutodaibu",
+      "question": "「こねくとだいぶ」の【使用済】効果を適用してこのカードを使用しました。2枚のカードを使用するにあたり、増減させる値をそれぞれ別で選ぶことは可能ですか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 306,
+      "cardSlug": "konekutodaibu",
+      "question": "「こねくとだいぶ」の【使用済】効果を適用してこのカードを使用しました。カードを使用するに際して値を1だけ増減させることはできますか？",
+      "answer": "いいえ、できません。増減させる場合必ず2増減させてください。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n5"
+    },
+    {
+      "id": 307,
+      "cardSlug": null,
+      "question": "【展開中】効果で基本動作を行う際に、コスト（集中力か手札を伏せ札にする）を払う必要がありますか？",
+      "answer": "いいえ、効果で基本動作を行う場合、コストは必要ありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n6"
+    },
+    {
+      "id": 308,
+      "cardSlug": "mojuru",
+      "question": "「もじゅるー」の【展開中】効果は「どれーんでびる」の【使用済】効果での使用でも解決されますか？",
+      "answer": "はい、解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n6"
+    },
+    {
+      "id": 309,
+      "cardSlug": "mojuru",
+      "question": "「もじゅるー」展開中に「あくせらー」で《全力》である《行動》カードを使用した場合、基本動作は何回行うことができますか？",
+      "answer": "2回行うことができます。「あくせらー」使用による《行動》カードの使用と、「あくせらー」から使用した《全力》である《行動》カードの使用でそれぞれ「もじゅるー」の効果が発動します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n6"
+    },
+    {
+      "id": 310,
+      "cardSlug": "tobikage",
+      "question": "相手の《攻撃》への対応として「鳶影」を使用し、伏せ札の「もじゅるー」を使用しました。「鳶影」の解決時、展開中の「もじゅるー」の効果は使用できますか？",
+      "answer": "いいえ、使用できません。「鳶影」を使用した時には「もじゅるー」は付与札にないため【展開中】効果は解決されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n6"
+    },
+    {
+      "id": 311,
+      "cardSlug": "mojuru",
+      "question": "「もじゅるー」展開中に相手の《攻撃》に対応して「鳶影」で《行動》カードを使用した場合、どのタイミングで何回基本動作を行いますか？",
+      "answer": "まず「鳶影」により使用されたカードを解決します。そのカードが《行動》カードであるなら「もじゅるー」の効果で基本動作を行います。その後「鳶影」の解決が終了するため「もじゅるー」の効果により基本動作を行います。その後、相手の《攻撃》の解決を行います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n6"
+    },
+    {
+      "id": 312,
+      "cardSlug": "mojuru",
+      "question": "「もじゅるー」展開中に《行動》カードを使用し、その解決前に「もじゅるー」が破棄された場合、基本動作は行えますか？",
+      "answer": "行えます。《行動》カードを使用した直後に、『その解決後に基本動作を1回行ってもよい。』という【展開中】効果が解決されていると考えてください。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n6"
+    },
+    {
+      "id": 313,
+      "cardSlug": null,
+      "question": "機巧が完成しない状態で使用した場合どうなりますか？",
+      "answer": "即座に捨て札になると把握しておけば、大体は問題ありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n7"
+    },
+    {
+      "id": 314,
+      "cardSlug": null,
+      "question": "『各ターン』は私のターンを含みますか？",
+      "answer": "はい、含みます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10n7"
+    },
+    {
+      "id": 315,
+      "cardSlug": "mojuru",
+      "question": "「もじゅるー」展開中に「どれーんでびる」の【使用済】効果によって「どれーんでびる」を使用した場合基本動作を行えますか？",
+      "answer": "「どれーんでびる」は行動カードであり使用をしているので「どれーんでびる」の解決後に基本動作を1回行えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s1"
+    },
+    {
+      "id": 316,
+      "cardSlug": "dorendebiru",
+      "question": "「どれーんでびる」と「Alpha-Edge」が使用済みで、相手のターンに対応で「Turbo Switch」を使用した場合、処理順はどのようになりますか？",
+      "answer": "まず「Turbo Switch」の使用によって騎動を行います。騎動により間合が変化した場合「Alpha-Edge」が即再起によって未使用に戻ります。切札が未使用に戻ったことにより「どれーんでびる」の【使用済】効果により、「どれーんでびる」を使用します。その後、対応した《攻撃》の解決が行われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s1"
+    },
+    {
+      "id": 317,
+      "cardSlug": "biggugoremu",
+      "question": "「びっぐごーれむ」で再構成を行った場合、ライフダメージを受けますか？",
+      "answer": "いいえ、効果によって再構成を行う場合ライフダメージは受けません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 318,
+      "cardSlug": null,
+      "question": "歯車枠の効果は条件が揃ったら解決しなければいけませんか？",
+      "answer": "相手のライフに1ダメージを与えてもよい、と書かれている通りこの能力を使うかどうかは任意です。ゆえにダメージを与えない選択をすることもできます。ダメージを与えない場合は、再構成も行われません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 319,
+      "cardSlug": null,
+      "question": "ライフにダメージを与えて再構成をするとありますが、この時伏せ札の設置を持つカードは使用できますか？",
+      "answer": "使用できます。設置の使用を行い、山札の再構成を行います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 320,
+      "cardSlug": "biggugoremu",
+      "question": "「びっぐごーれむ」の歯車枠は終了フェイズに私の《対応》であるカード1枚と《全力》であるカードが2枚表向きになっていればよいということでしょうか？",
+      "answer": "はい、その通りです。「びっぐごれーむ」の歯車枠は終了フェイズに効果があるため、終了フェイズに機巧が満たしてあれば使用することができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 321,
+      "cardSlug": "biggugoremu",
+      "question": "「びっぐごーれむ」の歯車枠を解決するタイミングは【常時】【展開中】と同じでしょうか？",
+      "answer": "はい、そうなります。「びっぐごーれむ」の解決タイミングは「終了フェイズに」と記載された【常時】【展開中】と同じです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 322,
+      "cardSlug": "biggugoremu",
+      "question": "切札の再起と「びっぐごーれむ」の終了フェイズの効果は任意の順番で行えますか？",
+      "answer": "はい、行えます。「終了フェイズに」と表記されている効果についてはターンプレイヤーが任意の順番で行うことができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 323,
+      "cardSlug": "biggugoremu",
+      "question": "私の手札が3枚以上ある状態で終了フェイズを迎えた場合、手札の枚数を調整してから「びっぐごーれむ」の効果を使用して山札を再構築することはできますか？",
+      "answer": "いいえ、できません。「終了フェイズに」と記述されている効果はルールで与えられた効果より前に解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 324,
+      "cardSlug": "biggugoremu",
+      "question": "「びっぐごーれむ」が使用済である状態で、《全力》である《攻撃》カードが打ち消されました。基本動作は行えますか？",
+      "answer": "はい、攻撃が打ち消された場合や失敗となった場合でも、基本動作は行えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 325,
+      "cardSlug": "biggugoremu",
+      "question": "「びっぐごーれむ」の効果で相手のライフに1ダメージを与えました。 相手の隙を持つ付与札は伏せ札になりますか？",
+      "answer": "なります。「びっぐごーれむ」によるダメージは再構成によるダメージではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s2"
+    },
+    {
+      "id": 326,
+      "cardSlug": "deyupurigia",
+      "question": "追加札に「でゅーぷりぎあ」がなくても使用できますか？",
+      "answer": "使用できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3"
+    },
+    {
+      "id": 327,
+      "cardSlug": "indasutoria",
+      "question": "「いんだすとりあ」が再起したとき、封印されたカードは戻り山札の再構成に含まれますか？",
+      "answer": "いいえ、戻りません。一度「いんだすとりあ」に封印されたカードは封印されたままになり元に戻ることはありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3"
+    },
+    {
+      "id": 328,
+      "cardSlug": "indasutoria",
+      "question": "「いんだすとりあ」のカードを封印するタイミングはいつですか？　また、手札も捨て札もないときに「いんだすとりあ」を使用することはできますか？",
+      "answer": "「いんだすとりあ」を使用し、すでに封印されているカードがないときのみ封印できます。また、手札も捨て札もない場合でも「いんだすとりあ」を使用することができます。その場合、カードを封印せず「でゅーぷりぎあ」が山札の底に加わります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3"
+    },
+    {
+      "id": 329,
+      "cardSlug": "indasutoria",
+      "question": "「いんだすとりあ」で《攻撃》カードを封印し「いんだすとりあ」が使用済の状態で「でゅーぷりぎあ」が捨て札にある場合、「でゅーぷりぎあ」機巧の条件として《攻撃》を1枚満たすことになりますか？",
+      "answer": "はい、条件を満たします。「でゅーぷりぎあ」は「いんだすとりあ」が使用済の状態であるなら「いんだすとりあ」に封印されたカードの複製となります。これはカードタイプも含まれ、機巧の条件にも数えられます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3"
+    },
+    {
+      "id": 330,
+      "cardSlug": "indasutoria",
+      "question": "「いんだすとりあ」で「かさまわし」を封印し、手札に「でゅーぷりぎあ」が2枚以上ある状態で傘の開閉を行いました。この時に2枚を公開するとオーラは2つ増えますか？",
+      "answer": "はい、公開した枚数分ダストからあなたのオーラへ桜花結晶を動かします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3"
+    },
+    {
+      "id": 331,
+      "cardSlug": "inyou",
+      "question": "「引用」で相手の手札に「でゅーぷりぎあ」がある場合、どのような扱いになりますか？",
+      "answer": "相手の手札にある「でゅーぷりぎあ」は相手の「いんだすとりあ」に封印されたカードの複製となります。ですので「いんだすとりあ」に《攻撃》カードが封印されていない場合、「引用」で選ぶことはできません。相手の「いんだすとりあ」が未使用である場合は、カードタイプが不定であるため「引用」で選ぶことはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3"
+    },
+    {
+      "id": 332,
+      "cardSlug": "daihaganemegaroberu",
+      "question": "相手が「神渉装置：枢式」を使用し、私の《付与》の切札が使用されました。この状態で「大破鐘メガロベル」を使用したらライフ回復はできますか？",
+      "answer": "できません。あなたの切札は相手の付与札にありますが、まだ使用済となっていない状態です。そのため他の切札が使用済であるという条件を満たせず効果が解決されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s4"
+    },
+    {
+      "id": 333,
+      "cardSlug": null,
+      "question": "「神渉装置：枢式」は機巧を完成させずに使用することはできますか？",
+      "answer": "「神渉装置：枢式」は機巧が完成していない場合でも使用でき、相手の使用済の切札を1枚選び使用することができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s4"
+    },
+    {
+      "id": 334,
+      "cardSlug": null,
+      "question": "「神渉装置：枢式」の歯車枠の効果は『相手の切札を見て』とありますが切札全てを見ることができるのでしょうか？",
+      "answer": "はい、できます。「神渉装置：枢式」の歯車枠の効果は相手の切札全てを見た上で1枚使用済にするものを選ぶことができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s4"
+    },
+    {
+      "id": 335,
+      "cardSlug": "shinrabanshou",
+      "question": "「神渉装置：枢式」の歯車枠の効果を使用し相手の付与である切札を使用済にする場合、【破棄時】効果は発生しますか？ また、「神渉装置：枢式」で「森羅判証」や「闇昏千影の生きる道」を使用した場合、【破棄時】効果はどちらのプレイヤーに適用されますか？",
+      "answer": "使用済にしただけでは【破棄時】効果は得られません。【破棄時】効果は付与札から破棄される場合に解決されます。後者については「神渉装置：枢式」を使用したプレイヤーに適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s4"
+    },
+    {
+      "id": 336,
+      "cardSlug": "hisamesainenohatenohate",
+      "question": "「神渉装置：枢式」で相手の「氷雨細音の果ての果て」や「天音揺波の底力」といった使用に条件のある切札を使用することはできますか？",
+      "answer": "「神渉装置：枢式」で使用する切札についてはそのカードに使用条件がある場合はそれを満たす必要があります。あなたのライフが3以下ならば「天音揺波の底力」は使用できます。「氷雨細音の果ての果て」は使用できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s4"
+    },
+    {
+      "id": 337,
+      "cardSlug": "kanzenronpa",
+      "question": "「神渉装置：枢式」で相手の「完全論破」を使用した場合、カードはどこに封印されますか？",
+      "answer": "相手の「完全論破」に封印された状態になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s4"
+    },
+    {
+      "id": 338,
+      "cardSlug": "daihaganemegaroberu",
+      "question": "「神渉装置：枢式」を使用して相手の「大破鐘メガロベル」を使用した場合、参照するのはどちらの切札でしょうか？また、処理はどのようになりますか？ 、",
+      "answer": "「神渉装置：枢式」を使用したプレイヤーの切札を参照します。この場合「神渉装置:枢式」が使用済でないため、「大破鐘メガロベル」を使用してもなにも発生しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s4"
+    },
+    {
+      "id": 339,
+      "cardSlug": null,
+      "question": "「神渉装置：枢式」の歯車枠の効果を使用した際に相手もクルルを宿しており切札に「神渉装置：枢式」がある場合、相手の「神渉装置：枢式」を使用済にしてかつ使用することで相手の切札をもう一枚使用済みにすることはできますか？",
+      "answer": "はい、できます。「神渉装置：枢式」によって相手の「神渉装置：枢式」を使用済にして使用することで、再度同じ効果を行うことができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s4"
+    },
+    {
+      "id": 340,
+      "cardSlug": "anaraizu",
+      "question": "相手の伏せ札が0枚である時に機巧を満たした「あならいず」を使用した場合、私の伏せ札を1枚捨て札にしなくてはなりませんか？",
+      "answer": "はい。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1n1"
+    },
+    {
+      "id": 341,
+      "cardSlug": "akki",
+      "question": "相手の捨て札から「圧気」などのサブタイプを持たないカードを選んだ場合、歯車枠の機巧はどうなりますか？",
+      "answer": "機巧Yは何も示していないものと扱われます。「圧気」であれば、歯車枠の機巧は{攻}{付}となります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1n3"
+    },
+    {
+      "id": 342,
+      "cardSlug": "deyupurigia",
+      "question": "相手の捨て札から複製になっていない「でゅーぷりぎあ」を選んだ場合どうなりますか？",
+      "answer": "機巧X・Yともに何も示していないと扱われるため、歯車枠の機巧は{攻}となります。しかし、機巧が完成していたとしても、「でゅーぷりぎあ」は《不定》カードであるため使用することができません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1n3"
+    },
+    {
+      "id": 343,
+      "cardSlug": "rasutorisachi",
+      "question": "相手が使用した「らすとりさーち」の効果により伏せ札を1枚選ぶ前に、伏せ札を切り直してもよいでしょうか？",
+      "answer": "問題ありません。＜伏せ札＞領域には順序の情報は保存されていないため、ゲーム中任意のタイミングでそれらの配置を変更しても構いません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 344,
+      "cardSlug": "rasutorisachi",
+      "question": "山札の再構成をした後に未使用の状態の「らすとりさーち」を使用しました。終了フェイズに使用済の「らすとりさーち」を使用できますか？",
+      "answer": "できません。山札の再構成をした時点で「らすとりさーち」が使用済である必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 345,
+      "cardSlug": "rasutorisachi",
+      "question": "「らすとりさーち」が使用済です。同一ターンに山札の再構成と《全力》カードの使用を行いました。終了フェイズに「らすとりさーち」は何回使用できますか？",
+      "answer": "2回です。使用済の状態で条件を満たした回数分使用できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 346,
+      "cardSlug": "rasutorisachi",
+      "question": "「らすとりさーち」が使用済です。同一ターンに2回山札の再構成を行いました。終了フェイズに「らすとりさーち」は何回使用できますか？",
+      "answer": "2回です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 347,
+      "cardSlug": "rasutorisachi",
+      "question": "世紀の大発見をしました。「らすとりさーち」の上に置かれていた桜花結晶はどこに行きますか？",
+      "answer": "ゲーム外です。世紀の大発見で「らすとりさーち」が取り除かれるのに付随して桜花結晶も取り除かれます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 348,
+      "cardSlug": null,
+      "question": "世紀の大発見を行うに際し、選んだプレイヤーの＜追加札＞領域にある切札は得られますか？",
+      "answer": "得られません。＜ゲーム外＞領域にあるカードのみが得られます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 349,
+      "cardSlug": "imiranie",
+      "question": "世紀の大発見を行うに際し、効果によってゲームから取り除かれたカード（「灰滅」など）は得られますか？",
+      "answer": "得られません。世紀の大発見は＜ゲーム外＞に裏向きで置かれたカードだけに影響し、それらのカードは表向きになっています。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 350,
+      "cardSlug": null,
+      "question": "世紀の大発見を行うに際し、選んだプレイヤーがオリジン版メガミを宿していた場合、アナザー版メガミのカードは得られますか？",
+      "answer": "得られません。それらのカードは眼前構築の準備時点で用意されておらず、眼前構築に際し＜ゲーム外＞に置かれません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 351,
+      "cardSlug": "rasutorisachi",
+      "question": "「神渉装置：枢式」により相手の「らすとりさーち」を使用し、世紀の大発見を行うことはできますか？",
+      "answer": "できます。その場合、相手の「らすとりさーち」を取り除き、あなたの＜追加札＞領域から「ぐらんがりばー」を未使用で得ることになります（「ぐらんがりばー」があなたの＜追加札＞領域に存在しなければ得られません）。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 352,
+      "cardSlug": null,
+      "question": "世紀の大発見を既に行っているプレイヤーが、再度世紀の大発見を行う場合どうなりますか？",
+      "answer": "1回目と同様に解決します。以前選んだプレイヤーを再度選ぶこともできますが、その場合新たに切札を得ることはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 353,
+      "cardSlug": "yuraribi",
+      "question": "ユキヒを宿していないプレイヤーが世紀の大発見を行って得た「ゆらりび」を使用することはできますか？",
+      "answer": "その「ゆらりび」は適正距離を持たないものとして扱われるため、使用できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 354,
+      "cardSlug": "muneniomoiwo",
+      "question": "私がクルルとホノカを宿し、相手がホノカを宿しています。相手の「胸に想いを」を世紀の大発見を行って得た後使用した場合、それは私の＜追加札＞にある「両手に華を」と交換されますか？",
+      "answer": "交換されます。その「胸に想いを」と交換先の「両手に華を」の保有者が一致し、カード名が効果に記載されているものと一致し、交換先の「両手に華を」はあなたの＜追加札＞領域にあるので、交換を適正に行えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a1s3"
+    },
+    {
+      "id": 355,
+      "cardSlug": null,
+      "question": "『この《攻撃》が行われた時』とはいつですか？",
+      "answer": "《攻撃》の解決が開始された時です。より細かくは追加コストの支払い・潜水の解決後で、対応の前です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a2n2"
+    },
+    {
+      "id": 356,
+      "cardSlug": null,
+      "question": "機巧枠とはなんですか？",
+      "answer": "歯車枠の表記揺れです。大変申し訳ございません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a2s4"
+    },
+    {
+      "id": 357,
+      "cardSlug": null,
+      "question": "このカードの歯車枠に対してこのカードの効果を適用できますか？",
+      "answer": "はい、可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a2s4"
+    },
+    {
+      "id": 358,
+      "cardSlug": null,
+      "question": "一度の歯車枠の解決に際して複数回このカードの効果を適用できますか？",
+      "answer": "いいえ、できません。各【常時】効果は条件を満たした時に一回のみ解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10a2s4"
+    },
+    {
+      "id": 359,
+      "cardSlug": null,
+      "question": "カードの複製となるとはどういうことですか？",
+      "answer": "「いんだすとりあ」に封印されたカードが持つ、カードタイプ、サブタイプ、テキスト、適正距離、オーラ/ライフダメージ、納などの情報を持つことになります。要するに封印されたカードのコピーになります。ただし名前だけは「でゅーぷりぎあ」となります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3ex1"
+    },
+    {
+      "id": 360,
+      "cardSlug": "indasutoria",
+      "question": "「いんだすとりあ」で相手から送られた毒を封印しました。「でゅーぷりぎあ」はどうなりますか？",
+      "answer": "複製するという効果は、そのカードの分類（通常札、切札、毒など）を複製しません。ゆえに「でゅーぷりぎあ」は毒でない通常札としてふるまいます。よって、基本動作のためのコストとして伏せ札にすることも可能です（もちろん、使用した時の効果は毒カードのものです）。また、毒でないカードは毒袋に存在できないため、毒袋に戻る効果も解決されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3ex1"
+    },
+    {
+      "id": 361,
+      "cardSlug": "deyupurigia",
+      "question": "「でゅーぷりぎあ」が「いんだすとりあ」に封印されているカードの複製となっている場合、そのカードはどのメガミのカードとして扱われますか？",
+      "answer": "「いんだすとりあ」に封印されているカードと同じになります。「でゅーぷりぎあ」は名前と分類以外の情報は全て「いんだすとりあ」に封印されているカードと同じになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3ex1"
+    },
+    {
+      "id": 362,
+      "cardSlug": "indasutoria",
+      "question": "私が「いんだすとりあ」に「引用」を封印していて、相手が「いんだすとりあ」に「斬」を封印している状態です。「でゅーぷりぎあ」を使用したら相手の手札に「でゅーぷりぎあ」がありました。どのように処理されますか？",
+      "answer": "相手の手札にある「でゅーぷりぎあ」は「斬」の複製となっています。間合が3-4であれば使用することができます。相手の「でゅーぷりぎあ」を使用することで「引用」の複製となるといったことは起こりません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m10s3ex1"
+    },
+    {
+      "id": 363,
+      "cardSlug": null,
+      "question": "「間合+1トークン」となっている造花結晶を基本動作《前進》でオーラに動かすことはできますか？",
+      "answer": "できません。間合に置かれている「間合+1トークン」は桜花結晶ではないので選べず、結果として動かせません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 364,
+      "cardSlug": null,
+      "question": "「間合-1トークン」が置かれている桜花結晶を基本動作《前進》でオーラに動かすことはできますか？",
+      "answer": "できません。「間合-1トークン」が置かれている桜花結晶は選べませんので、動かせません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 365,
+      "cardSlug": null,
+      "question": "開始フェイズに「間合-1トークン」が2つ燃焼済になりました。その後、間合を変化させずに遠心を持つカードを使用できますか？",
+      "answer": "できます。ターン開始時の間合は開始フェイズの処理を行う前に決定されます。その後開始フェイズに「間合-1トークン」が2つ消えたことにより間合が2離れている状態となるので遠心の条件を満たします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 366,
+      "cardSlug": null,
+      "question": "燃焼済の造花結晶を回復するときに「間合＋1トークン」となっている造花結晶をマシンに戻すことはできますか？",
+      "answer": "できません。「間合＋1トークン」は燃焼済の造花結晶ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 367,
+      "cardSlug": null,
+      "question": "騎動前進で間合を2（達人の間合）以下にすることはできますか？",
+      "answer": "はい、できます。騎動前進は基本動作の前進とは異なります。ただし間合に桜花結晶がない場合には騎動前進を選ぶことができません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 368,
+      "cardSlug": null,
+      "question": "開始フェイズに間合に置かれた造花結晶を燃焼済にするとありますが、集中力の獲得までの流れはどのようになりますか？",
+      "answer": "最初にターン開始時の間合が決定されます（遠心などに影響します）。その後、騎動によって間合に置かれた造花結晶を燃焼済にしてから集中力の獲得を行い、以降の開始フェイズの処理を行います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 369,
+      "cardSlug": null,
+      "question": "騎動により使用する造花結晶は燃焼済領域の物も選択できますか？",
+      "answer": "いいえ、できません。騎動により使用する造花結晶はマシンにあるもののみ選択でき、燃焼済にある造花結晶は選択できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 370,
+      "cardSlug": null,
+      "question": "遠心の効果や他の間合変化を参照するカードは騎動で間合が変化した場合でも間合の変化として数えますか？",
+      "answer": "騎動による間合の変化も通常の間合変化と同じように扱います。例えばターン開始時の間合から後退1回と「Turbo Switch」で騎動後退を行えば遠心の条件を満たします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 371,
+      "cardSlug": "arufaejji",
+      "question": "騎動はターン開始時に間合から間合±1トークンを取り除くことを含みますか？また、それにより間合が変化した場合、「Alpha-Edge」は再起しますか？",
+      "answer": "いいえ、開始フェイズに間合にある造花結晶を燃焼済にする処理は騎動とはみなされません。そのため「Alpha-Edge」も再起しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 372,
+      "cardSlug": null,
+      "question": "騎動はマシンに造花結晶がある場合、必ず行わなくてはならないのでしょうか？",
+      "answer": "はい。サリヤの「Burning Steam」「Waving Edge」等には『騎動を行う』とあるため、造花結晶がある場合必ず行う必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11sp"
+    },
+    {
+      "id": 373,
+      "cardSlug": "webinguejji",
+      "question": "マシンに造花結晶が1つしかない状態で「Waving Edge」を使用したら騎動は行いますか？",
+      "answer": "行いません。まず燃焼によるコストの支払いのためマシンにある造花結晶が燃焼済になります。その後騎動を行う時にマシンには造花結晶がないため何も行いません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11n2"
+    },
+    {
+      "id": 374,
+      "cardSlug": "shoonsho",
+      "question": "「衝音晶」や「浦波嵐」などでオーラダメージを減らしてダメージを受けた場合、間合に動かす桜花結晶はどうなりますか？",
+      "answer": "実際にダメージを受けた分だけ動かします。例えば「衝音晶」で-1/+0となるとダメージは2/2なので、オーラへのダメージを選択したら、2つの桜花結晶が間合へと動くことになります。逆にダメージが増えている場合も同様です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11n3"
+    },
+    {
+      "id": 375,
+      "cardSlug": "shirudochaji",
+      "question": "間合に造花結晶が大量に間合-1トークンとして置かれていて、間合の空きがない状態で「Shield Charge」を使用された場合、間合に移動できない分のダメージや桜花結晶の移動はどのようになりますか？",
+      "answer": "移動できなかった分の桜花結晶については元の領域に留まります。例えば間合に空きが1つしかないときに「Shield Charge」のダメージをオーラで受けた場合、オーラから1つだけ間合に移動し残りはオーラに留まります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11n3"
+    },
+    {
+      "id": 376,
+      "cardSlug": "roaringu",
+      "question": "「Roaring」を使用した時、マシンに造花結晶が2つ以上あるなら必ず2つ燃焼済にしなければなりませんか？ また同様に集中力が2以上あるなら支払わなければなりませんか？",
+      "answer": "いいえ。支払いについては任意です。支払わなかった場合は、「そうした場合～」で記述されている部分の効果は解決されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11n6"
+    },
+    {
+      "id": 377,
+      "cardSlug": "roaringu",
+      "question": "「Roaring」はどの順番で効果を解決しますか？",
+      "answer": "上から順に解決します。上の効果によって集中力が2になった場合、下の効果の集中力を支払うことができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11n6"
+    },
+    {
+      "id": 378,
+      "cardSlug": "sariyazumasutapisu",
+      "question": "「Thallya's Masterpiece」展開中かつ＜燃焼済＞に造花結晶がありません。燃焼を持つカードを使用できますか？",
+      "answer": "いいえ、できません。「Thallya's Masterpiece」展開中は、燃焼を持つカードを使用するためのコストとして＜燃焼済＞の造花結晶を＜マシン＞に移動させる必要があり、質問の状況ではそのコストを支払えないためカードを使用できません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11s3"
+    },
+    {
+      "id": 379,
+      "cardSlug": "sariyazumasutapisu",
+      "question": "「Thallya's Masterpiece」展開中かつ＜燃焼済＞に造花結晶が1つだけあります。「Roaring」を使用し、上の効果を適用できますか？",
+      "answer": "いいえ、できません。「Thallya's Masterpiece」展開中は、造花結晶2つを＜燃焼済＞から＜マシン＞に移動させることによって『マシンにある造花結晶2つを燃焼させてもよい』の支払いを行うことになります。\nなお、造花結晶1つだけを＜燃焼済＞から＜マシン＞に移動させることは選べません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11s3"
+    },
+    {
+      "id": 380,
+      "cardSlug": "sariyazumasutapisu",
+      "question": "「Thallya's Masterpiece」展開中に、『燃焼済の造花結晶を回復する』効果を使用しました。これは逆に＜マシン＞から＜燃焼済＞への移動になりますか？",
+      "answer": "いいえ、通常通り＜マシン＞に移動します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11s3"
+    },
+    {
+      "id": 381,
+      "cardSlug": "sariyazumasutapisu",
+      "question": "「Thallya's Masterpiece」展開中の開始フェイズに、＜間合＞に置かれた間合±1トークンは＜マシン＞に移動しますか？",
+      "answer": "いいえ、通常通り＜燃焼済＞に移動します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11s3"
+    },
+    {
+      "id": 382,
+      "cardSlug": null,
+      "question": "マシンに造花結晶がなければ、全て燃焼済でなくてもTransFormしますか？",
+      "answer": "TransFormします。「間合＋1トークン」などとして間合に造花結晶が残っていてもマシンに造花結晶がなければTransFormします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11s4"
+    },
+    {
+      "id": 383,
+      "cardSlug": null,
+      "question": "すでにTransFormカードが有効になっている状態で再度「Julia’s BlackBox」を使用したらどうなりますか？",
+      "answer": "別のTransFormカードをマシンに追加します。結果として、2枚のTransFormカードが有効になります。「Julia’s BlackBox」を3回使用できれば全てのTransFormカードが追加されることになります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11s4"
+    },
+    {
+      "id": 384,
+      "cardSlug": null,
+      "question": "サリヤを宿していないプレイヤーが「神渉装置：枢式」で「Julia’s BlackBox」を使用したらどうなりますか？",
+      "answer": "まず、マシンに造花結晶がないためTransFormしますが、追加札にTransFormカードがないため何も起こりません。そして使用済になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11s4"
+    },
+    {
+      "id": 385,
+      "cardSlug": null,
+      "question": "使用したことによりTransFormしたことになりますか？",
+      "answer": "いいえ、TransFormはしていません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1n5"
+    },
+    {
+      "id": 386,
+      "cardSlug": null,
+      "question": "TransFormカードの変形時効果は有効になりますか？",
+      "answer": "いいえ、有効になるのは追加基本動作と常時効果のみです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1n5"
+    },
+    {
+      "id": 387,
+      "cardSlug": "kiben",
+      "question": "「詭弁」などで相手の「Quick Change」を使用した場合どうなりますか？",
+      "answer": "あなたの追加札にTransFormカードがあるなら、それと追加札のTransFormカードを入れ替えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1n5"
+    },
+    {
+      "id": 388,
+      "cardSlug": null,
+      "question": "燃焼済の造花結晶がなくても、このカードを使用してこのカードの上に桜花結晶を置くことはできますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1s1"
+    },
+    {
+      "id": 389,
+      "cardSlug": null,
+      "question": "『TransFormした回数』を数えるに際し、TransFormしたときに追加札からマシンにTransFormカードを動かせなかった場合を含めますか？",
+      "answer": "含めます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1s2"
+    },
+    {
+      "id": 390,
+      "cardSlug": null,
+      "question": "相手がカードの効果によって再構成を行った場合にも「Zeta-Voice」による《攻撃》は発生しますか？",
+      "answer": "はい、発生します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf1"
+    },
+    {
+      "id": 391,
+      "cardSlug": null,
+      "question": "「Zeta-Voice」による《攻撃》は設置によるカードの使用とどちらが先ですか？",
+      "answer": "設置によるカードの使用が先です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf1"
+    },
+    {
+      "id": 392,
+      "cardSlug": "indasutoria",
+      "question": "「Zeta-Voice」による《攻撃》は「いんだすとりあ」や「らすとりさーち」の即再起とどちらが先ですか？",
+      "answer": "ターンプレイヤーの任意の順で行われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf1"
+    },
+    {
+      "id": 393,
+      "cardSlug": "kuikkuchenji",
+      "question": "一度「Sigma-Drive」を行った後、「Quick Change」で「Form:ASURA」を追加札に戻し、その後またマシンに置きました。「Sigma-Drive」をもう一度行うことはできますか？",
+      "answer": "いいえ、できません。いかなる方法によっても「Sigma-Drive」を1ターン中に2回以上行うことはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf3"
+    },
+    {
+      "id": 394,
+      "cardSlug": null,
+      "question": "相手が手札からカードを使用した場合、相手のカードの解決より先に「Phi-Cycle」により集中力を得られますか？",
+      "answer": "いいえ。カードの使用に際し、まずそのカードは使用中領域に移動し、解決後に捨て札領域に移動します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf4"
+    },
+    {
+      "id": 395,
+      "cardSlug": null,
+      "question": "相手の捨て札が減ることで相手の捨て札の枚数が0でない2の倍数になったときに「Phi-Cycle」で集中を得られますか？",
+      "answer": "はい、得られます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf4"
+    },
+    {
+      "id": 396,
+      "cardSlug": null,
+      "question": "相手が捨て札からカードを使用した場合どうなりますか？",
+      "answer": "まず、使用することによってそのカードが使用中領域に移動します。この時点で捨て札の枚数を確認します。その後、そのカードの解決に際してそのカードが捨て札領域に移動します。この時点でも捨て札の枚数を確認します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf4"
+    },
+    {
+      "id": 397,
+      "cardSlug": "sougo",
+      "question": "相手の捨て札が1枚である時に「壮語」により2枚のカードが捨て札になった場合、「Phi-Cycle」により集中力を得られますか？",
+      "answer": "いいえ、得られません。相手の捨て札にあるカードの枚数が0でない2の倍数である瞬間は存在しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf4"
+    },
+    {
+      "id": 398,
+      "cardSlug": "forumuasura",
+      "question": "相手の捨て札が1枚である時に「Form:ASURA」の変形時効果により2枚のカードが捨て札になった場合、「Phi-Cycle」により集中力を得られますか？",
+      "answer": "はい。「Form:ASURA」の変形時効果はカードを1枚ずつ捨て札にするため、0でない2の倍数の枚数になったときに「Phi-Cycle」により集中力を得られます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf4"
+    },
+    {
+      "id": 399,
+      "cardSlug": null,
+      "question": "相手の捨て札が1枚である時に相手が設置でカードを使用しました。「Phi-Cycle」で集中は得られますか？",
+      "answer": "はい、設置で使用したカードは再構成の直前に捨て札になるため、その時捨て札の枚数が0でない2の倍数になったなら「Phi-Cycle」により集中が得られます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11a1tf4"
+    },
+    {
+      "id": 400,
+      "cardSlug": null,
+      "question": "「Beta-Edge」を使用したときに間合にある桜花結晶全てに造花結晶が乗っている場合、攻撃後に騎動前進を選択することはできますか？",
+      "answer": "いいえ、できません。騎動を行う際に造花結晶が乗っていない桜花結晶がない場合、騎動前進を選ぶことはできません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11tf1"
+    },
+    {
+      "id": 401,
+      "cardSlug": "hanron",
+      "question": "変形時効果を受けた相手が、次の開始フェイズ中にカードの効果でカードを引く場合（「反論」他）、どうなりますか？",
+      "answer": "『開始フェイズ中にカードを1枚しか引けない』ため、開始フェイズ規定処理の前に1枚以上カードを引いている場合、そのフェイズ中はそれ以降カードを引けなくなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11tf1"
+    },
+    {
+      "id": 402,
+      "cardSlug": null,
+      "question": "変形時効果を受けた相手が、次の開始フェイズ中に山札が0枚の状態でカードを2枚以上引こうとしました。どうなりますか？",
+      "answer": "焦燥が1回発生し、残りのカードを引く処理は解決されません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11tf1"
+    },
+    {
+      "id": 403,
+      "cardSlug": null,
+      "question": "相手の山札がないときに「Gamma-Ray」を使用したらどうなりますか？",
+      "answer": "何も起こりません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11tf2"
+    },
+    {
+      "id": 404,
+      "cardSlug": null,
+      "question": "「Delta-Wing」は間合8以上で選択できますか？",
+      "answer": "はい、できます。追加基本動作については桜花結晶が移動しない場合でも選択が可能です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11tf3"
+    },
+    {
+      "id": 405,
+      "cardSlug": null,
+      "question": "ゲージを上げるのは、使用した他のメガミのカードの解決前ですか？解決後ですか？",
+      "answer": "解決の直前です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12sp"
+    },
+    {
+      "id": 406,
+      "cardSlug": "dorendebiru",
+      "question": "「どれーんでびる」を自身の【使用済】効果により再使用した時、これでゲージが上がりますか？",
+      "answer": "はい、上がります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12sp"
+    },
+    {
+      "id": 407,
+      "cardSlug": null,
+      "question": "毒カードを使用した場合ゲージを上げられますか？",
+      "answer": "いいえ、上げられません。毒は使用者の情報を持ちません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12sp"
+    },
+    {
+      "id": 408,
+      "cardSlug": null,
+      "question": "嵐の力による《攻撃》はライラの《攻撃》ですか？",
+      "answer": "はい。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12sp"
+    },
+    {
+      "id": 409,
+      "cardSlug": "boufuu",
+      "question": "私がオリジン版ライラを、相手がアナザー版ライラを宿しています。私が「暴風」などの相手のカードを使用したとき、嵐の力を使用することはできますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12sp"
+    },
+    {
+      "id": 410,
+      "cardSlug": "inyou",
+      "question": "ライラを宿していないプレイヤーが「引用」で「風雷撃」を使用しました。ダメージはどうなりますか？",
+      "answer": "「引用」を使用したプレイヤーに風雷ボードがないので、X=0として扱われダメージは0/2になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12n2"
+    },
+    {
+      "id": 411,
+      "cardSlug": "tenchihanbaku",
+      "question": "「天地反駁」を展開中に、風神ゲージ、雷神ゲージがともに6で「風雷撃」を使用したらダメージはどうなりますか？",
+      "answer": "ダメージは2/6になります。ダメージの入れ替えが行われた後にオーラダメージが上限になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12n2"
+    },
+    {
+      "id": 412,
+      "cardSlug": null,
+      "question": "ゲージの合計が12以上の効果で再構成を行った場合、ライフダメージを受けますか？",
+      "answer": "いいえ、効果によって再構成を行う場合ライフダメージは受けません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12n5"
+    },
+    {
+      "id": 413,
+      "cardSlug": null,
+      "question": "ゲージが12以上ある場合でも捨て札の他のメガミのカードを山札の上に戻せますか？",
+      "answer": "はい。ただしその後に必ず山札の再構成を行います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12n5"
+    },
+    {
+      "id": 414,
+      "cardSlug": "enkanrinkaisen",
+      "question": "「円環輪廻旋」の展開中に行われた相手の《攻撃》を打ち消しました。「円環輪廻旋」の【展開中】効果はどうなりますか？",
+      "answer": "発生し、解決されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12s4"
+    },
+    {
+      "id": 415,
+      "cardSlug": "enkanrinkaisen",
+      "question": "間合が2で、「円環輪廻旋」が展開されています。相手が「律動弧戟」を使用しました。「円環輪廻旋」の【展開中】効果はどうなりますか？",
+      "answer": "発生しません。\n《攻撃》を行うことに失敗しているため、『《攻撃》の解決後』は訪れません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12s4"
+    },
+    {
+      "id": 416,
+      "cardSlug": "happo-buri",
+      "question": "展開中に相手が八相を満たして「八方振り」を使用した場合、どうなりますか？",
+      "answer": "「八方振り」の【攻撃後】効果による《攻撃》の解決後に【展開中】効果を処理します。その後、「八方振り」自体の解決が終了するため、もう一度【展開中】効果が処理されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12s4"
+    },
+    {
+      "id": 417,
+      "cardSlug": null,
+      "question": "片方の効果のみ解決することはできますか？",
+      "answer": "いいえ、できません。間合↔︎ダスト:1とゲージを上げる効果の両方を行うか、両方行わないかのどちらかです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12s4"
+    },
+    {
+      "id": 418,
+      "cardSlug": null,
+      "question": "ダストがない場合にも、『このカードの上にダストから桜花結晶を1つ置く』を選べますか？",
+      "answer": "はい、選べます。その場合特に何も起きません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12a1n6"
+    },
+    {
+      "id": 419,
+      "cardSlug": "ooarashi",
+      "question": "1つ目の【使用済】効果により「大嵐」などの効果による風雷ゲージの上昇も起きなくなりますか？",
+      "answer": "はい。ライラの効果であってもゲージが上昇しなくなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12a1s3"
+    },
+    {
+      "id": 420,
+      "cardSlug": null,
+      "question": "相手がライフへのダメージを選んだ際に手札を見てカードを選ばないことはできますか？",
+      "answer": "いいえ。相手に手札がある場合、選んで捨て札にする必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n2"
+    },
+    {
+      "id": 421,
+      "cardSlug": null,
+      "question": "手札がないときにライフへのダメージを選ぶことはできますか？",
+      "answer": "できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n2"
+    },
+    {
+      "id": 422,
+      "cardSlug": null,
+      "question": "毒を捨て札にすることはできますか？",
+      "answer": "できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n2"
+    },
+    {
+      "id": 423,
+      "cardSlug": null,
+      "question": "相手のオーラなどから桜花結晶をダストに送るのはどちらが選びますか？",
+      "answer": "攻撃を受けた側、すなわち相手が選びます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n3"
+    },
+    {
+      "id": 424,
+      "cardSlug": null,
+      "question": "オーラが0の状態でオーラから移動することを選ぶことはできますか？",
+      "answer": "できません。フレアから桜花結晶を2つ選んでダストに送る必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n3"
+    },
+    {
+      "id": 425,
+      "cardSlug": null,
+      "question": "オーラとフレアが0の状態ならどうなりますか？",
+      "answer": "桜花結晶を移動させません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n3"
+    },
+    {
+      "id": 426,
+      "cardSlug": "muonheki",
+      "question": "1つ目の【攻撃後】効果で「無音壁」の上の結晶を選ぶことはできますか？",
+      "answer": "できません。「無音壁」はダメージを受けるときにのみオーラにあるものとして扱います。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n3"
+    },
+    {
+      "id": 427,
+      "cardSlug": "juuatsu",
+      "question": "「重圧」",
+      "answer": "",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n4"
+    },
+    {
+      "id": 428,
+      "cardSlug": null,
+      "question": "オーラが0の状態でオーラから移動することを選ぶことはできますか？",
+      "answer": "できません。フレアやライフから桜花結晶を1つ選んでダストに送る必要があります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n4"
+    },
+    {
+      "id": 429,
+      "cardSlug": "juuatsu",
+      "question": "ダストが11の時に「重圧」を使用した場合、相手は畏縮しますか？",
+      "answer": "はい。カードの効果は上から順に解決されるので、上の効果でダストが12になるため灰塵の条件を満たします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n4"
+    },
+    {
+      "id": 430,
+      "cardSlug": null,
+      "question": "現在の間合が9の時に使用したらどうなりますか？",
+      "answer": "現在の間合は11になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n5"
+    },
+    {
+      "id": 431,
+      "cardSlug": null,
+      "question": "対応ではなく、通常の方法でこのカードを使用したら何が起きますか？",
+      "answer": "何も起きません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n6"
+    },
+    {
+      "id": 432,
+      "cardSlug": null,
+      "question": "複数の付与が展開されている際、桜花結晶をダストに移す順番によって【破棄時】効果を解決されないようにすることはできますか？",
+      "answer": "できません。付与札から桜花結晶をダストに移すのは全て同時に行われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13n7"
+    },
+    {
+      "id": 433,
+      "cardSlug": "roshe",
+      "question": "「虚偽」を展開中に相手の「論破」が破棄された場合、封印されたカードはどうなりますか？",
+      "answer": "封印されたままになります。その旨が分かるように置いておいてください。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s2"
+    },
+    {
+      "id": 434,
+      "cardSlug": "roshe",
+      "question": "先ほどの質問と同じ手順で封印されたままのカードがあります。その後に「虚偽」がない状態で、再度「論破」を使用し、そして「論破」が破棄された場合はどうなりますか？",
+      "answer": "封印されたままのカードと今回封印されたカードの両方が捨て札に戻ります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s2"
+    },
+    {
+      "id": 435,
+      "cardSlug": "akki",
+      "question": "「圧気」の【破棄時】効果に対応して「虚偽」を使用した場合、【破棄時】効果による攻撃を無効にできますか？",
+      "answer": "できません。すでに「圧気」による【破棄時】効果による《攻撃》の解決中のため、その対応で「虚偽」を使用したとしても《攻撃》は消滅しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s2"
+    },
+    {
+      "id": 436,
+      "cardSlug": "roshe",
+      "question": "「虚偽」によって、すでに置かれている付与札から桜花結晶を1つ落としますか？",
+      "answer": "いいえ。すでに付与札として置かれているカードには影響を与えません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s2"
+    },
+    {
+      "id": 437,
+      "cardSlug": null,
+      "question": "『《攻撃》の解決後』とはどういったタイミングですか？",
+      "answer": "《攻撃》の【攻撃後】効果まで解決し終えた後になります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s3"
+    },
+    {
+      "id": 438,
+      "cardSlug": "kaniettsu",
+      "question": "「終末」の展開中に「熊介」を受けた場合どうなりますか？",
+      "answer": "まず「熊介」によるダメージを受けることにより「終末」の【展開中】効果が誘発します。次に「熊介」の【攻撃後】効果により追加攻撃が行われます。そして1回目の追加攻撃のダメージにより「終末」の【展開中】効果が再び誘発し、その追加攻撃の解決後に「終末」が破棄され【破棄時】効果によりフェイズが終了します(結果として、追加攻撃の2回目以降は行われません)。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s3"
+    },
+    {
+      "id": 439,
+      "cardSlug": "kaniettsu",
+      "question": "「終末」が破棄されるときに同時に他の付与札が破棄される場合どうなりますか？",
+      "answer": "そのターンプレイヤーが【破棄時】効果を解決する順番を選びます。先に「終末」の【破棄時】効果を解決した場合、残りの付与は【破棄時】効果を解決せずに捨て札（もしくは使用済の切札）におかれます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s3"
+    },
+    {
+      "id": 440,
+      "cardSlug": "kaniettsu",
+      "question": "相手が「終末」展開中のとき、開始フェイズに設置により《攻撃》を行った場合、どのような処理になりますか？",
+      "answer": "フェイズ終了により処理が飛ばされるため再構成は行われません。具体的には設置で使用したカードは捨て札になり、再構成によるライフの支払いなどは発生しません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s3"
+    },
+    {
+      "id": 441,
+      "cardSlug": "shinrabanshou",
+      "question": "「森羅判証」と「終末」を展開していて、「終末」が破棄されました。ダメージを与えられますか？",
+      "answer": "与えられません。\n付与札が破棄されたとは【破棄時】効果を全て解決した後になります。「終末」の【破棄時】効果によりフェイズが終了した場合、「森羅判証」によるダメージの処理が飛ばされるためダメージは入りません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s3"
+    },
+    {
+      "id": 442,
+      "cardSlug": null,
+      "question": "このカードの処理を行うタイミングは集中力を得るより前ですか？",
+      "answer": "はい。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s4"
+    },
+    {
+      "id": 443,
+      "cardSlug": null,
+      "question": "ゲーム中合計いくつまでゲーム外から桜花結晶をダストに送れますか。",
+      "answer": "いくつでも送れます。ゲーム外には桜花結晶が無限にあるものとして扱います。\n実際の桜花結晶が足りなくなった場合、別のもので代用してください。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1n2"
+    },
+    {
+      "id": 444,
+      "cardSlug": null,
+      "question": "【攻撃後】効果で付与札を選ぶのはどちらですか？",
+      "answer": "《攻撃》を行った側です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1n2"
+    },
+    {
+      "id": 445,
+      "cardSlug": null,
+      "question": "毒が手札や山札などにある状況で、終焉の影が蘇るとどうなりますか？",
+      "answer": "あなたが所有する毒もゲームから取り除かれます。相手の＜毒袋＞には戻りません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1s1"
+    },
+    {
+      "id": 446,
+      "cardSlug": "kiben",
+      "question": "「詭弁」によって相手のカードが私の付与札にある状況で、終焉の影が蘇るとどうなりますか？",
+      "answer": "あなたの付与札にある相手のカードもゲームから取り除かれます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1s1"
+    },
+    {
+      "id": 447,
+      "cardSlug": null,
+      "question": "『ダメージは受けない』とありますが、開始フェイズに山札の再構成は行えますか？",
+      "answer": "行えます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1s1ex1"
+    },
+    {
+      "id": 448,
+      "cardSlug": "jeranie",
+      "question": "「望我」が使用済の状態で、相手が「黒き波動」を使用しました。どのように解決しますか？",
+      "answer": "『ダメージを受けない』とある場合、ダメージの選択を含めたダメージの処理が行われません。したがって「黒き波動」は何もしません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1s1ex1"
+    },
+    {
+      "id": 449,
+      "cardSlug": "jeranie",
+      "question": "相手の「望我」が使用済であるとき、「びっぐごーれむ」の1つ目の【使用済】効果により自身の山札を再構成することはできますか？",
+      "answer": "いいえ、できません。『ダメージを受けない』により相手のライフに1ダメージを与えることに失敗しているため、『そうした場合』を満たしていません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1s1ex1"
+    },
+    {
+      "id": 450,
+      "cardSlug": null,
+      "question": "TransFormカードの追加基本動作を行うことを選べますか？",
+      "answer": "選べます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1s1ex3"
+    },
+    {
+      "id": 451,
+      "cardSlug": "inyou",
+      "question": "私がコルヌを宿していない状態で、「引用」などで相手のコルヌのカードを使用しました。相手は凍結しますか？",
+      "answer": "凍結します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15sp"
+    },
+    {
+      "id": 452,
+      "cardSlug": null,
+      "question": "『相手のオーラに空きがない』とはどういうことですか？",
+      "answer": "『相手のオーラに空きがない』とは、相手のオーラに置かれている桜花結晶と凍結トークンの総数が相手のオーラの上限以上であることを指します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15sp"
+    },
+    {
+      "id": 453,
+      "cardSlug": "mojuru",
+      "question": "「もじゅるー」展開中の相手が、《行動》である対応カードで対応しました。「もじゅるー」の【展開時】効果と「旋回刃」の【常時】効果の解決順はどうなりますか？",
+      "answer": "ターンプレイヤーが選択して解決します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15n2"
+    },
+    {
+      "id": 454,
+      "cardSlug": "senkaijin",
+      "question": "「旋回刃」による《攻撃》に対応して「鳶影」から任意のカードを使用しました。「旋回刃」の【常時】効果は何回発生しますか？",
+      "answer": "2回発生します。「鳶影」によって使用されたカードは「旋回刃」に対応したものと扱われるため、この解決後に「旋回刃」の【常時】効果が発生します。その後、「鳶影」の解決が終了したことにより、「旋回刃」の【常時】効果が再度発生します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15n2"
+    },
+    {
+      "id": 455,
+      "cardSlug": null,
+      "question": "間合が10のときに全力化を適用してこのカードを使用しました。相手は凍結しますか？",
+      "answer": "はい。相手のオーラに空きがあるならそれがなくなるまで凍結します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15n5"
+    },
+    {
+      "id": 456,
+      "cardSlug": null,
+      "question": "対応で使用し、全力化を適用できますか？",
+      "answer": "いいえ、できません。全力化は自分のメインフェイズに全力行動を選択し使用した際のみ適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15n5"
+    },
+    {
+      "id": 457,
+      "cardSlug": null,
+      "question": "『基本動作《宿し》が行えない』とはどういう意味ですか？",
+      "answer": "基本動作により、オーラからフレアに桜花結晶を1つ動かすことも、オーラから凍結トークンを1つ取り除くこともできなくなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15n6"
+    },
+    {
+      "id": 458,
+      "cardSlug": "shimonoibara",
+      "question": "同一ターン中に、切札による《攻撃》を行ってから切札でない《攻撃》を行った場合、後者は「霜の茨」により+1/+1されますか？",
+      "answer": "はい、されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15n7"
+    },
+    {
+      "id": 459,
+      "cardSlug": "fuumatenkai",
+      "question": "「風魔纏廻」が使用済です。「ポルチャルトー」を自身の【常時】効果により《対応》を持つかのように使用するなら、消費はいくつになりますか？",
+      "answer": "3です。自身の【常時】効果で4を代入してから、「風魔纏廻」の【使用済】効果で1減少します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15s4"
+    },
+    {
+      "id": 460,
+      "cardSlug": "gurangariba",
+      "question": "「ぐらんがりばー」が使用済です。「ポルチャルトー」を自身の【常時】効果により《対応》を持つかのように使用するなら、消費はいくつになりますか？",
+      "answer": "0です。消費に対しての代入は必ず最も小さいもののみが適用されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15s4"
+    },
+    {
+      "id": 461,
+      "cardSlug": null,
+      "question": "「消費の支払いにより移動する桜花結晶はダストではなくこのカードの上に動かす」とは、納の桜花結晶を付与札に置く処理とは別ですか？",
+      "answer": "はい。消費で支払った桜花結晶をこのカードの上に置いた後、 さらに納の桜花結晶3つをダストやオーラから置きます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15a1s3"
+    },
+    {
+      "id": 462,
+      "cardSlug": "gurangariba",
+      "question": "「ぐらんがりばー」が使用済です。「マクイナウ」を使用する際の消費はどうなりますか？",
+      "answer": "「ぐらんがりばー」の効果で消費を0にした後、「マクイナウ」の【常時】効果の計算を行います。\n代入のあと加減算の処理を行ってください。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15a1s3"
+    },
+    {
+      "id": 463,
+      "cardSlug": null,
+      "question": "付与カードを使用した時に種結晶が萌芽するタイミングはいつですか？",
+      "answer": "付与カードを使用し、付与に桜花結晶を乗せる前です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19sp"
+    },
+    {
+      "id": 464,
+      "cardSlug": null,
+      "question": "付与カードを使用する際、たった今萌芽した種結晶を置くことはできますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19sp"
+    },
+    {
+      "id": 465,
+      "cardSlug": null,
+      "question": "付与札に置かれている種結晶が移動する場合どうなりますか？",
+      "answer": "土壌に萌芽していない状態で戻ります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19sp"
+    },
+    {
+      "id": 466,
+      "cardSlug": null,
+      "question": "ダストや私のオーラが《付与》カードの納より少ない場合、必ず種結晶を置く必要はありますか？",
+      "answer": "いいえ、ありません。萌芽した種結晶は置かないことを選ぶことができます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19sp"
+    },
+    {
+      "id": 467,
+      "cardSlug": "rifurekuta",
+      "question": "「りふれくた」や「大嵐」の【展開時】効果で種結晶を置くことはできますか？",
+      "answer": "いいえ、できません。種結晶を置くことができるのは《付与》カードを使用して納の数を置く時と生育の効果の時だけです。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19sp"
+    },
+    {
+      "id": 468,
+      "cardSlug": null,
+      "question": "萌芽した種結晶が2つ以上あるときに、生育2を持つ付与を使用した場合、種結晶を1つだけ置くことはできますか？",
+      "answer": "はい、できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19sp"
+    },
+    {
+      "id": 469,
+      "cardSlug": "kuusen",
+      "question": "土壌に種結晶が1つもないときに「空閃」を使用した場合、ダメージは2/1ですか？",
+      "answer": "3/2です。土壌に萌芽していない種結晶がないなら、『土壌の種結晶が全て萌芽している』という条件を満たします。\n種結晶の一部が仮想樹にあっても、土壌に種結晶がなければこの条件を満たします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19n1"
+    },
+    {
+      "id": 470,
+      "cardSlug": "kuusen",
+      "question": "メグミを宿していないプレイヤーが「空閃」を使用した場合、ダメージは2/1ですか？",
+      "answer": "3/2です。土壌を持っていないなら、『土壌の種結晶が全て萌芽している』という条件は常に満たされます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19n1"
+    },
+    {
+      "id": 471,
+      "cardSlug": "karauchi",
+      "question": "「殻打ち」を2回使用した後に使用する《付与》カードは生育4を得られますか？",
+      "answer": "はい。生育Xは合算されます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19n3"
+    },
+    {
+      "id": 472,
+      "cardSlug": null,
+      "question": "『基本動作の効果を解決しない』とはどういうことですか？",
+      "answer": "基本動作を選択し、コストを支払った上で何も起きません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19n4"
+    },
+    {
+      "id": 473,
+      "cardSlug": "housenka",
+      "question": "お互いに「鳳仙花」を展開している状態で私のメインフェイズになりました。先に私の「鳳仙花」の【展開中】効果を解決し、相手の「鳳仙花」が隙により伏せ札になったなら、相手の「鳳仙花」の【展開中】効果による《攻撃》は発生しますか？",
+      "answer": "いいえ、発生しません。伏せ札になったことにより、【展開中】効果は参照できなくなっています。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19n6"
+    },
+    {
+      "id": 474,
+      "cardSlug": "roshe",
+      "question": "相手が「虚偽」を展開中に「野茨」を使用しました。生育2で置ける種結晶は減りますか？",
+      "answer": "いいえ、減りません。生育Xで置かれる種結晶は納とは別です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19n7"
+    },
+    {
+      "id": 475,
+      "cardSlug": null,
+      "question": "相手が騎動前進を行いました。2つ目の【展開中】効果は解決しますか？",
+      "answer": "いいえ、しません。間合の桜花結晶は移動していません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19n7"
+    },
+    {
+      "id": 476,
+      "cardSlug": null,
+      "question": "土壌の種結晶は全て萌芽しておらず、付与札に種結晶がある状態で終了フェイズを迎えました。このカードは再起しますか？",
+      "answer": "はい、再起します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s1"
+    },
+    {
+      "id": 477,
+      "cardSlug": "ingaritsunone",
+      "question": "メグミを宿していないプレイヤーが「因果律の根」を持っている場合、終了フェイズに再起しますか？",
+      "answer": "再起します。土壌を持っていないなら、『土壌に萌芽した種結晶がない』という条件は常に満たされます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s1"
+    },
+    {
+      "id": 478,
+      "cardSlug": null,
+      "question": "このカードの上に桜花結晶が1つある状態で相手のターンが開始しました。【展開中】効果による《攻撃》は行われますか？",
+      "answer": "はい、行われます。【展開中】効果による《攻撃》は、開始フェイズの処理により付与札の桜花結晶を減らすよりも先に行われます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s2"
+    },
+    {
+      "id": 479,
+      "cardSlug": "keniki",
+      "question": "「圏域」とこのカードを展開している場合、「圏域」から移動する桜花結晶はどこへ移動しますか？",
+      "answer": "ターンプレイヤーが「圏域」の効果とこのカードの効果のうちどちらを優先するか決めます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s3"
+    },
+    {
+      "id": 480,
+      "cardSlug": "ketsumatsunokajitsu",
+      "question": "開始フェイズに他の付与札が隙によって伏せ札になった場合、その上の桜花結晶は「結末の果実」に移動しますか？",
+      "answer": "いいえ、移動しません。それは開始フェイズの処理ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s3"
+    },
+    {
+      "id": 481,
+      "cardSlug": "takigawameguminotanagokoro",
+      "question": "-/1の《攻撃》は「瀧河希の掌」によって+1/+1されますか？",
+      "answer": "いいえ、されません。「-」は3以下ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s4"
+    },
+    {
+      "id": 482,
+      "cardSlug": "mutsubagakaminohoshinoumi",
+      "question": "鏡映数が3です。「六葉鏡の星の海」は「瀧河希の掌」によって+1/+1されますか？",
+      "answer": "はい、されます。加減はまだ適用されていないため、それは3/1であり、オーラへのダメージが3以下です。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s4"
+    },
+    {
+      "id": 483,
+      "cardSlug": "iai",
+      "question": "間合が2です。「居合」は「瀧河希の掌」によって+1/+1されますか？",
+      "answer": "いいえ、されません。加減はまだ適用されていないため、それは4/3であり、オーラへのダメージが3以下ではありません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s4"
+    },
+    {
+      "id": 484,
+      "cardSlug": "engetsu",
+      "question": "ダストが12です。「円月」は「瀧河希の掌」によって+1/+1されますか？",
+      "answer": "いいえ、されません。代入が先に適用されるため、それは-/2になり、オーラへのダメージが3以下でなくなります。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19s4"
+    },
+    {
+      "id": 485,
+      "cardSlug": null,
+      "question": "効果による《攻撃》とはどういうことですか？",
+      "answer": "《攻撃》カードを使用することによるもの以外の《攻撃》のことです。\n「八方振り」の【攻撃後】効果や「仮想撃」の【展開時/破棄時】効果などがこれに該当します。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s3"
+    },
+    {
+      "id": 486,
+      "cardSlug": null,
+      "question": "仮想樹の2-1の効果で《攻撃》を行った場合でも【常時】効果の条件を満たしますか？",
+      "answer": "はい、満たします。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s3"
+    },
+    {
+      "id": 487,
+      "cardSlug": null,
+      "question": "使用済のこのカードはいつ使えますか？",
+      "answer": "カードや基本動作、他の効果の解決中でなければいつでも使用できます。\n効果による使用にあたるため、《全力》行動を選択したターンでも使用できます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s4"
+    },
+    {
+      "id": 488,
+      "cardSlug": "muonheki",
+      "question": "「無音壁」の上の種結晶がダメージにより移動した場合、仮想樹に種結晶を置けますか？",
+      "answer": "はい。置けます。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s4"
+    },
+    {
+      "id": 489,
+      "cardSlug": null,
+      "question": "隙を持つ付与札を展開中にライフにダメージを受けてそれが伏せ札になりました。それに種結晶が置かれていたなら仮想樹に種結晶を置けますか？",
+      "answer": "いいえ、置けません。隙による種結晶の移動では仮想樹に種結晶を置けません。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s4"
+    },
+    {
+      "id": 490,
+      "cardSlug": null,
+      "question": "仮想樹の3-1、3-3の効果は、条件を満たした《攻撃》の【攻撃後】効果の前に解決されますか？",
+      "answer": "はい。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s4"
+    },
+    {
+      "id": 491,
+      "cardSlug": null,
+      "question": "仮想樹の3-2の効果で切札を使用する場合、消費を支払う必要がありますか？",
+      "answer": "はい。",
+      "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s4"
+    }
+  ],
+  "guideItems": [
+    {
+      "id": 1,
+      "sortOrder": 10,
+      "category": "基本ルール",
+      "term": "眼前構築（がんぜんこうちく）",
+      "description": "お互いが選んだ2柱（計22枚）を公開し合った状態で、通常札14枚から7枚、切札8枚から3枚を裏向きに選んで構築を作るフェイズ。"
+    },
+    {
+      "id": 2,
+      "sortOrder": 20,
+      "category": "基本ルール",
+      "term": "フォーマット（起源戦・完全戦・古典戦）",
+      "description": "起源戦＝再演オリジンのみ、完全戦＝再演全メガミ＋アナザー、古典戦＝新幕プールを含む全メガミ。サイト上部タブで常時切替可能。"
+    },
+    {
+      "id": 3,
+      "sortOrder": 30,
+      "category": "基本用語",
+      "term": "《対応》（たいおう）",
+      "description": "相手の《攻撃》に対して割り込んで使用できるサブタイプ。攻撃を打ち消す、間合をずらして不発にする、ダメージを軽減する等の効果がある。"
+    },
+    {
+      "id": 4,
+      "sortOrder": 40,
+      "category": "基本用語",
+      "term": "適正間合と不発",
+      "description": "攻撃カードの適正間合から《対応》等で外へ移動すると、その攻撃は解決時に不発となる。逆に対応後も適正間合内なら命中する。"
+    },
+    {
+      "id": 5,
+      "sortOrder": 50,
+      "category": "基本用語",
+      "term": "《八相》（はっそう）",
+      "description": "自分のオーラが1以下のときに満たされる状態（サイネ等）。相手のオーラを増やす効果を受けると解除される。"
+    },
+    {
+      "id": 6,
+      "sortOrder": 60,
+      "category": "基本用語",
+      "term": "《境地》（きょうち）",
+      "description": "集中力が2以上のときに満たされる状態（トコヨ等）。集中力を減らされると解除される。"
     }
   ],
   "cardUpdates": [
