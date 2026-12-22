@@ -35,7 +35,6 @@ CREATE TABLE IF NOT EXISTS megami_variants (
   title VARCHAR(128) NULL,
   weapon VARCHAR(64) NULL,
   role_label VARCHAR(128) NULL,
-  best_range VARCHAR(64) NULL,
   difficulty VARCHAR(32) NULL,
   set_name VARCHAR(128) NULL,
   pool_series ENUM('re', 'shinmaku') NOT NULL DEFAULT 're',

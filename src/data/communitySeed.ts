@@ -1,4 +1,4 @@
-import type { BbsTopic, BuildPost, NewsItem, PostComment, VsVoteEntry } from '../types/domain'
+import type { BbsTopic, BuildPost, NewsItem, PostComment } from '../types/domain'
 
 export const INITIAL_POSTS: BuildPost[] = [
   {
@@ -103,14 +103,6 @@ export const INITIAL_COMMENTS: PostComment[] = [
   },
 ]
 
-export const INITIAL_VS_VOTES: VsVoteEntry[] = [
-  { variantA: 'yurina', variantB: 'saine', aWins: 12, even: 9, bWins: 14 },
-  { variantA: 'yurina', variantB: 'himika', aWins: 10, even: 6, bWins: 15 },
-  { variantA: 'yurina', variantB: 'tokoyo', aWins: 8, even: 7, bWins: 11 },
-  { variantA: 'saine', variantB: 'tokoyo', aWins: 11, even: 10, bWins: 9 },
-  { variantA: 'oboro', variantB: 'saine', aWins: 13, even: 5, bWins: 6 },
-]
-
 export const INITIAL_BBS: BbsTopic[] = [
   {
     id: 'bbs-1',
@@ -169,7 +161,7 @@ export const NEWS_ITEMS: NewsItem[] = [
 export const GLOSSARY_ITEMS = [
   {
     term: '眼前構築（がんぜんこうちく）',
-    desc: 'お互いが選んだ2柱（計22枚）を公開し合った状態で、通常札14枚から7枚、切札8枚から3枚を裏向きに選んでデッキを作るフェイズ。',
+    desc: 'お互いが選んだ2柱（計22枚）を公開し合った状態で、通常札14枚から7枚、切札8枚から3枚を裏向きに選んで構築を作るフェイズ。',
   },
   {
     term: '《対応》（たいおう）',

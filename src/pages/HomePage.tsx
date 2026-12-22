@@ -4,7 +4,7 @@ import { RechargeInfo, isEmptyAttackEffect } from '../components/RechargeInfo'
 import { CompactRangeMap } from '../components/RangeMapBar'
 import { NEWS_ITEMS } from '../data/communitySeed'
 import { useApp } from '../context/AppContext'
-import { formatDamage, formatLabel, formatMegamiDisplayName, formatRange, isVariantAvailable } from '../engine/counterEngine'
+import { computeVariantBestRange, formatDamage, formatLabel, formatMegamiDisplayName, formatRange, isVariantAvailable } from '../engine/counterEngine'
 import { AppLink, navigate } from '../router'
 
 export function HomePage() {
@@ -218,13 +218,13 @@ export function HomePage() {
 
         <div className="panel feature-box">
           <div className="panel-header">
-            <h2>デッキ作成・眼前構築</h2>
+            <h2>構築作成・眼前構築</h2>
           </div>
           <p>
             2柱22枚から通常7＋切札3を選び、対面別バリエーション作成・URL共有・構築画像出力・公開投稿が可能です。三拾一捨選出の投稿にも対応。
           </p>
           <AppLink to="/build/new" className="btn btn-primary btn-sm">
-            デッキを作成する
+            構築を作成する
           </AppLink>
         </div>
       </section>
@@ -324,7 +324,7 @@ export function HomePage() {
             <ul className="compact-list">
               {featuredPosts.map((p) => (
                 <li key={p.id}>
-                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : '構築案'}</span>{' '}
+                  <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨' : '構築'}</span>{' '}
                   <AppLink to={`/build/${p.id}`} className="strong-link">
                     {p.title}
                   </AppLink>
@@ -387,10 +387,12 @@ export function HomePage() {
                     </td>
                     <td data-label="象徴武器">{v.weapon ?? '-'}</td>
                     <td data-label="戦術タイプ">{v.roleLabel ?? '-'}</td>
-                    <td data-label="得意間合" className="mono">{v.bestRange ?? '-'}</td>
+                    <td data-label="得意間合" className="mono">
+                      {computeVariantBestRange(catalog, v, format, seasonCode)}
+                    </td>
                     <td data-label="収録">{v.setName ?? '-'}</td>
                     <td data-label="関連">
-                      <AppLink to={`/vs/${v.slug}`}>相性</AppLink>
+                      <AppLink to={`/build/?v=${v.slug}`}>構築</AppLink>
                     </td>
                   </tr>
                 )

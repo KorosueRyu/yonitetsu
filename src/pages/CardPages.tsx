@@ -1,10 +1,13 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AttackCounterTable, ReactionNegationTable } from '../components/CounterTables'
+import { CardSearchResultTable } from '../components/CardSearchResultTable'
 import { FormatUnavailableBanner } from '../components/FormatUnavailableBanner'
 import { KeywordText } from '../components/KeywordText'
 import { Layout } from '../components/Layout'
+import { MegamiVariantFilterList } from '../components/MegamiVariantFilterList'
+import { NumericRangeFilterCard } from '../components/NumericRangeFilterCard'
 import { CompactRangeMap, RangeMapBar } from '../components/RangeMapBar'
-import { RechargeInfo, isEmptyAttackEffect } from '../components/RechargeInfo'
+import { RechargeInfo } from '../components/RechargeInfo'
 import { VariantCardGroupTables, resolveVariantCardList } from '../components/VariantCardTables'
 import { useApp } from '../context/AppContext'
 import {
@@ -13,15 +16,12 @@ import {
   cardTypeLabel,
   formatConditionTags,
   formatDamage,
-  formatDamageParts,
   formatLabel,
   formatMegamiDisplayName,
   formatRange,
   generateAttackCounters,
   generateReactionNegations,
   getResolvedCards,
-  getVariantShortCode,
-  isOriginCardUsableInAnother,
   isOriginVariant,
   isVariantAvailable,
   parseObtainFrom,
@@ -37,15 +37,29 @@ export function CardListPage() {
   const { params } = useRouter()
 
   const urlQuery = params.get('q') ?? ''
+  const [inputQuery, setInputQuery] = useState(urlQuery)
   const [query, setQuery] = useState(urlQuery)
   const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery)
+  const isComposingRef = useRef(false)
   if (urlQuery !== prevUrlQuery) {
     setPrevUrlQuery(urlQuery)
     if (urlQuery !== query.trim()) {
+      setInputQuery(urlQuery)
       setQuery(urlQuery)
     }
   }
-  const [variantSlug, setVariantSlug] = useState(params.get('v') ?? '')
+
+  useEffect(() => {
+    if (isComposingRef.current) return
+    const timer = window.setTimeout(() => {
+      setQuery(inputQuery)
+    }, 180)
+    return () => window.clearTimeout(timer)
+  }, [inputQuery])
+  const [selectedVariants, setSelectedVariants] = useState<string[]>(() => {
+    const raw = params.get('v')
+    return raw ? raw.split(',').filter(Boolean) : []
+  })
   const [selectedKinds, setSelectedKinds] = useState<string[]>(() => {
     const raw = params.get('kind')
     return raw ? raw.split(',').filter(Boolean) : []
@@ -70,8 +84,13 @@ export function CardListPage() {
     return rmin ?? ''
   })
   const [minAuraStr, setMinAuraStr] = useState(params.get('aura') ?? '')
+  const [maxAuraStr, setMaxAuraStr] = useState(params.get('auraMax') ?? '')
   const [minLifeStr, setMinLifeStr] = useState(params.get('life') ?? '')
+  const [maxLifeStr, setMaxLifeStr] = useState(params.get('lifeMax') ?? '')
+  const [minFlareStr, setMinFlareStr] = useState(params.get('flareMin') ?? '')
   const [maxFlareStr, setMaxFlareStr] = useState(params.get('flare') ?? '')
+  const [minChargeStr, setMinChargeStr] = useState(params.get('chargeMin') ?? '')
+  const [maxChargeStr, setMaxChargeStr] = useState(params.get('chargeMax') ?? '')
   const [selectedTags, setSelectedTags] = useState<string[]>(() => {
     const raw = params.get('tags')
     return raw ? raw.split(',').filter(Boolean) : []
@@ -85,11 +104,23 @@ export function CardListPage() {
   })
   const [includeObjects, setIncludeObjects] = useState(params.get('obj') === '1')
   const [filtersOpen, setFiltersOpen] = useState(true)
+  const [megamiListFilterOpen, setMegamiListFilterOpen] = useState(() =>
+    Boolean(selectedVariants.length > 0)
+  )
   const [rangeFilterOpen, setRangeFilterOpen] = useState(() =>
     Boolean(rangesStr.trim() !== '')
   )
   const [damageFlareFilterOpen, setDamageFlareFilterOpen] = useState(() =>
-    Boolean(minAuraStr || minLifeStr || maxFlareStr)
+    Boolean(
+      minAuraStr ||
+      maxAuraStr ||
+      minLifeStr ||
+      maxLifeStr ||
+      minFlareStr ||
+      maxFlareStr ||
+      minChargeStr ||
+      maxChargeStr
+    )
   )
   const [tagFilterOpen, setTagFilterOpen] = useState(() =>
     Boolean(
@@ -138,7 +169,7 @@ export function CardListPage() {
   useEffect(() => {
     const p = new URLSearchParams()
     if (query.trim()) p.set('q', query.trim())
-    if (variantSlug) p.set('v', variantSlug)
+    if (selectedVariants.length > 0) p.set('v', selectedVariants.join(','))
     if (selectedKinds.length > 0) p.set('kind', selectedKinds.join(','))
     if (selectedCardTypes.length > 0) p.set('type', selectedCardTypes.join(','))
     if (selectedSubtypes.length > 0) p.set('sub', selectedSubtypes.join(','))
@@ -160,23 +191,28 @@ export function CardListPage() {
     }
   }, [
     query,
-    variantSlug,
+    selectedVariants,
     selectedKinds,
     selectedCardTypes,
     selectedSubtypes,
     rangeMode,
     parsedRanges,
     minAuraStr,
+    maxAuraStr,
     minLifeStr,
+    maxLifeStr,
+    minFlareStr,
     maxFlareStr,
+    minChargeStr,
+    maxChargeStr,
     selectedTags,
+    catalog.tags,
     selectedModes,
     includeObjects,
     sortBy,
   ])
 
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
-  const variantMap = useMemo(() => new Map(catalog.variants.map((v) => [v.slug, v])), [catalog.variants])
   const availableVariants = useMemo(
     () => catalog.variants.filter((v) => isVariantAvailable(catalog, v.slug, format, seasonCode)),
     [catalog, format, seasonCode]
@@ -185,16 +221,22 @@ export function CardListPage() {
   const results = useMemo(() => {
     return searchCards(resolvedCards, {
       query,
-      variantSlug,
+      variantSlugs: selectedVariants,
       kinds: selectedKinds,
       cardTypes: selectedCardTypes,
       subtypes: selectedSubtypes,
       rangeMode,
       ranges: parsedRanges,
       minAuraDamage: minAuraStr !== '' ? Number(minAuraStr) : null,
+      maxAuraDamage: maxAuraStr !== '' ? Number(maxAuraStr) : null,
       minLifeDamage: minLifeStr !== '' ? Number(minLifeStr) : null,
+      maxLifeDamage: maxLifeStr !== '' ? Number(maxLifeStr) : null,
+      minFlareCost: minFlareStr !== '' ? Number(minFlareStr) : null,
       maxFlareCost: maxFlareStr !== '' ? Number(maxFlareStr) : null,
+      minChargeCost: minChargeStr !== '' ? Number(minChargeStr) : null,
+      maxChargeCost: maxChargeStr !== '' ? Number(maxChargeStr) : null,
       tagCodes: selectedTags,
+      availableTags: catalog.tags,
       modes: selectedModes,
       includeObjects,
       sortBy,
@@ -202,16 +244,22 @@ export function CardListPage() {
   }, [
     resolvedCards,
     query,
-    variantSlug,
+    selectedVariants,
     selectedKinds,
     selectedCardTypes,
     selectedSubtypes,
     rangeMode,
     parsedRanges,
     minAuraStr,
+    maxAuraStr,
     minLifeStr,
+    maxLifeStr,
+    minFlareStr,
     maxFlareStr,
+    minChargeStr,
+    maxChargeStr,
     selectedTags,
+    catalog.tags,
     selectedModes,
     includeObjects,
     sortBy,
@@ -329,16 +377,22 @@ export function CardListPage() {
   }
 
   const resetAll = () => {
+    setInputQuery('')
     setQuery('')
-    setVariantSlug('')
+    setSelectedVariants([])
     setSelectedKinds([])
     setSelectedCardTypes([])
     setSelectedSubtypes([])
     setRangeMode('contains')
     setRangesStr('')
     setMinAuraStr('')
+    setMaxAuraStr('')
     setMinLifeStr('')
+    setMaxLifeStr('')
+    setMinFlareStr('')
     setMaxFlareStr('')
+    setMinChargeStr('')
+    setMaxChargeStr('')
     setSelectedTags([])
     setSelectedModes([])
     setIncludeObjects(false)
@@ -360,8 +414,23 @@ export function CardListPage() {
   }
 
   const activeChips: { label: string; onClear: () => void }[] = []
-  if (query.trim()) activeChips.push({ label: `語句: ${query}`, onClear: () => setQuery('') })
-  if (variantSlug) activeChips.push({ label: `メガミ: ${variantSlug}`, onClear: () => setVariantSlug('') })
+  if (query.trim()) {
+    activeChips.push({
+      label: `語句: ${query}`,
+      onClear: () => {
+        setInputQuery('')
+        setQuery('')
+      },
+    })
+  }
+  selectedVariants.forEach((vs) => {
+    const v = availableVariants.find((x) => x.slug === vs)
+    const m = v ? megamiMap.get(v.megamiSlug) : undefined
+    activeChips.push({
+      label: `メガミ: ${v && m ? formatMegamiDisplayName(m.name, v) : vs}`,
+      onClear: () => toggleInList(setSelectedVariants, vs),
+    })
+  })
   selectedKinds.forEach((k) => {
     activeChips.push({
       label: `分類: ${kindLabelMap[k] ?? k}`,
@@ -392,6 +461,39 @@ export function CardListPage() {
       onClear: () => setRangesStr(''),
     })
   }
+  const pushNumericChip = (
+    name: string,
+    minV: string,
+    maxV: string,
+    clearFn: () => void
+  ) => {
+    if (minV === '' && maxV === '') return
+    const text =
+      minV !== '' && maxV !== ''
+        ? minV === maxV
+          ? minV
+          : `${minV}〜${maxV}`
+        : minV !== ''
+          ? `${minV}以上`
+          : `${maxV}以下`
+    activeChips.push({ label: `${name}: ${text}`, onClear: clearFn })
+  }
+  pushNumericChip('オーラ', minAuraStr, maxAuraStr, () => {
+    setMinAuraStr('')
+    setMaxAuraStr('')
+  })
+  pushNumericChip('ライフ', minLifeStr, maxLifeStr, () => {
+    setMinLifeStr('')
+    setMaxLifeStr('')
+  })
+  pushNumericChip('消費フレア', minFlareStr, maxFlareStr, () => {
+    setMinFlareStr('')
+    setMaxFlareStr('')
+  })
+  pushNumericChip('納', minChargeStr, maxChargeStr, () => {
+    setMinChargeStr('')
+    setMaxChargeStr('')
+  })
   selectedTags.forEach((tc) => {
     const def = catalog.tags.find((t) => t.code === tc)
     activeChips.push({
@@ -441,33 +543,63 @@ export function CardListPage() {
           <div className="search-filter-panel">
             <div className="filter-grid">
               <label>
-                キーワード（カード名・効果）
+                キーワード（カード名・効果テキスト・間合い・ダメージ）
                 <input
                   type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="月影落、フレア、打ち消す..."
+                  value={inputQuery}
+                  onChange={(e) => setInputQuery(e.target.value)}
+                  onCompositionStart={() => {
+                    isComposingRef.current = true
+                  }}
+                  onCompositionEnd={(e) => {
+                    isComposingRef.current = false
+                    const val = e.currentTarget.value
+                    setInputQuery(val)
+                    setQuery(val)
+                  }}
+                  placeholder="月影落、フレア、打ち消す、0-10、3/1..."
                 />
-              </label>
-
-              <label>
-                所属メガミ
-                <select value={variantSlug} onChange={(e) => setVariantSlug(e.target.value)}>
-                  <option value="">すべて</option>
-                  {availableVariants.map((v) => {
-                    const m = megamiMap.get(v.megamiSlug)
-                    return (
-                      <option key={v.slug} value={v.slug}>
-                        {m ? formatMegamiDisplayName(m.name, v) : v.slug}
-                      </option>
-                    )
-                  })}
-                </select>
               </label>
             </div>
 
-            {/* 折りたたみ検索エリア（間合い・ダメージ/フレア・タグ） */}
+            {/* 折りたたみ検索エリア（所属メガミ・間合い・ダメージ/フレア・タグ） */}
             <div className="filter-sections mt-sm">
+              {/* 所属メガミ */}
+              <div className="tag-group-box">
+                <div className="tag-group-header-row">
+                  <button
+                    type="button"
+                    className="tag-group-header"
+                    onClick={() => setMegamiListFilterOpen((v) => !v)}
+                    aria-expanded={megamiListFilterOpen}
+                  >
+                    <span className="tag-group-arrow">{megamiListFilterOpen ? '▼' : '▶'}</span>
+                    <span className="tag-group-title">所属メガミ</span>
+                    {selectedVariants.length > 0 && (
+                      <span className="tag-group-badge">選択中: {selectedVariants.length}</span>
+                    )}
+                  </button>
+                  {selectedVariants.length > 0 && (
+                    <button
+                      type="button"
+                      className="btn-link btn-xs tag-group-select-all"
+                      onClick={() => setSelectedVariants([])}
+                    >
+                      全解除
+                    </button>
+                  )}
+                </div>
+                {megamiListFilterOpen && (
+                  <div className="filter-section-body">
+                    <MegamiVariantFilterList
+                      megamiList={catalog.megami}
+                      availableVariants={availableVariants}
+                      selectedSlugs={selectedVariants}
+                      onToggle={(vs) => toggleInList(setSelectedVariants, vs)}
+                    />
+                  </div>
+                )}
+              </div>
               {/* 間合い検索 */}
               <div className="tag-group-box">
                 <div className="tag-group-header-row">
@@ -539,7 +671,7 @@ export function CardListPage() {
                 )}
               </div>
 
-              {/* ダメージ・フレア検索 */}
+              {/* ダメージ・フレア・納 数値検索 */}
               <div className="tag-group-box">
                 <div className="tag-group-header-row">
                   <button
@@ -549,51 +681,90 @@ export function CardListPage() {
                     aria-expanded={damageFlareFilterOpen}
                   >
                     <span className="tag-group-arrow">{damageFlareFilterOpen ? '▼' : '▶'}</span>
-                    <span className="tag-group-title">ダメージ・フレア検索</span>
-                    {(minAuraStr !== '' || minLifeStr !== '' || maxFlareStr !== '') && (
-                      <span className="tag-group-badge">
-                        設定中:{' '}
-                        {[minAuraStr, minLifeStr, maxFlareStr].filter((s) => s !== '').length}
-                      </span>
-                    )}
+                    <span className="tag-group-title">ダメージ・フレア・納検索</span>
+                    {(minAuraStr !== '' ||
+                      maxAuraStr !== '' ||
+                      minLifeStr !== '' ||
+                      maxLifeStr !== '' ||
+                      minFlareStr !== '' ||
+                      maxFlareStr !== '' ||
+                      minChargeStr !== '' ||
+                      maxChargeStr !== '') && (
+                        <span className="tag-group-badge">
+                          設定中:{' '}
+                          {[
+                            minAuraStr !== '' || maxAuraStr !== '',
+                            minLifeStr !== '' || maxLifeStr !== '',
+                            minFlareStr !== '' || maxFlareStr !== '',
+                            minChargeStr !== '' || maxChargeStr !== '',
+                          ].filter(Boolean).length}
+                        </span>
+                      )}
                   </button>
                 </div>
                 {damageFlareFilterOpen && (
                   <div className="filter-section-body">
-                    <div className="filter-grid">
-                      <label>
-                        最小オーラダメージ
-                        <input
-                          type="number"
-                          min={0}
-                          max={10}
-                          value={minAuraStr}
-                          onChange={(e) => setMinAuraStr(e.target.value)}
-                          placeholder="例: 3"
-                        />
-                      </label>
-                      <label>
-                        最小ライフダメージ
-                        <input
-                          type="number"
-                          min={0}
-                          max={10}
-                          value={minLifeStr}
-                          onChange={(e) => setMinLifeStr(e.target.value)}
-                          placeholder="例: 2"
-                        />
-                      </label>
-                      <label>
-                        最大消費フレア
-                        <input
-                          type="number"
-                          min={0}
-                          max={12}
-                          value={maxFlareStr}
-                          onChange={(e) => setMaxFlareStr(e.target.value)}
-                          placeholder="例: 5"
-                        />
-                      </label>
+                    <div className="numeric-filter-grid">
+                      <NumericRangeFilterCard
+                        label="オーラダメージ"
+                        minVal={minAuraStr}
+                        maxVal={maxAuraStr}
+                        onMinChange={setMinAuraStr}
+                        onMaxChange={setMaxAuraStr}
+                        minBound={0}
+                        maxBound={10}
+                        presets={[
+                          { label: '0', min: '0', max: '0' },
+                          { label: '1+', min: '1', max: '' },
+                          { label: '2+', min: '2', max: '' },
+                          { label: '3+', min: '3', max: '' },
+                          { label: '4+', min: '4', max: '' },
+                        ]}
+                      />
+                      <NumericRangeFilterCard
+                        label="ライフダメージ"
+                        minVal={minLifeStr}
+                        maxVal={maxLifeStr}
+                        onMinChange={setMinLifeStr}
+                        onMaxChange={setMaxLifeStr}
+                        minBound={0}
+                        maxBound={10}
+                        presets={[
+                          { label: '0', min: '0', max: '0' },
+                          { label: '1+', min: '1', max: '' },
+                          { label: '2+', min: '2', max: '' },
+                          { label: '3+', min: '3', max: '' },
+                        ]}
+                      />
+                      <NumericRangeFilterCard
+                        label="消費フレア"
+                        minVal={minFlareStr}
+                        maxVal={maxFlareStr}
+                        onMinChange={setMinFlareStr}
+                        onMaxChange={setMaxFlareStr}
+                        minBound={0}
+                        maxBound={16}
+                        presets={[
+                          { label: '0-2', min: '0', max: '2' },
+                          { label: '3-5', min: '3', max: '5' },
+                          { label: '6+', min: '6', max: '' },
+                        ]}
+                      />
+                      <NumericRangeFilterCard
+                        label="納"
+                        minVal={minChargeStr}
+                        maxVal={maxChargeStr}
+                        onMinChange={setMinChargeStr}
+                        onMaxChange={setMaxChargeStr}
+                        minBound={0}
+                        maxBound={12}
+                        presets={[
+                          { label: '0', min: '0', max: '0' },
+                          { label: '1-2', min: '1', max: '2' },
+                          { label: '3-4', min: '3', max: '4' },
+                          { label: '5+', min: '5', max: '' },
+                        ]}
+                      />
                     </div>
                   </div>
                 )}
@@ -631,7 +802,7 @@ export function CardListPage() {
                   <div className="filter-section-body">
                     <div className="tag-filter-section">
                       <div className="tag-filter-toolbar">
-                        <span className="muted">効果・対応能力・条件タグ（AND検索）：</span>
+                        <span className="muted">条件タグ（AND検索）：</span>
                         <input
                           type="text"
                           className="tag-filter-search"
@@ -891,207 +1062,7 @@ export function CardListPage() {
           </label>
         </div>
 
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>カード名</th>
-                <th>メガミ</th>
-                <th>種別</th>
-                <th>消費</th>
-                <th className="col-damage">ダメージ・納</th>
-                <th>効果要約</th>
-              </tr>
-            </thead>
-            <tbody>
-              {results.map((item) => {
-                const hasRange = formatRange(item.version) !== '-'
-                return (
-                  <Fragment key={item.card.slug}>
-                    <tr className={`card-type-${item.version.cardType}`}>
-                      <td data-label="カード名" rowSpan={hasRange ? 2 : undefined}>
-                        <AppLink to={`/card/${item.card.slug}`} className="strong-link">
-                          {item.card.name}
-                        </AppLink>
-                        {item.isBanned && <span className="mini-tag ban-tag">禁止</span>}
-                      </td>
-                      <td data-label="メガミ" rowSpan={hasRange ? 2 : undefined}>
-                        {(() => {
-                          const appearanceVariantSlugs = (item.card.appearances ?? [])
-                            .map((a) => a.variantSlug)
-                            .filter(
-                              (vs) =>
-                                vs !== item.variant.slug &&
-                                isVariantAvailable(catalog, vs, format, seasonCode)
-                            )
-                          const inheritedAnotherSlugs = isOriginVariant(item.variant.variantType)
-                            ? catalog.variants
-                              .filter(
-                                (av) =>
-                                  av.megamiSlug === item.variant.megamiSlug &&
-                                  !isOriginVariant(av.variantType) &&
-                                  av.slug !== item.variant.slug &&
-                                  isVariantAvailable(catalog, av.slug, format, seasonCode) &&
-                                  isOriginCardUsableInAnother(
-                                    catalog,
-                                    item.card,
-                                    item.variant.slug,
-                                    av.slug
-                                  )
-                              )
-                              .map((av) => av.slug)
-                            : []
-                          const otherVariants = [
-                            ...new Set([...appearanceVariantSlugs, ...inheritedAnotherSlugs]),
-                          ]
-                            .map((vs) => variantMap.get(vs))
-                            .filter((v): v is NonNullable<typeof v> => Boolean(v))
-
-                          return (
-                            <div className="megami-cell-stack">
-                              <AppLink to={`/megami/${item.variant.slug}`} className="megami-cell-link">
-                                {(() => {
-                                  const label = formatMegamiDisplayName(
-                                    item.megami.name,
-                                    item.variant,
-                                    false
-                                  )
-                                  const idx = label.indexOf('【')
-                                  if (idx === -1) return <span>{label}</span>
-                                  return (
-                                    <span className="megami-name-wrap">
-                                      <span className="nowrap">{label.slice(0, idx)}</span>
-                                      <span className="nowrap">{label.slice(idx)}</span>
-                                    </span>
-                                  )
-                                })()}
-                              </AppLink>
-                              {otherVariants.length > 0 && (
-                                <div className="megami-also-variants">
-                                  {otherVariants.map((av) => {
-                                    const am = megamiMap.get(av.megamiSlug)
-                                    const fullName = am ? formatMegamiDisplayName(am.name, av) : av.slug
-                                    const shortLabel =
-                                      av.megamiSlug === item.megami.slug
-                                        ? av.weapon || getVariantShortCode(av) || av.title || av.slug
-                                        : am
-                                          ? formatMegamiDisplayName(am.name, av, false)
-                                          : av.slug
-                                    return (
-                                      <AppLink
-                                        key={av.slug}
-                                        to={`/megami/${av.slug}`}
-                                        className="variant-chip-link"
-                                        title={fullName}
-                                      >
-                                        {shortLabel}
-                                      </AppLink>
-                                    )
-                                  })}
-                                </div>
-                              )}
-                            </div>
-                          )
-                        })()}
-                      </td>
-                      <td data-label="種別">
-                        <div className="badge-row">
-                          <span className={`kind-badge ${item.card.kind}`}>
-                            {cardKindLabel(item.card.kind)}
-                          </span>
-                          <span className={`type-badge type-${item.version.cardType}`}>
-                            {cardTypeLabel(item.version.cardType)}
-                          </span>
-                          {item.version.subtypes.map((s) => (
-                            <span key={s} className={`mini-tag sub-${s}`}>
-                              {subtypeLabel(s)}
-                            </span>
-                          ))}
-                        </div>
-                      </td>
-                      <td
-                        data-label="消費"
-                        className={`mono${item.card.kind !== 'trump' ? ' mobile-empty-hide' : ''}`}
-                      >
-                        {item.card.kind === 'trump'
-                          ? item.version.flareCost !== null
-                            ? item.version.flareCost
-                            : '-'
-                          : '-'}
-                      </td>
-                      <td
-                        data-label={
-                          item.version.cardType === 'attack'
-                            ? 'ダメージ'
-                            : item.version.cardType === 'grant'
-                              ? '納'
-                              : 'ダメージ・納'
-                        }
-                        className="mono col-damage"
-                      >
-                        {item.version.cardType === 'attack' ? (
-                          (() => {
-                            const parts = formatDamageParts(item.version)
-                            if (parts.length === 0) return '-'
-                            if (parts.length === 1) return <span className="nowrap">{parts[0]}</span>
-                            return (
-                              <span className="damage-mode-list">
-                                {parts.map((part, idx) => (
-                                  <span key={idx} className="damage-mode-item nowrap">
-                                    {part}
-                                    {idx < parts.length - 1 && (
-                                      <span className="mobile-only-inline">{'\u00A0/\u00A0'}</span>
-                                    )}
-                                  </span>
-                                ))}
-                              </span>
-                            )
-                          })()
-                        ) : item.version.chargeCost !== null ? (
-                          <span className="nowrap">
-                            <span className="desktop-only-inline">納</span>
-                            {item.version.chargeCost}
-                          </span>
-                        ) : (
-                          '-'
-                        )}
-                      </td>
-                      <td
-                        data-label="適正間合"
-                        className={`desktop-hide${!hasRange ? ' mobile-empty-hide' : ''}`}
-                      >
-                        <CompactRangeMap version={item.version} />
-                      </td>
-                      <td
-                        data-label="効果要約"
-                        rowSpan={hasRange ? 2 : undefined}
-                        className={
-                          isEmptyAttackEffect(item.version, item.tags) ? 'mobile-empty-hide' : undefined
-                        }
-                      >
-                        <div className="effect-cell-stack">
-                          <div>{item.version.effectText}</div>
-                          <RechargeInfo
-                            tags={item.tags}
-                            rechargeCondition={item.version.rechargeCondition}
-                            className="recharge-cell recharge-cell-below"
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                    {hasRange && (
-                      <tr className={`card-type-${item.version.cardType} card-range-subrow`}>
-                        <td colSpan={3} className="card-range-subcell">
-                          <CompactRangeMap version={item.version} />
-                        </td>
-                      </tr>
-                    )}
-                  </Fragment>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+        <CardSearchResultTable items={results} />
       </section>
     </Layout>
   )
@@ -1107,11 +1078,18 @@ export function CardDetailPage({ slug }: { slug: string }) {
     getCardAdoptionRate,
   } = useApp()
 
-  const [selfFilter1, setSelfFilter1] = useState('')
-  const [selfFilter2, setSelfFilter2] = useState('')
+  const [selectedCounterVariants, setSelectedCounterVariants] = useState<string[]>([])
+  const [megamiFilterOpen, setMegamiFilterOpen] = useState(false)
+  const [countersOpen, setCountersOpen] = useState(true)
   const [selectedMode, setSelectedMode] = useState('')
   const [includeGeneratedObjectCounters, setIncludeGeneratedObjectCounters] = useState(false)
   const [otherCardsOpen, setOtherCardsOpen] = useState(true)
+
+  const toggleCounterVariant = useCallback((vs: string) => {
+    setSelectedCounterVariants((prev) =>
+      prev.includes(vs) ? prev.filter((x) => x !== vs) : [...prev, vs]
+    )
+  }, [])
 
   const card = catalog.cards.find((c) => c.slug === slug)
   const variant = card ? catalog.variants.find((v) => v.slug === card.variantSlug) : undefined
@@ -1176,7 +1154,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
     activeResolved.version.subtypes.includes('reaction') ||
     activeResolved.tags.some((t) => t.tagCode === 'reaction_timing')
 
-  const filterSlugs = [selfFilter1, selfFilter2].filter(Boolean)
+  const filterSlugs = selectedCounterVariants
   const attackCounters = generateAttackCounters(catalog, activeResolved, resolvedCards, {
     filterVariantSlugs: filterSlugs,
   })
@@ -1236,8 +1214,8 @@ export function CardDetailPage({ slug }: { slug: string }) {
   )
 
   const otherVariantCards = resolveVariantCardList(catalog, variant, format, seasonCode).filter(
-      (x) => x.card.slug !== card.slug
-    )
+    (x) => x.card.slug !== card.slug
+  )
 
   const generatedAttackObjects = allCardsIncludingUnavailable.filter(
     (c) => c.card.kind === 'object' && parseObtainFrom(c.card.obtainFrom).includes(card.slug)
@@ -1573,8 +1551,19 @@ export function CardDetailPage({ slug }: { slug: string }) {
       {/* 4. 対策（表が主、文章は補足） */}
       <section className="panel">
         <div className="panel-header">
-          <h2>対策</h2>
-          {modes.length > 0 && (
+          <div className="inline-actions">
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setCountersOpen((prev) => !prev)}
+              aria-expanded={countersOpen}
+              aria-label={countersOpen ? '対策を閉じる' : '対策を開く'}
+            >
+              {countersOpen ? '▲' : '▼'}
+            </button>
+            <h2>対策</h2>
+          </div>
+          {countersOpen && modes.length > 0 && (
             <div className="inline-actions" role="group" aria-label="表示状態の切り替え">
               {modes.map((m) => (
                 <button
@@ -1597,7 +1586,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
           )}
         </div>
 
-        {(attackModeEntries.length > 0 || generatedAttackObjects.length > 0) && (
+        {countersOpen && (attackModeEntries.length > 0 || generatedAttackObjects.length > 0) && (
           <div className="mb-md">
             <div className="panel-header">
               {generatedAttackObjects.length > 0 && (
@@ -1611,38 +1600,36 @@ export function CardDetailPage({ slug }: { slug: string }) {
                 </label>
               )}
             </div>
-            <div className="inline-filter-row">
-              <span>自分のメガミで絞り込む：</span>
-              <select
-                value={selfFilter1}
-                onChange={(e) => setSelfFilter1(e.target.value)}
-                aria-label="自分のメガミ1柱目"
-              >
-                <option value="">指定なし（すべて）</option>
-                {availableVariants.map((v) => (
-                  <option key={v.slug} value={v.slug}>
-                    {(() => {
-                      const m = megamiMap.get(v.megamiSlug)
-                      return m ? formatMegamiDisplayName(m.name, v) : v.slug
-                    })()}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={selfFilter2}
-                onChange={(e) => setSelfFilter2(e.target.value)}
-                aria-label="自分のメガミ2柱目"
-              >
-                <option value="">指定なし</option>
-                {availableVariants.map((v) => (
-                  <option key={v.slug} value={v.slug}>
-                    {(() => {
-                      const m = megamiMap.get(v.megamiSlug)
-                      return m ? formatMegamiDisplayName(m.name, v) : v.slug
-                    })()}
-                  </option>
-                ))}
-              </select>
+            <div className="mb-sm">
+              <div className="inline-actions">
+                <button
+                  type="button"
+                  className={`btn btn-sm${selectedCounterVariants.length > 0 ? ' btn-primary' : ''}`}
+                  onClick={() => setMegamiFilterOpen((prev) => !prev)}
+                  aria-expanded={megamiFilterOpen}
+                >
+                  {megamiFilterOpen ? '▲' : '▼'} 自分のメガミで絞り込む
+                  {selectedCounterVariants.length > 0 ? ` (${selectedCounterVariants.length})` : ''}
+                </button>
+                {selectedCounterVariants.length > 0 && (
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setSelectedCounterVariants([])}
+                  >
+                    クリア
+                  </button>
+                )}
+              </div>
+              {megamiFilterOpen && (
+                <MegamiVariantFilterList
+                  megamiList={catalog.megami}
+                  availableVariants={availableVariants}
+                  selectedSlugs={selectedCounterVariants}
+                  onToggle={toggleCounterVariant}
+                  className="megami-filter-list mt-sm"
+                />
+              )}
             </div>
             {attackModeEntries.map((entry) => (
               <div key={entry.mode?.mode ?? 'base'} className="mt-sm">
@@ -1668,7 +1655,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
           </div>
         )}
 
-        {isReaction && (
+        {countersOpen && isReaction && (
           <div className="mb-md">
             <h3>この対応札の有効条件と無効化手段（逆表）</h3>
             <p className="kv-inline">
@@ -1713,7 +1700,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
             )}
           </div>
         ) : (
-          <p className="muted mt-sm">※補足コメントは準備中です。</p>
+          <p className="muted mt-sm"></p>
         )}
       </section>
 
@@ -1729,7 +1716,7 @@ export function CardDetailPage({ slug }: { slug: string }) {
           <ul className="compact-list">
             {adoptingPosts.map((p) => (
               <li key={p.id}>
-                <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨選出' : '構築案'}</span>{' '}
+                <span className="mini-tag">{p.postType === 'sanjitsu' ? '三拾一捨' : '構築'}</span>{' '}
                 <AppLink to={`/build/${p.id}`}>{p.title}</AppLink>
               </li>
             ))}
@@ -1738,18 +1725,21 @@ export function CardDetailPage({ slug }: { slug: string }) {
       </section>
 
       <section className="panel">
-          <div className="panel-header">
-            <h2>{formatMegamiDisplayName(megami.name, variant)} の他のカード</h2>
+        <div className="panel-header">
+          <div className="inline-actions">
             <button
               type="button"
               className="btn btn-sm"
               onClick={() => setOtherCardsOpen((prev) => !prev)}
               aria-expanded={otherCardsOpen}
+              aria-label={otherCardsOpen ? '他のカードを閉じる' : '他のカードを開く'}
             >
-              {otherCardsOpen ? '閉じる' : '開く'}
+              {otherCardsOpen ? '▲' : '▼'}
             </button>
+            <h2>{formatMegamiDisplayName(megami.name, variant)} の他のカード</h2>
           </div>
-          {otherCardsOpen && <VariantCardGroupTables items={otherVariantCards} catalog={catalog} />}
+        </div>
+        {otherCardsOpen && <VariantCardGroupTables items={otherVariantCards} catalog={catalog} />}
       </section>
     </Layout>
   )

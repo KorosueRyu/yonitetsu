@@ -1,18 +1,18 @@
 import { Fragment } from 'react'
+import { useApp } from '../context/AppContext'
 import {
   cardHasVariant,
-  cardKindLabel,
-  cardTypeLabel,
   formatDamageParts,
   formatRange,
+  formatSimpleRange,
   isOriginCardUsableInAnother,
   isOriginVariant,
   parseObtainFrom,
   resolveCardVersion,
-  subtypeLabel,
 } from '../engine/counterEngine'
 import { AppLink } from '../router'
 import type { CardVersion, CatalogData, FormatCode, MegamiVariant } from '../types/domain'
+import { CardTypeBadges } from './CardBadges'
 import { KeywordText } from './KeywordText'
 import { CompactRangeMap } from './RangeMapBar'
 import { RechargeInfo, isEmptyAttackEffect } from './RechargeInfo'
@@ -97,6 +97,7 @@ export function VariantCardGroupTables({
   items: VariantCardListItem[]
   catalog: CatalogData
 }) {
+  const { simpleCardView } = useApp()
   const groups = (
     [
       {
@@ -165,17 +166,20 @@ export function VariantCardGroupTables({
             {group.title}（{group.items.length}枚）
           </h3>
           <div className="table-wrap">
-            <table className="data-table">
+            <table className="data-table simple-card-table">
               <thead>
                 <tr>
                   <th>No</th>
                   <th>カード名</th>
-                  {group.showObtainFrom && <th>{group.obtainFromLabel}</th>}
-                  {group.showFlare && <th>消費</th>}
-                  {group.showType && <th>種別</th>}
-                  <th>ダメージ</th>
-                  {group.showCharge && <th>納</th>}
-                  <th>効果</th>
+                  {group.showObtainFrom && (
+                    <th className="simple-mobile-hide">{group.obtainFromLabel}</th>
+                  )}
+                  {group.showFlare && <th className="simple-mobile-hide">消費</th>}
+                  <th className={group.showType ? undefined : 'simple-mobile-only'}>種別</th>
+                  <th className="simple-pc-only">間合</th>
+                  <th className="simple-mobile-hide">ダメージ</th>
+                  {group.showCharge && <th className="simple-mobile-hide">納</th>}
+                  <th className="simple-mobile-hide">効果</th>
                 </tr>
               </thead>
               <tbody>
@@ -185,6 +189,7 @@ export function VariantCardGroupTables({
                     target: catalog.cards.find((c) => c.slug === ref || c.name === ref),
                   }))
                   const hasRange = formatRange(version) !== '-'
+                  const hasLine2 = hasRange && version.cardType !== 'attack'
                   const midColSpan =
                     (group.showFlare ? 1 : 0) +
                     (group.showType ? 1 : 0) +
@@ -192,22 +197,24 @@ export function VariantCardGroupTables({
                     (group.showCharge ? 1 : 0)
                   return (
                     <Fragment key={card.slug}>
-                      <tr className={`card-type-${version.cardType}`}>
+                      <tr
+                        className={`card-type-${version.cardType}${hasLine2 ? ' has-simple-line2' : ''}`}
+                      >
                         <td
                           data-label="No"
-                          rowSpan={hasRange ? 2 : undefined}
+                          rowSpan={hasRange && !simpleCardView ? 2 : undefined}
                           className="mono mobile-hide"
                         >
                           {card.slot}
                         </td>
-                        <td data-label="カード名" rowSpan={hasRange ? 2 : undefined}>
+                        <td data-label="カード名" rowSpan={hasRange && !simpleCardView ? 2 : undefined}>
                           <div className="card-name-cell">
                             <AppLink to={`/card/${card.slug}`} className="strong-link">
                               {card.name}
                             </AppLink>
                             {ban && <span className="mini-tag ban-tag">禁止</span>}
                             {card.kind === 'trump' && version.flareCost !== null && (
-                              <span className="mini-tag sub-cost mobile-only-inline">
+                              <span className="mini-tag sub-cost mobile-only-inline simple-mobile-hide">
                                 消費{version.flareCost}
                               </span>
                             )}
@@ -216,7 +223,8 @@ export function VariantCardGroupTables({
                         {group.showObtainFrom && (
                           <td
                             data-label={group.obtainFromLabel}
-                            rowSpan={hasRange ? 2 : undefined}
+                            rowSpan={hasRange && !simpleCardView ? 2 : undefined}
+                            className="simple-mobile-hide"
                           >
                             {obtainRefs.length === 0 ? (
                               <span className="muted">-</span>
@@ -243,53 +251,46 @@ export function VariantCardGroupTables({
                             {version.flareCost !== null ? version.flareCost : '-'}
                           </td>
                         )}
-                        {group.showType && (
-                          <td data-label="種別">
-                            <div className="badge-row">
-                              {group.showKind && (
-                                <span className={`kind-badge ${card.kind}`}>
-                                  {cardKindLabel(card.kind)}
-                                </span>
-                              )}
-                              <span className={`type-badge type-${version.cardType}`}>
-                                {cardTypeLabel(version.cardType)}
-                              </span>
-                              {version.subtypes.map((s) => (
-                                <span key={s} className={`mini-tag sub-${s}`}>
-                                  {subtypeLabel(s)}
-                                </span>
-                              ))}
-                              {version.cardType === 'grant' && version.chargeCost !== null && (
-                                <span className="mini-tag sub-charge mobile-only-inline">
-                                  納{version.chargeCost}
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                        )}
+                        <td
+                          data-label="種別"
+                          className={group.showType ? undefined : 'simple-mobile-only'}
+                        >
+                          <CardTypeBadges
+                            kind={card.kind}
+                            version={version}
+                            showKindInDetailed={group.showKind}
+                            showTypeInDetailed={group.showType}
+                            showChargeInDetailedMobile
+                          />
+                        </td>
                         <td
                           data-label="間合"
-                          className={`desktop-hide${!hasRange ? ' mobile-empty-hide' : ''}`}
+                          className={`desktop-hide simple-pc-show${!hasRange ? ' mobile-empty-hide' : ''}${version.cardType === 'attack' ? ' simple-mobile-hide' : ''}`}
                         >
-                          <CompactRangeMap version={version} />
+                          <span className="simple-mobile-hide">
+                            <CompactRangeMap version={version} />
+                          </span>
+                          <span className="simple-mobile-only mono">
+                            {formatSimpleRange(version)}
+                          </span>
                         </td>
                         <td
                           data-label="ダメージ"
-                          className={`mono col-damage${version.cardType !== 'attack' ? ' mobile-empty-hide' : ''}`}
+                          className={`mono col-damage simple-mobile-hide${version.cardType !== 'attack' ? ' mobile-empty-hide' : ''}`}
                         >
                           {renderDamageCell(version)}
                         </td>
                         {group.showCharge && (
-                          <td data-label="納" className="mono mobile-hide">
+                          <td data-label="納" className="mono mobile-hide simple-mobile-hide">
                             {version.chargeCost !== null ? version.chargeCost : '-'}
                           </td>
                         )}
                         <td
                           data-label="効果"
-                          rowSpan={hasRange ? 2 : undefined}
-                          className={
-                            isEmptyAttackEffect(version, tags) ? 'mobile-empty-hide' : undefined
-                          }
+                          rowSpan={hasRange && !simpleCardView ? 2 : undefined}
+                          className={`simple-mobile-hide${
+                            isEmptyAttackEffect(version, tags) ? ' mobile-empty-hide' : ''
+                          }`}
                         >
                           <div className="effect-cell-stack">
                             <div>
@@ -303,7 +304,7 @@ export function VariantCardGroupTables({
                           </div>
                         </td>
                       </tr>
-                      {hasRange && (
+                      {hasRange && !simpleCardView && (
                         <tr className={`card-type-${version.cardType} card-range-subrow`}>
                           <td colSpan={midColSpan} className="card-range-subcell">
                             <CompactRangeMap version={version} />

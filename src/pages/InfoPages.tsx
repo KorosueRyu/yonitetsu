@@ -1,134 +1,16 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Layout } from '../components/Layout'
 import { GLOSSARY_ITEMS, NEWS_ITEMS } from '../data/communitySeed'
 import { useApp } from '../context/AppContext'
-import { formatDamage, formatLabel, formatMegamiDisplayName, formatRange, isVariantAvailable, resolveCardVersion } from '../engine/counterEngine'
+import { formatDamage, formatLabel, formatRange, resolveCardVersion } from '../engine/counterEngine'
 import { AppLink, navigate, useRouter } from '../router'
-
-export function VsMatrixPage({ focusSlug }: { focusSlug?: string }) {
-  const { catalog, format, seasonCode, vsVotes, castVsVote, user, openAuthModal } = useApp()
-
-  useEffect(() => {
-    document.title = '相性投票マトリクス｜ふるよに徹底攻略'
-  }, [])
-
-  const availableVariants = useMemo(
-    () => catalog.variants.filter((v) => isVariantAvailable(catalog, v.slug, format, seasonCode)),
-    [catalog, format, seasonCode]
-  )
-  const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
-  const labelFor = (slug: string) => {
-    const v = catalog.variants.find((x) => x.slug === slug)
-    const m = v ? megamiMap.get(v.megamiSlug) : undefined
-    return v && m ? formatMegamiDisplayName(m.name, v) : slug
-  }
-
-  const [varA, setVarA] = useState(focusSlug ?? availableVariants[0]?.slug ?? 'yurina')
-  const [varB, setVarB] = useState(availableVariants[2]?.slug ?? 'saine')
-
-  const displayedVotes = focusSlug
-    ? vsVotes.filter((v) => v.variantA === focusSlug || v.variantB === focusSlug)
-    : vsVotes
-
-  return (
-    <Layout breadcrumbs={[{ label: '相性投票マトリクス' }]}>
-      <section className="panel">
-        <h1>相性投票（メガミ対面マトリクス）</h1>
-        <p className="muted">メガミ同士の相性投票結果です。投票にはアカウント連携が必要です。</p>
-
-        <div className="panel mt-md">
-          <h2>投票する</h2>
-          <div className="filter-grid">
-            <label>
-              メガミ A
-              <select value={varA} onChange={(e) => setVarA(e.target.value)}>
-                {availableVariants.map((v) => (
-                  <option key={v.slug} value={v.slug}>
-                    {labelFor(v.slug)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              メガミ B
-              <select value={varB} onChange={(e) => setVarB(e.target.value)}>
-                {availableVariants.map((v) => (
-                  <option key={v.slug} value={v.slug}>
-                    {labelFor(v.slug)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {user ? (
-            <div className="inline-actions mt-sm">
-              <button
-                type="button"
-                className="btn btn-sm btn-primary"
-                disabled={varA === varB}
-                onClick={() => castVsVote(varA, varB, 'a')}
-              >
-                {labelFor(varA)} 有利
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                disabled={varA === varB}
-                onClick={() => castVsVote(varA, varB, 'even')}
-              >
-                五分
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm btn-primary"
-                disabled={varA === varB}
-                onClick={() => castVsVote(varA, varB, 'b')}
-              >
-                {labelFor(varB)} 有利
-              </button>
-            </div>
-          ) : (
-            <div className="inline-actions mt-sm">
-              <span className="muted">投票にはログインが必要です：</span>
-              <button type="button" className="btn btn-sm btn-primary" onClick={openAuthModal}>
-                ログイン / 新規登録
-              </button>
-            </div>
-          )}
-        </div>
-
-        <div className="table-wrap mt-md">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>メガミ A</th>
-                <th>メガミ B</th>
-                <th>A 有利</th>
-                <th>五分</th>
-                <th>B 有利</th>
-              </tr>
-            </thead>
-            <tbody>
-              {displayedVotes.map((v, i) => (
-                <tr key={i}>
-                  <td>
-                    <AppLink to={`/megami/${v.variantA}`}>{labelFor(v.variantA)}</AppLink>
-                  </td>
-                  <td>
-                    <AppLink to={`/megami/${v.variantB}`}>{labelFor(v.variantB)}</AppLink>
-                  </td>
-                  <td className="mono">{v.aWins}</td>
-                  <td className="mono">{v.even}</td>
-                  <td className="mono">{v.bWins}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </Layout>
-  )
-}
+import {
+  deletePostDraft,
+  formatDraftDisplayTitle,
+  formatDraftSavedAt,
+  readPostDrafts,
+  type PostDraft,
+} from '../utils/drafts'
 
 export function SeasonPage({ seasonId }: { seasonId?: string }) {
   const { catalog, format, seasonCode } = useApp()
@@ -346,7 +228,7 @@ export function NewsPage() {
 }
 
 export function UserProfilePage({ userId }: { userId: string }) {
-  const { user, posts, bookmarks } = useApp()
+  const { catalog, user, posts, bookmarks } = useApp()
 
   useEffect(() => {
     document.title = 'アカウント・マイページ｜ふるよに徹底攻略'
@@ -354,6 +236,18 @@ export function UserProfilePage({ userId }: { userId: string }) {
 
   const myPosts = posts.filter((p) => p.userId === userId)
   const bookmarkedPosts = posts.filter((p) => bookmarks.includes(p.id))
+  const isSelf = user?.id === userId
+  const [deckDrafts, setDeckDrafts] = useState<PostDraft[]>(() =>
+    isSelf ? readPostDrafts('deck') : []
+  )
+  const [sanjitsuDrafts, setSanjitsuDrafts] = useState<PostDraft[]>(() =>
+    isSelf ? readPostDrafts('sanjitsu') : []
+  )
+
+  useEffect(() => {
+    setDeckDrafts(isSelf ? readPostDrafts('deck') : [])
+    setSanjitsuDrafts(isSelf ? readPostDrafts('sanjitsu') : [])
+  }, [isSelf])
 
   return (
     <Layout breadcrumbs={[{ label: 'ユーザーページ' }]}>
@@ -381,18 +275,105 @@ export function UserProfilePage({ userId }: { userId: string }) {
             </ul>
           </div>
         </div>
+        {isSelf && (deckDrafts.length > 0 || sanjitsuDrafts.length > 0) && (
+          <div className="panel mt-md">
+            <h2>保存中の下書き（{deckDrafts.length + sanjitsuDrafts.length}件）</h2>
+            <ul className="compact-list">
+              {deckDrafts.map((d) => (
+                <li key={d.id} className="inline-actions">
+                  <AppLink to={`/build/new?draft=${encodeURIComponent(d.id)}`}>
+                    {formatDraftDisplayTitle(d, 'deck', catalog)}
+                    <span className="muted small-text">（{formatDraftSavedAt(d.savedAt)}）</span>
+                  </AppLink>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setDeckDrafts(deletePostDraft('deck', d.id))}
+                  >
+                    削除
+                  </button>
+                </li>
+              ))}
+              {sanjitsuDrafts.map((d) => (
+                <li key={d.id} className="inline-actions">
+                  <AppLink to={`/sanjitsu/new?draft=${encodeURIComponent(d.id)}`}>
+                    三拾一捨：{formatDraftDisplayTitle(d, 'sanjitsu', catalog)}
+                    <span className="muted small-text">（{formatDraftSavedAt(d.savedAt)}）</span>
+                  </AppLink>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setSanjitsuDrafts(deletePostDraft('sanjitsu', d.id))}
+                  >
+                    削除
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     </Layout>
   )
 }
 
+interface ContactComment {
+  id: string
+  category: 'ご要望' | '不具合・誤植報告' | 'その他'
+  authorName: string
+  body: string
+  createdAt: string
+}
+
+const LS_CONTACT_COMMENTS = 'yonitetsu_contact_comments_v1'
+
+function loadContactComments(): ContactComment[] {
+  try {
+    const raw = localStorage.getItem(LS_CONTACT_COMMENTS)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? (parsed as ContactComment[]) : []
+  } catch {
+    return []
+  }
+}
+
 export function StaticPage({ page }: { page: 'about' | 'terms' | 'privacy' | 'credits' | 'contact' }) {
+  const { user } = useApp()
+  const [contactComments, setContactComments] = useState<ContactComment[]>(loadContactComments)
+  const [contactCategory, setContactCategory] = useState<ContactComment['category']>('ご要望')
+  const [contactName, setContactName] = useState('')
+  const [contactBody, setContactBody] = useState('')
+  const [contactSaved, setContactSaved] = useState(false)
+
+  const handleContactSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    const trimmed = contactBody.trim()
+    if (!trimmed) return
+    const nextItem: ContactComment = {
+      id: `contact-${Date.now()}`,
+      category: contactCategory,
+      authorName: contactName.trim() || user?.name || '匿名',
+      body: trimmed,
+      createdAt: new Date().toISOString().slice(0, 10),
+    }
+    const nextList = [nextItem, ...contactComments]
+    setContactComments(nextList)
+    try {
+      localStorage.setItem(LS_CONTACT_COMMENTS, JSON.stringify(nextList))
+    } catch {
+      // ignore storage errors
+    }
+    setContactBody('')
+    setContactSaved(true)
+    setTimeout(() => setContactSaved(false), 2500)
+  }
   const titles = {
     about: 'このサイトについて',
     terms: '利用規約',
     privacy: 'プライバシーポリシー',
     credits: '権利表記・クレジット',
-    contact: 'お問い合わせ',
+    contact: 'お問い合わせ・ご要望',
   }
 
   useEffect(() => {
@@ -407,9 +388,6 @@ export function StaticPage({ page }: { page: 'about' | 'terms' | 'privacy' | 'cr
           <div className="prose-body mt-md">
             <p>
               <strong>ふるよに徹底攻略</strong>は、ボードゲーム『桜降る代に決闘を』の非公式攻略・対策データベースです。強い切札に負けた初心者がカード名から即座に対策を調べられるよう、図鑑と自動生成対策表を中心軸としています。
-            </p>
-            <p>
-              現在掲載されているカード数値・解説の一部は開発検証用の暫定データです。本番データ投入前に公式カードリストと照合する運用としています。
             </p>
           </div>
         )}
@@ -452,8 +430,77 @@ export function StaticPage({ page }: { page: 'about' | 'terms' | 'privacy' | 'cr
           </div>
         )}
         {page === 'contact' && (
-          <div className="prose-body mt-md">
-            <p>誤植・裁定情報の訂正や権利者様からのご連絡窓口（運営準備中のためプレースホルダ表示）。</p>
+          <div className="mt-md">
+            <div className="prose-body">
+              <p>
+                誤植・裁定情報の訂正、機能へのご要望、不具合報告などはこちらからコメントをお寄せください。
+              </p>
+            </div>
+
+            <form onSubmit={handleContactSubmit} className="comment-form mt-md">
+              <div className="filter-grid">
+                <label>
+                  種別
+                  <select
+                    value={contactCategory}
+                    onChange={(e) =>
+                      setContactCategory(e.target.value as ContactComment['category'])
+                    }
+                  >
+                    <option value="ご要望">ご要望</option>
+                    <option value="不具合・誤植報告">不具合・誤植報告</option>
+                    <option value="その他">その他</option>
+                  </select>
+                </label>
+                <label>
+                  お名前（任意）
+                  <input
+                    type="text"
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder={user ? `${user.name}（空欄時）` : '匿名'}
+                  />
+                </label>
+              </div>
+              <label className="block-label mt-sm">
+                コメント内容
+                <textarea
+                  rows={4}
+                  value={contactBody}
+                  onChange={(e) => setContactBody(e.target.value)}
+                  placeholder="ご要望・誤植や不具合の内容をご記入ください..."
+                  required
+                />
+              </label>
+              <div className="inline-actions mt-sm">
+                <button type="submit" className="btn btn-primary btn-sm">
+                  コメントを投稿
+                </button>
+                {contactSaved && <span className="muted">投稿しました。</span>}
+              </div>
+            </form>
+
+            <div className="mt-md">
+              <h3>投稿されたコメント（{contactComments.length}件）</h3>
+              {contactComments.length === 0 ? (
+                <p className="muted mt-xs">まだコメントはありません。</p>
+              ) : (
+                <ul className="comment-list mt-sm">
+                  {contactComments.map((c) => (
+                    <li key={c.id} className="comment-item">
+                      <div className="comment-head">
+                        <span className="mini-tag">{c.category}</span>{' '}
+                        <strong>{c.authorName}</strong>
+                        <span className="mono muted">{c.createdAt}</span>
+                      </div>
+                      <p className="mt-xs" style={{ whiteSpace: 'pre-wrap' }}>
+                        {c.body}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
         )}
       </section>

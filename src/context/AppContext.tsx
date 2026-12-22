@@ -13,7 +13,6 @@ import {
   INITIAL_BBS,
   INITIAL_COMMENTS,
   INITIAL_POSTS,
-  INITIAL_VS_VOTES,
 } from '../data/communitySeed'
 import {
   formatMegamiDisplayName,
@@ -32,19 +31,18 @@ import type {
   PostComment,
   ResolvedCard,
   UserProfile,
-  VsVoteEntry,
 } from '../types/domain'
 
 const fallbackCatalog = rawSeedCatalog as unknown as CatalogData
 
 const COOKIE_FMT = 'yonitetsu_fmt'
 const LS_THEME = 'yonitetsu_theme'
+const LS_SIMPLE_CARD_VIEW = 'yonitetsu_simple_card_view'
 const LS_USER = 'yonitetsu_user'
 const LS_POSTS = 'yonitetsu_posts_v1'
 const LS_COMMENTS = 'yonitetsu_comments_v1'
 const LS_BOOKMARKS = 'yonitetsu_bookmarks_v1'
 const LS_RATINGS = 'yonitetsu_ratings_v1'
-const LS_VS = 'yonitetsu_vs_v1'
 const LS_BBS = 'yonitetsu_bbs_v1'
 const LS_QUICK_RECENT = 'yonitetsu_quick_recent_v1'
 const LS_PAGE_VIEWS = 'yonitetsu_page_views_v1'
@@ -92,6 +90,9 @@ interface AppContextValue {
   theme: 'light' | 'dark'
   toggleTheme: () => void
   setTheme: (t: 'light' | 'dark') => void
+  simpleCardView: boolean
+  toggleSimpleCardView: () => void
+  setSimpleCardView: (v: boolean) => void
   user: UserProfile | null
   authMode: 'api' | 'demo'
   authProviders: AuthProvidersStatus
@@ -118,8 +119,6 @@ interface AppContextValue {
   toggleBookmark: (postId: string) => boolean
   ratedPostIds: string[]
   toggleRating: (postId: string) => boolean
-  vsVotes: VsVoteEntry[]
-  castVsVote: (variantA: string, variantB: string, side: 'a' | 'even' | 'b') => boolean
   bbsTopics: BbsTopic[]
   addBbsTopic: (category: BbsTopic['category'], title: string, body: string) => boolean
   addBbsReply: (topicId: string, body: string) => boolean
@@ -195,6 +194,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return saved === 'dark' ? 'dark' : 'light'
   })
 
+  const [simpleCardView, setSimpleCardViewState] = useState<boolean>(() => {
+    return localStorage.getItem(LS_SIMPLE_CARD_VIEW) === '1'
+  })
+
   const [user, setUser] = useState<UserProfile | null>(() => loadJsonStorage<UserProfile | null>(LS_USER, null))
   const [authMode, setAuthMode] = useState<'api' | 'demo'>('demo')
   const [authProviders, setAuthProviders] = useState<AuthProvidersStatus>({
@@ -216,7 +219,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   )
   const [bookmarks, setBookmarks] = useState<string[]>(() => loadJsonStorage<string[]>(LS_BOOKMARKS, []))
   const [ratedPostIds, setRatedPostIds] = useState<string[]>(() => loadJsonStorage<string[]>(LS_RATINGS, []))
-  const [vsVotes, setVsVotes] = useState<VsVoteEntry[]>(() => loadJsonStorage<VsVoteEntry[]>(LS_VS, INITIAL_VS_VOTES))
   const [bbsTopics, setBbsTopics] = useState<BbsTopic[]>(() => loadJsonStorage<BbsTopic[]>(LS_BBS, INITIAL_BBS))
   const [recentQuickPairs, setRecentQuickPairs] = useState<{ v1: string; v2: string }[]>(() =>
     loadJsonStorage<{ v1: string; v2: string }[]>(LS_QUICK_RECENT, [])
@@ -231,6 +233,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = theme
     localStorage.setItem(LS_THEME, theme)
   }, [theme])
+
+  useEffect(() => {
+    document.documentElement.dataset.simpleCardView = simpleCardView ? 'true' : 'false'
+    localStorage.setItem(LS_SIMPLE_CARD_VIEW, simpleCardView ? '1' : '0')
+  }, [simpleCardView])
 
   useEffect(() => {
     const syncFromUrl = () => {
@@ -271,6 +278,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setTheme = useCallback((t: 'light' | 'dark') => setThemeState(t), [])
   const toggleTheme = useCallback(() => {
     setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'))
+  }, [])
+  const setSimpleCardView = useCallback((v: boolean) => setSimpleCardViewState(v), [])
+  const toggleSimpleCardView = useCallback(() => {
+    setSimpleCardViewState((prev) => !prev)
   }, [])
 
   useEffect(() => {
@@ -488,9 +499,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
           if (p.id !== sanjitsuPostId || p.userId !== user.id || p.postType !== 'sanjitsu' || !p.sanjitsu) {
             return p
           }
-          const updatedLinks = p.sanjitsu.pairLinks.map((link) =>
-            link.pairKey === pairKey ? { ...link, postId: deckPostId } : link
-          )
+          const updatedLinks = p.sanjitsu.pairLinks.map((link) => {
+            if (link.pairKey !== pairKey) return link
+            const existing = [...(link.postIds ?? [])]
+            if (link.postId && !existing.includes(link.postId)) existing.unshift(link.postId)
+            const nextIds = existing.includes(deckPostId) ? existing : [...existing, deckPostId]
+            return {
+              ...link,
+              postId: nextIds[0] ?? null,
+              postIds: nextIds,
+            }
+          })
           return {
             ...p,
             sanjitsu: {
@@ -558,48 +577,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return true
     },
     [user, ratedPostIds]
-  )
-
-  const castVsVote = useCallback(
-    (variantA: string, variantB: string, side: 'a' | 'even' | 'b') => {
-      if (!user) return false
-      setVsVotes((prev) => {
-        const idx = prev.findIndex(
-          (v) =>
-            (v.variantA === variantA && v.variantB === variantB) ||
-            (v.variantA === variantB && v.variantB === variantA)
-        )
-        let next: VsVoteEntry[]
-        if (idx === -1) {
-          next = [
-            ...prev,
-            {
-              variantA,
-              variantB,
-              aWins: side === 'a' ? 1 : 0,
-              even: side === 'even' ? 1 : 0,
-              bWins: side === 'b' ? 1 : 0,
-            },
-          ]
-        } else {
-          next = prev.map((entry, i) => {
-            if (i !== idx) return entry
-            const flipped = entry.variantA !== variantA
-            const mappedSide = !flipped ? side : side === 'a' ? 'b' : side === 'b' ? 'a' : 'even'
-            return {
-              ...entry,
-              aWins: entry.aWins + (mappedSide === 'a' ? 1 : 0),
-              even: entry.even + (mappedSide === 'even' ? 1 : 0),
-              bWins: entry.bWins + (mappedSide === 'b' ? 1 : 0),
-            }
-          })
-        }
-        localStorage.setItem(LS_VS, JSON.stringify(next))
-        return next
-      })
-      return true
-    },
-    [user]
   )
 
   const addBbsTopic = useCallback(
@@ -786,6 +763,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     theme,
     toggleTheme,
     setTheme,
+    simpleCardView,
+    toggleSimpleCardView,
+    setSimpleCardView,
     user,
     authMode,
     authProviders,
@@ -809,8 +789,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toggleBookmark,
     ratedPostIds,
     toggleRating,
-    vsVotes,
-    castVsVote,
     bbsTopics,
     addBbsTopic,
     addBbsReply,

@@ -1,11 +1,12 @@
 import { AppLink } from '../router'
+import { useApp } from '../context/AppContext'
+import { CardTypeBadges } from './CardBadges'
 import { KeywordText } from './KeywordText'
+import { MegamiCellBadges } from './MegamiCellBadges'
 import {
   COUNTER_LEVEL_LABELS,
   cardKindLabel,
-  cardTypeLabel,
   formatMegamiDisplayName,
-  subtypeLabel,
 } from '../engine/counterEngine'
 import type { AttackCountersResult } from '../engine/counterEngine'
 import type { ReactionNegationRow, TimingKind } from '../types/domain'
@@ -17,6 +18,7 @@ const TIMING_ORDER: { key: TimingKind; title: string; desc: string }[] = [
 ]
 
 export function AttackCounterTable({ result }: { result: AttackCountersResult }) {
+  const { catalog, format, seasonCode } = useApp()
   if (result.unblockable) {
     return (
       <div className="notice-box warn-box">
@@ -25,8 +27,30 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
     )
   }
 
+  const groups: {
+    key: string
+    label: string
+    outcomeType: AttackCountersResult['rows'][number]['outcomeType']
+    rows: AttackCountersResult['rows']
+  }[] = []
+  for (const row of result.rows) {
+    const key = String(row.counterLevel ?? 'note')
+    const label = row.counterLevel ? COUNTER_LEVEL_LABELS[row.counterLevel] : '補足'
+    const last = groups[groups.length - 1]
+    if (last && last.key === key) {
+      last.rows.push(row)
+    } else {
+      groups.push({
+        key,
+        label,
+        outcomeType: row.outcomeType,
+        rows: [row],
+      })
+    }
+  }
+
   return (
-    <div className="table-wrap">
+    <div className="timing-groups">
       {result.attackNotes.length > 0 && (
         <div className="notice-box info-box">
           {result.attackNotes.map((n, i) => (
@@ -34,75 +58,86 @@ export function AttackCounterTable({ result }: { result: AttackCountersResult })
           ))}
         </div>
       )}
-      {result.rows.length === 0 ? (
+      {groups.length === 0 ? (
         <p className="muted">条件に合致する対応札が見つかりませんでした。</p>
       ) : (
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>対策レベル</th>
-              <th>カード名</th>
-              <th>メガミ</th>
-              <th>種別</th>
-              <th>有効条件</th>
-              <th>結果</th>
-            </tr>
-          </thead>
-          <tbody>
-            {result.rows.map((row, idx) => (
-              <tr
-                key={`${row.reaction.version.id}-${row.counterLevel ?? row.outcomeType}-${idx}`}
-                className={`card-type-${row.reaction.version.cardType}`}
-              >
-                <td data-label="対策レベル">
-                  <span className={`outcome-badge outcome-${row.outcomeType}`}>
-                    {row.counterLevel ? COUNTER_LEVEL_LABELS[row.counterLevel] : '補足'}
-                  </span>
-                </td>
-                <td data-label="カード名">
-                  <AppLink to={`/card/${row.reaction.card.slug}`} className="strong-link">
-                    {row.reaction.card.name}
-                  </AppLink>
-                  {row.isOverride && <span className="mini-tag override-tag">注記</span>}
-                </td>
-                <td data-label="メガミ">
-                  <AppLink to={`/megami/${row.reaction.variant.slug}`} className="megami-cell-link">
-                    <span>
-                      {formatMegamiDisplayName(row.reaction.megami.name, row.reaction.variant)}
-                    </span>
-                  </AppLink>
-                </td>
-                <td data-label="種別">
-                  <div className="badge-row">
-                    <span className={`kind-badge ${row.reaction.card.kind}`}>
-                      {cardKindLabel(row.reaction.card.kind)}
-                    </span>
-                    <span className={`type-badge type-${row.reaction.version.cardType}`}>
-                      {cardTypeLabel(row.reaction.version.cardType)}
-                    </span>
-                    {row.reaction.version.subtypes.map((s) => (
-                      <span key={s} className={`mini-tag sub-${s}`}>
-                        {subtypeLabel(s)}
-                      </span>
-                    ))}
-                  </div>
-                </td>
-                <td data-label="有効条件" style={{ whiteSpace: 'pre-line' }}>
-                  <KeywordText text={row.conditionsText} />
-                </td>
-                <td data-label="結果">
-                  <div className="outcome-badge-stack">
-                    {row.resultText.split('\n').map((line, lineIdx) => (
-                      <span key={lineIdx} className={`outcome-badge outcome-${row.outcomeType}`}>
-                        <KeywordText text={line} />
-                      </span>
-                    ))}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        groups.map((group, gIdx) => (
+          <div key={`${group.key}-${gIdx}`} className="timing-group">
+            <h4 className="timing-heading">
+              <span className={`outcome-badge outcome-${group.outcomeType}`}>
+                {group.label}
+              </span>
+              <span className="muted">（{group.rows.length}件）</span>
+            </h4>
+            <div className="table-wrap">
+              <table className="data-table simple-card-table">
+                <thead>
+                  <tr>
+                    <th>対策レベル</th>
+                    <th>カード名</th>
+                    <th>メガミ</th>
+                    <th>種別</th>
+                    <th className="simple-mobile-hide">有効条件</th>
+                    <th className="simple-mobile-hide">結果</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.rows.map((row, idx) => (
+                    <tr
+                      key={`${row.reaction.version.id}-${row.counterLevel ?? row.outcomeType}-${idx}`}
+                      className={`card-type-${row.reaction.version.cardType}`}
+                    >
+                      <td data-label="対策レベル">
+                        <span className={`outcome-badge outcome-${row.outcomeType}`}>
+                          {row.counterLevel ? COUNTER_LEVEL_LABELS[row.counterLevel] : '補足'}
+                        </span>
+                      </td>
+                      <td data-label="カード名">
+                        <AppLink to={`/card/${row.reaction.card.slug}`} className="strong-link">
+                          {row.reaction.card.name}
+                        </AppLink>
+                        {row.isOverride && <span className="mini-tag override-tag">注記</span>}
+                      </td>
+                      <td data-label="メガミ">
+                        <MegamiCellBadges
+                          catalog={catalog}
+                          card={row.reaction.card}
+                          variant={row.reaction.variant}
+                          megami={row.reaction.megami}
+                          format={format}
+                          seasonCode={seasonCode}
+                        />
+                      </td>
+                      <td data-label="種別">
+                        <CardTypeBadges
+                          kind={row.reaction.card.kind}
+                          version={row.reaction.version}
+                          includeDamageInSimple={false}
+                        />
+                      </td>
+                      <td
+                        data-label="有効条件"
+                        className="simple-mobile-hide"
+                        style={{ whiteSpace: 'pre-line' }}
+                      >
+                        <KeywordText text={row.conditionsText} />
+                      </td>
+                      <td data-label="結果" className="simple-mobile-hide">
+                        <div className="outcome-badge-stack">
+                          {row.resultText.split('\n').map((line, lineIdx) => (
+                            <span key={lineIdx} className={`outcome-badge outcome-${row.outcomeType}`}>
+                              <KeywordText text={line} />
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))
       )}
     </div>
   )
@@ -129,7 +164,7 @@ export function ReactionNegationTable({ rows }: { rows: ReactionNegationRow[] })
               <span className="muted"> — {group.desc}</span>
             </h4>
             <div className="table-wrap">
-              <table className="data-table">
+              <table className="data-table simple-card-table">
                 <thead>
                   <tr>
                     <th>カード名</th>

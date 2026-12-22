@@ -208,7 +208,6 @@ const variants = readCsv('megami_variants.csv').map((r) => {
     title: r.title.trim() || null,
     weapon: (r.weapon || '').trim() || null,
     roleLabel: r.role_label.trim() || null,
-    bestRange: r.best_range.trim() || null,
     difficulty: r.difficulty.trim() || null,
     setName: r.set_name.trim() || null,
     poolSeries: r.pool_series.trim(),

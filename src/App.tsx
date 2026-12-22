@@ -13,7 +13,6 @@ import {
   SeasonPage,
   StaticPage,
   UserProfilePage,
-  VsMatrixPage,
 } from './pages/InfoPages'
 import { FormatPage, MegamiDetailPage, MegamiListPage, PrereleasePage, SetListPage } from './pages/MegamiPages'
 import { QuickRefPage } from './pages/QuickRefPage'
@@ -66,11 +65,12 @@ function RouteView() {
 
   if (normalized === '/quick') return <QuickRefPage />
 
-  if (normalized === '/tool/simulator') return <BuildCreatePage />
+  if (normalized === '/tool/simulator') return <BuildCreatePage fixedType="deck" />
 
   if (normalized === '/build') return <BuildListPage fixedType="deck" />
   if (normalized === '/sanjitsu') return <BuildListPage fixedType="sanjitsu" />
-  if (normalized === '/build/new') return <BuildCreatePage />
+  if (normalized === '/build/new') return <BuildCreatePage fixedType="deck" />
+  if (normalized === '/sanjitsu/new') return <BuildCreatePage fixedType="sanjitsu" />
   if (normalized.startsWith('/build/') && normalized.endsWith('/edit')) {
     const editId = decodeURIComponent(normalized.slice('/build/'.length, -'/edit'.length))
     return <BuildCreatePage editPostId={editId} />
@@ -79,13 +79,9 @@ function RouteView() {
     return <BuildDetailPage id={decodeURIComponent(normalized.slice('/build/'.length))} />
   }
 
+  if (normalized === '/pair') return <PairAggregatePage />
   if (normalized.startsWith('/pair/')) {
     return <PairAggregatePage pairSlug={decodeURIComponent(normalized.slice('/pair/'.length))} />
-  }
-
-  if (normalized === '/vs') return <VsMatrixPage />
-  if (normalized.startsWith('/vs/')) {
-    return <VsMatrixPage focusSlug={decodeURIComponent(normalized.slice('/vs/'.length))} />
   }
 
   if (normalized === '/season') return <SeasonPage />

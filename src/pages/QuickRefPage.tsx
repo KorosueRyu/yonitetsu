@@ -1,41 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
-import { KeywordText } from '../components/KeywordText'
+import { CardSearchResultTable } from '../components/CardSearchResultTable'
 import { Layout } from '../components/Layout'
+import { MegamiVariantSelect } from '../components/MegamiVariantSelect'
+import { SnsShareButtons } from '../components/SnsShareButtons'
 import { useApp } from '../context/AppContext'
 import {
-  cardKindLabel,
-  formatConditionTags,
-  formatDamage,
   formatLabel,
   formatMegamiDisplayName,
-  formatRange,
-  generateAttackCounters,
-  generateReactionNegations,
+  isOriginCardUsableInAnother,
+  isOriginVariant,
   isVariantAvailable,
 } from '../engine/counterEngine'
-import { AppLink, navigate, useRouter } from '../router'
+import { navigate, useRouter } from '../router'
 import type { ResolvedCard } from '../types/domain'
-
-function ConditionCell({ card }: { card: ResolvedCard }) {
-  const condStr = formatConditionTags(card.tags)
-  const hasTagCond = condStr !== 'なし' && condStr !== '有効条件なし'
-  const hasFlare = card.version.flareCost !== null
-
-  if (!hasTagCond && !hasFlare) {
-    return <span className="cond-pill">なし</span>
-  }
-
-  return (
-    <>
-      {hasTagCond && (
-        <span className="cond-pill">
-          <KeywordText text={condStr} />
-        </span>
-      )}
-      {hasFlare && <span className="cond-pill">フレア{card.version.flareCost}</span>}
-    </>
-  )
-}
 
 export function QuickRefPage() {
   const {
@@ -56,10 +33,8 @@ export function QuickRefPage() {
   )
   const megamiMap = useMemo(() => new Map(catalog.megami.map((m) => [m.slug, m])), [catalog.megami])
 
-  const [opp1, setOpp1] = useState(params.get('o1') ?? availableVariants[0]?.slug ?? 'yurina')
-  const [opp2, setOpp2] = useState(params.get('o2') ?? availableVariants[3]?.slug ?? 'tokoyo')
-  const [self1, setSelf1] = useState(params.get('s1') ?? '')
-  const [self2, setSelf2] = useState(params.get('s2') ?? '')
+  const [opp1, setOpp1] = useState(params.get('o1') ?? 'yurina')
+  const [opp2, setOpp2] = useState(params.get('o2') ?? 'tokoyo')
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -76,25 +51,50 @@ export function QuickRefPage() {
     const p = new URLSearchParams()
     if (opp1) p.set('o1', opp1)
     if (opp2) p.set('o2', opp2)
-    if (self1) p.set('s1', self1)
-    if (self2) p.set('s2', self2)
     const nextUrl = `/quick/?${p.toString()}`
     if (window.location.pathname + window.location.search !== nextUrl) {
       navigate(nextUrl, { replace: true, scroll: false })
     }
-  }, [opp1, opp2, self1, self2])
+  }, [opp1, opp2])
 
   const oppSlugs = useMemo(() => [opp1, opp2].filter(Boolean), [opp1, opp2])
-  const selfSlugs = useMemo(() => [self1, self2].filter(Boolean), [self1, self2])
+  const opp1MegamiSlug = catalog.variants.find((v) => v.slug === opp1)?.megamiSlug
+  const opp2MegamiSlug = catalog.variants.find((v) => v.slug === opp2)?.megamiSlug
+
+  const resolvePoolForVariants = (targetSlugs: string[]): ResolvedCard[] => {
+    const map = new Map<string, ResolvedCard>()
+    for (const vs of targetSlugs) {
+      const v = catalog.variants.find((x) => x.slug === vs)
+      if (!v) continue
+      for (const rc of resolvedCards) {
+        if (rc.variant.slug === v.slug && !rc.isBanned && !map.has(rc.card.slug)) {
+          map.set(rc.card.slug, rc)
+        }
+      }
+      if (!isOriginVariant(v.variantType)) {
+        const originV = catalog.variants.find(
+          (ov) => ov.megamiSlug === v.megamiSlug && isOriginVariant(ov.variantType)
+        )
+        if (originV) {
+          for (const rc of resolvedCards) {
+            if (
+              rc.variant.slug === originV.slug &&
+              !rc.isBanned &&
+              !map.has(rc.card.slug) &&
+              isOriginCardUsableInAnother(catalog, rc.card, originV.slug, v.slug)
+            ) {
+              map.set(rc.card.slug, rc)
+            }
+          }
+        }
+      }
+    }
+    return [...map.values()]
+  }
 
   const oppCards = useMemo(
-    () => resolvedCards.filter((c) => oppSlugs.includes(c.variant.slug) && !c.isBanned),
-    [resolvedCards, oppSlugs]
-  )
-
-  const selfCards = useMemo(
-    () => resolvedCards.filter((c) => selfSlugs.includes(c.variant.slug) && !c.isBanned),
-    [resolvedCards, selfSlugs]
+    () => resolvePoolForVariants(oppSlugs),
+    [catalog, resolvedCards, oppSlugs]
   )
 
   const oppReactions = useMemo(
@@ -112,21 +112,6 @@ export function QuickRefPage() {
     [oppCards]
   )
 
-  const selfReactions = useMemo(
-    () =>
-      selfCards.filter(
-        (c) =>
-          c.version.subtypes.includes('reaction') ||
-          c.tags.some((t) => t.tagCode === 'reaction_timing')
-      ),
-    [selfCards]
-  )
-
-  const oppTrumpAttacks = useMemo(
-    () => oppCards.filter((c) => c.card.kind === 'trump' && c.version.cardType === 'attack'),
-    [oppCards]
-  )
-
   const copyShareUrl = () => {
     const url = new URL(window.location.href)
     url.searchParams.set('fmt', format)
@@ -139,7 +124,29 @@ export function QuickRefPage() {
     const v = catalog.variants.find((x) => x.slug === vSlug)
     const m = v ? megamiMap.get(v.megamiSlug) : undefined
     if (!v || !m) return vSlug
-    return formatMegamiDisplayName(m.name, v)
+    return formatMegamiDisplayName(m.name, v, false)
+  }
+
+  const shareUrl = `${window.location.origin}/quick/?o1=${encodeURIComponent(opp1)}&o2=${encodeURIComponent(opp2)}&fmt=${encodeURIComponent(format)}`
+  const sharePairLabel = [opp1, opp2].filter(Boolean).map(labelFor).join(' × ')
+  const shareText = sharePairLabel
+    ? `対戦早見表：${sharePairLabel}（${formatLabel(format)}）｜ふるよに徹底攻略 #ふるよに`
+    : `対戦早見表（${formatLabel(format)}）｜ふるよに徹底攻略 #ふるよに`
+
+  const handleShareQuickRef = async () => {
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: '対戦早見表｜ふるよに徹底攻略',
+          text: shareText,
+          url: shareUrl,
+        })
+        return
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return
+      }
+    }
+    copyShareUrl()
   }
 
   return (
@@ -148,79 +155,64 @@ export function QuickRefPage() {
         <div className="panel-header">
           <div>
             <h1>対戦早見表（{formatLabel(format)}）</h1>
-            <p className="muted">相手の2柱を選ぶと、対応札と警戒カード（条件・対策）を1画面に表示します。</p>
           </div>
           <div className="inline-actions">
             <button type="button" className="btn btn-sm" onClick={toggleTheme}>
               {theme === 'dark' ? '☀ ライト' : '🌙 ダーク'}
             </button>
+            <SnsShareButtons
+              url={shareUrl}
+              text={shareText}
+              onShare={handleShareQuickRef}
+            />
             <button type="button" className="btn btn-sm btn-primary" onClick={copyShareUrl}>
               {copied ? 'URLをコピーしました' : '共有URLをコピー'}
             </button>
           </div>
         </div>
 
-        <div className="filter-grid">
-          <label>
-            相手メガミ 1柱目
-            <select value={opp1} onChange={(e) => setOpp1(e.target.value)}>
-              {availableVariants.map((v) => (
-                <option key={v.slug} value={v.slug}>
-                  {labelFor(v.slug)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            相手メガミ 2柱目
-            <select value={opp2} onChange={(e) => setOpp2(e.target.value)}>
-              {availableVariants.map((v) => (
-                <option key={v.slug} value={v.slug}>
-                  {labelFor(v.slug)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            自分メガミ 1柱目（任意）
-            <select value={self1} onChange={(e) => setSelf1(e.target.value)}>
-              <option value="">指定なし</option>
-              {availableVariants.map((v) => (
-                <option key={v.slug} value={v.slug}>
-                  {labelFor(v.slug)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            自分メガミ 2柱目（任意）
-            <select value={self2} onChange={(e) => setSelf2(e.target.value)}>
-              <option value="">指定なし</option>
-              {availableVariants.map((v) => (
-                <option key={v.slug} value={v.slug}>
-                  {labelFor(v.slug)}
-                </option>
-              ))}
-            </select>
-          </label>
+        <div className="filter-grid megami-select-grid">
+          <MegamiVariantSelect
+            label="対面メガミ 1柱目"
+            value={opp1}
+            onChange={setOpp1}
+            megamiList={catalog.megami}
+            availableVariants={availableVariants}
+            excludedMegamiSlugs={[opp2MegamiSlug]}
+          />
+          <MegamiVariantSelect
+            label="対面メガミ 2柱目"
+            value={opp2}
+            onChange={setOpp2}
+            megamiList={catalog.megami}
+            availableVariants={availableVariants}
+            excludedMegamiSlugs={[opp1MegamiSlug]}
+          />
         </div>
 
         {recentQuickPairs.length > 0 && (
-          <div className="chip-bar mt-sm">
-            <span className="muted">最近の組み合わせ：</span>
-            {recentQuickPairs.map((rp, idx) => (
-              <button
-                key={idx}
-                type="button"
-                className="chip-link"
-                onClick={() => {
-                  setOpp1(rp.v1)
-                  setOpp2(rp.v2)
-                }}
-              >
-                {labelFor(rp.v1)} × {labelFor(rp.v2)}
-              </button>
-            ))}
+          <div className="mt-sm">
+            <select
+              aria-label="最近見た組み合わせ"
+              value=""
+              onChange={(e) => {
+                const val = e.target.value
+                if (!val) return
+                const [v1, v2] = val.split('|')
+                if (v1) setOpp1(v1)
+                if (v2) setOpp2(v2)
+              }}
+            >
+              <option value="">最近見た組み合わせ</option>
+              {recentQuickPairs.map((rp) => {
+                const val = `${rp.v1}|${rp.v2}`
+                return (
+                  <option key={val} value={val}>
+                    {labelFor(rp.v1)} × {labelFor(rp.v2)}
+                  </option>
+                )
+              })}
+            </select>
           </div>
         )}
       </section>
@@ -231,70 +223,7 @@ export function QuickRefPage() {
         {oppReactions.length === 0 ? (
           <p className="muted">選択された組み合わせに対応札はありません。</p>
         ) : (
-          <div className="table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>カード名</th>
-                  <th>分類</th>
-                  <th>効果</th>
-                  <th>有効条件</th>
-                  <th>対策</th>
-                </tr>
-              </thead>
-              <tbody>
-                {oppReactions.map((rx) => {
-                  const negations = generateReactionNegations(rx, resolvedCards)
-                  const ownNegations =
-                    selfSlugs.length > 0
-                      ? negations.filter((n) => selfSlugs.includes(n.card.variant.slug))
-                      : negations
-                  return (
-                    <tr key={rx.card.slug}>
-                      <td>
-                        <AppLink to={`/card/${rx.card.slug}`} className="strong-link">
-                          {rx.card.name}
-                        </AppLink>
-                        <div className="muted small-text megami-cell-link">
-                          <span>{rx.megami.name}</span>
-                        </div>
-                      </td>
-                      <td>
-                        <span className={`kind-badge ${rx.card.kind}`}>
-                          {cardKindLabel(rx.card.kind)}
-                        </span>
-                      </td>
-                      <td>
-                        <KeywordText text={rx.version.effectText} />
-                      </td>
-                      <td>
-                        <ConditionCell card={rx} />
-                      </td>
-                      <td>
-                        {ownNegations.length === 0 ? (
-                          <span className="muted">
-                            {selfSlugs.length > 0 ? '自ペアに直接手段なし' : '該当なし'}
-                          </span>
-                        ) : (
-                          <ul className="mini-list">
-                            {ownNegations.slice(0, 4).map((n, i) => (
-                              <li key={i}>
-                                <span className={`timing-badge timing-${n.timing}`}>
-                                  {n.timingLabel}
-                                </span>{' '}
-                                <AppLink to={`/card/${n.card.card.slug}`}>{n.card.card.name}</AppLink>
-                                <small>（{n.card.megami.name}）</small>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
+          <CardSearchResultTable items={oppReactions} />
         )}
       </section>
 
@@ -302,167 +231,16 @@ export function QuickRefPage() {
       <section className="panel quick-large">
         <div className="panel-header">
           <h2>相手の警戒カード（{oppWatchCards.length}枚）</h2>
-          <span className="auto-label">警戒タグ（watch_card）付与カード</span>
         </div>
         {oppWatchCards.length === 0 ? (
           <p className="muted">
             選択された組み合わせに警戒タグ（<code>watch_card</code>）が付与されたカードはありません。
           </p>
         ) : (
-          <div className="table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>カード名</th>
-                  <th>分類</th>
-                  <th>効果</th>
-                  <th>有効条件</th>
-                  <th>対策</th>
-                </tr>
-              </thead>
-              <tbody>
-                {oppWatchCards.map((wc) => {
-                  const isAtk = wc.version.cardType === 'attack'
-                  const atkCounters = isAtk
-                    ? generateAttackCounters(catalog, wc, resolvedCards, {
-                      filterVariantSlugs: selfSlugs,
-                    })
-                    : null
-                  const negations = generateReactionNegations(wc, resolvedCards)
-                  const ownNegations =
-                    selfSlugs.length > 0
-                      ? negations.filter((n) => selfSlugs.includes(n.card.variant.slug))
-                      : negations
-
-                  return (
-                    <tr key={wc.card.slug}>
-                      <td>
-                        <AppLink to={`/card/${wc.card.slug}`} className="strong-link">
-                          {wc.card.name}
-                        </AppLink>
-                        <div className="muted small-text megami-cell-link">
-                          <span>{wc.megami.name}</span>
-                        </div>
-                      </td>
-                      <td>
-                        <span className={`kind-badge ${wc.card.kind}`}>
-                          {cardKindLabel(wc.card.kind)}
-                        </span>
-                      </td>
-                      <td>
-                        <KeywordText text={wc.version.effectText} />
-                      </td>
-                      <td>
-                        <ConditionCell card={wc} />
-                      </td>
-                      <td>
-                        {atkCounters ? (
-                          atkCounters.unblockable ? (
-                            <span className="muted">対応不可（オーラ受け・間合外へ）</span>
-                          ) : atkCounters.rows.length === 0 ? (
-                            <span className="muted">
-                              {selfSlugs.length > 0 ? '自ペアに有効な対応なし' : '対応札なし'}
-                            </span>
-                          ) : (
-                            <ul className="mini-list">
-                              {atkCounters.rows.slice(0, 4).map((r) => (
-                                <li key={r.reaction.version.id}>
-                                  <AppLink to={`/card/${r.reaction.card.slug}`}>
-                                    {r.reaction.card.name}
-                                  </AppLink>
-                                  <small>（{r.reaction.megami.name}）</small>：
-                                  <KeywordText text={r.resultText} />
-                                </li>
-                              ))}
-                            </ul>
-                          )
-                        ) : ownNegations.length > 0 ? (
-                          <ul className="mini-list">
-                            {ownNegations.slice(0, 4).map((n, i) => (
-                              <li key={i}>
-                                <span className={`timing-badge timing-${n.timing}`}>
-                                  {n.timingLabel}
-                                </span>{' '}
-                                <AppLink to={`/card/${n.card.card.slug}`}>{n.card.card.name}</AppLink>
-                                <small>（{n.card.megami.name}）</small>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <span className="muted">カード個別ページで立ち回り確認</span>
-                        )}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
+          <CardSearchResultTable items={oppWatchCards} />
         )}
       </section>
 
-      {/* 拡張：相手の大型攻撃切札 × 自分の対応札 マトリクス */}
-      {selfSlugs.length > 0 && (
-        <section className="panel">
-          <h2>打ち消し可否マトリクス（相手攻撃切札 × 自分の対応札）</h2>
-          {oppTrumpAttacks.length === 0 || selfReactions.length === 0 ? (
-            <p className="muted">対象の攻撃切札または自分の対応札がありません。</p>
-          ) : (
-            <div className="table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>相手切札 ＼ 自対応</th>
-                    {selfReactions.map((sr) => (
-                      <th key={sr.card.slug}>
-                        <AppLink to={`/card/${sr.card.slug}`}>{sr.card.name}</AppLink>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {oppTrumpAttacks.map((atk) => {
-                    const res = generateAttackCounters(catalog, atk, selfCards)
-                    return (
-                      <tr key={atk.card.slug}>
-                        <td>
-                          <AppLink to={`/card/${atk.card.slug}`} className="strong-link">
-                            {atk.card.name}
-                          </AppLink>
-                          <div className="mono small-text">
-                            間合{formatRange(atk.version)} / {formatDamage(atk.version)}
-                          </div>
-                        </td>
-                        {selfReactions.map((sr) => {
-                          if (res.unblockable) {
-                            return (
-                              <td key={sr.card.slug} className="muted">
-                                × 対応不可
-                              </td>
-                            )
-                          }
-                          const matched = res.rows.find((r) => r.reaction.card.slug === sr.card.slug)
-                          return (
-                            <td key={sr.card.slug}>
-                              {matched ? (
-                                <span className={`outcome-badge outcome-${matched.outcomeType}`}>
-                                  <KeywordText text={matched.resultText} />
-                                </span>
-                              ) : (
-                                <span className="muted">× 不可</span>
-                              )}
-                            </td>
-                          )
-                        })}
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-      )}
     </Layout>
   )
 }

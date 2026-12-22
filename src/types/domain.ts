@@ -37,7 +37,6 @@ export interface MegamiVariant {
   title: string | null
   weapon: string | null
   roleLabel: string | null
-  bestRange: string | null
   difficulty: string | null
   setName: string | null
   poolSeries: PoolSeries
@@ -85,6 +84,7 @@ export interface CardVersion {
   id: string
   cardSlug: string
   variantSlug?: string
+  variantSlugs?: string[]
   slot?: string
   seasonCode: string
   poolSeries: PoolSeries
@@ -208,7 +208,7 @@ export interface ResolvedCard {
 
 export interface CounterTableRow {
   reaction: ResolvedCard
-  counterLevel?: 1 | 2 | 3 | 4 | 5 | 6
+  counterLevel?: 1 | 2 | 4 | 5 | 6
   outcomeType: 'negate' | 'evade' | 'reduce' | 'recover' | 'override'
   conditionsText: string
   resultText: string
@@ -255,6 +255,7 @@ export type RangeMatchMode = 'contains' | 'overlaps' | 'exact'
 export interface CardSearchFilter {
   query?: string
   variantSlug?: string
+  variantSlugs?: string[]
   kind?: CardKind | ''
   kinds?: string[]
   cardType?: CardType | ''
@@ -266,9 +267,15 @@ export interface CardSearchFilter {
   rangeMin?: number | null
   rangeMax?: number | null
   minAuraDamage?: number | null
+  maxAuraDamage?: number | null
   minLifeDamage?: number | null
+  maxLifeDamage?: number | null
+  minFlareCost?: number | null
   maxFlareCost?: number | null
+  minChargeCost?: number | null
+  maxChargeCost?: number | null
   tagCodes?: string[]
+  availableTags?: TagDef[]
   mode?: string
   modes?: string[]
   includeObjects?: boolean
@@ -306,6 +313,7 @@ export interface SanjitsuPairLink {
   variantA: string
   variantB: string
   postId: string | null
+  postIds?: string[]
 }
 
 export interface SanjitsuSelectionData {
@@ -344,14 +352,6 @@ export interface PostComment {
   authorName: string
   body: string
   createdAt: string
-}
-
-export interface VsVoteEntry {
-  variantA: string
-  variantB: string
-  aWins: number
-  even: number
-  bWins: number
 }
 
 export interface BbsTopic {
