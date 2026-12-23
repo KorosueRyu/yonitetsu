@@ -21,6 +21,7 @@ import {
   isVariantAvailable,
 } from '../engine/counterEngine'
 import type {
+  ArticleComment,
   AuthProvidersStatus,
   BbsTopic,
   BuildPost,
@@ -30,8 +31,10 @@ import type {
   PopularItemRef,
   PostComment,
   ResolvedCard,
+  StrategyArticle,
   UserProfile,
 } from '../types/domain'
+import { sanitizeRichHtml } from '../utils/sanitizeHtml'
 
 const fallbackCatalog = rawSeedCatalog as unknown as CatalogData
 
@@ -44,6 +47,9 @@ const LS_COMMENTS = 'yonitetsu_comments_v1'
 const LS_BOOKMARKS = 'yonitetsu_bookmarks_v1'
 const LS_RATINGS = 'yonitetsu_ratings_v1'
 const LS_BBS = 'yonitetsu_bbs_v1'
+const LS_ARTICLES = 'yonitetsu_articles_v1'
+const LS_ARTICLE_COMMENTS = 'yonitetsu_article_comments_v1'
+const LS_ARTICLE_RATINGS = 'yonitetsu_article_ratings_v1'
 const LS_QUICK_RECENT = 'yonitetsu_quick_recent_v1'
 const LS_PAGE_VIEWS = 'yonitetsu_page_views_v1'
 
@@ -119,6 +125,19 @@ interface AppContextValue {
   toggleBookmark: (postId: string) => boolean
   ratedPostIds: string[]
   toggleRating: (postId: string) => boolean
+  articles: StrategyArticle[]
+  addArticle: (
+    article: Omit<StrategyArticle, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>
+  ) => StrategyArticle | null
+  updateArticle: (
+    articleId: string,
+    patch: Partial<Omit<StrategyArticle, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>>
+  ) => StrategyArticle | null
+  deleteArticle: (articleId: string) => boolean
+  articleComments: ArticleComment[]
+  addArticleComment: (articleId: string, body: string) => boolean
+  ratedArticleIds: string[]
+  toggleArticleRating: (articleId: string) => boolean
   bbsTopics: BbsTopic[]
   addBbsTopic: (category: BbsTopic['category'], title: string, body: string) => boolean
   addBbsReply: (topicId: string, body: string) => boolean
@@ -200,6 +219,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const [user, setUser] = useState<UserProfile | null>(() => loadJsonStorage<UserProfile | null>(LS_USER, null))
   const [authMode, setAuthMode] = useState<'api' | 'demo'>('demo')
+  const [communityMode, setCommunityMode] = useState<'api' | 'demo'>('demo')
   const [authProviders, setAuthProviders] = useState<AuthProvidersStatus>({
     email: false,
     google: false,
@@ -219,6 +239,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   )
   const [bookmarks, setBookmarks] = useState<string[]>(() => loadJsonStorage<string[]>(LS_BOOKMARKS, []))
   const [ratedPostIds, setRatedPostIds] = useState<string[]>(() => loadJsonStorage<string[]>(LS_RATINGS, []))
+  const [articles, setArticles] = useState<StrategyArticle[]>(() =>
+    loadJsonStorage<StrategyArticle[]>(LS_ARTICLES, [])
+  )
+  const [articleComments, setArticleComments] = useState<ArticleComment[]>(() =>
+    loadJsonStorage<ArticleComment[]>(LS_ARTICLE_COMMENTS, [])
+  )
+  const [ratedArticleIds, setRatedArticleIds] = useState<string[]>(() =>
+    loadJsonStorage<string[]>(LS_ARTICLE_RATINGS, [])
+  )
   const [bbsTopics, setBbsTopics] = useState<BbsTopic[]>(() => loadJsonStorage<BbsTopic[]>(LS_BBS, INITIAL_BBS))
   const [recentQuickPairs, setRecentQuickPairs] = useState<{ v1: string; v2: string }[]>(() =>
     loadJsonStorage<{ v1: string; v2: string }[]>(LS_QUICK_RECENT, [])
@@ -347,6 +376,67 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/community.php', { credentials: 'same-origin' })
+      .then(async (res) => {
+        if (!res.ok) return null
+        return (await res.json()) as {
+          ok?: boolean
+          source?: string
+          posts?: BuildPost[]
+          comments?: PostComment[]
+          articles?: StrategyArticle[]
+          articleComments?: ArticleComment[]
+          ratedPostIds?: string[]
+          bookmarks?: string[]
+          ratedArticleIds?: string[]
+        }
+      })
+      .then((data) => {
+        if (cancelled || !data?.ok || data.source !== 'mysql') return
+        setCommunityMode('api')
+        if (Array.isArray(data.posts)) {
+          const dbIds = new Set(data.posts.map((p) => p.id))
+          setPosts([...data.posts, ...INITIAL_POSTS.filter((p) => !dbIds.has(p.id))])
+        }
+        if (Array.isArray(data.comments)) {
+          const dbCIds = new Set(data.comments.map((c) => c.id))
+          setComments([...data.comments, ...INITIAL_COMMENTS.filter((c) => !dbCIds.has(c.id))])
+        }
+        if (Array.isArray(data.articles)) setArticles(data.articles)
+        if (Array.isArray(data.articleComments)) setArticleComments(data.articleComments)
+        if (Array.isArray(data.ratedPostIds)) setRatedPostIds(data.ratedPostIds)
+        if (Array.isArray(data.bookmarks)) setBookmarks(data.bookmarks)
+        if (Array.isArray(data.ratedArticleIds)) setRatedArticleIds(data.ratedArticleIds)
+      })
+      .catch(() => {
+        // DB未設定またはローカル開発時はlocalStorageフォールバックを使用
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [user?.id])
+
+  const postCommunityApi = useCallback(
+    (payload: Record<string, unknown>) => {
+      if (communityMode !== 'api') return
+      void fetch('/api/community.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}),
+        },
+        body: JSON.stringify(payload),
+      }).catch(() => {
+        // ignore network error
+      })
+    },
+    [communityMode, csrfToken]
+  )
+
   const openAuthModal = useCallback(() => {
     setAuthError(null)
     setAuthModalOpen(true)
@@ -462,9 +552,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(LS_POSTS, JSON.stringify(next))
         return next
       })
+      postCommunityApi({ action: 'create_post', post: created })
       return created
     },
-    [user]
+    [user, postCommunityApi]
   )
 
   const updatePost = useCallback(
@@ -473,21 +564,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
       patch: Partial<Omit<BuildPost, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>>
     ) => {
       if (!user) return null
-      let updated: BuildPost | null = null
+      const target = posts.find((p) => p.id === postId && p.userId === user.id)
+      if (!target) return null
+      const updated: BuildPost = { ...target, ...patch }
       setPosts((prev) => {
-        const next = prev.map((p) => {
-          if (p.id !== postId || p.userId !== user.id) return p
-          updated = { ...p, ...patch }
-          return updated
-        })
-        if (updated) {
-          localStorage.setItem(LS_POSTS, JSON.stringify(next))
-        }
+        const next = prev.map((p) => (p.id === postId && p.userId === user.id ? updated : p))
+        localStorage.setItem(LS_POSTS, JSON.stringify(next))
         return next
       })
+      postCommunityApi({ action: 'update_post', postId, patch })
       return updated
     },
-    [user]
+    [user, posts, postCommunityApi]
   )
 
   const attachDeckToSanjitsu = useCallback(
@@ -521,8 +609,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(LS_POSTS, JSON.stringify(next))
         return next
       })
+      postCommunityApi({
+        action: 'attach_deck_to_sanjitsu',
+        sanjitsuPostId,
+        variantA,
+        variantB,
+        deckPostId,
+      })
     },
-    [user]
+    [user, postCommunityApi]
   )
 
   const addComment = useCallback(
@@ -541,9 +636,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(LS_COMMENTS, JSON.stringify(next))
         return next
       })
+      postCommunityApi({ action: 'add_comment', comment: nextComment })
       return true
     },
-    [user]
+    [user, postCommunityApi]
   )
 
   const toggleBookmark = useCallback(
@@ -554,9 +650,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(LS_BOOKMARKS, JSON.stringify(next))
         return next
       })
+      postCommunityApi({ action: 'toggle_bookmark', postId })
       return true
     },
-    [user]
+    [user, postCommunityApi]
   )
 
   const toggleRating = useCallback(
@@ -574,9 +671,124 @@ export function AppProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(LS_POSTS, JSON.stringify(next))
         return next
       })
+      postCommunityApi({ action: 'toggle_rating', postId })
       return true
     },
-    [user, ratedPostIds]
+    [user, ratedPostIds, postCommunityApi]
+  )
+
+  const addArticle = useCallback(
+    (article: Omit<StrategyArticle, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>) => {
+      if (!user) return null
+      const created: StrategyArticle = {
+        ...article,
+        title: article.title.trim(),
+        bodyHtml: sanitizeRichHtml(article.bodyHtml),
+        id: `article-${Date.now()}`,
+        userId: user.id,
+        authorName: user.name,
+        createdAt: new Date().toISOString().slice(0, 10),
+        ratingCount: 0,
+      }
+      setArticles((prev) => {
+        const next = [created, ...prev]
+        localStorage.setItem(LS_ARTICLES, JSON.stringify(next))
+        return next
+      })
+      postCommunityApi({ action: 'create_article', article: created })
+      return created
+    },
+    [user, postCommunityApi]
+  )
+
+  const updateArticle = useCallback(
+    (
+      articleId: string,
+      patch: Partial<Omit<StrategyArticle, 'id' | 'userId' | 'authorName' | 'createdAt' | 'ratingCount'>>
+    ) => {
+      if (!user) return null
+      const target = articles.find((a) => a.id === articleId && a.userId === user.id)
+      if (!target) return null
+      const sanitizedPatch = {
+        ...patch,
+        ...(patch.title !== undefined ? { title: patch.title.trim() } : {}),
+        ...(patch.bodyHtml !== undefined ? { bodyHtml: sanitizeRichHtml(patch.bodyHtml) } : {}),
+      }
+      const updatedArticle: StrategyArticle = {
+        ...target,
+        ...sanitizedPatch,
+        updatedAt: new Date().toISOString().slice(0, 10),
+      }
+      setArticles((prev) => {
+        const next = prev.map((a) => (a.id === articleId && a.userId === user.id ? updatedArticle : a))
+        localStorage.setItem(LS_ARTICLES, JSON.stringify(next))
+        return next
+      })
+      postCommunityApi({ action: 'update_article', articleId, patch: sanitizedPatch })
+      return updatedArticle
+    },
+    [user, articles, postCommunityApi]
+  )
+
+  const deleteArticle = useCallback(
+    (articleId: string) => {
+      if (!user) return false
+      const target = articles.find((a) => a.id === articleId && a.userId === user.id)
+      if (!target) return false
+      setArticles((prev) => {
+        const next = prev.filter((a) => a.id !== articleId)
+        localStorage.setItem(LS_ARTICLES, JSON.stringify(next))
+        return next
+      })
+      postCommunityApi({ action: 'delete_article', articleId })
+      return true
+    },
+    [user, articles, postCommunityApi]
+  )
+
+  const addArticleComment = useCallback(
+    (articleId: string, body: string) => {
+      if (!user || !body.trim()) return false
+      const nextComment: ArticleComment = {
+        id: `ac-${Date.now()}`,
+        articleId,
+        userId: user.id,
+        authorName: user.name,
+        body: body.trim(),
+        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      }
+      setArticleComments((prev) => {
+        const next = [...prev, nextComment]
+        localStorage.setItem(LS_ARTICLE_COMMENTS, JSON.stringify(next))
+        return next
+      })
+      postCommunityApi({ action: 'add_article_comment', comment: nextComment })
+      return true
+    },
+    [user, postCommunityApi]
+  )
+
+  const toggleArticleRating = useCallback(
+    (articleId: string) => {
+      if (!user) return false
+      const already = ratedArticleIds.includes(articleId)
+      const nextRated = already
+        ? ratedArticleIds.filter((id) => id !== articleId)
+        : [...ratedArticleIds, articleId]
+      setRatedArticleIds(nextRated)
+      localStorage.setItem(LS_ARTICLE_RATINGS, JSON.stringify(nextRated))
+
+      setArticles((prev) => {
+        const next = prev.map((a) =>
+          a.id === articleId ? { ...a, ratingCount: Math.max(0, a.ratingCount + (already ? -1 : 1)) } : a
+        )
+        localStorage.setItem(LS_ARTICLES, JSON.stringify(next))
+        return next
+      })
+      postCommunityApi({ action: 'toggle_article_rating', articleId })
+      return true
+    },
+    [user, ratedArticleIds, postCommunityApi]
   )
 
   const addBbsTopic = useCallback(
@@ -789,6 +1001,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toggleBookmark,
     ratedPostIds,
     toggleRating,
+    articles,
+    addArticle,
+    updateArticle,
+    deleteArticle,
+    articleComments,
+    addArticleComment,
+    ratedArticleIds,
+    toggleArticleRating,
     bbsTopics,
     addBbsTopic,
     addBbsReply,

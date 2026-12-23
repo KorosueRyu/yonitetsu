@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react'
 import { useApp } from './context/AppContext'
 import { AppProvider } from './context/AppContext'
 import { hasPrereleaseContent } from './engine/counterEngine'
+import { ArticleCreatePage, ArticleDetailPage, ArticleListPage } from './pages/ArticlePages'
 import { BuildCreatePage, BuildDetailPage, BuildListPage, PairAggregatePage } from './pages/BuildPages'
 import { CardDetailPage, CardListPage } from './pages/CardPages'
 import { HomePage } from './pages/HomePage'
@@ -82,6 +83,16 @@ function RouteView() {
   if (normalized === '/pair') return <PairAggregatePage />
   if (normalized.startsWith('/pair/')) {
     return <PairAggregatePage pairSlug={decodeURIComponent(normalized.slice('/pair/'.length))} />
+  }
+
+  if (normalized === '/articles') return <ArticleListPage />
+  if (normalized === '/articles/new') return <ArticleCreatePage />
+  if (normalized.startsWith('/articles/') && normalized.endsWith('/edit')) {
+    const editId = decodeURIComponent(normalized.slice('/articles/'.length, -'/edit'.length))
+    return <ArticleCreatePage editArticleId={editId} />
+  }
+  if (normalized.startsWith('/articles/')) {
+    return <ArticleDetailPage id={decodeURIComponent(normalized.slice('/articles/'.length))} />
   }
 
   if (normalized === '/season') return <SeasonPage />

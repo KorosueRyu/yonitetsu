@@ -1,4 +1,4 @@
-import type { CatalogData, DeckSelection, PostType } from '../types/domain'
+import type { CatalogData, DeckSelection, PostType, ReferenceLink } from '../types/domain'
 
 export interface PostDraft {
   id: string
@@ -18,6 +18,7 @@ export interface PostDraft {
   banCriteria: string
   easyToBanVariants: string[]
   pairPostMap: Record<string, string[]>
+  references?: ReferenceLink[]
 }
 
 function getDraftListKey(postType: PostType): string {

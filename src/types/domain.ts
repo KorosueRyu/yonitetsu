@@ -172,6 +172,15 @@ export interface Ruling {
   sourceUrl: string | null
 }
 
+export interface MegamiTerm {
+  id: number
+  variantSlug: string
+  sortOrder: number
+  term: string
+  description: string
+  imagePath: string | null
+}
+
 export interface GuideItem {
   id: number
   sortOrder: number
@@ -202,6 +211,7 @@ export interface CatalogData {
   cardEditorials: CardEditorial[]
   rulings: Ruling[]
   guideItems?: GuideItem[]
+  megamiTerms?: MegamiTerm[]
   cardUpdates: CardUpdate[]
 }
 
@@ -334,6 +344,11 @@ export interface SanjitsuSelectionData {
   pairLinks: SanjitsuPairLink[]
 }
 
+export interface ReferenceLink {
+  title: string
+  url: string
+}
+
 export interface BuildPost {
   id: string
   userId: string
@@ -349,6 +364,7 @@ export interface BuildPost {
   variations: MatchupVariation[]
   sanjitsu?: SanjitsuSelectionData | null
   styleTags?: string[]
+  references?: ReferenceLink[]
   createdAt: string
   ratingCount: number
   forkedFromId?: string
@@ -357,6 +373,33 @@ export interface BuildPost {
 export interface PostComment {
   id: string
   postId: string
+  userId: string
+  authorName: string
+  body: string
+  createdAt: string
+}
+
+export type ArticleCategory = 'strategy' | 'matchup' | 'beginner' | 'report' | 'other'
+
+export interface StrategyArticle {
+  id: string
+  userId: string
+  authorName: string
+  category: ArticleCategory
+  format: FormatCode
+  seasonCode: string
+  title: string
+  bodyHtml: string
+  relatedVariants: string[]
+  references?: ReferenceLink[]
+  createdAt: string
+  updatedAt?: string
+  ratingCount: number
+}
+
+export interface ArticleComment {
+  id: string
+  articleId: string
   userId: string
   authorName: string
   body: string

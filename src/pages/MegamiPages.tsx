@@ -151,7 +151,7 @@ export function MegamiListPage() {
                 const m = megamiMap.get(v.megamiSlug)!
                 return (
                   <tr key={v.slug}>
-                    <td>
+                    <td className="megami-list-head-cell">
                       <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
                         {v.sdImagePath && (
                           <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
@@ -161,12 +161,12 @@ export function MegamiListPage() {
                         </span>
                       </AppLink>
                     </td>
-                    <td>{variantTypeLabel(v.variantType)}</td>
-                    <td>{v.weapon ?? '-'}</td>
-                    <td className="mono">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
-                    <td>{v.roleLabel ?? '-'}</td>
-                    <td>{v.difficulty ?? '-'}</td>
-                    <td>
+                    <td className="mobile-hide">{variantTypeLabel(v.variantType)}</td>
+                    <td className="mobile-hide">{v.weapon ?? '-'}</td>
+                    <td className="mono" data-label="得意間合">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
+                    <td data-label="戦術タイプ">{v.roleLabel ?? '-'}</td>
+                    <td data-label="難易度">{v.difficulty ?? '-'}</td>
+                    <td data-label="収録">
                       {v.setName ? (
                         <AppLink to={`/set/#${encodeURIComponent(v.setName)}`}>
                           {v.setName}
@@ -295,7 +295,7 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
                 if (!m) return null
                 return (
                   <tr key={v.slug}>
-                    <td>
+                    <td className="megami-list-head-cell">
                       <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
                         {v.sdImagePath && (
                           <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
@@ -305,12 +305,12 @@ export function FormatPage({ formatSlug }: { formatSlug?: string }) {
                         </span>
                       </AppLink>
                     </td>
-                    <td>{variantTypeLabel(v.variantType)}</td>
-                    <td>{v.weapon ?? '-'}</td>
-                    <td className="mono">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
-                    <td>{v.roleLabel ?? '-'}</td>
-                    <td>{v.setName ?? '-'}</td>
-                    <td>{v.poolSeries === 'shinmaku' ? '新幕' : '再演'}</td>
+                    <td className="mobile-hide">{variantTypeLabel(v.variantType)}</td>
+                    <td className="mobile-hide">{v.weapon ?? '-'}</td>
+                    <td className="mono" data-label="得意間合">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
+                    <td data-label="戦術タイプ">{v.roleLabel ?? '-'}</td>
+                    <td data-label="収録セット">{v.setName ?? '-'}</td>
+                    <td data-label="カードプール">{v.poolSeries === 'shinmaku' ? '新幕' : '再演'}</td>
                   </tr>
                 )
               })}
@@ -674,11 +674,60 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                 <tr>
                   <th>キーワード能力</th>
                   <td>
-                    {megami.keywordAbility ? (
-                      <KeywordText text={megami.keywordAbility} />
-                    ) : (
-                      '-'
-                    )}
+                    {(() => {
+                      const originVariant = catalog.variants.find(
+                        (v) => v.megamiSlug === megami.slug && isOriginVariant(v.variantType)
+                      )
+                      const terms = (catalog.megamiTerms ?? []).filter((t) => {
+                        const matchesVariant =
+                          t.variantSlug === variant.slug ||
+                          (!isOriginVariant(variant.variantType) &&
+                            originVariant &&
+                            t.variantSlug === originVariant.slug)
+                        return matchesVariant && (t.description !== '' || Boolean(t.imagePath))
+                      })
+                      if (terms.length === 0) {
+                        return megami.keywordAbility ? (
+                          <KeywordText text={megami.keywordAbility} />
+                        ) : (
+                          '-'
+                        )
+                      }
+                      return (
+                        <div className="megami-term-list">
+                          {terms.map((t) => (
+                            <article key={t.id} className="megami-term-card">
+                              <div className="megami-term-header">
+                                <strong>
+                                  <KeywordText text={t.term} />
+                                </strong>
+                                {originVariant && t.variantSlug !== originVariant.slug && (
+                                  <span className="mini-tag">アナザー固有</span>
+                                )}
+                              </div>
+                              {t.description && (
+                                <div className="megami-term-body">
+                                  {t.description.split(/\r?\n/).map((line, idx) => (
+                                    <p key={idx}>
+                                      <KeywordText text={line} />
+                                    </p>
+                                  ))}
+                                </div>
+                              )}
+                              {t.imagePath && (
+                                <figure className="megami-term-media mt-sm">
+                                  <img
+                                    src={t.imagePath}
+                                    alt={t.term}
+                                    className="megami-term-img"
+                                  />
+                                </figure>
+                              )}
+                            </article>
+                          ))}
+                        </div>
+                      )
+                    })()}
                   </td>
                 </tr>
               </tbody>
@@ -693,7 +742,6 @@ export function MegamiDetailPage({ slug }: { slug: string }) {
                   alt={`${formatMegamiDisplayName(megami.name, variant)} メガミタロット`}
                   className="tarot-img"
                 />
-                <figcaption className="media-caption">メガミタロット</figcaption>
               </figure>
             ) : (
               <div className="entity-media-placeholder">
@@ -1050,7 +1098,7 @@ export function SetListPage() {
                   const kotenOk = isVariantAvailable(catalog, v.slug, 'koten', latestSeasonCode)
                   return (
                     <tr key={v.slug}>
-                      <td>
+                      <td className="megami-list-head-cell">
                         <AppLink to={`/megami/${v.slug}`} className="strong-link megami-cell-link">
                           {v.sdImagePath && (
                             <img src={v.sdImagePath} alt="" className="sd-thumb" loading="lazy" />
@@ -1060,11 +1108,11 @@ export function SetListPage() {
                           </span>
                         </AppLink>
                       </td>
-                      <td>{variantTypeLabel(v.variantType)}</td>
-                      <td>{v.weapon ?? '-'}</td>
-                      <td className="mono">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
-                      <td>{v.roleLabel ?? '-'}</td>
-                      <td>
+                      <td className="mobile-hide">{variantTypeLabel(v.variantType)}</td>
+                      <td className="mobile-hide">{v.weapon ?? '-'}</td>
+                      <td className="mono" data-label="得意間合">{computeVariantBestRange(catalog, v, format, seasonCode)}</td>
+                      <td data-label="戦術タイプ">{v.roleLabel ?? '-'}</td>
+                      <td data-label="フォーマット">
                         <div className="format-avail-list">
                           <AppLink to="/format/kigen" className={`format-avail-chip ${kigenOk ? 'ok' : 'ng'}`}>
                             起源：{kigenOk ? '〇' : '✕'}
