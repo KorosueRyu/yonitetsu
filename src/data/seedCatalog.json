@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T06:27:00.046Z",
+  "generatedAt": "2026-12-23T08:25:11.463Z",
   "seasons": [
     {
       "code": "re-s1-1",
@@ -903,7 +903,7 @@
       "poolSeries": "shinmaku",
       "releasedSeasonCode": "re-s1-1",
       "loreIntro": "カナヱのオリジン版。",
-      "tarotImagePath": null,
+      "tarotImagePath": "/images/megami/tarot/tarot_20.png",
       "sdImagePath": "/images/megami/sd/kanawe.png",
       "status": "active"
     },
@@ -42841,7 +42841,7 @@
       "id": 10,
       "cardSlug": null,
       "question": "カードを「通常の方法で使用する」とはどういうことですか？",
-      "answer": "カードの使用方法は「通常の方法での使用」「対応での使用」「効果での使用」の3種類に分けられます。\n「通常の方法での使用」はメインフェイズのルールに従ってカードを使用することを指します。\nメインフェイズ中であっても、なんらかの効果で使用されたカードは「通常の方法での使用」ではなく「効果での使用」となります。",
+      "answer": "カードの使用方法は「通常の方法での使用」「対応での使用」「効果での使用」の3種類に分けられます。\r\n「通常の方法での使用」はメインフェイズのルールに従ってカードを使用することを指します。\r\nメインフェイズ中であっても、なんらかの効果で使用されたカードは「通常の方法での使用」ではなく「効果での使用」となります。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r02"
     },
     {
@@ -42883,7 +42883,7 @@
       "id": 16,
       "cardSlug": null,
       "question": "「《攻撃》を行う」という効果を解決しましたが、間合が合っていませんでした。《攻撃》をしたことになりますか？",
-      "answer": "なりません。ただし、最初に間合があっている状態から、対応で間合が変化した場合は《攻撃》をしたことになります。\n《攻撃》を行った回数にも数えません。",
+      "answer": "なりません。ただし、最初に間合があっている状態から、対応で間合が変化した場合は《攻撃》をしたことになります。\r\n《攻撃》を行った回数にも数えません。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r03"
     },
     {
@@ -42946,7 +42946,7 @@
       "id": 25,
       "cardSlug": "fuuraigeki",
       "question": "雷ゲージと風ゲージがそれぞれ7の状態で「風雷撃」を使用し、「浦波嵐」で対応されました。「風雷撃」のダメージはどうなりますか？",
-      "answer": "5/2になります。\nオーラダメージは対応される前はX=7が代入され、適正化で5となっています。対応された際はX=7の代入、-2の減算の順で適用され、5となります。",
+      "answer": "5/2になります。\r\nオーラダメージは対応される前はX=7が代入され、適正化で5となっています。対応された際はX=7の代入、-2の減算の順で適用され、5となります。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#r06"
     },
     {
@@ -43471,7 +43471,7 @@
       "id": 100,
       "cardSlug": "nijuusoudansouhyoumei",
       "question": "「二重奏：弾奏氷瞑」が使用済です。このカードのダメージはどうなりますか？",
-      "answer": "3/1になります。\nこのカードはトコヨのカードでもあるため、他のメガミのカードです。",
+      "answer": "3/1になります。\r\nこのカードはトコヨのカードでもあるため、他のメガミのカードです。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n3"
     },
     {
@@ -43485,7 +43485,7 @@
       "id": 102,
       "cardSlug": null,
       "question": "サイネを宿しており、トコヨを宿していません。集中力が2、オーラが2の状態でこのカードを使用しました。2つ目の【攻撃後】効果の条件を満たしますか？",
-      "answer": "満たします。\nトコヨを宿していなくても境地の条件は有効です。\n同様にトコヨを宿していてサイネを宿していなかった場合でも八相の条件が有効です。",
+      "answer": "満たします。\r\nトコヨを宿していなくても境地の条件は有効です。\r\n同様にトコヨを宿していてサイネを宿していなかった場合でも八相の条件が有効です。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n3"
     },
     {
@@ -43499,7 +43499,7 @@
       "id": 104,
       "cardSlug": "bansou",
       "question": "「伴奏」を使用したときにサイネの切札が使用済ではありませんでした。その後サイネの切札が使用済になったなら、切札の消費は少なくなりますか？",
-      "answer": "なりません。\n【展開時/破棄時】効果が解決されたときにサイネの切札が使用済である必要があります。",
+      "answer": "なりません。\r\n【展開時/破棄時】効果が解決されたときにサイネの切札が使用済である必要があります。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1n6"
     },
     {
@@ -43513,14 +43513,14 @@
       "id": 106,
       "cardSlug": null,
       "question": "《攻撃》を行ったターンにこのカードを使用できますか？",
-      "answer": "使用できます。\n「《攻撃》を行えない」という効果はこのカードの使用後のみに適用されます。",
+      "answer": "使用できます。\r\n「《攻撃》を行えない」という効果はこのカードの使用後のみに適用されます。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1s2"
     },
     {
       "id": 107,
       "cardSlug": null,
       "question": "このカードを使用した後に《攻撃》カードを使用できますか？",
-      "answer": "使用できません。\n「《攻撃》を行えない」という効果が適用されている場合《攻撃》カードの使用も行えません。",
+      "answer": "使用できません。\r\n「《攻撃》を行えない」という効果が適用されている場合《攻撃》カードの使用も行えません。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m02a1s2"
     },
     {
@@ -43737,7 +43737,7 @@
       "id": 138,
       "cardSlug": "gassou",
       "question": "このカードが使用済の状態で、「合奏」を使用しました。どういう順番で解決しますか？",
-      "answer": "「二重奏：吹弾陽明」の【使用済】効果を先に解決し、その後「合奏」が解決されます。\nその結果として「合奏」の適正距離から外れた場合は、「合奏」の《攻撃》が失敗します。",
+      "answer": "「二重奏：吹弾陽明」の【使用済】効果を先に解決し、その後「合奏」が解決されます。\r\nその結果として「合奏」の適正距離から外れた場合は、「合奏」の《攻撃》が失敗します。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m04a1s2"
     },
     {
@@ -44479,14 +44479,14 @@
       "id": 244,
       "cardSlug": "rifurekuta",
       "question": "「りふれくた」を機巧の完成条件を満たさずに使用しました。これはどうなりますか？",
-      "answer": "破棄され、捨て札になります。\nそのため、1回目の選択で「りふれくた」を使用したならば、2回目の選択で同じ「りふれくた」を使用することもできます。",
+      "answer": "破棄され、捨て札になります。\r\nそのため、1回目の選択で「りふれくた」を使用したならば、2回目の選択で同じ「りふれくた」を使用することもできます。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s4"
     },
     {
       "id": 245,
       "cardSlug": null,
       "question": "捨て札の毒を使用しました。これはどうなりますか？",
-      "answer": "毒は伏せ札にできないため、捨て札になります。\nそのため、1回目の選択で毒を使用したならば、2回目の選択で同じ毒を使用することもできます。",
+      "answer": "毒は伏せ札にできないため、捨て札になります。\r\nそのため、1回目の選択で毒を使用したならば、2回目の選択で同じ毒を使用することもできます。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08s4"
     },
     {
@@ -44528,7 +44528,7 @@
       "id": 251,
       "cardSlug": "renseikougeki",
       "question": "「錬成攻撃」のみが手札にあるときに、相手が「砂風塵」を使用しました。「錬成攻撃」を捨て札にしますか？",
-      "answer": "はい、その場合は「錬成攻撃」を捨て札にします。\n「砂風塵」は相手の効果によってあなたが選んでいます。",
+      "answer": "はい、その場合は「錬成攻撃」を捨て札にします。\r\n「砂風塵」は相手の効果によってあなたが選んでいます。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m08a1s1ex1"
     },
     {
@@ -44661,7 +44661,7 @@
       "id": 270,
       "cardSlug": "hankinomatoidoku",
       "question": "「叛旗の纏毒」が展開中です。「風雷撃」や「大天空クラッシュ」のダメージはどうなりますか。",
-      "answer": "その《攻撃》自体が持つ代入効果が先に適用された後にこのカードの効果が適用されます。\nしたがって「風雷撃」は2/2、「大天空クラッシュ」はY/Yになります。",
+      "answer": "その《攻撃》自体が持つ代入効果が先に適用された後にこのカードの効果が適用されます。\r\nしたがって「風雷撃」は2/2、「大天空クラッシュ」はY/Yになります。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m09s2"
     },
     {
@@ -45424,7 +45424,7 @@
       "id": 379,
       "cardSlug": "sariyazumasutapisu",
       "question": "「Thallya's Masterpiece」展開中かつ＜燃焼済＞に造花結晶が1つだけあります。「Roaring」を使用し、上の効果を適用できますか？",
-      "answer": "いいえ、できません。「Thallya's Masterpiece」展開中は、造花結晶2つを＜燃焼済＞から＜マシン＞に移動させることによって『マシンにある造花結晶2つを燃焼させてもよい』の支払いを行うことになります。\nなお、造花結晶1つだけを＜燃焼済＞から＜マシン＞に移動させることは選べません。",
+      "answer": "いいえ、できません。「Thallya's Masterpiece」展開中は、造花結晶2つを＜燃焼済＞から＜マシン＞に移動させることによって『マシンにある造花結晶2つを燃焼させてもよい』の支払いを行うことになります。\r\nなお、造花結晶1つだけを＜燃焼済＞から＜マシン＞に移動させることは選べません。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m11s3"
     },
     {
@@ -45676,7 +45676,7 @@
       "id": 415,
       "cardSlug": "enkanrinkaisen",
       "question": "間合が2で、「円環輪廻旋」が展開されています。相手が「律動弧戟」を使用しました。「円環輪廻旋」の【展開中】効果はどうなりますか？",
-      "answer": "発生しません。\n《攻撃》を行うことに失敗しているため、『《攻撃》の解決後』は訪れません。",
+      "answer": "発生しません。\r\n《攻撃》を行うことに失敗しているため、『《攻撃》の解決後』は訪れません。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m12s4"
     },
     {
@@ -45858,7 +45858,7 @@
       "id": 441,
       "cardSlug": "shinrabanshou",
       "question": "「森羅判証」と「終末」を展開していて、「終末」が破棄されました。ダメージを与えられますか？",
-      "answer": "与えられません。\n付与札が破棄されたとは【破棄時】効果を全て解決した後になります。「終末」の【破棄時】効果によりフェイズが終了した場合、「森羅判証」によるダメージの処理が飛ばされるためダメージは入りません。",
+      "answer": "与えられません。\r\n付与札が破棄されたとは【破棄時】効果を全て解決した後になります。「終末」の【破棄時】効果によりフェイズが終了した場合、「森羅判証」によるダメージの処理が飛ばされるためダメージは入りません。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13s3"
     },
     {
@@ -45872,7 +45872,7 @@
       "id": 443,
       "cardSlug": null,
       "question": "ゲーム中合計いくつまでゲーム外から桜花結晶をダストに送れますか。",
-      "answer": "いくつでも送れます。ゲーム外には桜花結晶が無限にあるものとして扱います。\n実際の桜花結晶が足りなくなった場合、別のもので代用してください。",
+      "answer": "いくつでも送れます。ゲーム外には桜花結晶が無限にあるものとして扱います。\r\n実際の桜花結晶が足りなくなった場合、別のもので代用してください。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m13a1n2"
     },
     {
@@ -46005,7 +46005,7 @@
       "id": 462,
       "cardSlug": "gurangariba",
       "question": "「ぐらんがりばー」が使用済です。「マクイナウ」を使用する際の消費はどうなりますか？",
-      "answer": "「ぐらんがりばー」の効果で消費を0にした後、「マクイナウ」の【常時】効果の計算を行います。\n代入のあと加減算の処理を行ってください。",
+      "answer": "「ぐらんがりばー」の効果で消費を0にした後、「マクイナウ」の【常時】効果の計算を行います。\r\n代入のあと加減算の処理を行ってください。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m15a1s3"
     },
     {
@@ -46054,7 +46054,7 @@
       "id": 469,
       "cardSlug": "kuusen",
       "question": "土壌に種結晶が1つもないときに「空閃」を使用した場合、ダメージは2/1ですか？",
-      "answer": "3/2です。土壌に萌芽していない種結晶がないなら、『土壌の種結晶が全て萌芽している』という条件を満たします。\n種結晶の一部が仮想樹にあっても、土壌に種結晶がなければこの条件を満たします。",
+      "answer": "3/2です。土壌に萌芽していない種結晶がないなら、『土壌の種結晶が全て萌芽している』という条件を満たします。\r\n種結晶の一部が仮想樹にあっても、土壌に種結晶がなければこの条件を満たします。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19n1"
     },
     {
@@ -46166,7 +46166,7 @@
       "id": 485,
       "cardSlug": null,
       "question": "効果による《攻撃》とはどういうことですか？",
-      "answer": "《攻撃》カードを使用することによるもの以外の《攻撃》のことです。\n「八方振り」の【攻撃後】効果や「仮想撃」の【展開時/破棄時】効果などがこれに該当します。",
+      "answer": "《攻撃》カードを使用することによるもの以外の《攻撃》のことです。\r\n「八方振り」の【攻撃後】効果や「仮想撃」の【展開時/破棄時】効果などがこれに該当します。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s3"
     },
     {
@@ -46180,7 +46180,7 @@
       "id": 487,
       "cardSlug": null,
       "question": "使用済のこのカードはいつ使えますか？",
-      "answer": "カードや基本動作、他の効果の解決中でなければいつでも使用できます。\n効果による使用にあたるため、《全力》行動を選択したターンでも使用できます。",
+      "answer": "カードや基本動作、他の効果の解決中でなければいつでも使用できます。\r\n効果による使用にあたるため、《全力》行動を選択したターンでも使用できます。",
       "sourceUrl": "https://furuyoni.sekiseiro.com/re/rules/faq/#m19a1s4"
     },
     {
@@ -46240,20 +46240,512 @@
       "category": "基本用語",
       "term": "適正間合と不発",
       "description": "攻撃カードの適正間合から《対応》等で外へ移動すると、その攻撃は解決時に不発となる。逆に対応後も適正間合内なら命中する。"
+    }
+  ],
+  "megamiTerms": [
+    {
+      "id": 1,
+      "variantSlug": "yurina",
+      "sortOrder": 10,
+      "term": "決死",
+      "description": "あなたのライフが3以下ならばいくつかのカードが強化される。",
+      "imagePath": null
+    },
+    {
+      "id": 2,
+      "variantSlug": "saine",
+      "sortOrder": 10,
+      "term": "八相",
+      "description": "あなたのオーラが1以下ならばいくつかのカードが強化される。",
+      "imagePath": null
+    },
+    {
+      "id": 3,
+      "variantSlug": "himika",
+      "sortOrder": 10,
+      "term": "連火",
+      "description": "あなたが1ターン中に3枚以上のカードを使用するならばいくつかのカードが強化される。",
+      "imagePath": null
+    },
+    {
+      "id": 4,
+      "variantSlug": "tokoyo",
+      "sortOrder": 10,
+      "term": "境地",
+      "description": "あなたの集中力が2ならばいくつかのカードが強化される。",
+      "imagePath": null
     },
     {
       "id": 5,
-      "sortOrder": 50,
-      "category": "基本用語",
-      "term": "《八相》（はっそう）",
-      "description": "自分のオーラが1以下のときに満たされる状態（サイネ等）。相手のオーラを増やす効果を受けると解除される。"
+      "variantSlug": "oboro",
+      "sortOrder": 10,
+      "term": "設置",
+      "description": "設置を持つカードが伏せ札にある際に山札の再構成を行う場合、再構成の直前にその中の一枚を伏せ札から使用してもよい。",
+      "imagePath": null
     },
     {
       "id": 6,
-      "sortOrder": 60,
-      "category": "基本用語",
-      "term": "《境地》（きょうち）",
-      "description": "集中力が2以上のときに満たされる状態（トコヨ等）。集中力を減らされると解除される。"
+      "variantSlug": "oboro-a2",
+      "sortOrder": 10,
+      "term": "デジ設置",
+      "description": "あなたが山札の再構成を行うならば、その代わりに組み立てられているパーツの中から、メインパーツ1枚と任意の枚数のカスタムパーツを公開してもよい。\r\nそうした場合、公開したカスタムパーツの枚数に応じて効果を決定し、《攻撃》を生成する。その後、選ばなかったパーツを含む全てのパーツを解体する。",
+      "imagePath": null
+    },
+    {
+      "id": 7,
+      "variantSlug": "yukihi",
+      "sortOrder": 10,
+      "term": "変貌",
+      "description": "傘が閉じている状態と開いている状態があり、いくつかのカードは状態に応じて効果が変わる。\r\nゲーム開始時は閉じた状態である。あなたの終了フェイズに1回、傘の開閉を行い状態を変えられる。",
+      "imagePath": null
+    },
+    {
+      "id": 8,
+      "variantSlug": "sinra",
+      "sortOrder": 10,
+      "term": "計略",
+      "description": "二種類の計略どちらかを秘密裏に準備しておく。計略の実行時には準備されていた効果を解決し、次の計略を再び秘密裏に準備する。（最初の計略は必ず神算である）",
+      "imagePath": null
+    },
+    {
+      "id": 9,
+      "variantSlug": "hagane",
+      "sortOrder": 10,
+      "term": "遠心",
+      "description": "以下の2つをともに満たしている場合のみ、遠心を持つカードは使用できる。\r\n現在の間合いがターン開始時の間合いから2以上遠くに離れている。\r\n現在のフェイズにあなたが《攻撃》を行っていない。",
+      "imagePath": null
+    },
+    {
+      "id": 10,
+      "variantSlug": "chikage",
+      "sortOrder": 10,
+      "term": "毒袋",
+      "description": "毒袋に5枚のカード（麻痺毒、幻覚毒、弛緩毒、滅灯毒2枚）を持つ。",
+      "imagePath": null
+    },
+    {
+      "id": 11,
+      "variantSlug": "chikage",
+      "sortOrder": 10,
+      "term": "毒",
+      "description": "毒は基本的に通常札と同じように使用できるが、伏せ札にできず、伏せ札にする効果で選択することもできない。また、再構成の際に山札に毒が入る場合は無作為な順番で山札の上に置く。",
+      "imagePath": null
+    },
+    {
+      "id": 12,
+      "variantSlug": "kururu",
+      "sortOrder": 10,
+      "term": "機巧",
+      "description": "機巧が完成していないと歯車枠の効果は解決されない。機巧の完成には歯車枠に示された種類のあなたのカードが表向き（捨て札、使用済の切札、展開中の付与札）である必要がある。",
+      "imagePath": null
+    },
+    {
+      "id": 19,
+      "variantSlug": "kururu-a1",
+      "sortOrder": 10,
+      "term": "世紀の大発見",
+      "description": "相手の切り札をすべて見たあと、プレイヤーを一人選ぶ。選んだプレイヤーのる眼前構築で選ばれていない切札と「ぐらんがりばー」を未使用で得て、らすとりさーちを取り除く",
+      "imagePath": null
+    },
+    {
+      "id": 20,
+      "variantSlug": "thallya",
+      "sortOrder": 10,
+      "term": "造花",
+      "description": "マシンに造花結晶を5つ持つ。",
+      "imagePath": null
+    },
+    {
+      "id": 21,
+      "variantSlug": "thallya",
+      "sortOrder": 10,
+      "term": "騎動",
+      "description": "造花結晶を間合に置き、現在の間合を1増やす（騎動前進）か、1減らす（騎動後退）。次の自分のターン開始時に間合いの造花結晶は「燃焼済」になる",
+      "imagePath": null
+    },
+    {
+      "id": 22,
+      "variantSlug": "thallya",
+      "sortOrder": 10,
+      "term": "燃焼",
+      "description": "マシンの造花結晶を「燃焼済」にする。",
+      "imagePath": null
+    },
+    {
+      "id": 23,
+      "variantSlug": "thallya",
+      "sortOrder": 10,
+      "term": "トランスフォーム",
+      "description": "TransFormカードを1枚獲得し、変形時効果があるならば解決する。以後、獲得したTransFormに記載されている【常時】効果と【追加基本動作】が有効になる",
+      "imagePath": null
+    },
+    {
+      "id": 24,
+      "variantSlug": "raira",
+      "sortOrder": 10,
+      "term": "風雷",
+      "description": "風神ゲージと雷神ゲージを持ち、初期値は0、最大値は20である。あなたが他のメガミのカードを使用した時、どちらかのゲージを1上げる。",
+      "imagePath": null
+    },
+    {
+      "id": 25,
+      "variantSlug": "raira-a1",
+      "sortOrder": 10,
+      "term": "嵐の力",
+      "description": "風神ゲージか雷神ゲージを選択し、1～3の任意の値だけゲージを下げる。下げたゲージと数に応じて【嵐の力】に記載された効果を解決する",
+      "imagePath": null
+    },
+    {
+      "id": 26,
+      "variantSlug": "utsuro",
+      "sortOrder": 10,
+      "term": "灰塵",
+      "description": "ダストが12以上ならばいくつかのカードが強化される。",
+      "imagePath": null
+    },
+    {
+      "id": 27,
+      "variantSlug": "utsuro-a1",
+      "sortOrder": 10,
+      "term": "終焉の影",
+      "description": "1あなたの山札、捨て札、伏せ札、付与札、手札にあるすべての切札でないカードを取り除く。(【破棄時】効果は解決されない)（取り除いたカードに紐付けられた桜花結晶はすべてダストへ送る。） \r\n追加札から、「万象乖ク殲滅ノ影」「我ヲ亡クシテ静寂ヲ往ク」「終焉、来タレ」を捨て札に加え、「望我」を使用済で切札に獲得する。その後、再構成を行う。",
+      "imagePath": null
+    },
+    {
+      "id": 28,
+      "variantSlug": "honoka",
+      "sortOrder": 10,
+      "term": "開花",
+      "description": "いくつかのカードは使用した後で異なるカードへと変換される。",
+      "imagePath": null
+    },
+    {
+      "id": 29,
+      "variantSlug": "korunu",
+      "sortOrder": 10,
+      "term": "凍結",
+      "description": "凍結させ、凍結トークンを相手オーラに置いて相手オーラの空きを埋められる（オーラ上限を減らせる）。\r\n凍結している限り、基本動作《宿し》は「凍結トークンを1つ取り除く（凍結解除）」に変化する。",
+      "imagePath": null
+    },
+    {
+      "id": 30,
+      "variantSlug": "yatsuha",
+      "sortOrder": 10,
+      "term": "鏡映",
+      "description": "あなたと相手のオーラ、フレア、ライフで値が一致している個数が鏡映数となる。",
+      "imagePath": null
+    },
+    {
+      "id": 31,
+      "variantSlug": "yatsuha-a1",
+      "sortOrder": 10,
+      "term": "完全態",
+      "description": "ヤツハのカードを対応する完全態カードに交換する。",
+      "imagePath": null
+    },
+    {
+      "id": 32,
+      "variantSlug": "yatsuha-aa1",
+      "sortOrder": 10,
+      "term": "思い出",
+      "description": "ヤツハAAの持つ特別な領域。この領域には主に通常札が置かれる",
+      "imagePath": null
+    },
+    {
+      "id": 33,
+      "variantSlug": "yatsuha-aa1",
+      "sortOrder": 10,
+      "term": "旅路",
+      "description": "4つの位置と位置に応じた効果を持つ。「色づく世界」の効果によって「旅路に出発する」とき、任意の位置を始点として選択し、ダストから桜花結晶を1つ置く。",
+      "imagePath": null
+    },
+    {
+      "id": 34,
+      "variantSlug": "yatsuha-aa1",
+      "sortOrder": 10,
+      "term": "家路",
+      "description": "旅路を一周し、桜花結晶が始点に戻ってきたときに解決する。",
+      "imagePath": null
+    },
+    {
+      "id": 35,
+      "variantSlug": "hatsumi",
+      "sortOrder": 10,
+      "term": "航海",
+      "description": "直前のターンに攻撃されていないならば順風に、攻撃されているならば逆風になる。",
+      "imagePath": null
+    },
+    {
+      "id": 36,
+      "variantSlug": "hatsumi",
+      "sortOrder": 10,
+      "term": "潜水",
+      "description": "潜水状態のプレイヤーに対してカードを使用するならば、その前に潜水を公開する。また潜水状態のプレイヤーがターンを開始する時、潜水を公開する。\r\n公開されたのが「潜水前進」であるならば、このターン中、現在の間合は１減少し、達人の間合は１小さくなる。\r\n公開されたのが「潜水後退」であるならば、このターン中、現在の間合は１増加し、達人の間合は１大きくなる。\r\n《攻撃》カードによる潜水の公開によってその攻撃の間合から外れた場合、潜水していたプレイヤーは次のターン必ず順風になる。\r\n（この場合、カードの使用枚数には数えるが《攻撃》を行ったことにはならない。）",
+      "imagePath": null
+    },
+    {
+      "id": 37,
+      "variantSlug": "mizuki",
+      "sortOrder": 10,
+      "term": "統率",
+      "description": "兵舎に4枚のカード（槍兵2枚、盾兵、騎兵）を持つ。",
+      "imagePath": null
+    },
+    {
+      "id": 38,
+      "variantSlug": "mizuki",
+      "sortOrder": 10,
+      "term": "不動",
+      "description": "このターン中に現在の間合が変化していないならばいくつかのカードが強化される。",
+      "imagePath": null
+    },
+    {
+      "id": 39,
+      "variantSlug": "kodama",
+      "sortOrder": 10,
+      "term": "不動",
+      "description": "このターン中に現在の間合が変化していないならばいくつかのカードが強化される。",
+      "imagePath": null
+    },
+    {
+      "id": 40,
+      "variantSlug": "megumi",
+      "sortOrder": 10,
+      "term": "異桜",
+      "description": "土壌に5つの種結晶を持つ。ゲーム開始時それらは萌芽していない状態である。",
+      "imagePath": null
+    },
+    {
+      "id": 41,
+      "variantSlug": "megumi",
+      "sortOrder": 10,
+      "term": "種結晶",
+      "description": "付与札を展開する際に萌芽している種結晶を桜花結晶のように置くことができ、付与札の上にある時は桜花結晶としても扱われる。\r\n使用中、付与札、仮想樹（A1）の上の種結晶がそれ以外の領域に移動する時、代わりに萌芽していない状態で土壌に戻る",
+      "imagePath": null
+    },
+    {
+      "id": 42,
+      "variantSlug": "megumi",
+      "sortOrder": 10,
+      "term": "萌芽",
+      "description": "土壌の萌芽していない種結晶を萌芽している状態にする。付与札の使用時に1つ萌芽する。または、一部のカードの効果で萌芽する。",
+      "imagePath": null
+    },
+    {
+      "id": 43,
+      "variantSlug": "megumi",
+      "sortOrder": 10,
+      "term": "生育",
+      "description": "付与札を使用するとき、その上に追加で萌芽している種結晶を乗せることができる。追加できる数は生育の値以下の任意の数である。",
+      "imagePath": null
+    },
+    {
+      "id": 44,
+      "variantSlug": "megumi-a1",
+      "sortOrder": 10,
+      "term": "仮想樹",
+      "description": "付与札の上の種結晶が土壌に移動するとき、代わりに仮想樹に置いてもよい。置くときは既に置かれている種結晶の上に置く。置ける場所がないなら1の位置に置く\r\nメインフェイズの開始時、仮想樹に置かれている種結晶のうち最も低い位置にある種結晶を1つ選び、萌芽していない状態で土壌にもどす。",
+      "imagePath": null
+    },
+    {
+      "id": 45,
+      "variantSlug": "megumi-a1",
+      "sortOrder": 10,
+      "term": "開花中",
+      "description": "その位置に種結晶がおいてある間有効な効果",
+      "imagePath": null
+    },
+    {
+      "id": 46,
+      "variantSlug": "megumi-a1",
+      "sortOrder": 10,
+      "term": "散華時",
+      "description": "その位置の種結晶が移動したときに解決される効果",
+      "imagePath": null
+    },
+    {
+      "id": 47,
+      "variantSlug": "kanawe",
+      "sortOrder": 10,
+      "term": "神語",
+      "description": "物語ボードの白の幕から英雄譚は始まる。構想を達成すれば駒を次の幕へ進められ、終幕を迎えたらあなたは勝利する。",
+      "imagePath": "/images/boards/story_board_s6_2.png"
+    },
+    {
+      "id": 48,
+      "variantSlug": "kanawe",
+      "sortOrder": 10,
+      "term": "幕",
+      "description": "色と値の情報を持つ。色にはそれぞれ効果がある。各効果は下記の通り\r\n白：効果はない\r\n赤：相手のライフに１ダメージを与える\r\n紫：基本動作を１回行ってもよい\r\n緑：伏せ札からカードを１枚選び、山札の一番底に置く\r\n黄：この幕に仮面トークンがある間、攻撃カードによるあなたの《攻撃》は+0/+1となる\r\n終幕：あなたは勝利する",
+      "imagePath": null
+    },
+    {
+      "id": 49,
+      "variantSlug": "kanawe",
+      "sortOrder": 10,
+      "term": "構想",
+      "description": "各ターンの終了フェイズに、準備された構想の達成条件がターン中に満たされているならばその構想の桜花結晶を一つ右のマスに進める。\r\n桜花結晶が一番右のマスに移動したとき、構想にある桜花結晶をダストに移動し、構想を達成済にする。\r\n構想を達成した時、仮面トークンを物語ボードの矢印のいずれかに沿って進め、移動した先の幕の色の効果を解決する。",
+      "imagePath": null
+    },
+    {
+      "id": 50,
+      "variantSlug": "kanawe",
+      "sortOrder": 10,
+      "term": "意志を込めた構想",
+      "description": "物語ボードを進めるとき、矢印上に試練の模様が描かれている時、構想は裏面の「意志を込めた構想」で準備する。（通常の矢印の場合は「通常の構想」しか選べない）",
+      "imagePath": null
+    },
+    {
+      "id": 51,
+      "variantSlug": "kanawe",
+      "sortOrder": 10,
+      "term": "構想の準備",
+      "description": "指定された領域から構想カードを1枚選んで構想領域に置き、ダストか自分のオーラから桜花結晶を1つ一番左のマスに置く。（置く結晶がない場合は何もしない）\r\n既に他の構想が準備されていた場合、その構想の上の桜花結晶をダストに送り、その構想を追加札に戻す。",
+      "imagePath": null
+    },
+    {
+      "id": 52,
+      "variantSlug": "kamuwi",
+      "sortOrder": 10,
+      "term": "禁忌",
+      "description": "あなたの禁忌ゲージが16以上ならば、あなたは敗北する。\r\nあなたの開始フェイズにあなたのライフに応じて禁忌ゲージを増やす。\r\n10以上：+0\r\n6以上9以下：+1\r\n5以下：+2",
+      "imagePath": null
+    },
+    {
+      "id": 53,
+      "variantSlug": "renri",
+      "sortOrder": 10,
+      "term": "偽証",
+      "description": "通常札を通常の方法で使うならば、代わりに裏向きにして偽証を持つ各カードとして1ターンにつき1回ずつ偽証使用できる。\r\n相手は偽証使用されたカードに対して反証を宣言してもよい。反証されなければ偽証したカードとして使用して伏せ札にする。\r\n反証され、偽物なら使用できず捨て札となる。反証され、本物なら相手は焦燥を受け、カードも使用する。",
+      "imagePath": null
+    },
+    {
+      "id": 54,
+      "variantSlug": "renri",
+      "sortOrder": 10,
+      "term": "剣舞",
+      "description": "ルール上定義されていない効果なため、解決されることはない",
+      "imagePath": null
+    },
+    {
+      "id": 55,
+      "variantSlug": "kiriko",
+      "sortOrder": 10,
+      "term": "剣舞",
+      "description": "ルール上定義されていない効果なため、解決されることはない",
+      "imagePath": null
+    },
+    {
+      "id": 56,
+      "variantSlug": "akina",
+      "sortOrder": 10,
+      "term": "相場",
+      "description": "相場ゲージを持ち、初期値は2である。\r\n相手のライフに0以上のダメージを与える：相場+1\r\n投資券により桜花結晶を動かす：相場+1\r\nあなたのライフに0以上のダメージを受ける：相場-1\r\n回収により桜花結晶を動かす：相場-2",
+      "imagePath": null
+    },
+    {
+      "id": 57,
+      "variantSlug": "akina",
+      "sortOrder": 10,
+      "term": "相場ゲージ",
+      "description": "相場4:ライフ",
+      "imagePath": null
+    },
+    {
+      "id": 61,
+      "variantSlug": "akina",
+      "sortOrder": 10,
+      "term": "フロー",
+      "description": "相場ボード上の桜花結晶が5つまで配置される領域。投資券の使用かカードの効果により桜花結晶が移動する",
+      "imagePath": null
+    },
+    {
+      "id": 62,
+      "variantSlug": "akina",
+      "sortOrder": 10,
+      "term": "投資券",
+      "description": "メインフェイズ開始時に一枚まで、あるいは再構成の直前に投資券を持つカードを任意の枚数選択する。\r\n選択した投資券を裏返し、「相場に応じた自分の領域からフローへ桜花結晶を移動し、相場を1上げる」を裏返した枚数と同じ回数繰り返す。",
+      "imagePath": null
+    },
+    {
+      "id": 63,
+      "variantSlug": "akina",
+      "sortOrder": 10,
+      "term": "回収",
+      "description": "メインフェイズ開始時、投資券の使用タイミングの後で1度。あるいはカード効果により行うことができる。\r\nフローの桜花結晶を1つダストに送り、相場に応じた相手の領域から自分のオーラに桜花結晶を移動させる。オーラに空きがないならばダストに移動する。その後、相場を2下げる。",
+      "imagePath": null
+    },
+    {
+      "id": 64,
+      "variantSlug": "akina",
+      "sortOrder": 10,
+      "term": "時価",
+      "description": "現在の相場の値を参照する",
+      "imagePath": null
+    },
+    {
+      "id": 65,
+      "variantSlug": "sisui",
+      "sortOrder": 10,
+      "term": "裂傷",
+      "description": "あなたの開始フェイズの開始時に各領域にあるあなたの裂傷トークンを任意の順でダメージ化する。",
+      "imagePath": null
+    },
+    {
+      "id": 66,
+      "variantSlug": "sisui",
+      "sortOrder": 10,
+      "term": "ダメージを受けた回数",
+      "description": "再構成、焦燥、カードや能力効果、攻撃によるダメージの回数を合計する",
+      "imagePath": null
+    },
+    {
+      "id": 67,
+      "variantSlug": "misora",
+      "sortOrder": 10,
+      "term": "照準",
+      "description": "終了フェイズに現在の間合いを照準として記録できる。\r\nあなたのターンに《攻撃》を行ったらメインフェイズの終了時に照準が外れる。",
+      "imagePath": null
+    },
+    {
+      "id": 68,
+      "variantSlug": "misora",
+      "sortOrder": 10,
+      "term": "追尾",
+      "description": "適正距離の確認を行う際、現在の間合の代わりに照準の値を用いる。（照準の値が『なし』なら必ず適正距離の確認に失敗する）",
+      "imagePath": null
+    },
+    {
+      "id": 69,
+      "variantSlug": "innealra",
+      "sortOrder": 10,
+      "term": "共鳴",
+      "description": "第1ターン以外のメインフェイズ開始時にあなたの手札が3枚ならば共鳴する。",
+      "imagePath": null
+    },
+    {
+      "id": 70,
+      "variantSlug": "innealra",
+      "sortOrder": 10,
+      "term": "まだ見ぬ運命へと動かす",
+      "description": "指定された運命をまだ見ぬ運命に移動する。\r\n過去に運命が無いならば、現在の運命を過去に移動する。\r\n現在に運命が無いならば、未来の運命を現在に移動する。\r\n元々まだ見ぬ運命に存在していた運命を未来に移動する。",
+      "imagePath": null
+    },
+    {
+      "id": 71,
+      "variantSlug": "innealra",
+      "sortOrder": 10,
+      "term": "運命干渉",
+      "description": "対戦相手は《対応》《全力》のサブタイプを持つカードを使用したとき、『相手の「過去」にある運命カードを相手の「まだ見ぬ運命」に移動させる』を行ってもよい。",
+      "imagePath": null
+    },
+    {
+      "id": 72,
+      "variantSlug": "innealra",
+      "sortOrder": 10,
+      "term": "ロスト",
+      "description": "ロストは全員共通の領域で、ゲーム外とも異なる",
+      "imagePath": null
     }
   ],
   "cardUpdates": [

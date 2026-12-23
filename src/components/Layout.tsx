@@ -254,6 +254,9 @@ export function Layout({
               <AppLink to="/pair/" className={pathname.startsWith('/pair') ? 'active' : ''}>
                 組み合わせ
               </AppLink>
+              <AppLink to="/articles/" className={pathname.startsWith('/articles') ? 'active' : ''}>
+                攻略記事
+              </AppLink>
               {showPrerelease && (
                 <AppLink to="/prerelease/" className={pathname.startsWith('/prerelease') ? 'active' : ''}>
                   プレリリース
@@ -523,6 +526,9 @@ export function Layout({
               </li>
               <li>
                 <AppLink to="/build/new">構築案を作成・投稿</AppLink>
+              </li>
+              <li>
+                <AppLink to="/articles/">攻略記事一覧</AppLink>
               </li>
               <li>
                 <AppLink to="/sanjitsu/new">三拾一捨選出を投稿</AppLink>

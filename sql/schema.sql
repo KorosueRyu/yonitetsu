@@ -303,3 +303,85 @@ CREATE TABLE IF NOT EXISTS page_views (
   PRIMARY KEY (item_type, item_slug),
   INDEX idx_pv_count (view_count DESC, last_viewed_at DESC)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
+-- 6. 公開投稿・三拾一捨・攻略記事（API 永続化用）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS community_posts (
+  id VARCHAR(64) PRIMARY KEY,
+  user_id VARCHAR(64) NOT NULL,
+  author_name VARCHAR(64) NOT NULL,
+  post_type ENUM('deck', 'sanjitsu') NOT NULL,
+  format ENUM('kigen', 'kanzen', 'koten') NOT NULL,
+  season_code VARCHAR(64) NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  body TEXT NOT NULL,
+  self_variants JSON NOT NULL,
+  opponent_variants JSON NOT NULL,
+  deck_json JSON NULL,
+  variations_json JSON NULL,
+  sanjitsu_json JSON NULL,
+  style_tags JSON NULL,
+  references_json JSON NULL,
+  forked_from_id VARCHAR(64) NULL,
+  created_at DATE NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_cp_type_created (post_type, created_at DESC),
+  INDEX idx_cp_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS community_post_comments (
+  id VARCHAR(64) PRIMARY KEY,
+  post_id VARCHAR(64) NOT NULL,
+  user_id VARCHAR(64) NOT NULL,
+  author_name VARCHAR(64) NOT NULL,
+  body TEXT NOT NULL,
+  created_at VARCHAR(32) NOT NULL,
+  INDEX idx_cpc_post (post_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS community_post_ratings (
+  post_id VARCHAR(64) NOT NULL,
+  user_id VARCHAR(64) NOT NULL,
+  PRIMARY KEY (post_id, user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS community_post_bookmarks (
+  post_id VARCHAR(64) NOT NULL,
+  user_id VARCHAR(64) NOT NULL,
+  PRIMARY KEY (post_id, user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS community_articles (
+  id VARCHAR(64) PRIMARY KEY,
+  user_id VARCHAR(64) NOT NULL,
+  author_name VARCHAR(64) NOT NULL,
+  category VARCHAR(32) NOT NULL,
+  format ENUM('kigen', 'kanzen', 'koten') NOT NULL,
+  season_code VARCHAR(64) NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  body_html MEDIUMTEXT NOT NULL,
+  related_variants JSON NOT NULL,
+  references_json JSON NULL,
+  created_at DATE NOT NULL,
+  updated_at DATE NULL,
+  INDEX idx_ca_created (created_at DESC),
+  INDEX idx_ca_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS community_article_comments (
+  id VARCHAR(64) PRIMARY KEY,
+  article_id VARCHAR(64) NOT NULL,
+  user_id VARCHAR(64) NOT NULL,
+  author_name VARCHAR(64) NOT NULL,
+  body TEXT NOT NULL,
+  created_at VARCHAR(32) NOT NULL,
+  INDEX idx_cac_article (article_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS community_article_ratings (
+  article_id VARCHAR(64) NOT NULL,
+  user_id VARCHAR(64) NOT NULL,
+  PRIMARY KEY (article_id, user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -3,6 +3,11 @@ import { Layout } from '../components/Layout'
 import { MegamiVariantFilterList } from '../components/MegamiVariantFilterList'
 import { MegamiVariantSelect } from '../components/MegamiVariantSelect'
 import { PairDeckAttachmentEditor } from '../components/PairDeckAttachmentEditor'
+import {
+  ReferenceLinksEditor,
+  ReferenceLinksSection,
+  sanitizeReferenceLinks,
+} from '../components/ReferenceLinksEditor'
 import { SnsShareButtons } from '../components/SnsShareButtons'
 import { VariantCardGroupTables, type VariantCardListItem } from '../components/VariantCardTables'
 import { useApp } from '../context/AppContext'
@@ -36,6 +41,7 @@ import type {
   CatalogData,
   DeckSelection,
   PostType,
+  ReferenceLink,
   ResolvedCard,
   SanjitsuPairLink,
 } from '../types/domain'
@@ -1101,6 +1107,8 @@ export function BuildDetailPage({ id }: { id: string }) {
         </div>
       </section>
 
+      <ReferenceLinksSection references={post.references} />
+
       <section className="panel">
         <h2>コメント（{postComments.length}件）</h2>
         {postComments.map((c) => (
@@ -1245,6 +1253,9 @@ export function BuildCreatePage({
   const [selectedStyleTags, setSelectedStyleTags] = useState<string[]>(
     editPost?.styleTags ?? forkSource?.styleTags ?? []
   )
+  const [references, setReferences] = useState<ReferenceLink[]>(
+    editPost?.references ?? forkSource?.references ?? []
+  )
   const styleTags = useMemo(
     () => catalog.tags.filter((t) => t.category === 'style' && t.parentCode === 'style'),
     [catalog.tags]
@@ -1308,6 +1319,7 @@ export function BuildCreatePage({
     setBanCriteria(draft.banCriteria ?? '')
     setEasyToBanVariants(draft.easyToBanVariants ?? [])
     setPairPostMap(draft.pairPostMap ?? {})
+    setReferences(draft.references ?? [])
     if (showMsg) {
       setDraftSavedMsg('下書きを読み込みました')
       setTimeout(() => setDraftSavedMsg(null), 2500)
@@ -1352,6 +1364,7 @@ export function BuildCreatePage({
       banCriteria,
       easyToBanVariants,
       pairPostMap,
+      references,
     }
     try {
       const next = upsertPostDraft(postType, draft)
@@ -1568,6 +1581,7 @@ export function BuildCreatePage({
           pairLinks,
         },
         styleTags: selectedStyleTags,
+        references: sanitizeReferenceLinks(references),
         forkedFromId: forkSource?.id,
       }
       const saved = editPost ? updatePost(editPost.id, payload) : addPost(payload)
@@ -1598,6 +1612,7 @@ export function BuildCreatePage({
       variations: [],
       sanjitsu: null,
       styleTags: selectedStyleTags,
+      references: sanitizeReferenceLinks(references),
       forkedFromId: forkSource?.id,
     }
     const saved = editPost ? updatePost(editPost.id, payload) : addPost(payload)
@@ -1938,6 +1953,10 @@ export function BuildCreatePage({
               />
             </label>
 
+            <div className="mt-md">
+              <ReferenceLinksEditor value={references} onChange={setReferences} />
+            </div>
+
             {!user && (
               <div className="notice-box info-box mt-md">
                 <p>
@@ -2214,6 +2233,10 @@ export function BuildCreatePage({
                 placeholder="選出全体の補足や、基本方針などを記述..."
               />
             </label>
+
+            <div className="mt-md">
+              <ReferenceLinksEditor value={references} onChange={setReferences} />
+            </div>
 
             <div className="inline-actions mt-md">
               <button type="submit" className="btn btn-primary" disabled={!user}>
